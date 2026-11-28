@@ -1,11 +1,13 @@
-import { tIn, type Locale } from '../i18n'
+// Texte aus dem reinen Kern (i18n/kern.ts, SPRACH_ANNAHMEN.moduleGetrennt): die Sicht zieht so weder Vue noch den Speicher
+// der Oberflächensprache mit.
+import { tIn, type Locale } from '../i18n/kern'
 import type { AppState, ClassId, OeffentlicheSicht, PaarSeite, ParallelRunde, PunktId, SichtBereich, SichtEinstieg, SichtHerkunft, SichtKlasse, SichtKlassenStand, SichtPaar, SichtPunkt, SichtStart, SichtStarter, Starter, ZuschauerBereich, ZuschauerSicht } from '../types'
 import { regelwerkOf } from '../config/catalog'
 import { bogenTexte, type BogenTexte } from '../config/sprache'
 import { classColor } from '../domain/classes'
 import { listenNachname } from '../lib/namen'
 import { starterHerkunft } from '../lib/origin'
-import { laenderKuerzelFuer, regelwerkSprache } from '../lib/listensprache'
+import { laenderKuerzelFuer, regelwerkSprache, tafelSprachen } from '../lib/listensprache'
 import { abbruecheVon, bereicheZumStand, betriebVon, gefahreneStarts, istParallel, laeufeVonPunkt, lage, punktVonLauf, rundenPunkt, rundeVonPunkt, spurenVon, wiederholtNur, type BereichLage, type FolgeEintrag, type GezeigtEintrag } from './folge'
 import { ersterStart, klasseAllein, klassenNachNaechstemStart } from './schritte'
 import { freieFolge, klasseNachStarter, klassenMessungen, messungenIn, startabstandImBetrieb, type Messung } from './prognose'
@@ -48,8 +50,10 @@ import { freieFolge, klasseNachStarter, klassenMessungen, messungenIn, startabst
  * anderen `lv` still (geraete/erfassen.ts istListenSicht) – seine Liste stünde, ohne Meldung, ohne Neuladen. Deshalb
  * zählt `sv` mit jeder neuen `lv` mit (wkr/sicht.test.ts hält beide zusammen fest); Tafel und Zuschauer laden dann
  * einmal neu.
+ * 10 seit dem 28.11.2026 (Plan Sprachen, Scheibe A7, Weg B): wieder nur wegen der Listen-Sicht (`lv` 15 – `rw`, `bs`,
+ * `eigen` statt `andere`, das Gerät übersetzt die Maske selbst); öffentliche Sicht und Zuschauersicht sind unverändert.
  */
-export const SICHT_FASSUNG: OeffentlicheSicht['sv'] = 9
+export const SICHT_FASSUNG: OeffentlicheSicht['sv'] = 10
 
 export interface SichtOptionen {
   /**
@@ -59,9 +63,15 @@ export interface SichtOptionen {
   logos?: boolean
 }
 
-/** Die Sprache der Anzeigetafel: die Einstellung oder die der Listen (Regelwerk). */
+/**
+ * Die Sprache der Anzeigetafel: die Einstellung oder die der Listen (Regelwerk). Eine gemerkte Sprache, die das
+ * Regelwerk der Tafel nicht anbietet (lib/listensprache.ts tafelSprachen – etwa `cs` nach einem Wechsel UIM → DM, oder
+ * eine ohne Katalog), gilt nicht: Dann spricht die Tafel die des Regelwerks (A-17, SP-06). So trägt die Sicht immer
+ * eine Sprache mit Katalog; die Wahl bleibt im Stand und gilt wieder, wenn das Regelwerk zurückkommt.
+ */
 export function anzeigeSprache(stand: Pick<AppState, 'anzeige' | 'regelwerk'>): Locale {
-  return stand.anzeige.sprache === 'regelwerk' ? regelwerkSprache(stand.regelwerk) : stand.anzeige.sprache
+  const wahl = stand.anzeige.sprache
+  return tafelSprachen(stand.regelwerk).find((s) => s === wahl) ?? regelwerkSprache(stand.regelwerk)
 }
 
 /** Die Kopfzeile: die eigene oder Name und Jahr der Veranstaltung ('' ohne Namen). */

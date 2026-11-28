@@ -1,16 +1,28 @@
 # =====================================================================
 # Englische Texte der Positionen (je Sprache eine Datei unter i18n/)
 # =====================================================================
-# Wird von `npm run config:sync` mit den anderen Dateien zu public/config/positionen.yaml
-# zusammengeführt. Parameter: siehe src/config/aufbauten.yaml.
-
-# Gilt für Regelwerke mit `sprachen: [de, en]`.
+# Eingelesen über aufbauten.yaml `sprachen` (src/config/konfig.ts, merge-positionen.ts) und beim
+# Start der App mit den übrigen Dateien zusammengeführt. Parameter: siehe src/config/aufbauten.yaml.
+#
+# Gilt für Regelwerke, die `en` in `sprachen` nennen (UIM).
 # Begriffe aus dem UIM Circuit Rulebook, Regel 960 (racecourse, gate, pontoon,
 # man-over-board, Knoten laut Pkt. 4.3.1). Keine UIM-Vorlage haben: Vorsteg,
 # Bemerkung, Land/Wasser, Schotstek und die Abkürzung MOB.
 # Die Bojen-Kürzel (H/R, R/L ...) bleiben in allen Sprachen gleich, damit die
-# Listen zur Auswertung passen; die Hinweise erklären sie auf Englisch. Menüs
-# gehören zur Bedienleiste und bleiben deutsch.
+# Listen zur Auswertung passen; die Hinweise erklären sie auf Englisch.
+# Menünamen der Positionen (`menue`) übersetzt eine Sprache erst mit einem Block `menue`
+# (SP-08, 28.11.2026, noch zu bestätigen); diese Datei hat ihn noch nicht – die Menüs
+# bleiben bis dahin deutsch.
+#
+# Weitere Sprachen (Plan Sprachen 28.11.2026, A-10): je Sprache eine Datei i18n/<id>.yaml
+# wie diese – `uebersetzungen.<id>` mit texte, hinweise, bezeichnungen (nach deutschem
+# Wortlaut) und `menue`, dazu `regelwerke.<regelwerk>` mit den Texten des Regelwerks nach
+# Code (quelle, einheit, fehlerHinweis, disqualifikationen { A: … }, kataloge { tor5:
+# { titel, fehler { "1": … } } }, direktpunkte { <deutscher Titel>: { titel, text } },
+# legendeHinweise [ … in der Folge des Regelwerks ]). Englisch hat keinen Abschnitt
+# `regelwerke`: Sein Wortlaut steht inline im Regelwerk (en, titelEn, fehlerHinweisEn …),
+# wörtlich nach dem Rulebook mit Beleg. Geprüft von config/validate.ts (MISSING_TEXT,
+# UNKNOWN_TEXT, BAD_SPRACHE).
 uebersetzungen:
   en:
     hinweise:

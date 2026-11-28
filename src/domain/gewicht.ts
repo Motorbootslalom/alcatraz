@@ -1,4 +1,5 @@
 import type { OriginMode, Starter } from '../types'
+import { dezimalzeichen, type SprachCode } from '../i18n/sprachen'
 import { CLASS_IDS } from './classes'
 
 /**
@@ -80,11 +81,13 @@ export function parseGewicht(text: string): number | undefined {
  * Ein Gewicht, wie es auf einer Liste steht: mit dem Dezimalzeichen der Listensprache – deutsch
  * „28,7“, englisch „28.7“ (wie die Zeiten, lib/ergebnisText.ts). Eine Stelle für alle Listen,
  * damit dasselbe Gewicht nicht auf der Gewichtsliste je Herkunft mit Komma und auf der Liste nach
- * Pkt. 3.7 mit Punkt steht.
+ * Pkt. 3.7 mit Punkt steht. Das Zeichen kommt seit 28.11.2026 (Scheibe A2, A-5) aus SPRACHDATEN –
+ * jede Sprache, auch eine ohne Katalog: tschechisch „28,7“, irisch „28.7“. Aus i18n/sprachen.ts,
+ * nicht aus i18n/index.ts: domain/ bleibt ohne Kataloge und ohne Vue.
  */
-export function gewichtText(kg: number, sprache: 'de' | 'en'): string {
+export function gewichtText(kg: number, sprache: SprachCode): string {
   const text = String(kg)
-  return sprache === 'de' ? text.replace('.', ',') : text
+  return dezimalzeichen(sprache) === ',' ? text.replace('.', ',') : text
 }
 
 export interface GewichtsGruppe {

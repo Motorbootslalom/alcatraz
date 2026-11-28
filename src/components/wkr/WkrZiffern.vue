@@ -35,8 +35,8 @@ const emit = defineEmits<{ 'update:modelValue': [wert: string] }>()
 const text = useWkrText()
 const { w } = text
 
-/** Das Dezimalzeichen der Liste: englisch „.“, sonst „,“ – gespeichert wird immer mit Komma (ZT2). */
-const komma = computed<',' | '.'>(() => (text.sprache.value === 'en' ? '.' : ','))
+/** Das Dezimalzeichen der Liste (texte.ts `dezimal`, z. B. englisch „.“, deutsch „,“) – gespeichert wird immer mit Komma (ZT2). */
+const komma = text.dezimal
 const grenze = computed(() => (props.zeit ? Math.max(props.max, ZEIT_ZEICHEN_MAX) : props.max))
 const tasten = computed(() => ['1', '2', '3', '4', '5', '6', '7', '8', '9', ...(props.zeit ? [','] : props.buchstaben), '0', '⌫'])
 const hatKomma = computed(() => props.modelValue.includes(','))

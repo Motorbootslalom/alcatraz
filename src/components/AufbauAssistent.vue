@@ -171,7 +171,7 @@ const vorschauKonfig = computed(() => {
 })
 
 // Englische Titel: nur, wo das Regelwerk Englisch anbietet (UIM). Das Feld ist freiwillig;
-// ohne Eintrag steht auf englischen Listen der deutsche Titel. Genannt wird das als Hinweis.
+// ohne Eintrag steht auf Listen in anderen Sprachen der deutsche Titel (A-18). Genannt wird das als Hinweis.
 const mitEnglisch = computed(() => konfig.value.regelwerk.sprachen.includes('en'))
 // Mitgelieferte Übersetzungen (deutscher Titel → englischer): Für „Steg“ oder „Tor 1 / 3 / 5“
 // ist nichts einzutragen; das Feld zeigt dann, was ohnehin gilt.

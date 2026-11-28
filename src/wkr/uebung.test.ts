@@ -3,11 +3,13 @@ import { NACHNAMEN, VORNAMEN_M, VORNAMEN_W } from '../data/names'
 import { WKR_ANNAHMEN } from './annahmen'
 import { maskeFuer } from './maske'
 import { LISTEN_SICHT_FASSUNG } from './sicht'
-import type { ClassId } from '../types'
-import { uebungsAusgleich, uebungsBoot, uebungsCoPiloten, uebungsSchritt, uebungsSicht, uebungsStand, ziehVor, type UebungsStand } from './uebung'
+import type { ClassId, Sprache } from '../types'
+import { uebungsAusgleich, uebungsBoot, uebungsCoPiloten, uebungsRegelwerk, uebungsSchritt, uebungsSicht, uebungsStand, ziehVor, type UebungsStand } from './uebung'
+import { sichtInSprache } from './sprache'
 import { ausgleichAmSteg, coPilotenAmSteg } from '../lib/ausgleich'
 import { coPilotVorgesehen } from '../lib/besetzung'
 import { BOOTSNAMEN } from '../data/boote'
+import { DEFAULT_BESCHRIFTUNG } from '../config/catalog'
 
 // Übung ohne Netz (W3.1, G13): Sicht wie vom Bedienrechner (`lv`, Masken), erfundene Starts ohne Namen, Schritt.
 // Seit 27.11.2026 (CP8) mit erfundenem Boot je Klasse und – nur am Steg – erfundenen Co-Piloten.
@@ -19,15 +21,35 @@ describe('Übungs-Sicht', () => {
   it('Fassung und Form wie die echte Sicht; Sprache des Regelwerks; Masken für jede Klasse der Starts', () => {
     const dm = uebungsSicht(uebungsStand('dm-2026', 'tor5'))
     expect(dm.lv).toBe(LISTEN_SICHT_FASSUNG)
-    expect([dm.sprache, dm.modus, dm.status, dm.punkt?.id]).toEqual(['de', 'digital', 'aktiv', 'lauf:1'])
-    expect(dm.andere).toBeUndefined()
+    expect([dm.sprache, dm.rw, dm.bs, dm.modus, dm.status, dm.punkt?.id]).toEqual(['de', 'dm-2026', DEFAULT_BESCHRIFTUNG, 'digital', 'aktiv', 'lauf:1'])
+    // Weg B (Plan Sprachen, A7): keine zweite Sprache in der Sicht – das Gerät übersetzt (wkr/sprache.ts).
+    expect('andere' in dm).toBe(false)
     expect(dm.schlange.map((s) => s.startNr)).toEqual(['1', '2'])
     expect(dm.danach.map((s) => s.startNr)).toEqual(['3', '4', '5', '6', '7'])
     for (const s of [...dm.schlange, ...dm.danach]) expect(maskeFuer(dm, s.klasse)?.art).toBe('katalog')
     const uim = uebungsSicht(uebungsStand('uim-2026', 'steg'))
-    expect([uim.sprache, uim.andere?.sprache]).toEqual(['en', 'de'])
+    expect([uim.sprache, 'andere' in uim]).toEqual(['en', false])
     expect(uim.teile).toEqual({ ab: { status: 'aktiv', abgeschlossen: [] }, an: { status: 'aktiv', abgeschlossen: [] } })
     expect(uim.schlange[0].teile).toEqual({ ab: false, an: false })
+  })
+
+  it('Gerätesprache (SG5, A-21): gilt, wenn das Regelwerk sie anbietet; Vorgabe-Regelwerk Deutsch → DM, sonst UIM', () => {
+    expect(uebungsStand('uim-2026', 'tor5', 'de').sprache).toBe('de')
+    expect(uebungsStand('uim-2026', 'knoten', 'de').sprache).toBe('de')
+    // Die DM bietet kein Englisch, 'xx' (nie ein Katalog – 'cs' bräche beim Eintragen, B1) niemand: die des Regelwerks.
+    expect(uebungsStand('dm-2026', 'tor5', 'en').sprache).toBe('de')
+    expect(uebungsStand('uim-2026', 'tor5', 'xx' as Sprache).sprache).toBe('en')
+    // Die Übung in Deutsch unter UIM ist dieselbe Sicht, die das Gerät aus der englischen übersetzt (wkr/sprache.ts).
+    const de = uebungsSicht(uebungsStand('uim-2026', 'gate135', 'de'))
+    expect([de.sprache, de.bereich, de.klassen.E!.titel]).toEqual(['de', 'Parcours 1', 'Klasse Dolphin'])
+    expect(sichtInSprache(uebungsSicht(uebungsStand('uim-2026', 'gate135')), 'de')).toEqual(de)
+    const regelwerke = ['dm-2026', 'uim-2026']
+    expect([uebungsRegelwerk(regelwerke, 'de'), uebungsRegelwerk(regelwerke, 'en'), uebungsRegelwerk(regelwerke, 'cs'), uebungsRegelwerk(regelwerke, 'ga')]).toEqual([
+      'dm-2026',
+      'uim-2026',
+      'uim-2026',
+      'uim-2026',
+    ])
   })
 
   it('MüB: nur Klassen, die die Liste haben (keine „entfällt“ in der Übung); Vorsteg sieht zwei vorab', () => {

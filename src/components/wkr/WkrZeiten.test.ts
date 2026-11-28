@@ -1,6 +1,8 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { mount, type VueWrapper } from '@vue/test-utils'
-import { nextTick } from 'vue'
+import { computed, defineComponent, h, nextTick, ref } from 'vue'
+import type { Locale } from '../../i18n'
+import { stelleWkrText } from './texte'
 import { oeffneUebung } from '../../geraete/uebung'
 import type { Ablage } from '../../geraete/ablage'
 import type { ErfassungsQuelle } from '../../geraete/erfassen'
@@ -69,6 +71,24 @@ describe('WkrZiffern (Zeit, W5.4)', () => {
     await w.setProps({ modelValue: '45,6' })
     expect(w.find('[data-teil="ziffern-deutung"]').text()).toContain('= 45,60 s')
     w.unmount()
+  })
+
+  it('Komma-Taste nach dem Dezimalzeichen der Liste (A-5, 28.11.2026), gespeichert immer mit Komma (ZT2)', async () => {
+    for (const [sprache, zeichen] of [['de', ','], ['en', '.'], ['cs', ','], ['ga', '.']] as const) {
+      const wert = ref('')
+      const Huelle = defineComponent({
+        setup() {
+          stelleWkrText(computed(() => sprache as Locale))
+          return () => h(WkrZiffern, { modelValue: wert.value, zeit: true, 'onUpdate:modelValue': (v: string) => void (wert.value = v) })
+        },
+      })
+      const w = mount(Huelle)
+      expect(w.find('[data-taste=","]').text(), sprache).toBe(zeichen)
+      for (const k of '83,45') await w.find(`[data-taste="${k}"]`).trigger('click')
+      expect(wert.value, sprache).toBe('83,45')
+      expect(w.find('[data-teil="ziffern-anzeige"]').text(), sprache).toBe(`1:23${zeichen}45`)
+      w.unmount()
+    }
   })
 })
 

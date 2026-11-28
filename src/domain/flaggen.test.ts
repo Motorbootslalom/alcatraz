@@ -1,7 +1,8 @@
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { bundeslandVon, flaggeVon, flaggenName, flaggenSchluessel, mehrfachGeschrieben, ohneFlagge, staatVon, STAAT_CODES } from './flaggen'
 import { BUNDESLAENDER, defaultKuerzel } from './kuerzel'
 import { IOC_STAATEN, ISO_STAATEN, STAAT_NAMEN, STAAT_NAMEN_FEST } from './staaten'
+import { SPRACH_CODES, SPRACHDATEN } from '../i18n/sprachen'
 import { LAENDER } from './generate'
 import { BUNDESLAENDER as BEISPIEL_LAENDER, CLUBS } from '../data/clubs'
 import { FLAGGEN_CODES, flaggenBild, flaggenSvg } from '../flaggen/bilder'
@@ -173,5 +174,89 @@ describe('Flaggen: Zuordnung der Herkunft', () => {
     expect(defaultKuerzel('Slowenien')).toBe('SVN')
     expect(defaultKuerzel('Neuseeland')).toBe('NZL')
     expect(defaultKuerzel('Bayern')).toBe('BY')
+  })
+})
+
+// Plan Sprachen (28.11.2026, docs/plan-sprachen.md §1.8, Scheibe A4; SPRACH_ANNAHMEN A-15, SP-07): Staaten werden an
+// ihren Namen in allen zwölf Sprachen der App erkannt – auch in denen ohne Katalog.
+describe('Flaggen: Staaten in allen Sprachen der App', () => {
+  afterEach(() => {
+    vi.restoreAllMocks()
+    vi.resetModules()
+  })
+
+  it('jeder Name, den der Browser in einer der zwölf Sprachen kennt, führt zu seinem Staat – keine zwei fallen zusammen', () => {
+    let zahl = 0
+    for (const sprache of SPRACH_CODES) {
+      const namen = new Intl.DisplayNames([sprache], { type: 'region' })
+      for (const code of STAAT_CODES) {
+        if (code.length !== 2) continue
+        const name = namen.of(code)
+        if (!name || name === code) continue
+        zahl++
+        expect(staatVon(name), `${sprache}: ${name}`).toBe(code)
+        expect(staatVon(name.toUpperCase()), `${sprache}: ${name}`).toBe(code)
+      }
+    }
+    // Ohne Namen wäre der Test still grün (Node ohne volle ICU-Daten).
+    expect(zahl).toBeGreaterThan(SPRACH_CODES.length * 200)
+  })
+
+  it('Stichproben: Eigennamen der Nationen, auch ohne Akzente, und fremde Namen für Deutschland', () => {
+    const faelle: [string, string][] = [
+      ['Česko', 'CZ'], ['Cesko', 'CZ'], ['Česká republika', 'CZ'], ['Polska', 'PL'], ['Suomi', 'FI'], ['Magyarország', 'HU'],
+      ['Magyarorszag', 'HU'], ['Lietuva', 'LT'], ['Latvija', 'LV'], ['Eesti', 'EE'], ['Hrvatska', 'HR'], ['Slovensko', 'SK'],
+      ['Slovenská republika', 'SK'], ['Éire', 'IE'], ['Eire', 'IE'],
+      ['Německo', 'DE'], ['Niemcy', 'DE'], ['Saksa', 'DE'], ['Saksamaa', 'DE'], ['Vokietija', 'DE'], ['Vācija', 'DE'],
+      ['Njemačka', 'DE'], ['Németország', 'DE'], ['Nemecko', 'DE'], ['an Ghearmáin', 'DE'],
+      // ł und đ zerfallen nicht in Buchstabe und Akzent – ohne Ersetzung fände „Lotwa“ das polnische „Łotwa“ nicht.
+      ['Łotwa', 'LV'], ['Lotwa', 'LV'], ['Włochy', 'IT'], ['Wlochy', 'IT'], ['Mađarska', 'HU'], ['Madarska', 'HU'],
+      // „und“ in den Sprachen der App ist ein Bindewort wie „and“/„und“.
+      ['Bosna i Hercegovina', 'BA'], ['Bosna & Hercegovina', 'BA'], ['Trinidad a Tobago', 'TT'],
+    ]
+    for (const [text, code] of faelle) expect(staatVon(text), text).toBe(code)
+    // Ein einzelnes Wort bleibt auch hier, was es ist.
+    expect(flaggenSchluessel('I')).toBe('i')
+    expect(staatVon('Atlantis i Lemurija')).toBe('')
+  })
+
+  it('der Eigenname des Staates jeder Sprache steht fest (STAAT_NAMEN bzw. STAAT_NAMEN_FEST)', () => {
+    for (const sprache of SPRACH_CODES) {
+      const { staat } = SPRACHDATEN[sprache]
+      const name = new Intl.DisplayNames([sprache], { type: 'region' }).of(staat)!
+      const fest = STAAT_NAMEN[name.toLowerCase()] === staat || (STAAT_NAMEN_FEST[staat] ?? []).includes(name)
+      expect(fest, `${sprache}: ${name} (${staat})`).toBe(true)
+    }
+  })
+
+  it('ohne die Sprachen im Browser: Codes und feste Namen erkennen weiter, die Namen fallen auf Englisch zurück', async () => {
+    // Ein Browser, der keine Sprache kennt (oder kein Intl.DisplayNames hat): neue Module, damit nichts zwischengespeichert ist.
+    vi.spyOn(Intl.DisplayNames, 'supportedLocalesOf').mockReturnValue([])
+    vi.resetModules()
+    const ohne = await import('./flaggen')
+    for (const [text, code] of [['Česko', 'CZ'], ['Suomi', 'FI'], ['Éire', 'IE'], ['Deutschland', 'DE'], ['Czech Republic', 'CZ'], ['GER', 'DE']])
+      expect(ohne.staatVon(text), text).toBe(code)
+    // Nur Intl kennt „Niemcy“ – ohne Intl keine Flagge, kein falscher Treffer.
+    expect(ohne.staatVon('Niemcy')).toBe('')
+    const staat = (code: string) => ({ art: 'staat' as const, code, kuerzel: '' })
+    expect(ohne.flaggenName(staat('DE'), 'cs')).toBe('Germany')
+    expect(ohne.flaggenName(staat('DE'), 'de')).toBe('Deutschland')
+    // Ohne festen und ohne Namen vom Browser bleibt der Code.
+    expect(ohne.flaggenName(staat('BN'), 'cs')).toBe('BN')
+  })
+
+  it('Textalternative in jeder Sprache; eigene Kennungen (GB-*, EU) außerhalb von de/en englisch, nicht als Code', () => {
+    const staat = (code: string) => ({ art: 'staat' as const, code, kuerzel: '' })
+    expect(flaggenName(staat('DE'), 'cs')).toBe('Německo')
+    expect(flaggenName(staat('CZ'), 'cs')).toBe('Česko')
+    expect(flaggenName(staat('IE'), 'ga')).toBe('Éire')
+    expect(flaggenName(staat('GB-SCT'), 'cs')).toBe('Scotland')
+    expect(flaggenName(staat('GB-NIR'), 'lv')).toBe('Northern Ireland')
+    // EU ist eine Mannschaft „Europa“, nicht die „Evropská unie“ des Browsers.
+    expect(flaggenName(staat('EU'), 'cs')).toBe('Europe')
+    expect(flaggenName(staat('EU'), 'de')).toBe('Europa')
+    // Eine Sprache, die die App nicht spricht, bekommt weiter den Namen des Browsers – eigene Kennungen englisch.
+    expect(flaggenName(staat('DE'), 'fr')).toBe('Allemagne')
+    expect(flaggenName(staat('GB-WLS'), 'fr')).toBe('Wales')
   })
 })

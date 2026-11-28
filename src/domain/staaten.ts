@@ -1,3 +1,5 @@
+import type { SprachCode } from '../i18n/sprachen'
+
 /**
  * Staaten und Gebiete: Codes nach ISO 3166-1 (zweistellig → dreistellig), dazu die im Sport
  * üblichen Kürzel (IOC, wie sie auch die UIM führt) und gängige Namen, die der Browser nicht
@@ -5,9 +7,10 @@
  * Zuordnung der Flaggen (domain/flaggen.ts).
  *
  * Die Liste umfasst genau die Codes, für die der Flaggensatz ein Bild hat (flaggen/bilder.ts;
- * ein Test hält beides beieinander). Die ausgeschriebenen Namen liefert der Browser (Intl);
- * die der europäischen Staaten und der im Sport üblichen stehen zusätzlich fest hier
- * (`STAAT_NAMEN_FEST`), damit die Zuordnung nicht vom Stand des Browsers abhängt.
+ * ein Test hält beides beieinander). Die ausgeschriebenen Namen liefert der Browser (Intl) in
+ * allen Sprachen der App (`staatNameVomBrowser`, SPRACH_CODES – seit 28.11.2026, A-15); die
+ * der europäischen Staaten und der im Sport üblichen stehen zusätzlich deutsch und englisch fest
+ * hier (`STAAT_NAMEN_FEST`), damit die Zuordnung nicht vom Stand des Browsers abhängt.
  */
 export const ISO_STAATEN =
   'AD:AND AE:ARE AF:AFG AG:ATG AI:AIA AL:ALB AM:ARM AO:AGO AQ:ATA AR:ARG AS:ASM AT:AUT AU:AUS AW:ABW ' +
@@ -152,6 +155,22 @@ export const STAAT_NAMEN: Readonly<Record<string, string>> = {
   europe: 'EU',
   'europäische union': 'EU',
   'european union': 'EU',
+  // Die Eigennamen der Staaten zu den Sprachen der App (SPRACHDATEN `staat`, Plan Sprachen 28.11.2026, A-15): Intl
+  // liefert sie auch, hier stehen sie fest, damit sich die eigene Mannschaft („Česko“) in jedem Browser erkennen lässt –
+  // auch ohne Intl.DisplayNames oder ohne Daten der Sprache. Dazu die Langformen, die Intl nicht nennt (wie oben
+  // „Tschechische Republik“). Ein Test hält die Liste bei SPRACH_CODES (flaggen.test.ts).
+  česko: 'CZ',
+  'česká republika': 'CZ',
+  eesti: 'EE',
+  éire: 'IE',
+  hrvatska: 'HR',
+  latvija: 'LV',
+  lietuva: 'LT',
+  magyarország: 'HU',
+  polska: 'PL',
+  slovensko: 'SK',
+  'slovenská republika': 'SK',
+  suomi: 'FI',
 }
 
 /**
@@ -229,4 +248,39 @@ export const STAAT_NAMEN_FEST: Readonly<Record<string, readonly [de: string, en:
   SA: ['Saudi-Arabien', 'Saudi Arabia'],
   ZA: ['Südafrika', 'South Africa'],
   US: ['Vereinigte Staaten', 'United States'],
+}
+
+/**
+ * An welcher Stelle der festen Namen (`STAAT_NAMEN_FEST`, Paar [de, en]) eine Sprache steht. Feste Namen gibt es nur in
+ * diesen Sprachen – den Sprachen der Veranstalter und der Listen unter UIM; jede andere Sprache fragt den Browser
+ * (`staatNameVomBrowser`, Plan Sprachen 28.11.2026, A-15). Eine Tabelle statt „de oder en“, damit eine dritte Sprache
+ * mit festen Namen nur hier und im Paar dazukäme.
+ */
+export const STAAT_NAMEN_FEST_STELLE: Readonly<Partial<Record<string, 0 | 1>>> = { de: 0, en: 1 } satisfies Partial<Record<SprachCode, 0 | 1>>
+
+const vomBrowser = new Map<string, Intl.DisplayNames | null>()
+
+/**
+ * Der Name eines Staates (ISO zweistellig) in einer Sprache, wie ihn der Browser kennt (Intl.DisplayNames, je Sprache
+ * einmal gebaut); `undefined`, wenn er ihn nicht kennt. Eine Sprache ohne Daten im Browser liefert NICHTS – nicht still
+ * die Namen der Browsersprache, die Intl sonst nähme: Die Erkennung hinge dann an der Sprache des Browsers, und eine
+ * irische Tafel zeigte „Deutschland“ statt des englischen Rückfalls (domain/flaggen.ts flaggenName). Ebenso ohne
+ * Intl.DisplayNames (sehr alte Browser) und für Kennungen, die kein Staat sind (GB-SCT): Dann gelten die festen Namen.
+ */
+export function staatNameVomBrowser(alpha2: string, sprache: string): string | undefined {
+  if (!vomBrowser.has(sprache)) {
+    let namen: Intl.DisplayNames | null = null
+    try {
+      if (Intl.DisplayNames.supportedLocalesOf([sprache]).length > 0) namen = new Intl.DisplayNames([sprache], { type: 'region' })
+    } catch {
+      // Keine gültige Sprachkennung oder kein Intl.DisplayNames.
+    }
+    vomBrowser.set(sprache, namen)
+  }
+  try {
+    const name = vomBrowser.get(sprache)?.of(alpha2)
+    return name && name !== alpha2 ? name : undefined
+  } catch {
+    return undefined
+  }
 }

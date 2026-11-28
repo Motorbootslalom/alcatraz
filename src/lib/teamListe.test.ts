@@ -5,6 +5,8 @@ import { makeFile, parseFile } from '../persistenz/backup'
 import { mergeStarters } from '../import/starterMerge'
 import { formatStartersTsv, parseGeschlecht, parseStartersTsv } from '../import/tsv'
 import { geschlechtAufListe, geschlechtKuerzel } from '../domain/geschlecht'
+import { SPRACH_CODES } from '../i18n/sprachen'
+import { LOCALES } from '../i18n/kern'
 import { beispielHerkuenfte, generateStarters } from '../domain/generate'
 import { teamListen } from './teamListe'
 import type { AppState, ClassId, Starter } from '../types'
@@ -86,9 +88,17 @@ describe('Geschlecht: freiwilliges Starterfeld', () => {
     expect(geschlechtAufListe('F', 'de')).toBe('W')
     expect(geschlechtAufListe('nA', 'en')).toBe('n/a')
     expect(geschlechtAufListe(undefined, 'de')).toBe('')
-    // Was auf einer Liste steht, liest der Import wieder als denselben Wert.
-    for (const sprache of ['de', 'en'] as const)
-      expect((['M', 'F', 'D', 'nA'] as const).map((g) => parseGeschlecht(geschlechtKuerzel(g, sprache)))).toEqual(['M', 'F', 'D', 'nA'])
+    // Was auf einer Liste steht, liest der Import wieder als denselben Wert – in jeder Sprache.
+    for (const sprache of SPRACH_CODES)
+      expect((['M', 'F', 'D', 'nA'] as const).map((g) => parseGeschlecht(geschlechtKuerzel(g, sprache))), sprache).toEqual(['M', 'F', 'D', 'nA'])
+  })
+
+  it('neue Sprachen schreiben die englischen Kürzel (A-13, 28.11.2026) – eigene Buchstaben kippten den Import', () => {
+    // Litauisch hieße „M“ moteris (Frau), ungarisch „F“ férfi (Mann): Der Import läse beides verkehrt herum.
+    for (const sprache of SPRACH_CODES.filter((id) => id !== 'de'))
+      expect((['M', 'F', 'D', 'nA'] as const).map((g) => geschlechtKuerzel(g, sprache)), sprache).toEqual(['M', 'F', 'D', 'n/a'])
+    expect(geschlechtAufListe('F', 'lt')).toBe('F')
+    expect(geschlechtAufListe('M', 'hu')).toBe('M')
   })
 
   it('Export und Import: die vier Werte kommen so zurück, wie sie hinausgingen', () => {
@@ -101,6 +111,18 @@ describe('Geschlecht: freiwilliges Starterfeld', () => {
     const englisch = formatStartersTsv({ ...stand(), starters: vier }, 'en')
     expect(spalte(englisch)).toEqual(['M', 'F', 'D', 'n/a'])
     expect(parseStartersTsv(englisch).starters.map((p) => p.geschlecht)).toEqual(['M', 'F', 'D', 'nA'])
+    // Eine neue Sprache (A-13): englische Kürzel, deutsche Köpfe wie der Import sie liest – die Datei liest sich wieder ein.
+    const litauisch = formatStartersTsv({ ...stand(), starters: vier }, 'lt')
+    expect(spalte(litauisch)).toEqual(['M', 'F', 'D', 'n/a'])
+    expect(litauisch.split('\n')[0]).toBe(englisch.split('\n')[0])
+    expect(litauisch.split('\n')[0].split('\t')).toContain('Geschlecht')
+    expect(parseStartersTsv(litauisch).starters.map((p) => p.geschlecht)).toEqual(['M', 'F', 'D', 'nA'])
+    // Jede Sprache mit Katalog (Scheibe A8, 28.11.2026): dieselben deutschen Köpfe, die Datei liest sich wieder ein.
+    for (const { id } of LOCALES) {
+      const datei = formatStartersTsv({ ...stand(), starters: vier }, id)
+      expect(datei.split('\n')[0], id).toBe(tsv.split('\n')[0])
+      expect(parseStartersTsv(datei).starters.map((p) => p.geschlecht), id).toEqual(['M', 'F', 'D', 'nA'])
+    }
   })
 
   it('eine Liste ohne die Spalte löscht die Angabe nicht; der Export nennt sie nur, wenn es sie gibt', () => {

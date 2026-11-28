@@ -5,6 +5,7 @@ import { SCHEMA_VERSION, type AppState, type ParallelRunde } from '../types'
 import { fahreRunde, parallelStarter, testLogo, testSvgLogo, uimParallelStand } from '../testHilfen'
 import { configFor } from '../config/konfig'
 import { klassenStand } from '../lib/parallelStage'
+import { bietetAn, wkrSpracheFuer } from '../lib/listensprache'
 
 describe('migrate', () => {
   it('Beispiel-Starterfeld: fehlt in älteren Ständen, gilt nur mit Startern', () => {
@@ -150,6 +151,13 @@ describe('migrate: Listenoptionen (Seitenaufteilung, Bojen-Seiten, Sprache)', ()
     // Unter der DM wirkte die Wahl nie: Sie wird nicht übernommen.
     expect(migrate({ starters: [], regelwerk: 'dm-2026', listenSprache: 'en' })!.wkrSprachen).toEqual({})
     expect(migrate({ starters: [], regelwerk: 'uim-2026', listenSprache: 'fr' })!.wkrSprachen).toEqual({})
+    // Seit 28.11.2026 (Plan Sprachen, Scheibe A6): nur, was das Regelwerk anbietet – Tschechisch unter der DM nie, unter
+    // UIM erst, wenn es dort steht; ebenso eine tschechische Oberfläche.
+    expect(migrate({ starters: [], regelwerk: 'dm-2026', listenSprache: 'cs' })!.wkrSprachen).toEqual({})
+    expect(migrate({ starters: [], regelwerk: 'dm-2026' }, { oberflaeche: 'cs' })!.wkrSprachen).toEqual({})
+    const uimCs = bietetAn('uim-2026', 'cs')
+    expect(sprachen(migrate({ starters: [], regelwerk: 'uim-2026', listenSprache: 'cs+en' })!.wkrSprachen)).toEqual(new Set(uimCs ? ['cs+en'] : []))
+    expect(sprachen(migrate({ starters: [], regelwerk: 'uim-2026' }, { oberflaeche: 'cs' })!.wkrSprachen)).toEqual(new Set(uimCs ? ['cs'] : []))
     // Ein Stand, der schon wählt, gilt – eine liegengebliebene alte Angabe nicht.
     expect(migrate({ starters: [], regelwerk: 'uim-2026', listenSprache: 'de', wkrSprachen: { par_1: { steg: 'en', zeit: 'fr' } } })!.wkrSprachen).toEqual({ par_1: { steg: 'en' } })
   })
@@ -170,6 +178,11 @@ describe('migrate: Listenoptionen (Seitenaufteilung, Bojen-Seiten, Sprache)', ()
     // Sprachen zu Parcours, die es nicht (mehr) gibt, entfallen wie deren Namen; die der Racecourses bleiben.
     const neu = migrate({ starters: [], parcoursList, wkrSprachen: { p_a: { steg: 'de' }, weg: { steg: 'de' }, 'racecourse-b': { zeit: 'en' } } })!
     expect(neu.wkrSprachen).toEqual({ p_a: { steg: 'de' }, 'racecourse-b': { zeit: 'en' } })
+    // 'fr' gibt es nicht und fällt weg. 'cs' gibt es als Sprache – es bleibt im Stand wie jede Wahl (sie übersteht einen
+    // Wechsel des Regelwerks), gilt unter der DM aber nicht (SPRACH_ANNAHMEN.wahlNurWennAngeboten, Scheibe A6).
+    const dm = migrate({ starters: [], regelwerk: 'dm-2026', parcoursList, wkrSprachen: { steg: 'cs', zeit: 'cs+en', tor135: 'fr' } })!
+    expect(dm.wkrSprachen.p_a).toEqual({ steg: 'cs', zeit: 'cs+en' })
+    expect([wkrSpracheFuer(dm, 'p_a', 'steg'), wkrSpracheFuer(dm, 'p_a', 'zeit'), wkrSpracheFuer(dm, 'p_a', 'tor135')]).toEqual(['de', 'de', 'de'])
   })
 
   it('Leerzeilen je Seite: Brauchbares bleibt, Unbrauchbares ist die Vorgabe', () => {

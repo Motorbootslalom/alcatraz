@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { adressbuch, ADRESSEN, liesAdresse, liesVollbild, schreibeAdresse, schreibeVollbild, VIEWS, wortraum, type AdressTabelle } from './adressen'
+import { adressbuch, ADRESSEN, adressTabelle, liesAdresse, liesVollbild, schreibeAdresse, schreibeVollbild, VIEWS, wortraum, type AdressTabelle } from './adressen'
 import { GERAET, KOPPELN, koppelnAdresse, SEHEN, sehenAdresse } from '../geraete/paket'
-import { LOCALES } from '../i18n'
+import { LOCALES, SPRACH_CODES } from '../i18n'
 
 describe('Wörter der Adresse', () => {
   it('schreibt je Sprache das eigene Wort und liest jede Sprache', () => {
@@ -88,11 +88,27 @@ describe('Wörter der Adresse', () => {
 })
 
 describe('Tabellen der Sprachen', () => {
-  const buch = adressbuch(ADRESSEN)
+  // Wie lib/router.ts: je Sprache mit Katalog ihre Tabelle (eigene oder abgeleitet).
+  const SPRACHEN = LOCALES.map((l) => l.id)
+  const buch = adressbuch(Object.fromEntries(SPRACHEN.map((id) => [id, adressTabelle(id)])))
   const raeume = [buch.ansichten, buch.ziele, buch.vollbild, ...Object.values(buch.reiter)]
 
-  it('jede Sprache der Oberfläche hat ihre Tabelle', () => {
-    expect(Object.keys(ADRESSEN).sort()).toEqual(LOCALES.map((l) => l.id).sort())
+  it('eigene Wörter nur de und en; jede weitere Sprache schreibt die englischen, abgeleitet (A-7, 28.11.2026)', () => {
+    expect(Object.keys(ADRESSEN).sort()).toEqual(['de', 'en'])
+    for (const id of SPRACHEN) expect(adressTabelle(id)).toBeDefined()
+    expect(adressTabelle('de')).toBe(ADRESSEN.de)
+    for (const id of SPRACH_CODES.filter((s) => s !== 'de')) expect(adressTabelle(id), id).toBe(ADRESSEN.en)
+    // Alle zwölf zusammen (so, wie router.ts sie mit Katalog baut): eindeutig, kein Fallback springt ein, jede neue
+    // Sprache schreibt die englischen Wörter – und liest die deutschen.
+    const alle = adressbuch(Object.fromEntries(SPRACH_CODES.map((id) => [id, adressTabelle(id)])))
+    for (const raum of [alle.ansichten, alle.ziele, alle.vollbild, ...Object.values(alle.reiter)]) {
+      expect(raum.ersetzt).toEqual([])
+      expect(raum.fehler).toEqual([])
+    }
+    expect(schreibeAdresse(alle, 'cs', 'listen', { reiter: 'wkr' })).toBe('#/lists/race-officials')
+    expect(schreibeAdresse(alle, 'ga', 'einstellungen', { ziel: 'betrieb' })).toBe('#/settings?start-order')
+    expect(schreibeVollbild(alle, 'fi', { art: 'anzeige' })).toBe('#/display')
+    expect(liesAdresse(alle, '#/listen/wkr')).toEqual({ view: 'listen', reiter: 'wkr', ziel: '' })
   })
 
   it('de und en sind heute eindeutig: Nirgends springt der Fallback ein', () => {
@@ -117,7 +133,7 @@ describe('Tabellen der Sprachen', () => {
     expect(schreibeAdresse(buch, 'de', 'veranstaltung', { ziel: 'wkr' })).toBe('#/veranstaltung?wkr')
     expect(schreibeAdresse(buch, 'en', 'veranstaltung', { ziel: 'besetzung' })).toBe('#/event?assignments')
     expect(schreibeAdresse(buch, 'en', 'verzahnung', { reiter: 'manoever' })).toBe('#/interleaving/manoeuvring')
-    for (const sprache of ['de', 'en']) {
+    for (const sprache of SPRACHEN) {
       for (const view of VIEWS) expect(liesAdresse(buch, schreibeAdresse(buch, sprache, view))).toEqual({ view, reiter: '', ziel: '' })
     }
     expect(liesAdresse(buch, '#/lists/race-officials')).toEqual({ view: 'listen', reiter: 'wkr', ziel: '' })
@@ -220,7 +236,7 @@ describe('Tabellen der Sprachen', () => {
     const schwierig = 'Par 2/Süd?#'
     expect(liesVollbild(buch, schreibeVollbild(buch, 'en', { art: 'anzeige', bereich: schwierig }))).toEqual({ art: 'anzeige', bereich: schwierig })
     // Jede gewöhnliche Adresse ist kein Vollbild – auch keine Ansicht in einer der Sprachen.
-    for (const sprache of ['de', 'en']) for (const view of VIEWS) expect(liesVollbild(buch, schreibeAdresse(buch, sprache, view))).toBeNull()
+    for (const sprache of SPRACHEN) for (const view of VIEWS) expect(liesVollbild(buch, schreibeAdresse(buch, sprache, view))).toBeNull()
     for (const a of ['', '#/', '#/quatsch', '#/listen/anzeige', '#/einstellungen?anzeigetafel']) expect(liesVollbild(buch, a), a).toBeNull()
     // Kein Wort eines Vollbilds ist zugleich das einer Ansicht: Die Ansicht wäre sonst nicht mehr erreichbar.
     for (const wort of Object.keys(buch.vollbild.lies)) expect(buch.ansichten.lies[wort], wort).toBeUndefined()
@@ -252,7 +268,7 @@ describe('Tabellen der Sprachen', () => {
     for (const a of ['#/settings?devices', '#/einstellungen?geraete']) expect(liesAdresse(buch, a).ziel, a).toBe('geraete')
 
     // Der Link kennt die Sprache des Geräts nicht: dasselbe Wort wie geraete/paket.ts SEHEN, in jeder Sprache.
-    for (const sprache of ['de', 'en']) expect(schreibeVollbild(buch, sprache, { art: 'sehen' })).toBe(`#/${SEHEN}`)
+    for (const sprache of SPRACHEN) expect(schreibeVollbild(buch, sprache, { art: 'sehen' })).toBe(`#/${SEHEN}`)
     // Das Paket ist Base64url: Groß- und Kleinschreibung, „-“ und „_“ bleiben, wie sie sind.
     const paket = 'AQUBEn-_Zz09Aa'
     expect(liesVollbild(buch, sehenAdresse(paket))).toEqual({ art: 'sehen', bereich: paket })
@@ -265,7 +281,7 @@ describe('Tabellen der Sprachen', () => {
   })
 
   it('E7: Koppel-Link #/koppeln/<paket> und gekoppeltes Gerät #/geraet, in jeder Sprache gleich', () => {
-    for (const sprache of ['de', 'en']) {
+    for (const sprache of SPRACHEN) {
       expect(schreibeVollbild(buch, sprache, { art: 'koppeln' })).toBe(`#/${KOPPELN}`)
       expect(schreibeVollbild(buch, sprache, { art: 'geraet' })).toBe(`#/${GERAET}`)
     }

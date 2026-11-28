@@ -270,6 +270,12 @@ Personen in Tests und Beispieldaten sind erfunden (`src/data/names.ts`).
 Die Befehle für gezielte und volle Läufe stehen in der Projektkarte unter [Befehle](../CLAUDE.md#befehle).
 Der pre-commit-Hook (`.githooks/pre-commit`) führt vor jedem Commit `npm run check` aus.
 
+Doku und Übersetzungen prüfen eigene Tests (Plan Sprachen, 28.11.2026): `src/doku.test.ts` verlangt je Sprache der
+Oberfläche eine README mit gleicher Sprachleiste, jedes verlinkte Bild höchstens 250 KB groß und in `docs/bilder/<id>/`
+dieselben Dateinamen; `src/i18n/i18n.test.ts` prüft jeden Sprachordner `src/i18n/<id>/` (Platzhalter, Zahlformen,
+Unicode-NFC, Schrift, höchstens 5 % unübersetzte Texte). `npm run sprachen:bericht` zeigt zu langen Kurztexten,
+uneinheitlichen und unübersetzten Texten nur Hinweise (Skript `scripts/sprachen-bericht.ts`, läuft mit Node).
+
 Die CI (`.github/workflows/ci.yml`) führt `npm run check` und `npm run build:all` aus.
 Das Deployment auf GitHub Pages (`.github/workflows/deploy.yml`, bei Push auf `master`) führt die Tests aus, baut und
 liefert die Ein-Datei-Fassung als `alcatraz.html` mit.

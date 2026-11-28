@@ -16,7 +16,7 @@ import { bis, NachgebauterSocket, nachgebautesFetch, neuesNtfy, ruhe, SERVER, ty
 import type { NtfyZeiten } from './geraete/transport/ntfy/leitung'
 import type { GeraeteTyp } from './geraete/transport/protokoll'
 import { reducer, type Action } from './state/reducer'
-import { setLocale } from './i18n'
+import { LOCALES, setLocale, sprachName } from './i18n'
 import { vergissAlles } from './lib/merken'
 import { betriebStarter, uimParallelStand, wkrBetriebsStand, WACKELTESTS_AUS } from './testHilfen'
 import { lage } from './betrieb/folge'
@@ -1243,23 +1243,31 @@ describe('Ansicht und Sprache (W3.4, G1, F13/G9)', () => {
     expect(wurzel().attributes('data-modus')).toBe('sonne')
   })
 
-  it('UIM: Vorgabe Englisch (Sprache der Liste); „Deutsch“ schaltet Bedientexte UND Kataloge (andere)', async () => {
+  it('UIM: Vorgabe Englisch (Sprache der Liste); „Deutsch“ schaltet Bedientexte, Kataloge UND Titel (Weg B, SG1/SG4)', async () => {
     const speicher = handy()
     const { w } = uebe('uim-2026', 'mueb', speicher)
     await nextTick()
     expect(haupt(w).text()).toBe('No penalty ✓')
     const titelEn = w.find('.wkr-katalog-titel').text()
+    const kopf = () => [w.find('[data-teil="wkr-kopf"] [data-teil="titel"]').text(), w.find('[data-teil="start-titel"]').text()]
+    const kopfEn = kopf()
     await klick(w, '[data-action="mehr"]')
+    // Raster aller Sprachen mit Katalog unter Eigennamen (SG6), nicht nur der des Regelwerks.
+    expect(w.findAll('[data-teil="sprachen"] [data-action="sprache"]').map((b) => [b.attributes('data-sprache'), b.text()])).toEqual(LOCALES.map((l) => [l.id, sprachName(l.id)]))
     expect(w.find('[data-action="sprache"][data-sprache="en"]').attributes('aria-pressed')).toBe('true')
     await klick(w, '[data-action="sprache"][data-sprache="de"]')
     expect(haupt(w).text()).toBe('Fehlerfrei ✓')
     expect(w.find('.wkr-katalog-titel').text()).not.toBe(titelEn)
+    // Kopf (Liste · Parcours) und Start („Run 1“ → „1. Lauf“) in der Sprache der Maske – vorher blieben sie englisch.
+    expect(kopf()).toEqual(['Mann-über-Bord · Parcours 1', '1. Lauf'])
+    expect(kopf()).not.toEqual(kopfEn)
     expect(w.find('[data-teil="nur-bedientexte"]').exists()).toBe(false)
     expect(ansichtIn(speicher).sprache).toBe('de')
     // Zurück zur Sprache der Liste = keine eigene Wahl mehr.
     await klick(w, '[data-action="sprache"][data-sprache="en"]')
     expect(haupt(w).text()).toBe('No penalty ✓')
     expect(w.find('.wkr-katalog-titel').text()).toBe(titelEn)
+    expect(kopf()).toEqual(kopfEn)
     expect(ansichtIn(speicher).sprache).toBeUndefined()
   })
 
@@ -1269,12 +1277,16 @@ describe('Ansicht und Sprache (W3.4, G1, F13/G9)', () => {
     const titel = w.find('.wkr-katalog-titel').text()
     const code = w.find('[data-action="code"][data-code="1"] .wkr-code-text').text()
     await klick(w, '[data-action="mehr"]')
+    // Unter DM übersetzt das Regelwerk nur Deutsch: Englisch trägt den Satz schon am Knopf (SG6).
+    expect(w.find('[data-action="sprache"][data-sprache="en"]').attributes('data-nur-bedien')).toBe('true')
+    expect(w.find('[data-action="sprache"][data-sprache="de"]').attributes('data-nur-bedien')).toBeUndefined()
     await klick(w, '[data-action="sprache"][data-sprache="en"]')
     expect(haupt(w).text()).toBe('No penalty ✓')
     expect(w.find('[data-action="mehr"]').text()).toBe('Less')
     expect(w.find('.wkr-katalog-titel').text()).toBe(titel)
     expect(w.find('[data-action="code"][data-code="1"] .wkr-code-text').text()).toBe(code)
     expect(w.find('[data-teil="nur-bedientexte"]').exists()).toBe(true)
+    expect(w.find('[data-teil="nur-bedientexte"]').text()).toBe('Codes and titles stay in the language of the list – the rules do not have them in this language.')
   })
 })
 

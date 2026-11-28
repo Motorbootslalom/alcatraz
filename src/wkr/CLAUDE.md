@@ -47,6 +47,9 @@ Y4 uebungVorziehen, noch zu bestätigen). Alle Antworten der Runden 7–8 sind s
 LD1–LD4, Langdruck in BD7, KN7–KN12, ZT3, ZT5, ZT6, Y4 (und BS3/BS4 der Beispieldaten); NICHT bestätigt BD8–BD10
 (R9-05…07) – umgebaut 23.11.2026: Parallel.svg ist die Eine-Bahn-Ausgabe des Parcours-Repos ohne Steg, IDs von dort
 (`A_Boje1` …), für Racecourse A und B dieselbe Bahn, nichts gedimmt (docs/entscheidungen.md „Antworten 23.11.2026 (Runde 9)“).
+**Sprachen (Plan docs/plan-sprachen.md, Scheibe A7, 28.11.2026):** Die Maske gibt es in jeder Sprache des Regelwerks,
+übersetzt auf dem Gerät („Weg B“, wkr/sprache.ts; Sicht mit `rw`/`bs`/`eigen` statt `andere`, LISTEN_SICHT_FASSUNG 15
+mit `sv` 10); SG1–SG6 in annahmen.ts noch zu bestätigen, G9/H5/L5 abgelöst.
 Werte gehen nur über `eingaben` (wie Abtippen), nie über den Betrieb; belegte Zellen nie still überschreiben.
 
 ## Dateien
@@ -185,8 +188,8 @@ Werte gehen nur über `eingaben` (wie Abtippen), nie über den Betrieb; belegte 
   Wahl vor Vorgabe, nur Erlaubtes und auf dem Gerät Mögliches, nicht Gebautes → Knöpfe). Nutzer: WkrGeraet (Gerät,
   `aus` = ausgegraut), GeraeteListe.vue (Bedienrechner), WkrUebung.
 - `tabelle.ts` (W5.5, 22.11.2026, TB3/TB4; Bojen seit R7-14 mit mehreren Buchstaben, `zeichen-fremd` nur für
-  unerlaubte) – Maske „Tabelle“, rein: tabellenSpalten(sicht, klasse, aufbau, teil,
-  sprache) → TabellenSpalte {feld, art boje|code|disq|zeit|text, titel, unter, teil?} (Folge und Köpfe wie der Bogen,
+  unerlaubte) – Maske „Tabelle“, rein: tabellenSpalten(sicht, klasse, aufbau, teil) (Texte der Sicht – in einer anderen
+  Sprache die übersetzte, Weg B) → TabellenSpalte {feld, art boje|code|disq|zeit|text, titel, unter, teil?} (Folge und Köpfe wie der Bogen,
   nur Felder, die zellenAus des Teils trägt), kopfGruppen (zweizeiliger Kopf), zelleAusEingabe(spalte, eingabe, aufbau,
   teil) → {wert, fehler} über DIESELBEN Sanierer wie ErfassungTabelle (sanitizeBuoy, sanitizeCodeInput +
   normalizeCodeCell, sanitizeDisq, sanitizeTimeInput; Buchstaben aus dem Aufbau), TabellenFehler zeichen-fremd |
@@ -273,7 +276,12 @@ Werte gehen nur über `eingaben` (wie Abtippen), nie über den Betrieb; belegte 
   Prüfbefund 24.11.2026, NG6/BZ2), vereinigeDisq, haengeAn, vereinigt (Ziel einer gemeinsamen
   Zelle bei Entscheid für das Gerät – Rückfrage `start` mit `vereinige: {vorher}`; mischte es X mit Buchstaben, gilt
   der Wert des Geräts), zeilenPruefsumme (FNV-1a).
-- `sicht.ts` (W1.2) – sichtListe(stand, konfig, liste, extra) → ListenSicht (LISTEN_SICHT_FASSUNG = 14 seit den
+- `sicht.ts` (W1.2) – sichtListe(stand, konfig, liste, extra) → ListenSicht (LISTEN_SICHT_FASSUNG = 15 seit Weg B,
+  Plan Sprachen 28.11.2026, Scheibe A7, SG1 – mit `sv` 10: `rw` (Regelwerk), `bs` (Beschriftung), `eigen` (Liste aus
+  einem eigenen Aufbau: nur bekannt MIT stand.eigeneAufbauten); `andere`, AndereFeld, ListenAndere, maskenTexte,
+  maskenSprachen entfallen – Masken in EINER Sprache, config/sprache.ts hauptSprache (`X+en` → X, SG2), jede andere baut
+  das Gerät (wkr/sprache.ts); punktTitelAus/startTitelAus = die EINE Bauweise der Punkt- und Starttitel, geteilt mit
+  sprache.ts und uebung.ts; 14 seit den
   Co-Piloten am Steg 27.11.2026, CP9 – mit `sv` 9, weil nur `sv` alte Geräte neu laden lässt: `coPiloten` je Klasse an der Steg-Liste, ListenCoPilot {rolle, coPilot,
   ausgleich?}, coPilotenJeKlasse(stand, klassen) auch für die Übung; 13 seit „Nicht
   gestartet · Disq. X“ 24.11.2026, NG8 – Form gleich, alte Geräte schickten `n` bzw. J; 12 seit der Höchstzahl
@@ -306,8 +314,23 @@ Werte gehen nur über `eingaben` (wie Abtippen), nie über den Betrieb; belegte 
   erledigt = Haken}) und `offen` {n, m}, `punkt` {id: 'ohne', titel „Alle Starter“}, Bereich „Am Tisch“ (BogenTexte
   `tisch`/`alleStarter`), Schlange/danach leer, nie `ampel`/`laeuft`; einteilungsName am Tisch: `tisch`, sonst erster
   eingetragener Name der Liste.
+- `sprache.ts` (Plan Sprachen 28.11.2026, Scheibe A7, „Weg B“, SG1–SG4, SG6) – die Maske in jeder Sprache des
+  Regelwerks, übersetzt auf dem Gerät, rein: sichtInSprache(sicht, wahl) (Sprache der Maske bzw. vom Regelwerk nicht
+  angeboten bzw. unbekanntes `rw` → dieselbe Referenz; sonst Kopie: Masken über maskenJeKlasse(configFor({rw, bs}),
+  configFor({rw, wahl, bs}), …) nur Texte nach Kennung/Code, eigene Aufbauten nur Codes/Disq. aus Legende und
+  getAllDisqs (SG3); Titel, Bereich (config/sprache.ts parcoursNameIn), Punkt, Starts, Klassen und – seit dem Prüfbefund
+  28.11.2026 – Spalten- und Bojenköpfe nur, wenn die Sprache der Liste sie GENAU so baute (Köpfe: dieselben Masken
+  einmal in der Maskensprache) – sonst bleiben sie, SG4; ein unbekanntes `bs` (Host neuer) lässt die Köpfe ganz stehen,
+  wie ein unbekanntes `rw` alles; `sprache` = wahl; je Sicht und Sprache gemerkt, WeakMap),
+  startsInSprache(starts, sicht, wahl) (Schlange des Kerns, gleiche Regel), maskenSprache(sicht, wahl, geraet) (Wahl →
+  Liste `X+en` → X → ohne Sicht die Oberfläche; ohne Katalog RUECKFALL_SPRACHE, SG2), uebersetzbareSprachen(sicht)
+  (Locales, in denen Codes und Titel wechseln, SG6), koepfeBleiben(sicht, wahl) (eigener Aufbau: in `wahl` wechseln nur
+  Codes und Titel, Name der Liste, Spalten- und Bojenköpfe bleiben – WkrMehr sagt es, Prüfbefund 28.11.2026). Nutzer:
+  components/wkr/WkrGeraet (spracheVon/sichtVon), WkrMaske, WkrPruefliste (Prop `sprache`), WkrMehr (Raster,
+  `uebersetzbar`, `koepfeBleiben`).
 - `maske.ts` (W3.1, 21.11.2026) – Maske „Knöpfe“, rein: maskenArt (G2, an den Feldarten: nur code/disq/text →
-  katalog bzw. vorsteg, sonst spaeter), maskeFuer(sicht, klasse, 'liste'|'andere') → MaskenAufbau {art, titel, teile
+  katalog bzw. vorsteg, sonst spaeter), maskeFuer(sicht, klasse) (seit Weg B 28.11.2026 ohne 'liste'|'andere' – eine
+  andere Sprache ist eine übersetzte Sicht) → MaskenAufbau {art, titel, teile
   (Code-Felder mit Katalog, Steg ab/an), disq {feld, teil, codes mit `nurIn` (X am Steg nur Ablegen)}, bemerkung} | null
   (entfällt), teileFuer, disqFuer(aufbau, teil?); Entwurf {codes je Feld, disq, bemerkung, folge}: leererEntwurf,
   tippe, tippeDisq (Schalter), mitBemerkung, zurueck, eintraege, punkteVon. Seit 24.11.2026 (CM1–CM4, CM8): MaskenCode
@@ -319,7 +342,7 @@ Werte gehen nur über `eingaben` (wie Abtippen), nie über den Betrieb; belegte 
   über normalizeCodeCell („2x6, 20“), Disq. in Tipp-Folge („A, X“), auch leere (Fehlerfrei); entwurfAus (rund);
   wechselTakt(gesendetUm, jetzt) → gesendet|sperre|frei (G5). W3.2: listeMitMaske(konfig, typeId, klassen) – hat die
   Liste in W3 eine Maske (alle Klassen der Starter mit der Liste nur Katalog/Disq./Text, J1); Bedienrechner beim Zuweisen.
-  W3.4: probeMaske(sicht, sprache) – Maske der ersten Klasse mit Maske für die Probe (G10), `null` = keine Probe.
+  W3.4: probeMaske(sicht) – Maske der ersten Klasse mit Maske für die Probe (G10), `null` = keine Probe.
   W4.1 (21.11.2026): MaskenArt `bojen` (buoy MIT `boje`; buoy ohne, time, points → spaeter; listeMitMaske prüft über
   bojenHalt), MaskenAufbau.abschnitte (MaskenHalt {halt, titel, weg, durchfahrt?, bojen: MaskenBoje {feld, unter,
   spalte, zaehler, punkte}} bzw. Katalog-Teil an seinem Fahrweg-Platz, nach `folge`) + umschalter (maskenZeilen >
@@ -367,6 +390,9 @@ Werte gehen nur über `eingaben` (wie Abtippen), nie über den Betrieb; belegte 
   → weg; reducer.ts nach jeder Änderung der Eingaben), normalisiereKeineZeit/
   liesKeineZeitFelder (migrate über normalisiereWkr). Nie in einer Sicht (Liste, Freigabe, Tafel, Zuschauer).
 - `uebung.ts` (W3.1) – Übung ohne AppState/Store/Netz: uebungsStand(regelwerk, typeId, sprache?, gezeigt = 2) → UebungsStand
+  (`sprache` = Gerätesprache, gilt nur, wenn das Regelwerk sie anbietet – SG5, seit 28.11.2026; Sicht mit `rw`/`bs` =
+  DEFAULT_BESCHRIFTUNG, ohne `andere`), uebungsRegelwerk(regelwerke, sprache) (A-21: Listen in der Sprache → anbietend
+  → Kette `rueckfall`; Deutsch → DM, sonst UIM)
   {naechster, offen je Teil}, uebungsSicht(stand) → ListenSicht (Starts 1–20 ohne Namen – seit 27.11.2026 (CP8) mit
   Boot uebungsBoot(klasse) aus data/boote.ts an jedem Start und am Steg `coPiloten` aus uebungsCoPiloten (data/names.ts,
   reihum WKR_ANNAHMEN.coPilotUebung) – in den Klassen
@@ -446,6 +472,12 @@ Werte gehen nur über `eingaben` (wie Abtippen), nie über den Betrieb; belegte 
 
 ## Fallen
 
+- Sprache (Weg B, 28.11.2026): Ein neuer TEXT in der Sicht der Liste (Titel, Kopf, Katalog …) braucht seinen Weg in
+  wkr/sprache.ts sichtInSprache – sonst bleibt er auf dem Gerät in der Sprache der Liste. sprache.test.ts vergleicht die
+  übersetzte Sicht mit der Sicht des Hosts in der Zielsprache (toEqual) und fällt dabei auf. Nie wieder eine zweite
+  Sprache in die Sicht legen (Größe, Plan Sprachen §3.1); nie zwischen 'de' und 'en' entscheiden (i18n/zweisprachig.test.ts).
+  Komponenten nehmen die Sicht der Liste aus der Quelle und übersetzen mit der Sprache der Maske (Prop `sprache`), auch
+  die Starts der Schlange (startsInSprache) – Strukturfragen (bestand, teile, Art der Maske) gehen an die rohe Sicht.
 - Feld-Kennungen des Stegs sind die Kataloge (`katalog:stegAblegen`), Teile hängen am Spalten-Key (`Feld.zelle`).
 - Teilhaken `erfasst.ab@steg`/`erfasst.an@steg`: nie Wertung (lib/listenStand.ts), nie „verborgen-unbekannt“, solange
   `erfasst@steg` sichtbar ist (lib/eingaben.ts verborgeneZellen); beide → `erfasst@steg` (Reducer `mitHaken`).
@@ -520,7 +552,11 @@ Werte gehen nur über `eingaben` (wie Abtippen), nie über den Betrieb; belegte 
 
 ## Tests
 
-W5.5: src/wkr/tabelle.test.ts, components/wkr/WkrTabelle.test.ts (Übung auf dem Pad: Enter, Abschicken, Fehler,
+Weg B (Sprachen, 28.11.2026): src/wkr/sprache.test.ts (übersetzte Sicht = Sicht des Hosts in der Sprache, UIM
+Manövrieren und Parallelslalom, „X+en“, Fremdes bleibt, „Versuche nacheinander“, eigener Aufbau, startsInSprache),
+sicht.test.ts „Weg B“, „Fassungen“ (lv 15 / sv 10) und Größe versiegelt (sealGruppe ≤ INLINE_GRENZE), uebung.test.ts
+„Gerätesprache“, GeraetWkr.test.ts „UIM: Vorgabe Englisch …“/„DM: English …“, components/wkr/WkrUebung.test.ts „Übung in
+der Gerätesprache“. W5.5: src/wkr/tabelle.test.ts, components/wkr/WkrTabelle.test.ts (Übung auf dem Pad: Enter, Abschicken, Fehler,
 Korrektur, Esc, Bojen, Handy ausgegraut). W5.3: src/wkr/ohneLauf.test.ts (Liste, Zeile, Sicht, Lage, Abschluss, normalisiereWkr, Prüfliste, restRichtig, Übung),
 src/wkr/tisch.test.ts (KN9),
 components/wkr/WkrPruefliste.test.ts, geraete/wkr.test.ts „Knoten am Tisch“, views/BetriebWkr.test.ts „Knoten am Tisch“.

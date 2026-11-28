@@ -255,12 +255,13 @@ export interface AppState extends PlanState {
   beschriftung: string
   /**
    * Sprache der Wettkampfrichter-Bögen je Parcours und Liste – gebaut wie die Einteilung
-   * ({@link WkrSprachen}): Wer an welcher Position sitzt, entscheidet, ob der Bogen deutsch,
-   * englisch oder zweisprachig sein soll, und auf jedem Parcours sitzt eine eigene Gruppe
+   * ({@link WkrSprachen}): Wer an welcher Position sitzt, entscheidet, in welcher Sprache des
+   * Regelwerks der Bogen stehen soll – auch zweisprachig als Paar „X + English“ (Typ Sprache, seit
+   * 28.11.2026 alle SPRACH_CODES, A-9) –, und auf jedem Parcours sitzt eine eigene Gruppe
    * (Entscheidung des Nutzers vom 15.11.2026). Fehlt ein Eintrag, gilt die Sprache des
-   * Regelwerks (`listenSprache` im YAML). Wirkt nur, wo das Regelwerk Englisch anbietet; die
-   * Wahl bleibt sonst stehen. Alle übrigen Listen stehen immer in der Sprache des Regelwerks
-   * (lib/listensprache.ts). Eine Einstellung: Sie reist auch in der Vorlage mit – dort mit den
+   * Regelwerks (`listenSprache` im YAML). Wirkt nur, wo das Regelwerk jeden Teil der Wahl anbietet
+   * (sonst seine Sprache, A-17); die Wahl bleibt sonst stehen. Alle übrigen Listen stehen immer in
+   * der Sprache des Regelwerks (lib/listensprache.ts). Eine Einstellung: Sie reist auch in der Vorlage mit – dort mit den
    * Parcours der Vorlage, an deren Kennungen sie hängt.
    */
   wkrSprachen: WkrSprachen

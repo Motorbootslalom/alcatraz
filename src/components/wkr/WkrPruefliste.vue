@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, shallowRef, watch } from 'vue'
+import type { Locale } from '../../i18n'
 import type { ClassId } from '../../types'
 import type { BestandEintrag, ErfassungsQuelle, PruefZeile } from '../../geraete/erfassen'
 import type { ListenAufgabe } from '../../geraete/aufgaben'
@@ -7,6 +8,7 @@ import { entwurfAus, fertig, leererEntwurf, maskeFuer, pruefOffen, punkteVon, re
 import { naechsterOffener } from '../../wkr/tisch'
 import { OHNE_PUNKT } from '../../wkr/abschluss'
 import { WKR_ANNAHMEN } from '../../wkr/annahmen'
+import { sichtInSprache } from '../../wkr/sprache'
 import WkrAbschluss from './WkrAbschluss.vue'
 import WkrKopf from './WkrKopf.vue'
 import WkrRuhe from './WkrRuhe.vue'
@@ -41,7 +43,8 @@ import { stufeZeichen, useWkrText } from './texte'
 const props = defineProps<{
   quelle: ErfassungsQuelle
   aufgabe: ListenAufgabe
-  spracheWahl: 'liste' | 'andere'
+  /** Sprache der Maske (SG2) – Knoten, Klassen und Titel stehen in ihr, wenn das Regelwerk sie anbietet (SG1). */
+  sprache: Locale
   hand: 'rechts' | 'links'
   /** Pad-Anordnung (W5.1): offene Nummern als Spalte daneben. */
   pad?: boolean
@@ -52,7 +55,10 @@ const emit = defineEmits<{ name: [name: string] }>()
 const { w } = useWkrText()
 
 const liste = computed(() => props.aufgabe.liste)
-const sicht = computed(() => props.quelle.sichten.value[liste.value] ?? null)
+const sicht = computed(() => {
+  const s = props.quelle.sichten.value[liste.value]
+  return s ? sichtInSprache(s, props.sprache) : null
+})
 const bestand = computed<BestandEintrag[]>(() => props.quelle.bestand.value[liste.value] ?? [])
 const offen = computed(() => bestand.value.filter((b) => !b.erledigt))
 /** Buchstaben vor den Startnummern („E“, „D“) – je einer eine Taste (wie WkrAusweichen, K8). */
@@ -78,9 +84,8 @@ const unbekannt = computed(() => {
   const n = nr.value.trim().toUpperCase()
   return n !== '' && !treffer.value && !bestand.value.some((b) => b.startNr.toUpperCase().startsWith(n))
 })
-const aufbau = computed<MaskenAufbau | null>(() => (sicht.value && treffer.value ? maskeFuer(sicht.value, treffer.value.klasse, props.spracheWahl) : null))
-const titelVon = (k: ClassId | undefined): string =>
-  !k ? '' : ((props.spracheWahl === 'andere' ? sicht.value?.andere?.klassen[k]?.titel : undefined) ?? sicht.value?.klassen[k]?.titel ?? k)
+const aufbau = computed<MaskenAufbau | null>(() => (sicht.value && treffer.value ? maskeFuer(sicht.value, treffer.value.klasse) : null))
+const titelVon = (k: ClassId | undefined): string => (!k ? '' : (sicht.value?.klassen[k]?.titel ?? k))
 const klassenTitel = computed(() => titelVon(treffer.value?.klasse))
 
 const vorziehKlassen = computed(() =>
@@ -189,7 +194,7 @@ const abschluss = ref(false)
 const abgeschlossen = computed(() => !!sicht.value?.abgeschlossen.includes(OHNE_PUNKT))
 const eigenerAbschluss = computed(() => props.quelle.abschluesse.value.find((a) => a.liste === liste.value && a.punkt === OHNE_PUNKT && a.stufe !== 'abgelehnt') ?? null)
 const zeileText = (z: PruefZeile): { klasse: string; codes: string; punkte: number | null } => {
-  const k = z.klasse && sicht.value ? maskeFuer(sicht.value, z.klasse as ClassId, props.spracheWahl) : null
+  const k = z.klasse && sicht.value ? maskeFuer(sicht.value, z.klasse as ClassId) : null
   const fehler = k ? k.pruef.filter((p) => (z.zellen[p.feld] ?? '') !== '').map((p) => p.titel) : []
   return { klasse: k?.titel ?? z.klasse ?? '', codes: fehler.length ? `✗ ${fehler.join(', ')}` : '✓', punkte: k ? punkteVon(entwurfAus(z.zellen, k), k) : null }
 }

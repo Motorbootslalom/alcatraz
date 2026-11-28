@@ -213,9 +213,8 @@ export function bildTreffer(
   sicht: ListenSicht,
   klasse: ClassId,
   svgVon?: (datei: string) => string | undefined,
-  sprache: 'liste' | 'andere' = 'liste',
 ): BildZuordnung | null {
-  const aufbau = maskeFuer(sicht, klasse, sprache)
+  const aufbau = maskeFuer(sicht, klasse)
   if (!aufbau) return null
   const bild = sicht.klassen[klasse]?.bild ?? null
   // Ohne Bild der Klasse kann es nur der Parallelslalom sein (parallel.yaml hat kein `bildErzeugen`): dessen Zeichnung.
@@ -232,12 +231,11 @@ export function bildTreffer(
 export function probeBild(
   sicht: ListenSicht,
   svgVon?: (datei: string) => string | undefined,
-  sprache: 'liste' | 'andere' = 'liste',
 ): { klasse: ClassId; aufbau: MaskenAufbau; zuordnung: BildZuordnung } | null {
   let beste: { klasse: ClassId; aufbau: MaskenAufbau; zuordnung: BildZuordnung } | null = null
   for (const k of Object.keys(sicht.klassen) as ClassId[]) {
-    const aufbau = maskeFuer(sicht, k, sprache)
-    const zuordnung = aufbau ? bildTreffer(sicht, k, svgVon, sprache) : null
+    const aufbau = maskeFuer(sicht, k)
+    const zuordnung = aufbau ? bildTreffer(sicht, k, svgVon) : null
     if (!aufbau || !zuordnung) continue
     if (!beste || maskenZeilen(aufbau) > maskenZeilen(beste.aufbau)) beste = { klasse: k, aufbau, zuordnung }
   }

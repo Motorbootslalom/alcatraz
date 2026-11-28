@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, ref, shallowRef, watch } from 'vue'
+import type { Locale } from '../../i18n'
 import type { ClassId, KeineZeitGrund, WkrPunkt } from '../../types'
 import type { EntwurfEintrag, ErfassungsQuelle, PruefZeile, SchlangenEintrag, ZuletztZeile } from '../../geraete/erfassen'
 import type { AnsichtWahl, GeraetAnsicht } from '../../geraete/ablage'
@@ -8,6 +9,7 @@ import { liesRef } from '../../betrieb/folge'
 import { WKR_ANNAHMEN } from '../../wkr/annahmen'
 import type { ListenTeil } from '../../wkr/liste'
 import type { ListenCoPilot } from '../../wkr/sicht'
+import { koepfeBleiben as koepfeBleibenIn, maskenSprache, sichtInSprache, startsInSprache, uebersetzbareSprachen } from '../../wkr/sprache'
 import { NICHT_GESTARTET } from '../../lib/abmeldung'
 import {
   attemptWechsel,
@@ -130,8 +132,11 @@ import { useWkrText, zellenText } from './texte'
 const props = defineProps<{
   quelle: ErfassungsQuelle
   aufgabe: ListenAufgabe
-  /** Texte der Liste oder ihrer anderen Sprache (F13, G9). */
-  spracheWahl: 'liste' | 'andere'
+  /**
+   * Sprache der Maske (SG2, WkrGeraet spracheVon): Codes, Köpfe und Titel stehen in ihr, wenn das Regelwerk sie
+   * anbietet (wkr/sprache.ts sichtInSprache, Weg B seit 28.11.2026) – sonst in der Sprache der Liste.
+   */
+  sprache: Locale
   hand: 'rechts' | 'links'
   /** Meldung der Start-Freigabe für den Bereich der Liste (öffentliche Sicht, wie auf der Anzeigetafel). */
   meldung?: string | null
@@ -163,7 +168,10 @@ const liste = computed(() => props.aufgabe.liste)
  * Übung: kein Namensfeld (G13).
  */
 const wkrNameLage = computed(() => (props.quelle.uebung ? null : props.quelle.wkrName(liste.value)))
-const sicht = computed(() => props.quelle.sichten.value[liste.value] ?? null)
+/** Die Sicht, wie sie kam (Sprache der Liste) – für die Sprache der Liste unter „Mehr“. */
+const roh = computed(() => props.quelle.sichten.value[liste.value] ?? null)
+/** Die Sicht in der Sprache der Maske (SG1): Texte übersetzt, alles andere wie gekommen. */
+const sicht = computed(() => (roh.value ? sichtInSprache(roh.value, props.sprache) : null))
 
 // --- Uhr: ein Sekundentakt für die Bänder, dazu genaue Zeitgeber für den Takt nach dem Abschicken ---
 const jetzt = ref(Date.now())
@@ -190,7 +198,8 @@ const teilWaehlbar = computed(() => geteilt.value && !props.aufgabe.teil && !pro
 
 function schlangeVon(t: ListenTeil | undefined): SchlangenEintrag[] {
   const ganz = props.quelle.schlange.value[liste.value] ?? []
-  return t ? props.quelle.schlangeTeil(liste.value, t) : ganz
+  // Titel der Starts in der Sprache der Maske (SG4) – die Schlange leitet der Kern aus der Sicht der Liste ab.
+  return [...startsInSprache(t ? props.quelle.schlangeTeil(liste.value, t) : ganz, roh.value, props.sprache)]
 }
 const schlange = computed(() => schlangeVon(teil.value))
 const kopf = computed(() => schlange.value[0] ?? null)
@@ -230,8 +239,8 @@ function klasseVon(s: string, punkt: WkrPunkt | null): ClassId | null {
   }
   return ersteKlasse.value
 }
-const aufbauVon = (k: ClassId | null): MaskenAufbau | null => (sicht.value && k ? maskeFuer(sicht.value, k, props.spracheWahl) : null)
-const klassenTitel = (k: ClassId | null) => (k ? (props.spracheWahl === 'andere' ? sicht.value?.andere?.klassen[k]?.titel : undefined) ?? sicht.value?.klassen[k]?.titel ?? k : '')
+const aufbauVon = (k: ClassId | null): MaskenAufbau | null => (sicht.value && k ? maskeFuer(sicht.value, k) : null)
+const klassenTitel = (k: ClassId | null) => (k ? (sicht.value?.klassen[k]?.titel ?? k) : '')
 /**
  * Übung (Nutzer 22.11.2026, R7-45, Y4): die Klassen der Liste zum Vorziehen, Namen wie in der Maske (Klasse E unter
  * UIM „Dolphin“); nur, wenn die Quelle es kann (die echte Erfassung nie).
@@ -551,11 +560,7 @@ const seitWartend = computed(() => props.quelle.wartendSeit.value)
 const ohneQuittung = computed(() => seitWartend.value !== null && jetzt.value - seitWartend.value >= WKR_ANNAHMEN.ohneQuittungMs)
 const hinweis = computed(() => props.quelle.hinweise.value[liste.value]?.[0] ?? null)
 
-const kopfTitel = computed(() => {
-  const s = sicht.value
-  const a = props.spracheWahl === 'andere' ? s?.andere : undefined
-  return { titel: a?.titel ?? s?.titel ?? '', bereich: a?.bereich ?? s?.bereich ?? '' }
-})
+const kopfTitel = computed(() => ({ titel: sicht.value?.titel ?? '', bereich: sicht.value?.bereich ?? '' }))
 
 // --- Zuletzt, Entwürfe ---
 // In einer Steg-Spalte des Pads (W5.1) nur die Zeilen dieses Teils – der andere hat seine eigene Spalte.
@@ -649,7 +654,11 @@ function pruefText(z: PruefZeile): { klasse: string; codes: string; punkte: numb
     punkte: b && (b.art === 'katalog' || b.art === 'bojen') ? punkteVon(entwurfAus(z.zellen, b), b, abschlussTeil.value) : null,
   }
 }
-const listenSprache = computed(() => (sicht.value?.sprache === 'en' ? ('en' as const) : ('de' as const)))
+/** Die Sprache der Liste („keine eigene Wahl“ unter „Mehr“, SG2) und die Sprachen, in die das Gerät übersetzt (SG6). */
+const listenSprache = computed(() => maskenSprache(roh.value, undefined, props.sprache))
+const uebersetzbar = computed(() => (roh.value ? uebersetzbareSprachen(roh.value) : [props.sprache]))
+/** Eigener Aufbau (SG3): Sprachen, in denen Name der Liste, Spalten- und Bojenköpfe bleiben (Prüfbefund 28.11.2026). */
+const koepfeBleiben = computed(() => (roh.value?.eigen ? uebersetzbar.value.filter((l) => koepfeBleibenIn(roh.value!, l)) : []))
 
 // --- Bedienung ---
 const disqOffen = ref(false)
@@ -1056,7 +1065,7 @@ const seitePunkte = computed(() => (zeige.value && art.value !== 'vorsteg' && ar
  */
 const bildZuordnungJetzt = computed(() =>
   props.masken?.wirksam === 'bild' && sicht.value && klasse.value && art.value === 'bojen'
-    ? bildTreffer(sicht.value, klasse.value as ClassId, parcoursSvg, props.spracheWahl)
+    ? bildTreffer(sicht.value, klasse.value as ClassId, parcoursSvg)
     : null,
 )
 /**
@@ -1084,7 +1093,7 @@ const tabelle = computed(() => {
   const naechste = [...(korrektur.value && aktuell.value ? [aktuell.value] : []), ...schlange.value.filter((x) => x.key !== aktuell.value?.key && !x.entfaellt)]
     .slice(0, n.naechste)
     .map((x) => ({ key: x.key, startNr: x.startNr, klasse: klassenTitel(x.klasse) }))
-  return { spalten: tabellenSpalten(sicht.value, klasse.value, aufbau.value, t, props.spracheWahl), ...(t ? { teil: t } : {}), gesendet, korrektur: korrektur.value?.z ?? null, naechste }
+  return { spalten: tabellenSpalten(sicht.value, klasse.value, aufbau.value, t), ...(t ? { teil: t } : {}), gesendet, korrektur: korrektur.value?.z ?? null, naechste }
 })
 function tabellenEntwurf(e: Entwurf): void {
   if (gesperrt.value) return
@@ -1278,9 +1287,10 @@ const zeigeUnten = computed(() => !abschluss.value && !ruhe.value && !!zeige.val
               :status="status"
               :modus="modus ?? 'geraet'"
               :hand="hand"
-              :sprache="text.sprache.value"
+              :sprache="sprache"
               :listen-sprache="listenSprache"
-              :mit-andere="!!sicht?.andere"
+              :uebersetzbar="uebersetzbar"
+              :koepfe-bleiben="koepfeBleiben"
               :uebung="quelle.uebung"
               :nicht-gestartet="nichtGestartetNr"
               :bojen-folge="mehrBojenFolge"
@@ -1317,9 +1327,10 @@ const zeigeUnten = computed(() => !abschluss.value && !ruhe.value && !!zeige.val
           :mit-status="ruhe === 'leer'"
           :modus="modus ?? 'geraet'"
           :hand="hand"
-          :sprache="text.sprache.value"
+          :sprache="sprache"
           :listen-sprache="listenSprache"
-          :mit-andere="!!sicht?.andere"
+          :uebersetzbar="uebersetzbar"
+          :koepfe-bleiben="koepfeBleiben"
           :uebung="quelle.uebung"
           :wkr-name="wkrNameLage"
           :vorziehen="vorziehKlassen"

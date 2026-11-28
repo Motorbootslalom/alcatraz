@@ -9,6 +9,7 @@ import { emptyState } from '../state/reducer'
 import { laufSchluessel } from '../lib/eingaben'
 import { vergissAlles } from '../lib/merken'
 import { setLocale } from '../i18n'
+import { angeboteneSprachen } from '../lib/listensprache'
 import type { AppState, ClassId, Starter } from '../types'
 
 // Listenoptionen aus dem Fehlerpunkte-Prototyp: Seitenaufteilung, Bezeichnung der
@@ -307,25 +308,33 @@ describe('Einstellungen: Listenoptionen', () => {
     expect(feld(wrapper, 'listen-sprache').exists()).toBe(false)
     expect(hinweis().attributes('data-sprache')).toBe('de')
     expect(hinweis().text()).toContain('DM 2026: Deutsch')
-    expect(hinweis().text()).toContain('keine englischen Texte')
+    // Ohne Aufzählung genau zweier Sprachen (Plan Sprachen §1.5, 28.11.2026).
+    expect(hinweis().text()).toContain('Das Regelwerk hat seine Texte nur in ihr.')
     store.dispatch({ type: 'SET_REGELWERK', regelwerk: 'uim-2026' })
     await nextTick()
     expect(hinweis().attributes('data-sprache')).toBe('en')
     expect(hinweis().text()).toContain('UIM 2026: English')
+    expect(hinweis().text()).toContain('jede Sprache des Regelwerks, auch zweisprachig mit Englisch')
     // Für die Bögen führt ein Verweis zur WKR-Einteilung – sie steht bei der Veranstaltung.
     expect(hinweis().find('a').attributes('href')).toBe('#/veranstaltung?wkr')
     expect(hinweis().find('a').text()).toBe('Veranstaltung → WKR-Einteilung')
     wrapper.unmount()
   })
 
-  it('Sprache der Bögen: in der WKR-Einteilung je Liste und Parcours wählbar, neben dem Namen, mit „alle auf …“ – nur wo das Regelwerk Englisch anbietet', async () => {
+  it('Sprache der Bögen: in der WKR-Einteilung je Liste und Parcours wählbar, neben dem Namen, mit „Alle auf …“ – nur was das Regelwerk anbietet', async () => {
     lade(store)
     const wrapper = veranstaltung(store)
     const wahl = (parcours: string, liste: string) => wrapper.find(`#wkr-einteilung select[data-feld="wkr-sprache|${parcours}|${liste}"]`)
-    const alle = (sprache: string) => wrapper.find(`#wkr-einteilung button[data-alle-sprache="${sprache}"]`)
-    // DM: keine Wahl.
+    const alleWahl = () => wrapper.find('#wkr-einteilung select[data-feld="wkr-sprache-alle"]')
+    const alleKnopf = () => wrapper.find('#wkr-einteilung button[data-knopf="wkr-sprache-alle"]')
+    const gleich = () => wrapper.find('#wkr-einteilung [data-hinweis="wkr-sprache-alle-gleich"]')
+    const alle = async (sprache: string) => {
+      await alleWahl().setValue(sprache)
+      await alleKnopf().trigger('click')
+    }
+    // DM: keine Wahl – das Regelwerk hat seine Texte nur deutsch.
     expect(wrapper.findAll('#wkr-einteilung select').length).toBe(0)
-    expect(alle('en').exists()).toBe(false)
+    expect(alleKnopf().exists()).toBe(false)
     store.dispatch({ type: 'SET_REGELWERK', regelwerk: 'uim-2026' })
     await nextTick()
     // Keine eigene Spalte mehr: Jede Zelle mit Namensfeld hat ihre Wahl, gleich daneben.
@@ -333,18 +342,32 @@ describe('Einstellungen: Listenoptionen', () => {
     const zellen = wrapper.findAll('#wkr-einteilung .wkr-zelle')
     expect(zellen.length).toBeGreaterThan(10)
     expect(zellen.every((z) => z.find('input.cell-input').exists() && z.find('select.wkr-sprache-wahl').exists())).toBe(true)
-    // Vorgabe ist die Sprache des Regelwerks; kurz beschriftet, der volle Name steht im Titel.
+    // Vorgabe ist die Sprache des Regelwerks; kurz beschriftet, der volle Name steht im Titel. Zur Wahl steht, was das
+    // Regelwerk anbietet (Plan Sprachen §2.6, Scheibe A6) – heute unter UIM Deutsch, English und das Paar.
+    const angeboten = angeboteneSprachen('uim-2026')
     expect((wahl('par_1', 'steg').element as HTMLSelectElement).value).toBe('en')
-    expect(wahl('par_1', 'steg').findAll('option').map((o) => o.attributes('value'))).toEqual(['de', 'en', 'de+en'])
-    expect(wahl('par_1', 'steg').findAll('option').map((o) => o.text())).toEqual(['DE', 'EN', 'DE+EN'])
+    expect(wahl('par_1', 'steg').findAll('option').map((o) => o.attributes('value'))).toEqual(angeboten.map((s) => s.id))
+    expect(wahl('par_1', 'steg').findAll('option').map((o) => o.text())).toEqual(angeboten.map((s) => s.kurz))
+    expect(wahl('par_1', 'steg').findAll('option').map((o) => o.text())).toEqual(expect.arrayContaining(['DE', 'EN', 'DE+EN']))
     expect(wahl('par_1', 'steg').attributes('title')).toBe('English')
     expect(wahl('par_1', 'steg').attributes('aria-label')).toBe('Sprache des Bogens Pontoon, Parcours 1')
-    expect(alle('en').classes()).toContain('active')
+    // „Alle auf …“ ist eine Auswahl mit Eigennamen und einem Knopf; sie steht auf der gemeinsamen Sprache, der Knopf
+    // ist aus, solange schon alle Bögen auf ihr stehen.
+    expect(alleWahl().findAll('option').map((o) => o.text())).toEqual(angeboten.map((s) => s.name))
+    expect(alleWahl().findAll('option').map((o) => o.text())).toEqual(expect.arrayContaining(['Deutsch', 'English', 'Deutsch + English']))
+    expect((alleWahl().element as HTMLSelectElement).value).toBe('en')
+    expect(alleKnopf().attributes('disabled')).toBeDefined()
+    expect(alleKnopf().text()).toBe('Umstellen')
+    expect(gleich().text()).toBe('Alle Bögen stehen auf English.')
+    expect(wrapper.find(`#wkr-einteilung label[for="${alleWahl().attributes('id')}"]`).text()).toBe('Alle auf')
     // „Alle auf …“ steht unter BEIDEN Tabellen – es stellt auch die Racecourses um – und sagt das.
     const leiste = wrapper.find('#wkr-einteilung .wkr-sprache-alle').element
     const parallelTabelle = wrapper.find('#wkr-einteilung [data-tabelle="wkr-parallel"]').element
     expect(parallelTabelle.compareDocumentPosition(leiste) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
     expect(wrapper.find('#wkr-einteilung [data-hinweis="wkr-sprache"]').text()).toContain('auch für Racecourse A und B')
+    // Name der Vorgabe aus SPRACHDATEN, die Kürzel ohne Aufzählung genau zweier Sprachen (28.11.2026).
+    expect(wrapper.find('#wkr-einteilung [data-hinweis="wkr-sprache"]').text()).toContain('Vorgabe ist die Sprache des Regelwerks (English)')
+    expect(wrapper.find('#wkr-einteilung [data-hinweis="wkr-sprache"]').text()).toContain('zweisprachig mit „+EN“')
     const zeile = (parcours: string, liste: string) => wahl(parcours, liste).element.closest('tr')!.querySelector('th[scope="row"]')!.textContent
     expect(zeile('par_1', 'steg')).toBe('Pontoon')
     await wahl('par_1', 'steg').setValue('de+en')
@@ -354,11 +377,18 @@ describe('Einstellungen: Listenoptionen', () => {
     expect(wahl('par_1', 'steg').attributes('title')).toBe('Deutsch + English')
     // Die Zeile nennt die Liste in der Sprache des Regelwerks – je Parcours kann der Bogen anders heißen.
     expect(zeile('par_1', 'steg')).toBe('Pontoon')
-    expect(alle('en').classes()).not.toContain('active')
+    // Nicht mehr alle gleich: Die Auswahl steht auf der Vorgabe, der Knopf ist an, der Hinweis weg.
+    expect((alleWahl().element as HTMLSelectElement).value).toBe('en')
+    expect(alleKnopf().attributes('disabled')).toBeUndefined()
+    expect(gleich().exists()).toBe(false)
     // Was der Vorgabe entspricht, steht nicht im Stand – es folgt weiter dem Regelwerk.
     await wahl('par_1', 'steg').setValue('en')
     expect(store.state.value.wkrSprachen).toEqual({})
-    await alle('de').trigger('click')
+    // Erst der Knopf stellt um – die Auswahl allein ändert nichts.
+    await alleWahl().setValue('de')
+    expect(store.state.value.wkrSprachen).toEqual({})
+    expect(alleKnopf().attributes('disabled')).toBeUndefined()
+    await alleKnopf().trigger('click')
     // „Alle“ sind alle Zellen beider Disziplinen: je Parcours die Listen des Manövrierens, je
     // Racecourse die des Parallelslaloms (dessen Fahrweg nur dort).
     const felder = wrapper.findAll('#wkr-einteilung select.wkr-sprache-wahl').map((x) => x.attributes('data-feld')!.split('|'))
@@ -366,10 +396,28 @@ describe('Einstellungen: Listenoptionen', () => {
     const eingetragen = Object.entries(store.state.value.wkrSprachen).flatMap(([p, l]) => Object.entries(l).map(([typeId, s]) => [p, typeId, s]))
     expect(eingetragen.length).toBe(felder.length)
     expect(new Set(eingetragen.map(([, , s]) => s))).toEqual(new Set(['de']))
-    expect(alle('de').classes()).toContain('active')
+    expect((alleWahl().element as HTMLSelectElement).value).toBe('de')
+    expect(alleKnopf().attributes('disabled')).toBeDefined()
+    expect(gleich().text()).toBe('Alle Bögen stehen auf Deutsch.')
     expect((wahl('racecourse-b', 'zeit').element as HTMLSelectElement).value).toBe('de')
-    await alle('en').trigger('click')
+    await alle('de+en')
+    expect(new Set(Object.values(store.state.value.wkrSprachen).flatMap((l) => Object.values(l)))).toEqual(new Set(['de+en']))
+    await alle('en')
     expect(store.state.value.wkrSprachen).toEqual({})
+    wrapper.unmount()
+  })
+
+  it('Sprache der Bögen: eine gemerkte Wahl, die das Regelwerk nicht anbietet, zeigt die Zelle als Vorgabe und bleibt im Stand', async () => {
+    lade(store)
+    store.dispatch({ type: 'SET_REGELWERK', regelwerk: 'uim-2026' })
+    // Tschechisch bietet UIM in Phase A noch nicht an (Plan Sprachen); eine Sicherung kann es trotzdem tragen.
+    store.dispatch({ type: 'SET_WKR_SPRACHE', zellen: [{ parcoursId: 'par_1', typeId: 'steg' }], sprache: 'cs' })
+    const wrapper = veranstaltung(store)
+    const wahl = wrapper.find('#wkr-einteilung select[data-feld="wkr-sprache|par_1|steg"]')
+    const angeboten = angeboteneSprachen('uim-2026').some((s) => s.id === 'cs')
+    expect((wahl.element as HTMLSelectElement).value).toBe(angeboten ? 'cs' : 'en')
+    expect(wahl.classes().includes('wkr-sprache-eigen')).toBe(angeboten)
+    expect(store.state.value.wkrSprachen).toEqual({ par_1: { steg: 'cs' } })
     wrapper.unmount()
   })
 

@@ -5,6 +5,7 @@ import { abwandlung, aufbauIds, eintragId, GERAETE, mitZeiten, nummerierung } fr
 import { AUFGABEN, aufloesen, BLICKE, BOJEN_IDS, hochziehen, istInlineKurzform, istKurzform } from './kurzform.ts'
 import { bereichsGrenzen, GROESSEN_GRUPPEN, istGroessenGruppe } from '../domain/startnrBereiche.ts'
 import type { ClassId } from '../types'
+import { istSprachCode, SPRACH_ANNAHMEN, SPRACH_CODES, type SprachCode } from '../i18n/sprachen.ts'
 import { POKAL_PLATZ_VARIANTEN, POKAL_VARIANTEN, STARTABSTAND_MAX, STARTABSTAND_MIN, STICH_KRITERIEN } from './schema.ts'
 import type {
   RawAufbau,
@@ -15,7 +16,6 @@ import type {
   RawDisq,
   RawDisziplin,
   RawErgebnisSpalte,
-  RawUebersetzung,
   RawKatalog,
   RawKurs,
   RawLegendeHinweis,
@@ -28,20 +28,48 @@ import type {
 } from './schema'
 
 /**
+ * Eine Übersetzung, wie sie in i18n/<sprache>.yaml stehen könnte (schema.ts RawUebersetzung, RawRegelwerkTexte) –
+ * eigene, lockere Kopie wie ConfigInput: Ohne sie liefen die Felder der neuen Sprachen ungeprüft durch (Plan Sprachen
+ * §2.2, Scheibe A5). Werte sind `unknown`: Die Prüfung nimmt nur nicht leere Texte als vorhanden.
+ */
+export type UebersetzungInput = {
+  texte?: Record<string, unknown>
+  hinweise?: Record<string, unknown>
+  bezeichnungen?: Record<string, unknown>
+  menue?: Record<string, unknown>
+  regelwerke?: Record<
+    string,
+    {
+      quelle?: unknown
+      einheit?: unknown
+      fehlerHinweis?: unknown
+      disqualifikationen?: Record<string, unknown>
+      kataloge?: Record<string, { titel?: unknown; fehler?: Record<string, unknown> }>
+      direktpunkte?: Record<string, { titel?: unknown; text?: unknown }>
+      legendeHinweise?: unknown[]
+    }
+  >
+}
+
+/**
  * Locker getypte Eingabe: Der Validator prüft gerade evtl. fehlerhaftes YAML,
  * darf also keinen vollständig gültigen RawConfig voraussetzen. Ein echter
  * RawConfig ist hierzu zuweisbar.
  */
 export type ConfigInput = {
+  id?: string
   sprachen?: string[]
   listenSprache?: string
   laenderKuerzel?: string
+  quelle?: string
+  quelleEn?: string
+  einheit?: string
   einheitEn?: string
   fehlerHinweis?: string
   fehlerHinweisEn?: string
   legendeHinweise?: RawLegendeHinweis[]
   direktpunkte?: Array<Partial<RawDirektpunkt>>
-  uebersetzungen?: Record<string, RawUebersetzung>
+  uebersetzungen?: Record<string, UebersetzungInput>
   klassen?: Array<string | number>
   ohneSpalten?: Record<string, string[]>
   stichentscheid?: string[]
@@ -121,6 +149,22 @@ function duplicates<T>(items: readonly T[], keyOf: (t: T) => string | undefined)
   }
   return new Map([...counts].filter(([, n]) => n > 1))
 }
+
+/** Grundsprache der YAML-Texte und Sprache der Inline-Texte (A-10, wie config/sprache.ts – hier ohne die Kataloge). */
+const GRUNDSPRACHE: SprachCode = SPRACH_ANNAHMEN.ablage.grund
+const INLINE_SPRACHE: SprachCode = SPRACH_ANNAHMEN.ablage.inline
+
+/** Ein nicht leerer Text – in einer Übersetzung zählt nur er. */
+const istText = (x: unknown): x is string => typeof x === 'string' && x.trim() !== ''
+
+/** Ein Objekt (kein Array): Nur darin lässt sich nach Code nachschlagen. */
+const objekt = (x: unknown): x is Record<string, unknown> => !!x && typeof x === 'object' && !Array.isArray(x)
+
+/** Der Eintrag zu einem Code (YAML schreibt `1:` als Zahl, der Schlüssel ist dann „1“). */
+const feld = (tabelle: unknown, code: unknown): unknown => (objekt(tabelle) && code !== undefined ? tabelle[String(code)] : undefined)
+
+/** Die Schlüssel eines Objekts, sonst keine. */
+const schluessel = (x: unknown): string[] => (objekt(x) ? Object.keys(x) : [])
 
 /** Eine Boje oder Aufgabe, die in einem Aufbau keine Liste abdeckt. */
 export interface UeberwachungsLuecke {
@@ -472,51 +516,108 @@ export function validateRawConfig(raw: ConfigInput): ConfigIssue[] {
       err('BAD_TITEL_EN', `titelEn in "${pos.id}" muss ein Text sein.`, `positionen[${i}]${pos?.id ? ` (id: ${pos.id})` : ''}`)
   })
 
-  // ---- Regelwerk mit Englisch: Fehlt irgendwo eine Übersetzung? -------------
+  // ---- Sprachen: Gibt es sie, und fehlt irgendwo eine Übersetzung? (A-12) ---
+  const erlaubt = SPRACH_CODES.join(', ')
   for (const sp of raw.sprachen ?? [])
-    if (sp !== 'de' && sp !== 'en') err('BAD_SPRACHE', `Unbekannte Sprache "${sp}" (erlaubt: de, en).`, 'sprachen')
-  if (raw.listenSprache !== undefined && !(raw.sprachen ?? ['de']).includes(raw.listenSprache))
-    err('BAD_SPRACHE', `listenSprache "${raw.listenSprache}" steht nicht in "sprachen" (${(raw.sprachen ?? ['de']).join(', ')}).`, 'listenSprache')
+    if (!istSprachCode(sp)) err('BAD_SPRACHE', `Unbekannte Sprache "${sp}" (erlaubt: ${erlaubt}).`, 'sprachen')
+  for (const sp of Object.keys(raw.uebersetzungen ?? {}))
+    if (!istSprachCode(sp)) err('BAD_SPRACHE', `Übersetzung in eine unbekannte Sprache "${sp}" (erlaubt: ${erlaubt}).`, `uebersetzungen.${sp}`)
+  if (raw.listenSprache !== undefined && !(raw.sprachen ?? [GRUNDSPRACHE]).includes(raw.listenSprache))
+    err('BAD_SPRACHE', `listenSprache "${raw.listenSprache}" steht nicht in "sprachen" (${(raw.sprachen ?? [GRUNDSPRACHE]).join(', ')}).`, 'listenSprache')
   if (raw.laenderKuerzel !== undefined && raw.laenderKuerzel !== 'iso' && raw.laenderKuerzel !== 'ioc')
     err('BAD_LAENDER_KUERZEL', `laenderKuerzel "${raw.laenderKuerzel}" ist unbekannt (erlaubt: iso, ioc).`, 'laenderKuerzel')
-  if (raw.sprachen?.includes('en')) {
-    const fehlt = (was: string, where: string) => err('MISSING_EN', `Englischer Text fehlt: ${was}.`, where)
-    for (const d of disqs) if (!d?.en) fehlt(`Disqualifikation "${d?.code}"`, 'disqualifikationen')
-    for (const [kid, kat] of Object.entries(kataloge)) {
-      if (kat?.titel && !kat.titelEn) fehlt(`Titel des Katalogs "${kid}"`, `kataloge.${kid}`)
-      for (const f of kat?.fehler ?? []) if (!f?.en) fehlt(`Fehler-Code "${f?.code}"`, `kataloge.${kid}`)
-    }
-    for (const d of raw.direktpunkte ?? []) if (!d?.en || !d.titelEn) fehlt(`Fehler ohne Code "${d?.titel}"`, 'direktpunkte')
-    if (raw.fehlerHinweis && !raw.fehlerHinweisEn) fehlt('fehlerHinweis', 'fehlerHinweisEn')
-    for (const h of raw.legendeHinweise ?? [])
-      if (typeof h === 'string' || !h.en) fehlt(`Hinweis "${typeof h === 'string' ? h : h.text}"`, 'legendeHinweise')
+  // Deutsch ist der Wortlaut der YAML-Dateien selbst; jede weitere angebotene Sprache braucht jeden Text.
+  for (const sp of new Set(raw.sprachen ?? []))
+    if (istSprachCode(sp) && sp !== GRUNDSPRACHE) pruefeSprache(sp)
 
-    const en = raw.uebersetzungen?.en
-    const texte = en?.texte ?? {}
-    const hinweisTexte = en?.hinweise ?? {}
+  function pruefeSprache(sprache: SprachCode) {
+    // Englisch steht inline im Regelwerk und in i18n/en.yaml, jede weitere Sprache in ihrer Datei (A-10).
+    const inline = sprache === INLINE_SPRACHE
+    const datei = `i18n/${sprache}.yaml`
+    const ablage = raw.uebersetzungen?.[sprache]
+    const rw = objekt(ablage?.regelwerke) ? ablage?.regelwerke?.[raw.id ?? ''] : undefined
+    const rwWo = (bereich: string) => (inline ? bereich : `${datei}: regelwerke.${raw.id ?? '?'}.${bereich}`)
+    const fehlt = (was: string, where: string) =>
+      issues.push({ severity: 'error', code: 'MISSING_TEXT', message: `Text in „${sprache}“ fehlt: ${was}.`, where, params: { sprache, was } })
+    const unbekannt = (was: string, where: string) =>
+      issues.push({ severity: 'error', code: 'UNKNOWN_TEXT', message: `Text in „${sprache}“ ohne Gegenstück im Regelwerk: ${was}.`, where, params: { sprache, was } })
+
+    // Regelwerk: Englisch aus den Inline-Feldern, jede andere Sprache aus regelwerke.<id> (nach Code, A-10).
+    for (const d of disqs)
+      if (!istText(inline ? d?.en : feld(rw?.disqualifikationen, d?.code))) fehlt(`Disqualifikation "${d?.code}"`, rwWo('disqualifikationen'))
+    for (const [kid, kat] of Object.entries(kataloge)) {
+      const ab = objekt(rw?.kataloge) ? rw?.kataloge?.[kid] : undefined
+      if (kat?.titel && !istText(inline ? kat.titelEn : ab?.titel)) fehlt(`Titel des Katalogs "${kid}"`, rwWo(`kataloge.${kid}`))
+      for (const f of kat?.fehler ?? [])
+        if (!istText(inline ? f?.en : feld(ab?.fehler, f?.code))) fehlt(`Fehler-Code "${f?.code}"`, rwWo(`kataloge.${kid}`))
+    }
+    for (const d of raw.direktpunkte ?? []) {
+      const ab = objekt(rw?.direktpunkte) ? rw?.direktpunkte?.[d?.titel ?? ''] : undefined
+      if (inline ? !istText(d?.en) || !istText(d?.titelEn) : !istText(ab?.text) || !istText(ab?.titel)) fehlt(`Fehler ohne Code "${d?.titel}"`, rwWo('direktpunkte'))
+    }
+    if (raw.fehlerHinweis && !istText(inline ? raw.fehlerHinweisEn : rw?.fehlerHinweis)) fehlt('fehlerHinweis', inline ? 'fehlerHinweisEn' : rwWo('fehlerHinweis'))
+    if (raw.einheit && !istText(inline ? raw.einheitEn : rw?.einheit)) fehlt('einheit', inline ? 'einheitEn' : rwWo('einheit'))
+    if (raw.quelle && !istText(inline ? raw.quelleEn : rw?.quelle)) fehlt('quelle', inline ? 'quelleEn' : rwWo('quelle'))
+    const legende = raw.legendeHinweise ?? []
+    legende.forEach((h, i) => {
+      const da = inline ? typeof h !== 'string' && istText(h?.en) : Array.isArray(rw?.legendeHinweise) && istText(rw?.legendeHinweise[i])
+      if (!da) fehlt(`Hinweis "${typeof h === 'string' ? h : h?.text}"`, rwWo('legendeHinweise'))
+    })
+
+    // Was in der Ablage steht und im Regelwerk kein Gegenstück hat: meist ein Tippfehler im Code.
+    if (inline && ablage?.regelwerke?.[raw.id ?? ''] !== undefined)
+      unbekannt(`Abschnitt regelwerke.${raw.id} (Englisch steht im Regelwerk selbst: en, titelEn …)`, `${datei}: regelwerke.${raw.id}`)
+    if (!inline && objekt(rw)) {
+      const codes = new Set(disqs.map((d) => String(d?.code)))
+      for (const c of schluessel(rw.disqualifikationen)) if (!codes.has(c)) unbekannt(`Disqualifikation "${c}"`, rwWo('disqualifikationen'))
+      for (const kid of schluessel(rw.kataloge)) {
+        const kat = kataloge[kid]
+        if (!kat) {
+          unbekannt(`Katalog "${kid}"`, rwWo('kataloge'))
+          continue
+        }
+        const ab = rw.kataloge?.[kid]
+        if (objekt(ab) && ab.titel !== undefined && !kat.titel) unbekannt(`Titel des Katalogs "${kid}"`, rwWo(`kataloge.${kid}`))
+        const fehlerCodes = new Set((kat.fehler ?? []).map((f) => String(f?.code)))
+        for (const c of schluessel(objekt(ab) ? ab.fehler : undefined)) if (!fehlerCodes.has(c)) unbekannt(`Fehler-Code "${c}" (Katalog "${kid}")`, rwWo(`kataloge.${kid}`))
+      }
+      const direkt = new Set((raw.direktpunkte ?? []).map((d) => d?.titel))
+      for (const titel of schluessel(rw.direktpunkte)) if (!direkt.has(titel)) unbekannt(`Fehler ohne Code "${titel}"`, rwWo('direktpunkte'))
+      const zahl = Array.isArray(rw.legendeHinweise) ? rw.legendeHinweise.length : 0
+      if (zahl > legende.length) unbekannt(`${zahl} legendeHinweise, das Regelwerk hat ${legende.length}`, rwWo('legendeHinweise'))
+      for (const bereich of ['quelle', 'einheit', 'fehlerHinweis'] as const)
+        if (rw[bereich] !== undefined && !raw[bereich]) unbekannt(bereich, rwWo(bereich))
+    }
+
+    // Positionen: in jeder Sprache nach deutschem Wortlaut aus uebersetzungen.<sprache> (für Englisch i18n/en.yaml).
+    const texte = objekt(ablage?.texte) ? ablage.texte : {}
+    const hinweisTexte = objekt(ablage?.hinweise) ? ablage.hinweise : {}
     // Eine frei benannte Position eines eigenen Aufbaus (`bildImBrowser`, siehe eigene.ts) kann
     // nicht in i18n/en.yaml stehen. Ihr englischer Titel ist freiwillig (`titelEn`): Ohne ihn
-    // steht auf englischen Listen der deutsche (`uebersetzt` fällt darauf zurück). Das ist ein
-    // Hinweis, kein Fehler – sonst ließe sich unter UIM kein eigener Aufbau speichern.
-    const ohneTitelEn = (titel: string, where: string) =>
+    // steht auf Listen in anderen Sprachen der deutsche (`uebersetzt` fällt darauf zurück). Das ist ein
+    // Hinweis, kein Fehler – sonst ließe sich unter UIM kein eigener Aufbau speichern. Nur für Englisch: Der Assistent
+    // fragt keinen weiteren Titel (A-18); jede andere Sprache nimmt den englischen.
+    const ohneTitelEn = (titel: string, where: string) => {
+      if (!inline) return
       issues.push({
         severity: 'warning',
         code: 'EN_TITEL_FEHLT',
-        message: `Position "${titel}" hat keinen englischen Titel (titelEn). Auf englischen Listen steht der deutsche.`,
+        message: `Position "${titel}" hat keinen englischen Titel (titelEn). Auf Listen in anderen Sprachen steht der deutsche.`,
         where,
         params: { titel },
       })
+    }
     positionen.forEach((pos, i) => {
       const where = `positionen[${i}]${pos?.id ? ` (id: ${pos.id})` : ''}`
-      if (pos?.titel && !pos.titelEn && !texte[pos.titel]) {
+      if (pos?.titel && !(inline && pos.titelEn) && !istText(texte[pos.titel])) {
         if (pos.bildImBrowser) ohneTitelEn(pos.titel, where)
-        else fehlt(`Titel "${pos.titel}" (i18n/en.yaml)`, where)
+        else fehlt(`Titel "${pos.titel}" (${datei})`, where)
       }
-      if (pos?.hinweis && hinweisIds.has(pos.hinweis) && !hinweisTexte[pos.hinweis])
-        fehlt(`Hinweis "${pos.hinweis}" (i18n/en.yaml)`, where)
+      if (pos?.hinweis && hinweisIds.has(pos.hinweis) && !istText(hinweisTexte[pos.hinweis]))
+        fehlt(`Hinweis "${pos.hinweis}" (${datei})`, where)
       const spalten = pos?.zeiten && gueltigeZeiten(pos.zeiten) ? mitZeiten(pos as RawPosition).spalten : (pos?.spalten ?? [])
       for (const sp of spalten)
-        if (sp?.label && !texte[sp.label]) fehlt(`Spaltenname "${sp.label}" (i18n/en.yaml)`, where)
+        if (sp?.label && !istText(texte[sp.label])) fehlt(`Spaltenname "${sp.label}" (${datei})`, where)
     })
     for (const a of aufbauten)
       for (const e of a?.positionen ?? []) {
@@ -525,15 +626,20 @@ export function validateRawConfig(raw: ConfigInput): ConfigIssue[] {
         const neu = abwandlung(pos as RawPosition, e)
         const where = `Aufbau ${a?.id} (${e.id})`
         // Auch eine umbenannte Liste eines eigenen Aufbaus ({ id: zeit, titel: … }) ist frei benannt.
-        if (!texte[neu.titel]) {
+        if (!istText(texte[neu.titel])) {
           if (a?.eigen) ohneTitelEn(neu.titel, where)
-          else fehlt(`Titel "${neu.titel}" (i18n/en.yaml)`, where)
+          else fehlt(`Titel "${neu.titel}" (${datei})`, where)
         }
         for (const sp of neu.spalten)
-          if (sp.label && !texte[sp.label]) fehlt(`Spaltenname "${sp.label}" (i18n/en.yaml)`, where)
+          if (sp.label && !istText(texte[sp.label])) fehlt(`Spaltenname "${sp.label}" (${datei})`, where)
       }
     for (const b of beschriftungen)
-      if (b?.id && !en?.bezeichnungen?.[b.id]) fehlt(`Bezeichnungs-Schema "${b.id}" (i18n/en.yaml)`, 'beschriftungen')
+      if (b?.id && !objekt(ablage?.bezeichnungen?.[b.id])) fehlt(`Bezeichnungs-Schema "${b.id}" (${datei})`, 'beschriftungen')
+    // Menünamen (SP-08): freiwillig – wer sie übersetzt (Block `menue`), übersetzt jeden; ohne `menue` steht der Titel
+    // im Menü, und den prüft schon `texte`.
+    if (objekt(ablage?.menue))
+      for (const name of new Set(positionen.map((p) => p?.menue).filter((m): m is string => !!m)))
+        if (!istText(ablage.menue[name])) fehlt(`Menüname "${name}" (${datei})`, 'menue')
   }
 
   // ---- Regelwerk: Spalten, die es hier nicht gibt --------------------------

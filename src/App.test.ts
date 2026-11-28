@@ -1,12 +1,15 @@
+/// <reference types="node" />
 import { describe, expect, it } from 'vitest'
+import { existsSync } from 'node:fs'
+import { join } from 'node:path'
 import { mount } from '@vue/test-utils'
 import { nextTick } from 'vue'
 import App from './App.vue'
 import { createStore, storeKey } from './state/store'
-import { setLocale } from './i18n'
+import { LOCALES, setLocale } from './i18n'
 import { generateStarters } from './domain/generate'
 import { VIEWS } from './lib/router'
-import { GITHUB_URL } from './lib/build'
+import { anleitungUrl, GITHUB_URL } from './lib/build'
 
 async function show(view: string) {
   location.hash = `#/${view}`
@@ -161,6 +164,17 @@ describe('App', () => {
     expect(link().attributes('href')).toBe(`${GITHUB_URL}/blob/master/README.en.md`)
     setLocale('de')
     wrapper.unmount()
+  })
+
+  // A-8 (28.11.2026): Das Ziel wird aus der Kennung abgeleitet – eine Sprache lässt sich so erst mit ihrer README
+  // eintragen. Geprüft wird die Datei im Repository (auf master liegt dieselbe).
+  it('jede Sprache mit Katalog hat ihre README: README.<id>.md, nur die deutsche über #readme der Startseite', () => {
+    for (const { id } of LOCALES) {
+      const url = anleitungUrl(id)
+      const datei = id === 'de' ? 'README.md' : `README.${id}.md`
+      expect(url, id).toBe(id === 'de' ? `${GITHUB_URL}#readme` : `${GITHUB_URL}/blob/master/${datei}`)
+      expect(existsSync(join(process.cwd(), datei)), datei).toBe(true)
+    }
   })
 
   it('übernimmt den Stand, den ein anderes Fenster gespeichert hat', async () => {

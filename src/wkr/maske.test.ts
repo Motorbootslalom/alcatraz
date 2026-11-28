@@ -61,6 +61,7 @@ import {
 } from './maske'
 import { parseTime, sanitizeTimeInput } from '../lib/time'
 import { maskenJeKlasse, sichtListe, type ListenSicht } from './sicht'
+import { sichtInSprache } from './sprache'
 import { wertGilt } from './zeile'
 import { listenKennung, type ListenTeil } from './liste'
 import { bildWege, bildZiel, bildZuordnung } from './bild'
@@ -448,20 +449,20 @@ describe('Höchstzahl je Code und Disq. danach (Nutzer 24.11.2026, CM1–CM5)', 
   })
 })
 
-describe('Zweite Sprache (F13)', () => {
-  it('UIM: Titel und Katalogtexte aus `andere`, Codes und Punkte gleich; DM ohne `andere` bleibt bei der Liste', () => {
+describe('Zweite Sprache (F13; seit 28.11.2026 auf dem Gerät übersetzt, Weg B, SG1)', () => {
+  it('UIM: Titel und Katalogtexte aus der übersetzten Sicht, Codes und Punkte gleich; DM bietet kein Englisch – dieselbe Sicht', () => {
     let u = uimParallelStand()
     u = reducer(u, { type: 'BETRIEB_BEGINNEN', bereich: 'parallel', punkt: 'runde:pre', zeit: 500 })
     const sicht = sichtListe(u, UIM, { bereich: 'parallel', typeId: 'steg', racecourse: 'A' }, { geraete: {} })
     const en = maskeFuer(sicht, '1')!
-    const de = maskeFuer(sicht, '1', 'andere')!
+    const de = maskeFuer(sichtInSprache(sicht, 'de'), '1')!
     expect(de.titel).toBe('Klasse 1')
     expect(en.titel).toBe('Class 1')
     expect(de.teile.map((t) => t.codes.map((c) => [c.code, c.punkte]))).toEqual(en.teile.map((t) => t.codes.map((c) => [c.code, c.punkte])))
     expect(de.teile[0].codes.map((c) => c.text)).not.toEqual(en.teile[0].codes.map((c) => c.text))
     expect(de.teile[0].titel).not.toBe(en.teile[0].titel)
-    const dm = sichtMit(DM, 'steg')
-    expect(maskeFuer(dm, '5', 'andere')).toEqual(maskeFuer(dm, '5'))
+    const dm: ListenSicht = { ...sichtMit(DM, 'steg'), sprache: 'de', rw: 'dm-2026', bs: '' }
+    expect(sichtInSprache(dm, 'en')).toBe(dm)
   })
 })
 

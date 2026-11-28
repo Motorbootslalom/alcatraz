@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { SPRACH_CODES, SPRACHDATEN } from '../i18n/sprachen'
 import { AUSGLEICH_STUFE_VORGABE, ausgleichKg, ausgleichStufeWert, gewichtsGruppen, gewichtText, parseAusgleichStufe, parseGewicht, rundeAufStufe } from './gewicht'
 import type { ClassId, Starter } from '../types'
 
@@ -50,6 +51,11 @@ describe('Ausgleichsgewicht', () => {
     expect(gewichtText(28.7, 'en')).toBe('28.7')
     expect(gewichtText(26, 'de')).toBe('26')
     expect(gewichtText(26, 'en')).toBe('26')
+    // Seit 28.11.2026 (A-5) aus SPRACHDATEN – auch für Sprachen, die noch keinen Katalog haben.
+    expect(gewichtText(28.7, 'cs')).toBe('28,7')
+    expect(gewichtText(28.7, 'fi')).toBe('28,7')
+    expect(gewichtText(28.7, 'ga')).toBe('28.7')
+    for (const id of SPRACH_CODES) expect(gewichtText(1.5, id), id).toBe(SPRACHDATEN[id].dezimal === ',' ? '1,5' : '1.5')
   })
 })
 

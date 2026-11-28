@@ -53,10 +53,13 @@ const bereiche = computed(() => {
   return b && sicht.value.bereiche.some((x) => x.id === b) ? [b] : undefined
 })
 
-// Eigener Fenstertitel, in der Sprache der Tafel: Er steht in der Taskleiste des zweiten Bildschirms.
+// Eigener Fenstertitel, in der Sprache der Tafel: Er steht in der Taskleiste des zweiten Bildschirms. Dazu die Sprache
+// der Seite (Plan Sprachen §4 A3, 28.11.2026; wie ZuschauerApp und GeraetApp): Die Tafel spricht die Tafel-Sprache,
+// nicht die der Oberfläche – Vorlesen und Silbentrennung (A-23) richten sich nach `lang`.
 watchEffect(() => {
   const name = bereiche.value ? sicht.value.bereiche.find((b) => b.id === bereiche.value![0])?.name : ''
   document.title = [tIn(sicht.value.sprache, 'anzeige.titel'), name, sicht.value.kopf].filter(Boolean).join(' – ')
+  document.documentElement.lang = sicht.value.sprache
 })
 
 // Taste F / Doppelklick = Vollbild, Mauszeiger weg nach kurzer Ruhe – wie auf einem Gerät mit Lese-Link (E6).

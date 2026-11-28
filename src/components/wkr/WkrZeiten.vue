@@ -31,7 +31,8 @@ const props = defineProps<{
 const emit = defineEmits<{ zeit: [feld: string, text: string]; keineZeit: [feld: string, grund: KeineZeitGrund | null] }>()
 const text = useWkrText()
 const { w } = text
-const komma = computed<',' | '.'>(() => (text.sprache.value === 'en' ? '.' : ','))
+/** Das Dezimalzeichen der Liste (texte.ts `dezimal`); gespeichert wird immer mit Komma (ZT2). */
+const komma = text.dezimal
 
 const ersterOffener = () => props.aufbau.zeiten.find((z) => !zeitFertig(props.entwurf, z.feld))?.feld ?? props.aufbau.zeiten[0]?.feld ?? ''
 const aktiv = ref(ersterOffener())

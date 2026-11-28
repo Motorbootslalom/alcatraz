@@ -4,6 +4,7 @@ import { mount } from '@vue/test-utils'
 import WkrStarterKarte from './WkrStarterKarte.vue'
 import { stelleWkrText } from './texte'
 import type { ListenCoPilot } from '../../wkr/sicht'
+import type { Locale } from '../../i18n'
 
 // Starterkarte am Steg (Nutzer 27.11.2026: „Hier beim Steg bitte noch das Boot und ggf. die Co-Piloten mit anzeigen“,
 // WKR_ANNAHMEN CP5–CP7): das Boot unter dem Ausgleichsgewicht des Starters, darunter über die ganze Breite der Karte
@@ -18,10 +19,10 @@ const PAAR: ListenCoPilot[] = [
 ]
 
 /** Die Karte in der Sprache einer Liste (wie WkrGeraet über stelleWkrText). */
-function karte(props: Record<string, unknown>, sprache: 'de' | 'en' = 'de') {
+function karte(props: Record<string, unknown>, sprache: string = 'de') {
   const Huelle = defineComponent({
     setup() {
-      stelleWkrText(computed(() => sprache))
+      stelleWkrText(computed(() => sprache as Locale))
       return () => h(WkrStarterKarte, { start: START, klasse: 'Klasse 1', ...props })
     },
   })
@@ -102,5 +103,21 @@ describe('WkrStarterKarte – Boot und Co-Piloten (CP5–CP7)', () => {
     expect(w.find('[data-teil="co-pilot-platz"]').text()).toBe('Co-driver Carla Langername-Beispielhaft (+6 kg)')
     expect(w.find('[data-teil="boot"]').text()).toBe('Boat Flotte Lotte')
     w.unmount()
+  })
+
+  it('Dezimalzeichen aus SPRACHDATEN (A-5, 28.11.2026): jede Sprache schreibt ihr Zeichen – auch ohne Katalog (dann englisch)', () => {
+    // Geprüft wird nur das Zeichen, nicht der Wortlaut: Er wechselt, sobald cs bzw. ga einen Katalog haben (B1).
+    const cs = karte({ ausgleich: 1.5, coPiloten: PAAR }, 'cs')
+    expect(cs.find('[data-teil="co-pilot"]').text()).toContain('Copi Muster (+3,5 kg)')
+    expect(cs.find('[data-teil="ausgleich"]').text()).toContain('1,5')
+    cs.unmount()
+    const ga = karte({ ausgleich: 1.5, coPiloten: PAAR }, 'ga')
+    expect(ga.find('[data-teil="co-pilot"]').text()).toContain('Copi Muster (+3.5 kg)')
+    expect(ga.find('[data-teil="ausgleich"]').text()).toContain('1.5')
+    ga.unmount()
+    // Ohne Katalog englisch ('xx' bekommt nie einen), mit dem Zeichen der Rückfall-Sprache.
+    const xx = karte({ ausgleich: 1.5, coPiloten: PAAR }, 'xx' as Locale)
+    expect(xx.find('[data-teil="co-pilot"]').text()).toBe('Co-driver Copi Muster (+3.5 kg)')
+    xx.unmount()
   })
 })

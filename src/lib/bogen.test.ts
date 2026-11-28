@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest'
-import { configFor } from '../config/konfig'
-import { setLocale } from '../i18n'
+import { configFor, REGELWERK_INFOS } from '../config/konfig'
+import { isLocale, LOCALES, setLocale, SPRACH_CODES } from '../i18n'
 import {
   backNeedsFlip,
   bogenSeiten,
@@ -11,7 +11,7 @@ import {
   musterZeilen,
   type BogenAuftrag,
 } from './bogen'
-import { bietetEnglisch, regelwerkSprache, wkrSpracheAller, wkrSpracheFuer } from './listensprache'
+import { angeboteneSprachen, bietetAn, regelwerkSprache, tafelSprachen, waehlbar, wkrSpracheAller, wkrSpracheFuer } from './listensprache'
 import { regelwerkInfo } from '../config/build'
 import { validateRawConfig } from '../config/validate'
 import { parcoursSvg } from './parcoursQuelle'
@@ -290,6 +290,13 @@ describe('Listensprache', () => {
     expect(regelwerkInfo({ listenSprache: 'en' }).listenSprache).toBe('de')
     expect(validateRawConfig({ listenSprache: 'en' }).some((i) => i.code === 'BAD_SPRACHE')).toBe(true)
     expect(validateRawConfig({ sprachen: ['de'], listenSprache: 'de' }).some((i) => i.code === 'BAD_SPRACHE')).toBe(false)
+    // Seit 28.11.2026 (A-12) jede Sprache aus SPRACH_CODES; die Listen brauchen einen Katalog: Eine Sprache ohne ihn
+    // gilt als `listenSprache` nicht, es bleibt die erste mit Katalog.
+    expect(validateRawConfig({ sprachen: ['de', 'xx'] }).some((i) => i.code === 'BAD_SPRACHE')).toBe(true)
+    expect(validateRawConfig({ sprachen: ['de', 'cs'], listenSprache: 'cs' }).some((i) => i.code === 'BAD_SPRACHE')).toBe(false)
+    // Ohne Katalog: 'xx' (bekommt nie einen; 'cs' bräche beim Eintragen, B1) und jede Sprache, die noch keinen hat.
+    expect(regelwerkInfo({ sprachen: ['xx', 'en'], listenSprache: 'xx' }).listenSprache).toBe('en')
+    for (const c of SPRACH_CODES.filter((c) => !isLocale(c))) expect(regelwerkInfo({ sprachen: [c, 'en'], listenSprache: c }).listenSprache, c).toBe('en')
   })
 
   it('Bögen: ohne Wahl die Sprache des Regelwerks, sonst die der Liste auf ihrem Parcours – auch zweisprachig', () => {
@@ -316,10 +323,39 @@ describe('Listensprache', () => {
     expect(wkrSpracheAller(uim, [], 'steg')).toBe('en')
   })
 
-  it('ohne Englisch im Regelwerk bleiben die Bögen deutsch; die Wahl bleibt stehen und wirkt nicht', () => {
-    expect(bietetEnglisch('dm-2026')).toBe(false)
-    expect(bietetEnglisch('uim-2026')).toBe(true)
-    for (const wahl of ['de', 'en', 'de+en'] as const) expect(wkrSpracheFuer({ regelwerk: 'dm-2026', wkrSprachen: { par_1: { steg: wahl } } }, 'par_1', 'steg')).toBe('de')
+  it('ohne zweite Sprache im Regelwerk bleiben die Bögen deutsch; die Wahl bleibt stehen und wirkt nicht', () => {
+    // Was zur Wahl steht, kommt aus dem Regelwerk (Plan Sprachen §2.1, Scheibe A6): Einzelsprachen und Paare „X + English“.
+    expect(angeboteneSprachen('dm-2026').map((s) => s.id)).toEqual(['de'])
+    const uim = angeboteneSprachen('uim-2026').map((s) => s.id)
+    expect(uim).toEqual(expect.arrayContaining(['de', 'en', 'de+en']))
+    // Folge der Sprachwahl: erst die Einzelsprachen, dann die Paare.
+    expect(uim.findIndex((id) => id.includes('+'))).toBe(uim.filter((id) => !id.includes('+')).length)
+    // Paare nur „X + English“ (A-9), und nur, wenn das Regelwerk beide Teile hat.
+    const uimSprachen = REGELWERK_INFOS.find((r) => r.id === 'uim-2026')!.sprachen
+    for (const id of uim) expect(id.split('+').every((teil) => uimSprachen.includes(teil)) && (!id.includes('+') || id.endsWith('+en')), id).toBe(true)
+    expect(waehlbar('dm-2026')).toBe(false)
+    expect(waehlbar('uim-2026')).toBe(true)
+    expect([bietetAn('uim-2026', 'de+en'), bietetAn('dm-2026', 'de+en'), bietetAn('dm-2026', 'de')]).toEqual([true, false, true])
+    for (const wahl of ['de', 'en', 'de+en', 'cs', 'cs+en'] as const) expect(wkrSpracheFuer({ regelwerk: 'dm-2026', wkrSprachen: { par_1: { steg: wahl } } }, 'par_1', 'steg')).toBe('de')
+  })
+
+  it('eine gemerkte Sprache, die das Regelwerk nicht anbietet, gilt nicht – es gilt seine Sprache (A-17)', () => {
+    // Heute (Phase A) bietet UIM nur Deutsch und Englisch: Tschechisch, auch als Paar, gilt dort (noch) nicht.
+    const uim = { regelwerk: 'uim-2026', wkrSprachen: { par_1: { steg: 'cs', zeit: 'cs+en', tor135: 'de+en' } } } as const
+    const angeboten = (s: string) => angeboteneSprachen('uim-2026').some((x) => x.id === s)
+    expect(wkrSpracheFuer(uim, 'par_1', 'steg')).toBe(angeboten('cs') ? 'cs' : 'en')
+    expect(wkrSpracheFuer(uim, 'par_1', 'zeit')).toBe(angeboten('cs+en') ? 'cs+en' : 'en')
+    expect(wkrSpracheFuer(uim, 'par_1', 'tor135')).toBe('de+en')
+  })
+
+  it('Anzeigetafel (SP-06): die Einzelsprachen des Regelwerks mit Katalog, dazu immer Englisch – keine Paare', () => {
+    expect(tafelSprachen('dm-2026')).toEqual(['de', 'en'])
+    expect(tafelSprachen('uim-2026')).toEqual(LOCALES.map((l) => l.id).filter((id) => REGELWERK_INFOS.find((r) => r.id === 'uim-2026')!.sprachen.includes(id) || id === 'en'))
+    for (const r of ['dm-2026', 'uim-2026']) {
+      expect(tafelSprachen(r).every((s) => isLocale(s)), r).toBe(true)
+      expect(tafelSprachen(r).some((s) => s.includes('+')), r).toBe(false)
+      expect(tafelSprachen(r), r).toContain(regelwerkSprache(r))
+    }
   })
 })
 

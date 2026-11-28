@@ -9,13 +9,18 @@
  * Geschrieben wird die Adresse in der Sprache der Oberfläche, gelesen wird jede Sprache: Ein
  * weitergegebener deutscher Verweis geht auch bei englischer Oberfläche auf.
  *
- * Eine weitere Sprache ist eine weitere Tabelle in `ADRESSEN` (der Typ `AdressTabelle` und
- * `Record<Locale, …>` erzwingen sie, sobald die Sprache in i18n/index.ts steht). Ergibt sie
- * mehrdeutige Wörter, gilt für das betroffene Ziel das englische Wort (`wortraum`).
+ * Eigene Wörter haben nur Deutsch und Englisch (`ADRESSEN`). Jede weitere Sprache schreibt die
+ * englischen – abgeleitet über {@link adressTabelle}, nicht abgeschrieben (Plan Sprachen §1.6,
+ * SPRACH_ANNAHMEN.adressenEnglischAbgeleitet, A-7, 28.11.2026): Links reisen zwischen den Nationen,
+ * die Wörter bleiben ASCII, und es entsteht keine Mehrdeutigkeit. Bekäme eine Sprache doch eigene
+ * Wörter, wäre es eine weitere Tabelle in `ADRESSEN`; mehrdeutige Wörter löst dann das englische
+ * (`wortraum`).
  *
  * Dieses Modul ist rein: keine Adresse des Fensters, keine Sprache der Oberfläche – das macht
  * lib/router.ts.
  */
+
+import type { SprachCode } from '../i18n/sprachen'
 
 /** Die Ansichten in der Reihenfolge der Navigation. */
 export const VIEWS = ['veranstaltung', 'starter', 'verwiegung', 'verzahnung', 'listen', 'betrieb', 'erfassung', 'einstellungen'] as const
@@ -150,6 +155,14 @@ export const ADRESSEN = {
     vollbild: { anzeige: 'display', zuschauer: 'spectators', sehen: 'sehen', koppeln: 'koppeln', geraet: 'geraet', uebung: 'uebung' },
   },
 } as const satisfies Record<string, AdressTabelle>
+
+/**
+ * Die Tabelle, nach der eine Sprache schreibt: ihre eigene aus `ADRESSEN`, sonst die der Sprache
+ * des Fallbacks (A-7). lib/router.ts baut daraus die Tabellen aller Sprachen mit Katalog.
+ */
+export function adressTabelle(sprache: SprachCode): AdressTabelle {
+  return (ADRESSEN as Partial<Record<string, AdressTabelle>>)[sprache] ?? ADRESSEN[ADRESS_FALLBACK]
+}
 
 /**
  * Wörter, die früher in der Adresse standen und weiter gelesen werden (Lesezeichen,

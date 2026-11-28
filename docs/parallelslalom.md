@@ -203,7 +203,7 @@ Der Laufzettel nennt seinen Racecourse und öffnet nur dessen Listen.
 Die WKR-Einteilung hat für den Parallelslalom eine zweite Tabelle mit Racecourse A und B (Zeit, Steg, Fahrweg).
 Die Namen stehen in `einteilung` unter den festen Kennungen `racecourse-a`/`racecourse-b` –
 in der Sicherung, nicht in der Vorlage.
-Die Sprache des Bogens (deutsch, englisch, zweisprachig) steht neben jedem Namen.
+Die Sprache des Bogens (jede Sprache des Regelwerks, auch zweisprachig mit Englisch) steht neben jedem Namen.
 Sie gilt je Racecourse und Liste, getrennt vom Manövrieren (Entscheidung vom 15.11.2026).
 
 ## Startliste je Racecourse
@@ -635,8 +635,10 @@ Die race officials können auch im Parallelslalom am eigenen Gerät erfassen. Be
 - Die Runden heißen „Preliminary heat“, „Semi-finals“, „Small final“, „Final“, „Re-run“
   („Small final“ statt des Regelbuch-Wortlauts „compete for the 3rd and 4th place“, Entscheidung vom 15.11.2026).
   Seit 21.11.2026 ist das Kleine Finale eine eigene Runde; der frühere Zusatz „(3rd and 4th place)“ entfällt, weil
-  die Runde ihn sagt (beim Bau ausgelegt, bestätigt 26.11.2026). Die Rundennamen stehen doppelt: i18n
-  `parallel.round.*` (über `rundenName`) und `bogenTexte().runde` in `src/config/sprache.ts` – beide gleich halten.
+  die Runde ihn sagt (beim Bau ausgelegt, bestätigt 26.11.2026). Die Rundennamen stehen seit dem 28.11.2026 nur
+  einmal: Oberfläche und Bögen lesen i18n `parallel.round.*` (über `rundenName`; `bogenTexte().runde` in
+  `src/config/sprache.ts` ruft ihn je Sprache). Zweisprachig heißt eine Wiederholung darum „Vorlauf – Wiederholung /
+  Preliminary heat – Re-run“.
 - Deutsch: Vorlauf, Halbfinale, Kleines Finale, Finale, Wiederholung.
 - Nicht verwechseln: Die Runde „Wiederholung“ ist der Re-run nach Gleichstand. Die
   [Wiederholung nach Ausfall](#wiederholung-nach-ausfall) wiederholt einen Attempt nach einem technischen Ausfall und

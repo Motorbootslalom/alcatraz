@@ -61,6 +61,25 @@ describe('Herkunft anzeigen: Text, Kürzel, Flagge – eine Stelle für alle Lis
     expect(zeige('Österreich', 'land', 'flagge-kurz', { Österreich: 'A' })).toMatchObject({ flagge: 'AT', text: 'A' })
   })
 
+  // SP-07 (Plan Sprachen 28.11.2026, noch zu bestätigen): Nationen sind international in jeder Sprache, nicht nur auf
+  // Englisch – nur auf Deutsch, der Sprache, in der eingetragen wird, steht ein Staat, wie er eingetragen ist.
+  it('Staatennamen in der Sprache der Sicht (SP-07): eine tschechische Tafel zeigt „Německo“', () => {
+    expect(zeige('Deutschland', 'land', 'lang', {}, 'cs')).toMatchObject({ text: 'Německo' })
+    expect(zeige('GER', 'land', 'flagge-lang', {}, 'cs')).toEqual({ flagge: 'DE', text: 'Německo', druck: '', alt: '' })
+    // Neben dem Kürzel nennt die Flagge den Namen in der Sprache der Sicht.
+    expect(zeige('Germany', 'land', 'flagge-kurz', {}, 'pl')).toEqual({ flagge: 'DE', text: 'DEU', druck: '', alt: 'Niemcy' })
+    // Ein Eigenname wird erkannt: englisch übersetzt, deutsch wie eingetragen.
+    expect(zeige('Česko', 'land', 'lang', {}, 'en')).toMatchObject({ text: 'Czechia' })
+    expect(zeige('Česko', 'land', 'lang', {}, 'de')).toMatchObject({ text: 'Česko' })
+    expect(herkunftAnzeige('Suomi', 'land', 'kurz', {}, 'de', false, 'ioc').text).toBe('FIN')
+    // Eigene Kennungen ohne Staat heißen außerhalb von de/en englisch.
+    expect(zeige('Schottland', 'land', 'lang', {}, 'cs')).toMatchObject({ text: 'Scotland' })
+    // Die Angabe selbst, Bundesländer und nicht Erkanntes bleiben, wie sie sind.
+    expect(herkunftAnzeige('Deutschland', 'land', 'flagge-lang', {}, 'cs', true)).toMatchObject({ text: 'Deutschland', alt: '' })
+    expect(zeige('Bayern', 'bundesland', 'lang', {}, 'cs')).toMatchObject({ text: 'Bayern' })
+    expect(zeige('Atlantis', 'land', 'lang', {}, 'cs')).toMatchObject({ text: 'Atlantis' })
+  })
+
   it('Kürzel nach IOC (DM und UIM, Regel 209): jede Schreibweise eines Staates wird zu demselben Kürzel', () => {
     const ioc = (name: string, stil: OriginStyle = 'kurz', eigene: Record<string, string> = {}) => herkunftAnzeige(name, 'land', stil, eigene, 'en', false, 'ioc')
     // Auf einer Liste steht dieselbe Nation nicht unter zwei Codes (DEU neben GER).

@@ -7,6 +7,8 @@ unter UIM auch für den Parallelslalom (Plan zur Übernahme der Tafel, 16.11.202
 Anzeigetafel und Zuschauerliste über Lese-Links (QR) auf anderen Geräten, Start-Freigabe vom gekoppelten Handy (E7),
 verschlüsselt über einen fremden ntfy-Server.
 Regelwerke: DM-Reglement (`dm-2026`) und UIM Regel 960 „Formula Future“ (`uim-2026`, mit Parallelslalom).
+Sprachen: Oberfläche und Listen deutsch und englisch; zehn weitere (Nationen der UIM-WM, dazu Irisch) nach
+docs/plan-sprachen.md – Phase A (gebaut 28.11.2026): alles für N Sprachen, SPRACHDATEN aller zwölf, Kataloge erst in B.
 Daten nur im Browser (localStorage + IndexedDB-Verlauf, Sicherung als Datei); GitHub Pages oder eine HTML-Datei.
 Einzige Ausnahme: der bewusst eingeschaltete Gerätebetrieb (Betrieb → Geräte) – dann gehen Startnummer, Name nach
 der öffentlichen Namensregel, Herkunft, Klasse, Startfolge und Meldungen verschlüsselt über den ntfy-Server (dazu nur
@@ -22,7 +24,9 @@ Kein Router- und kein Store-Paket: Hash-Router `lib/router.ts`, eigener reiner R
 npx vitest run src/lib/ergebnis src/lib/pokal   # gezielt: Pfadteile filtern; -t "Name" für einen Test
 npm run test:geaendert                          # Tests zu nicht committeten Änderungen (vitest --changed)
 npx vue-tsc -b                                  # Typen + im Code benutzte, in de.ts fehlende Schlüssel
-npx vitest run src/i18n                         # gleiche Schlüssel/Platzhalter/Zahlformen in de.ts und en.ts
+npx vitest run src/i18n                         # je Sprachordner: Schlüssel, Platzhalter, Zahlformen, NFC, Schrift, Kopien; Wächter „de oder en“
+npm run sprachen:bericht -- cs                  # Übersetzung durchsehen: Länge, Glossar, Uneinheitliches, Kopien (warnt nur; ohne Argument alle außer en)
+npx vitest run src/doku                         # README je Sprache, Sprachleisten, Bilder ≤ 250 KB, docs/bilder/<id>/ gleiche Namen
 npx vitest run src/config/kurzform -u           # Snapshot nach gewollter Positionsänderung erneuern
 npm run test:leise                              # volle Suite, nur Fehler + Zahlen – erst am Ende
 npm run check                                   # vue-tsc + alle Tests (der Hook: dasselbe mit --reporter=minimal)
@@ -30,7 +34,7 @@ npm run build:all                               # dist/ (Pages, mit sw.js) und d
 npm run dev:https                               # Handy-Test im WLAN mit HTTPS (selbst signiert; Wake Lock), docs/technik.md
 ```
 
-Volle Suite: rund 220 Testdateien, etwa 3 min (25.11.2026: 168 s). Geänderte package.json/vite.config.ts lassen test:geaendert alles laufen.
+Volle Suite: rund 230 Testdateien, etwa 3,5 min (28.11.2026: 205 s). Geänderte package.json/vite.config.ts lassen test:geaendert alles laufen.
 Wackel-Tests (2 in GeraetWkr, `it.skipIf(WACKELTESTS_AUS)`, testHilfen.ts): mit `CI` aus, außer `ALCATRAZ_WACKELTESTS=1`
 (GitHub: Actions → CI → Run workflow → Haken; deploy.yml nie); lokal und im Hook laufen sie (docs/technik.md „Tests“).
 Mit CLAUDECODE/AI_AGENT gibt Vitest knapp aus wie test:leise. CI (.github/workflows/ci.yml): check + build:all, Node 24.
@@ -55,14 +59,16 @@ src/views/       *    Reiter: Event, Starters, Weighing, Verzahnung(+Parallel), 
 src/domain/           Klassen, Startnummern, Kürzel, Staaten, Flaggen, Gewicht, Geschlecht, Beispielstarter
 src/planung/          Verzahnung, Boote, laufende Nummern, Parallelslalom: Paarung, Runden, Re-run
 src/import/           Excel/TSV-Import und -Export der Starter, Zusammenführen, Klassenprüfung
-src/i18n/        *    de.ts (Quelle aller Schlüssel), en.ts: setzen de/, en/ nach Bereichen zusammen; t()/tIn()/texteIn()
+src/i18n/        *    sprachen.ts (SPRACHDATEN aller zwölf Sprachen, SPRACH_ANNAHMEN), kern.ts (LOCALES = mit Katalog, tIn/tnIn,
+                      Datum), index.ts (t(), reaktiv), pruefung.ts (Prüfregeln der Übersetzungen); de.ts (Quelle aller Schlüssel),
+                      en.ts: setzen <id>/ nach Bereichen zusammen; t()/tIn()/texteIn()
 src/data/             Beispieldaten: erfundene Namen; Clubs teils an reale angelehnt (in Bildern nie Herkunft „Verein“)
 src/flaggen/          Flaggenbilder: Staaten aus country-flag-icons, Bundesländer als SVG (LIESMICH.md)
 src/assets/parcours/  Parcours-SVGs (Klassen + Parallel.svg), nur per `npm run parcours:sync` (QUELLE.json, CC BY-NC-SA 4.0; Vertrag lib/parcoursVertrag.ts)
 src/styles/           CSS; blatt.css einzige Quelle der Listenfarben (--blatt-*), print.css Seitenränder; anzeige.css (--anzeige-*), zuschauer.css, wkr-geraet.css (--wkr-*)
 src/testHilfen.ts     nur Tests: wechsleRegelwerk (trotz Werten), knotenHaken (Regel-960-Knoten), Testlogos
-scripts/              Offline-Speicher (sw.js), parcours-sync, Warnfilter der Tests
-docs/                 funktionen, parallelslalom, betrieb (Ablauf am Wettkampftag), feldtest (E8), technik, stand (.md) + en/ (Englisch); nur deutsch: entscheidungen, plan-*, vorschlag-*; bilder/de|en/ (README, Doku)
+scripts/              Offline-Speicher (sw.js), parcours-sync, sprachen-bericht (Übersetzungen, warnt nur), Warnfilter der Tests
+docs/                 funktionen, parallelslalom, betrieb (Ablauf am Wettkampftag), feldtest (E8), technik, stand (.md) + en/ (Englisch); nur deutsch: entscheidungen, plan-*, vorschlag-*; bilder/<id>/ (README, Doku); README.<id>.md im Wurzelordner je Sprache
 ```
 
 ## Datenfluss
@@ -84,13 +90,18 @@ Laden: persistenz/storage.ts bzw. backup.ts → state/migrate.ts migrate() → L
 | Aufgabe | Stellen (Pfade ab src/) |
 |---|---|
 | Neue Einstellung (AppState) | types/zustand.ts → state/reducer/<bereich>.ts Action + case (emptyState: reducer/veranstaltung.ts), case-Zeile in reducer.ts → migrate.ts `stand` → SettingsView.vue |
-| … Fortsetzung | i18n de/+en/listenoptionen.ts (listopt.*); backup.ts nur bei Veranstaltungs-/Personendaten; lib/verlauf.ts ARTEN optional |
+| … Fortsetzung | i18n <id>/listenoptionen.ts (listopt.*); backup.ts nur bei Veranstaltungs-/Personendaten; lib/verlauf.ts ARTEN optional |
 | … Sonderfälle | nur UIM: SettingsView `v-if="parallel"`, Muster parallelZebra; Wertung: lib/listenStand.ts WERTUNG |
-| Bedientext | i18n/de/<bereich>.ts UND en/<bereich>.ts (Präfix → Datei: i18n/CLAUDE.md); auf Listen useListenSprache()/texteIn(), nicht t() |
-| Spaltenkopf Wertungsliste | i18n results.*, individual.col.* (de/+en/wertung.ts); Fahrweg: config/kurzform.ts + ergebnisText SPALTEN |
+| Bedientext | i18n/<id>/<bereich>.ts in JEDEM Sprachordner (heute de/, en/; Präfix → Datei: i18n/CLAUDE.md „Text ergänzen“); auf Listen useListenSprache()/texteIn(), nicht t() |
+| Neue Sprache eintragen (Phase B, docs/plan-sprachen.md) | Schritt für Schritt: i18n/CLAUDE.md „Neue Sprache eintragen“ (SPRACHDATEN steht schon; Ordner <id>/ → Tests ohne Eintrag → config/i18n/<id>.yaml → README.<id>.md → <id>.ts + kern.ts LOCALES → Sprachleisten, `sv`) |
+| Übersetzung prüfen | i18n/pruefung.ts (Regeln an EINER Stelle) → i18n.test.ts je Ordner (Pflicht, Kopien ≤ KOPIEN_HOECHSTENS), scripts/sprachen-bericht.ts (Länge der Kurzschlüssel, Glossar src/i18n/glossar.yaml ab B0, Uneinheitliches); Meldungsvorlagen ≤ MELDUNG_MAX betrieb/meldungen.test.ts je Ordner |
+| Zahlform, Datum, Dezimalzeichen je Sprache | i18n/sprachen.ts SPRACHDATEN (`plural` = Folge der Formen im Katalog, `datum` punkt\|iso, `dezimal`) → kern.ts waehleForm/tnIn, formatDateIn/formatDateTimeIn, sprachen.ts dezimalzeichen (Nutzer: i18n/CLAUDE.md „Je Sprache“); Auslegungen SPRACH_ANNAHMEN (A-2 … A-5); Datum lesen lib/datum.ts liesDatum (A-4) |
+| Sprachwahl, Sprachname, Flagge, Adressen, Anleitung | sprachen.ts sprachName/SPRACHDATEN.endonym/.staat (A-20), components/LocaleSelect.vue (`geraet` auf Geräten, SP-10), LocaleFlag.vue; lib/adressen.ts adressTabelle (A-7), lib/build.ts anleitungUrl (A-8) |
+| Unterscheidung „de oder en“ gefunden (Wächter) | nie `=== 'de'`/`['de', 'en']`: Wert in SPRACHDATEN oder SPRACH_ANNAHMEN, Listen aus SPRACH_CODES/LOCALES; sonst begründet in i18n/zweisprachig.test.ts AUSNAHMEN (genaue Zeilenzahl) |
+| Spaltenkopf Wertungsliste | i18n results.*, individual.col.* (<id>/wertung.ts); Fahrweg: config/kurzform.ts + ergebnisText SPALTEN |
 | Spaltenfolge Wertungsliste | components/ergebnis/*Blatt.vue: colgroup, thead, tbody gleich ändern (+ `erg-gruppe`) |
 | Spalte/Titel WKR-Bogen | config/aufbauten/gemeinsam+parallel.yaml `spalten[].label`; Tor-Spalten kurzform.ts FAHRWEG |
-| … Englisch, feste Texte | config/i18n/en.yaml (nach deutschem Wortlaut); config/sprache.ts bogenTexte() |
+| … weitere Sprachen, feste Texte | config/i18n/<id>.yaml (Positionen nach deutschem Wortlaut, Regelwerk nach Code, A-10; en.yaml ohne Regelwerk – inline `en`); feste Bogen-/Legendentexte i18n `bogen.*` (<id>/bogen.ts) über config/sprache.ts bogenText/bogenTexte (A-11) |
 | Disq-Buchstabe, Fehlercode | config/regelwerke/<id>.yaml `disqualifikationen`/`kataloge`; regelwerke.test.ts |
 | Bojenzelle „5, J, D“ (Punkte + mehrere Disq., W4-12, R7-14 22.11.2026) | lib/disq.ts bojenZelle (EINE Schreibweise, Katalogfolge) + sanitizeBuoy (Abtippen), lib/scoring.ts bojenWert → {punkte, disq[]} (EINZIGER Leser); Gerät: wkr/maske.ts zellenAus/tippeBojenDisq (an/aus je Buchstabe), components/wkr/WkrDisqOrt.vue + WkrBild.vue (Mehrfachwahl, „Fertig“); Anzeige ErgebnisLaufBlatt fitZelle, erfassung.css `.erf-feld--boje-lang`; WKR_ANNAHMEN BZ1–BZ8, LISTEN_SICHT_FASSUNG |
 | Läufe, Stichentscheid | Regelwerk-YAML `wertungslaeufe`/`stichentscheid`; lib/ergebnis.ts; STICH_KRITERIEN |
@@ -98,7 +109,7 @@ Laden: persistenz/storage.ts bzw. backup.ts → state/migrate.ts migrate() → L
 | Runden nach dem Vorlauf: Verzahnung, „Alle Klassen weiter“ | planung/parallel.ts verzahne (auch Vorlauf), parallelRunden.ts verzahneRunde; lib/parallelStage.ts alleWeiter; state/reducer/parallel.ts (gebunden: erfasst ohne Abmelde-X/begonnen; rundenNeuGeordnet → Rückfrage); components/ParallelRunden.vue |
 | Re-run: Wertung | lib/parallelErgebnis.ts qualifikation, mitWiederholung(en), rundenVermerke; „*“: durchWiederholung |
 | Runde gedruckt (fest), „Druck lösen“ | AppState.parallelGedruckt; views/ListsView.vue `beforeprint` → PARALLEL_RUNDEN_GEDRUCKT; state/reducer/parallel.ts rundeGebunden; components/ParallelRunden.vue |
-| Re-run: Runde, Name | planung/parallelRunden.ts rerunRunde/zerlegeRerun/rundenName + sprache.ts bogenTexte().runde (Rundennamen doppelt: beide); Runden pre/semi/small/final (lib/parallelSchluessel.ts PARALLEL_RUNDEN, Kleines Finale eigene Runde seit 21.11.2026) |
+| Re-run: Runde, Name | planung/parallelRunden.ts rerunRunde/zerlegeRerun/rundenName (Bogen und Oberfläche lesen dieselben `parallel.round.*`, A-11; zweisprachig jede Sprache für sich); Runden pre/semi/small/final (lib/parallelSchluessel.ts PARALLEL_RUNDEN, Kleines Finale eigene Runde seit 21.11.2026) |
 | Einzelwertung | lib/einzelwertung.ts EINZEL_FESTLEGUNGEN (Stichentscheid: letzte, dann vorletzte gefahrene Runde, gefahreneRunden, 24.11.2026; Liste zeigt sie in Klammern), lib/disziplinen.ts (nichtWerten) |
 | Mannschaftswertung | config/einstellungen.yaml pokalPunkte; Regelwerk-YAML `pokal`; config/pokal.ts; lib/pokal.ts |
 | Laufzettel-Schritte | config/einstellungen.yaml `laufzettel` (Regelwerk ersetzt je Schlüssel); lib/laufzettelText.ts |
@@ -107,12 +118,12 @@ Laden: persistenz/storage.ts bzw. backup.ts → state/migrate.ts migrate() → L
 | Mehrere Klassen auf einem Bogen (Club): Blöcke oder Startfolge, Schraffur | AppState.wkrGemeinsamFolge (24.11.2026; SET_WKR_GEMEINSAM_FOLGE, SettingsView `wkr-gemeinsam-folge`, listopt.wkr.folge*) → lib/wkrListen.ts optionen (`klassenBloecke` bzw. `leerzeilenJeSeite` ohne Blöcke) → lib/bogen.ts bogenSeiten; Schraffur styles/bogen.css `td.bt-entfaellt` = Dummy (blatt.test.ts) |
 | Seiten ausgleichen | lib/paging.ts gruppenSeiten/gruppenKapazitaet (Nutzer: bogen.ts, parallelBogen.ts) |
 | Seiten der übrigen Listen | lib/seiten.ts listenSeiten (füllt auf, gleicht nicht aus; `gebunden`); ListenDokument.vue; mm ↔ CSS |
-| Listenart unter „Listen“ | views/ListsView.vue KINDS; lib/adressen.ts; i18n lists.kind.* (de/+en/listen.ts); lib/doppelseitig.ts |
-| Sprache der WKR-Bögen | lib/listensprache.ts wkrSpracheFuer(stand, parcoursId, typeId); lib/konfig.ts useBogenKonfig |
+| Listenart unter „Listen“ | views/ListsView.vue KINDS; lib/adressen.ts; i18n lists.kind.* (<id>/listen.ts); lib/doppelseitig.ts |
+| Sprache der WKR-Bögen | lib/listensprache.ts wkrSpracheFuer(stand, parcoursId, typeId) (gemerkte Wahl gilt nur, wenn angeboten), angeboteneSprachen/bietetAn/waehlbar (Einzelsprachen + Paare „X+en“ aus config/sprache.ts sprachenFuer); lib/konfig.ts useBogenKonfig; Rückfall Regelwerkssprache (A-17) |
 | Beispielansicht der Bögen | components/WkrVorschau.vue (Name nur Anzeige); Parallel: lib/parallelBogen.ts musterRundenBoegen |
 | Druckdatei | lib/druckdatei.ts DRUCKDATEI_TEILE/druckdateiFolge; components/DruckdateiListen.vue |
-| Neue Ansicht/Reiter | lib/adressen.ts VIEWS/ADRESSEN; App.vue `<main>`; i18n nav.* (de/+en/allgemein.ts) |
-| Länder, Kürzel, Flaggen | domain/staaten.ts, kuerzel.ts, flaggen.ts; flaggen/bilder.ts; YAML `laenderKuerzel` |
+| Neue Ansicht/Reiter | lib/adressen.ts VIEWS/ADRESSEN; App.vue `<main>`; i18n nav.* (<id>/allgemein.ts) |
+| Länder, Kürzel, Flaggen | domain/staaten.ts (STAAT_NAMEN, staatNameVomBrowser), kuerzel.ts, flaggen.ts (Erkennung in allen SPRACH_CODES, A-15); flaggen/bilder.ts; YAML `laenderKuerzel`; Name auf Tafel/Listen in ihrer Sprache außer SPRACH_ANNAHMEN.herkunftWieEingetragen (lib/origin.ts, SP-07) |
 | Starterfeld/Importspalte | types/starter.ts Starter → migrate.ts normalizeStarter → import/tsv.ts HEADER_ALIASES, Export |
 | … Abgleich beim Import | import/starterMerge.ts FIELDS + Merge-Regel bei freiwilliger Spalte (Muster geschlecht) |
 | Startnummern | domain/startnumbers.ts (parseClassNumber); YAML `startNrPraefix`; state/reducer/startnummern.ts assignStartNumbers |
@@ -137,13 +148,13 @@ Laden: persistenz/storage.ts bzw. backup.ts → state/migrate.ts migrate() → L
 | Sperre einer Action | state/reducer.ts VERZAHNUNG_ACTIONS / PLAN_ACTIONS / STARTERFELD_ACTIONS; klasseFest in reducer/starter.ts |
 | Logos auf den Listen | lib/logo.ts (Grenzen, logoWert, Maße), lib/logoBild.ts (Verkleinern), lib/listenLogos.ts (useListenLogos); components/KopfLogos.vue in jedem Listenkopf, LogosPanel.vue; styles/logos.css |
 | Offline, Update | scripts/offline-sw.js, scripts/offline-speicher.ts, lib/offline.ts, lib/update.ts |
-| Verweis auf GitHub: Fußzeile „Anleitung auf GitHub“ (Ziel nach Oberflächensprache), Repository unter Lizenzen (24.11.2026) | lib/build.ts GITHUB_URL/ANLEITUNG_URL/anleitungUrl; App.vue `version-footer`, components/FremdeBestandteile.vue; i18n app.guide*, licences.programm; Tests App.test.ts, FremdeBestandteile.test.ts |
+| Verweis auf GitHub: Fußzeile „Anleitung auf GitHub“ (Ziel nach Oberflächensprache), Repository unter Lizenzen (24.11.2026) | lib/build.ts GITHUB_URL/anleitungUrl (README.<id>.md abgeleitet, deutsch `#readme`, A-8); App.vue `version-footer`, components/FremdeBestandteile.vue; i18n app.guide*, licences.programm; Tests App.test.ts, FremdeBestandteile.test.ts |
 | Betrieb: Folge, Lauf beginnen, Nächster | betrieb/folge.ts (lage), state/reducer/betrieb.ts (BETRIEB_*); Auslegungen nur betrieb/annahmen.ts |
 | … umstellen (zurückstellen, aussetzen, verschieben, einsteigen) | betrieb/schritte.ts (Schnappschuss, Abgleich, webeNeu); Actions in state/reducer/betrieb.ts |
 | … was Tafel und Freigabe sehen | betrieb/sicht.ts sichtOeffentlich (EINE Stelle, Datenschutz; Form ändern → `sv`, sicht.test.ts) |
 | Anzeigetafel: Aussehen, Schrift | components/anzeige/AnzeigeTafel.vue + AnzeigeBereich.vue, styles/anzeige.css (--anzeige-*), lib/fit.ts |
 | … Fenster, Adresse, Rückfall file:// | AnzeigeApp.vue/ZuschauerApp.vue/GeraetApp.vue, main.ts (Wurzel), lib/adressen.ts VOLLBILDER/liesVollbild, lib/anzeigeFenster.ts; Vollbild/Mauszeiger lib/tafelFenster.ts |
-| … Einstellung | SettingsView `#anzeigetafel`, `#betrieb` (Startfolge, Am/Vor Steg, Startabstände) → SET_ANZEIGE (normalisiereAnzeige); Texte listopt.anzeige.*, listopt.betrieb.* |
+| … Einstellung | SettingsView `#anzeigetafel`, `#betrieb` (Startfolge, Am/Vor Steg, Startabstände) → SET_ANZEIGE (normalisiereAnzeige); Texte listopt.anzeige.*, listopt.betrieb.*; Sprache der Tafel lib/listensprache.ts tafelSprachen (SP-06), Rückfall betrieb/sicht.ts anzeigeSprache (A-17) |
 | Start-Freigabe (Bedienung) | views/BetriebView.vue, components/betrieb/ (StartFreigabe + BetriebsFolge, EinreihenListe, KlassenAussetzen, MeldungWahl, EinsteigenAb; texte.ts); i18n betrieb.* |
 | Parcours-Ampel, „Durchs Start-Tor“, Auto-Modus (P-03; Zeit-Listen zählen seit R7-01) | wkr/liste.ts istParcoursListe, wkr/ampel.ts (parcoursAmpel, autoSchritt, laufLage), wkr/lage.ts durchfahrtVon; BETRIEB_DURCHFAHRT (state/reducer/betrieb.ts); Freigabe-Sicht fv 2 (wkr/freigabe.ts); Auto im Führungsfenster geraete/host.ts; components/betrieb/StartFreigabe.vue; Annahmen WKR_ANNAHMEN AM1–AM5/AM9/AM10, BETRIEB_ANNAHMEN AM6–AM8 |
 | Wiederholung nach Ausfall (R11-11, 26.11.2026): Werte verwerfen, „Wiederholung offen“, von Hand einreihen; „Doch keine Wiederholung“ holt die Werte zurück (27.11.2026); auch im Parallelslalom, je Boot (R13-02, 27.11.2026) | state/reducer/erfassung.ts WIEDERHOLUNG_AUSFALL (Werte, wkrOhneVersuch in reducer/wkr.ts, gemerkt in WkrStand.verworfen) → reducer/betrieb.ts mitWiederholung, BETRIEB_EINREIHEN/ZEIGEN; WIEDERHOLUNG_AUFHEBEN (erfassung.ts) → betrieb.ts ohneWiederholung; GezeigterStart.abgebrochen + BereichBetrieb.wiederholung, betrieb/folge.ts lage `wiederholung`; Sicht sv 7 (`wiederholung`, Titel „· Wiederholung“), sv 8 `gefahren` in jeder Sicht (betrieb/folge.ts gefahreneStarts); Geräte-Kennung je Versuch wkr/versuch.ts (zeile.ts `versuch-abgebrochen`, WkrZeile.versuch, versuchVeraltetAuf: Vorsteg mit „Versuche nacheinander“ nie veraltet), Wiederholung auch in abgeschlossenem Punkt (wkr/schlange.ts rahmen); components/betrieb/AusfallWahl.vue, EinreihenListe `wiederholung`, ErfassungTabelle ↻; BETRIEB_ANNAHMEN WH1–WH10; Parallelslalom: Action `nur` (Boot), GezeigterStart.nur, betrieb/folge.ts abgebrochenAuf/wiederholtNur/gefahreneSeiten, Geräte je Racecourse wkr/versuch.ts listenSeite, AusfallWahl fragt die Boote, EINREIHEN nimmt planPartner mit, WHP1–WHP6; vom Freigabe-Handy (R13-01/R13-06, 27.11.2026): geraete/aufgaben.ts STARTFREIGABE_WIEDERHOLUNG/erlaubteWiederholung (betrieb/folge.ts ausfallGrund, Codes `nicht-gezeigt`/`abgemeldet`) → host.ts nimmAn, Abgemeldete über wkr/freigabe.ts `ausfallGesperrt` (fv 3), GeraetFreigabe.vue `wiederholen`/`aufheben`, WH11–WH13; gebunden an den gesehenen Versuch über `abbrueche` (SichtStart, Action, Code `konflikt`, WH14); ein Paar, dessen wiederholendes Boot nicht mehr fährt, entfällt (folge.ts faehrtNoch); Listen des anderen Racecourse über folge.ts giltAuf (Schlange, Ampel, „unterwegs“); Test betrieb/wiederholung.test.ts, wkr/wiederholung.test.ts, geraete/kopplung.test.ts, GeraetKoppeln.test.ts |
@@ -166,11 +177,11 @@ Laden: persistenz/storage.ts bzw. backup.ts → state/migrate.ts migrate() → L
 | WKR-Zeit-Listen (W5.4): Ziffernblock, „keine Zeit“ mit Grund; nur erstes Feld Pflicht, Sprung nach fertiger Zeit (R8-35) | wkr/maske.ts (art `zeit`, Bojen + Zeit, setzeZeit/setzeKeineZeit, zeitPflicht/zeitenOffen (ZT5), zeitVollstaendig (ZT6), fertig, zellenAus = Roh-Eingabe wie ZeitZelle.vue, lib/time.ts), wkr/zeile.ts `kz`, wkr/keineZeit.ts (WkrStand.keineZeit, migrate), lage.ts ZellLage.keineZeit/zeilenMarken; Gerät geraete/erfassen.ts + uebung.ts (`kz`, keineZeit, korrigiere); Oberfläche components/wkr/WkrZeiten.vue + WkrZiffern.vue `zeit` (Einbau WkrMitte/WkrMaske/WkrProbe/WkrUebung), WkrMatrix/WkrEingang; Auslegungen ZT1–ZT6; Plan docs/plan-wkr-w5.md §7, docs/plan-antworten-runde7-8.md §2 |
 | WKR-Maske „Tabelle“ für Geübte (W5.5): Spalten wie der Bogen, Eingabe über die Sanierer, Tab/Enter, Korrektur in der Tabelle | wkr/tabelle.ts (tabellenSpalten, zelleAusEingabe, zeileAusEingaben mit Rund-Probe über maske.ts entwurfAus → zellenAus, eingabenAus; Fehler als Codes); components/wkr/WkrTabelle.vue (Einbau WkrMitte `tabelle`, WkrMaske `tabelle`/`tabellenFehler`, WkrFuss `zellenFehler`); nur Pad/Rechner wkr/maskenWahl.ts maskeAufGeraet (WkrMehr/GeraeteListe ausgegraut, WkrUebung auf dem Pad); i18n wkr.geraet.tabelle.*; Auslegungen TB1–TB5; Plan docs/plan-wkr-w5.md §8 |
 | Ausgleichsgewicht am Steg-Gerät (nur lesen, 24.11.2026) und auf der Papierliste | lib/ausgleich.ts ausgleichVon/ausgleichAmSteg (EINE Rechnung) → wkr/sicht.ts ListenStart.`ausgleich` (nur WKR_ANNAHMEN.ausgleichListen, Fassung 11), Übung wkr/uebung.ts uebungsAusgleich; Karte components/wkr/WkrStarterKarte.vue (WkrMaske `kartenAusgleich`, nur Teil „Ablegen“); Papier components/AusgleichListen.vue (Feld zum Nachtragen); WKR_ANNAHMEN AG1–AG4 |
-| Boot und Co-Piloten am Steg-Gerät (27.11.2026, kippt R12-09 fürs Gerät; Bögen ohne) | lib/ausgleich.ts coPilotenAmSteg (nur benannte, Klammer nur > 0/'fehlt') → wkr/sicht.ts coPilotenJeKlasse → ListenSicht.`coPiloten` je Klasse (nur WKR_ANNAHMEN.coPilotListen, Fassung 14; Übung wkr/uebung.ts uebungsCoPiloten/uebungsBoot); WkrMaske `kartenCoPiloten` (Klammer nur coPilotAusgleichTeil 'ab' und bei bekanntem Start, `zeige.bekannt`)/`kartenCoPilotPlatz` (Blöcke der anderen Klassen) → WkrStarterKarte (`co-piloten` eigene Zeile über die Kartenbreite, `co-piloten-sichtbar` + `co-pilot-platz` in einer Rasterzelle, `co-pilot`, `co-pilot-ag`; styles/wkr-geraet.css); i18n wkr.geraet.coPilot.*; WKR_ANNAHMEN CP1–CP10; neue `lv` ⇒ auch betrieb/sicht.ts SICHT_FASSUNG (`sv` 9, nur sv lädt alte Geräte neu, wkr/sicht.test.ts „Fassungen“) |
+| Boot und Co-Piloten am Steg-Gerät (27.11.2026, kippt R12-09 fürs Gerät; Bögen ohne) | lib/ausgleich.ts coPilotenAmSteg (nur benannte, Klammer nur > 0/'fehlt') → wkr/sicht.ts coPilotenJeKlasse → ListenSicht.`coPiloten` je Klasse (nur WKR_ANNAHMEN.coPilotListen, Fassung 14; Übung wkr/uebung.ts uebungsCoPiloten/uebungsBoot); WkrMaske `kartenCoPiloten` (Klammer nur coPilotAusgleichTeil 'ab' und bei bekanntem Start, `zeige.bekannt`)/`kartenCoPilotPlatz` (Blöcke der anderen Klassen) → WkrStarterKarte (`co-piloten` eigene Zeile über die Kartenbreite, `co-piloten-sichtbar` + `co-pilot-platz` in einer Rasterzelle, `co-pilot`, `co-pilot-ag`; styles/wkr-geraet.css); i18n wkr.geraet.coPilot.*; WKR_ANNAHMEN CP1–CP10; neue `lv` ⇒ auch betrieb/sicht.ts SICHT_FASSUNG (heute `lv` 15, `sv` 10; nur sv lädt alte Geräte neu, wkr/sicht.test.ts „Fassungen“) |
 | Ausgleichsgewicht: Rundung, Abstufung („Ausgleichsgewicht in Stufen von“, 24.11.2026; 10 g genau bestätigt R11-29) | domain/gewicht.ts rundeAufStufe (EINE Rundung, in Gramm, ab der Hälfte aufwärts), ausgleichKg, ausgleichStufeWert/AUSGLEICH_STUFEN; AppState.ausgleichStufe (SET_AUSGLEICH_STUFE in state/reducer/starter.ts, migrate, Vorgabe 1 kg); alle Stellen über lib/ausgleich.ts ausgleichVon (Papier, Team-Liste lib/teamListe.ts, views/WeighingView.vue, Steg-Sicht); Beispielgewichte lib/beispieldaten.ts (mindestens eine halbe Stufe leichter); SettingsView `ausgleich-stufe` bei den Durchschnittsgewichten, i18n listopt.ausgleich.* |
 | WKR-Erfassung am Gerät: Zeile, Schlange, Übernahme | wkr/ (zeile.ts pruefeZeile, schlange.ts, uebernahme.ts, annahmen.ts WKR_ANNAHMEN); Stand types/wkr.ts AppState.wkr, Actions state/reducer/wkr.ts; Haken lib/eingaben.ts istHaken/teilHaken |
-| … was das WKR-Gerät sieht, was es darf | wkr/sicht.ts sichtListe (Feld für Feld, LISTEN_SICHT_FASSUNG, sicht.test.ts Schlüssel); Rechte geraete/aufgaben.ts Aufgabe `liste`, WKR_ACTIONS, erlaubteWkr; Gruppe geraete/wkrGruppen.ts |
-| WKR-Maske „Knöpfe“ (W3): Aufbau, Tipps → Zellwerte, Takt; Übung ohne Netz | wkr/maske.ts (maskeFuer, zellenAus über lib/codes.ts, wechselTakt; maske.test.ts: jede Tipp-Folge besteht wertGilt), wkr/sicht.ts maskenJeKlasse/`andere` (F13), wkr/uebung.ts; Gerätekern geraete/erfassen.ts (Schlange je Teil, Entwürfe, holeZurueck, pruefung, ErfassungsQuelle), geraete/uebung.ts oeffneUebung; Ansicht/Probe geraete/ablage.ts; Maskenvorgabe aufgaben.ts `maske`/`fest`; Auslegungen G1–G16/H1–H5 in WKR_ANNAHMEN; Plan docs/plan-wkr-w3.md |
+| … was das WKR-Gerät sieht, was es darf | wkr/sicht.ts sichtListe (Feld für Feld, LISTEN_SICHT_FASSUNG, sicht.test.ts Schlüssel; Masken in einer Sprache, übersetzt auf dem Gerät über wkr/sprache.ts sichtInSprache, A-16, WKR_ANNAHMEN SG1–SG6); Rechte geraete/aufgaben.ts Aufgabe `liste`, WKR_ACTIONS, erlaubteWkr; Gruppe geraete/wkrGruppen.ts |
+| WKR-Maske „Knöpfe“ (W3): Aufbau, Tipps → Zellwerte, Takt; Übung ohne Netz | wkr/maske.ts (maskeFuer, zellenAus über lib/codes.ts, wechselTakt; maske.test.ts: jede Tipp-Folge besteht wertGilt), wkr/sicht.ts maskenJeKlasse (Sprache der Maske: wkr/sprache.ts, „Mehr → Sprache“ jede, die das Regelwerk anbietet), wkr/uebung.ts; Gerätekern geraete/erfassen.ts (Schlange je Teil, Entwürfe, holeZurueck, pruefung, ErfassungsQuelle), geraete/uebung.ts oeffneUebung; Ansicht/Probe geraete/ablage.ts; Maskenvorgabe aufgaben.ts `maske`/`fest`; Auslegungen G1–G16/H1–H5 in WKR_ANNAHMEN; Plan docs/plan-wkr-w3.md |
 | WKR-Bojen-Maske (W4): Halt einer Boje, Fahrtfolge, Seiten nach Blick, Schalter/Zähler | wkr/bojen.ts (bojenHalt, katalogFolge, PARALLEL_FAHRWEG ↔ parallel.yaml), wkr/sicht.ts MaskenFeld.boje (seit W4.1), wkr/maske.ts (art `bojen`, abschnitte, umschalter, tippeBoje); Oberfläche components/wkr/WkrBojen.vue + WkrWegUmschalter.vue (Einbau WkrMaske, Probe WkrProbe, Übung WkrUebung), Stile `.wkr-bojen*` in styles/wkr-geraet.css; Auslegungen P1–P17, Q1–Q7 in WKR_ANNAHMEN; Plan docs/plan-wkr-w4.md |
 | WKR-Maske auf dem Pad (W5.1): Anordnung, Spalten, Seitenspalte, Steg ganz, Rundenband, Attempt-Wechsel, Maskenwahl | wkr/anordnung.ts (PD1–PD3, Fenster über components/wkr/systemModus.ts useFenster, Art aus geraete/gekoppelt.ts `typ`), wkr/maskenWahl.ts (MW1, MASKEN_GEBAUT, TB1 maskeAufGeraet); components/wkr/WkrGeraet.vue (Spalten, Reiter, Probe je Spalte, PD4), WkrMaske.vue (seite, stegTeil, PD5 wkr/maske.ts attemptWechsel), WkrMitte.vue (Wahl der Mitte), WkrSeite.vue (PD3/PD6); Stile styles/wkr-geraet.css `data-anordnung`, geraet.css Hülle; Vorgabe am Bedienrechner components/betrieb/GeraeteListe.vue (Aufgabe.maske/fest), Wahl auf dem Gerät geraete/ablage.ts `masken`, Probe je Maske; Auslegungen PD1–PD6, MW1–MW3; Plan docs/plan-wkr-w5.md |
 | WKR-Maske „Knöpfe“: Höchstzahl je Code, dritter Tipp auf „2. und 3. Versuch“ = Disq. D (24.11.2026) | Regelwerk-YAML je Code `max`/`danach` (validate.ts, build.ts ErrorDef); lib/codes.ts codeHoechstens/codesUeberMax (allgemeine Grenze WKR_ANNAHMEN.codeMaxAllgemein); wkr/maske.ts tippe(e, aufbau, …)/codeStand, components/wkr/WkrKnoepfe.vue `code-grenze`; wkr/tabelle.ts `code-zu-oft`/`code-danach`, wkr/zeile.ts wertGilt; Abtippen lib/erfassung.ts `codeZuOft`/`codeDanach`; Prellschutz maske.ts codeTippPrellt; WKR_ANNAHMEN CM1–CM8 |
@@ -182,8 +193,8 @@ Laden: persistenz/storage.ts bzw. backup.ts → state/migrate.ts migrate() → L
 | WKR-Erfassung: Lage (Matrix, Ampel, Rückstand, „Papier ansehen“) | wkr/lage.ts (erfassungsLage, zeilenMarken, rueckstandZeile), Zahlen/Auslegungen wkr/annahmen.ts WKR_ANNAHMEN (W2 A1–A13); „Papier ab“ WKR_PAPIER_AB (state/reducer/wkr.ts, WkrPause.ab); R und warnen/nachfragen AppState.anzeige.wkrRueckstand/wkrWarnung (SettingsView `#betrieb`, listopt.betrieb.wkr*); Plan docs/plan-wkr-w2.md |
 | WKR-Erfassung am Bedienrechner: Matrix, Bedienung je Liste, Rückfragen (W2.2) | components/betrieb/WkrMatrix.vue, WkrListeBedienung.vue, WkrEingang.vue (Betrieb → `wkr`); Lage wkr/lage.ts; host.ts `herkunft`/`eingang`, register.ts geraetAngaben; i18n betrieb.wkr.* (betrieb.ts); Auslegungen WKR_ANNAHMEN |
 | WKR-Erfassung in der Start-Freigabe (Geräteleiste, Rückstand, „Trotzdem freigeben?“) und auf dem Freigabe-Handy (W2.4) | wkr/freigabe.ts sichtFreigabe/liesFreigabe (Positivliste, FREIGABE_SICHT_FASSUNG); components/betrieb/StartFreigabe.vue Prop `erfassung` (BetriebView aus erfassungsLage, GeraetFreigabe aus gekoppelt.ts `freigabe`); Gruppe geraete/wkrGruppen.ts gruppeDerFreigabe, host.ts verteileFreigabe/ergaenzeGruppen; i18n betrieb.freigabe.*; nie über ko/kz (F17) |
-| WKR-Erfassung in der Erfassung (◆, „Papier ansehen“, Nachfrage beim Überschreiben) | components/erfassung/ErfassungTabelle.vue (listeVonBogen, zeilenMarken, herkunftGilt aus useGeraeteHost().herkunft); Regeln wkr/lage.ts, Auslegungen wkr/annahmen.ts (A5, A7, C1–C4); i18n capture.wkr.* (de/+en/erfassung.ts); styles/erfassung.css |
-| WKR-Maske auf dem Handy (W3.3) | components/wkr/ (WkrGeraet → WkrMaske → Kopf, Karte, Knöpfe, Fuß …), Logik wkr/maske.ts, Kern geraete/erfassen.ts ErfassungsQuelle; Einbau components/betrieb/GeraetFreigabe.vue; styles/wkr-geraet.css (--wkr-*, data-ziel); i18n wkr.geraet.* (de/+en/wkrGeraet.ts, Sprache der Liste); Auslegungen WKR_ANNAHMEN G*, K*, N* (Feldtest 21.11.2026: Overlay WkrUebertragen, Klassen nur in wkr-geraet.css); breite Bildschirme bis W5: Spalte 560 px `@media (min-width: 700px)` in wkr-geraet.css + geraet.css (T10) |
+| WKR-Erfassung in der Erfassung (◆, „Papier ansehen“, Nachfrage beim Überschreiben) | components/erfassung/ErfassungTabelle.vue (listeVonBogen, zeilenMarken, herkunftGilt aus useGeraeteHost().herkunft); Regeln wkr/lage.ts, Auslegungen wkr/annahmen.ts (A5, A7, C1–C4); i18n capture.wkr.* (<id>/erfassung.ts); styles/erfassung.css |
+| WKR-Maske auf dem Handy (W3.3) | components/wkr/ (WkrGeraet → WkrMaske → Kopf, Karte, Knöpfe, Fuß …), Logik wkr/maske.ts, Kern geraete/erfassen.ts ErfassungsQuelle; Einbau components/betrieb/GeraetFreigabe.vue; styles/wkr-geraet.css (--wkr-*, data-ziel); i18n wkr.geraet.* (<id>/wkrGeraet.ts, Sprache der Liste); Auslegungen WKR_ANNAHMEN G*, K*, N* (Feldtest 21.11.2026: Overlay WkrUebertragen, Klassen nur in wkr-geraet.css); breite Bildschirme bis W5: Spalte 560 px `@media (min-width: 700px)` in wkr-geraet.css + geraet.css (T10) |
 | … Liste abschließen, Ansicht/Sprache, Probe (W3.4) | components/wkr/WkrAbschluss.vue (pruefung, schliesseAb, abschluesse; Band G16 in WkrMaske bandPunkt), WkrMehr.vue (Ansicht, Sprache, Probe), WkrGeraet.vue (schreibeAnsicht, Probe über ablage.ts probeErledigt/merkeProbe, `raum` aus GeraetFreigabe), WkrProbe.vue (wkr/maske.ts probeMaske, nichts gesendet); Auslegungen WKR_ANNAHMEN L1–L9 |
 | … Übung ohne Verbindung (W3.4) | `#/uebung`: lib/adressen.ts VOLLBILDER `uebung`/UEBUNG_ADRESSE → main.ts wurzel → GeraetApp → components/wkr/WkrUebung.vue (Regelwerk × Liste) → WkrGeraet mit geraete/uebung.ts oeffneUebung (Übungstakt: nächster Start 2–6 s nach dem Abschicken, hin und wieder vorher – UEBUNG_FOLGE_MS/UEBUNG_FRUEH_JEDER, Y1–Y3; 30 s nur Rückfall); „Klasse vorziehen“ (R7-45, Y4): wkr/uebung.ts ziehVor → geraete/uebung.ts zieheKlasseVor (ErfassungsQuelle optional, am Tisch `vorgezogen` → wkr/tisch.ts naechsterOffener), Oberfläche components/wkr/WkrVorziehen.vue in WkrMehr bzw. WkrPruefliste; Verweis in GeraetFreigabe; Test src/main.uebung.test.ts (kein Store, kein Netz), geraete/uebung.test.ts „Übungstakt“, „Klasse vorziehen“ |
 | … Übung: nach dem Abschicken rollt nur die Erklärung „So läuft die Übung“ aus dem Bild, der Kopf bleibt (R11-14, 26.11.2026); „Klasse vorziehen“ ganz unten (24.11.2026) | components/wkr/WkrMaske.vue erklaerungAusDemBild (Ziel `.wkr-spalte`, `naechsteKarte`, `halteStil`), WkrPruefliste.vue ebenso, Rollen components/wkr/systemModus.ts rolleAnDenRand; WkrVorziehen in WkrMehr unter `uebung-ende`, am Tisch `pruef-vorziehen`; WKR_ANNAHMEN UK2, UK4–UK7 (UK1/UK3 entfallen), Y5 |
@@ -201,9 +212,18 @@ Laden: persistenz/storage.ts bzw. backup.ts → state/migrate.ts migrate() → L
   Wörter nutzt. Englische Listen nach Rulebook: driver, race official, racecourse, attempt, preliminary heat,
   re-run, O.O.D. Deutsch: „Wertungslisten“, „Mannschaftswertung“, „Ausgleichsgewicht“.
 - Listensprache folgt dem Regelwerk (DM deutsch, UIM englisch), nicht der Oberfläche; WKR-Bögen je Liste und Parcours
-  (Racecourse), AppState.wkrSprachen wie die Einteilung; Erfassung = Oberfläche.
-- Alle sichtbaren Texte über i18n: Schlüssel in de/ UND en/<bereich>.ts (gleiche Platzhalter, „Einzahl | Mehrzahl“).
-  Regelwerks- und Positionstexte in YAML (`en`, config/i18n/en.yaml), Bogentexte in config/sprache.ts.
+  (Racecourse), AppState.wkrSprachen wie die Einteilung; Erfassung = Oberfläche. Eine Landessprache (Plan Sprachen
+  28.11.2026, noch zu bestätigen) nur für WKR-Bögen, WKR-Gerät, Anzeigetafel und Zuschauerliste (SP-01); Wertungs-,
+  Starter-, Gewichtslisten, Laufzettel, Aushang, Druckdatei bleiben unter UIM englisch. Bietet das Regelwerk eine
+  Sprache nicht an, gilt seine (A-17). Zweisprachig nur Paare „X + English“, X zuerst (wie de+en), nie zwei
+  Landessprachen (Nutzer 28.11.2026, A-9).
+- Alle sichtbaren Texte über i18n: Schlüssel in JEDEM Katalog `<id>/<bereich>.ts` – alle Sprachordner unter src/i18n/
+  (heute de/, en/ = LOCALES; ein noch nicht eingetragener Ordner zählt mit) –, gleiche Platzhalter, Zahlformen in der
+  Folge SPRACHDATEN[id].plural (de/en „Einzahl | Mehrzahl“, cs drei, ga fünf). Regelwerks- und Positionstexte in YAML
+  (`en` inline, weitere Sprachen config/i18n/<id>.yaml), feste Bogentexte im Katalog (`bogen.*`).
+- Nie zwischen genau Deutsch und Englisch entscheiden (`=== 'de'`, `['de', 'en']`, `'de' | 'en'`): Was je Sprache
+  verschieden ist (Datum, Dezimalzeichen, Zahlformen, Name, Flagge), steht in i18n/sprachen.ts SPRACHDATEN, Listen
+  kommen aus SPRACH_CODES (alle zwölf) bzw. LOCALES (mit Katalog). Wächter i18n/zweisprachig.test.ts.
 - Reducer rein und deterministisch: kein Date.now(), Math.random(), uid() darin oder in dem, was er ruft.
   Zeit setzt der Store, IDs und `saat` kommen mit der Action. Unverändert → dieselbe Referenz zurückgeben.
 - Neue Zustandsfelder explizit in migrate() (Objekt `stand`, mit Typprüfung und Rückfall), Starterfelder in
@@ -211,7 +231,8 @@ Laden: persistenz/storage.ts bzw. backup.ts → state/migrate.ts migrate() → L
 - Neue Einstellungen gehören in views/SettingsView.vue, nicht in die Fachansichten. Bedienauswahl (Reiter,
   Filter, aufgeklappt) nicht in den AppState, sondern lib/merken.ts.
 - Datumsfelder nie als `<input type="date">` (zeigt je nach System mm/dd/yyyy – „darf es nie geben“), immer
-  components/DatumFeld.vue: deutsch TT.MM.JJJJ, englisch JJJJ-MM-TT, Schrägstrich = Tag zuerst; gespeichert JJJJ-MM-TT.
+  components/DatumFeld.vue: je Sprache nach SPRACHDATEN.datum – `punkt` TT.MM.JJJJ (de, cs, et, hr, lv, pl, sk, fi),
+  `iso` JJJJ-MM-TT (en, ga, hu, lt); Schrägstrich = Tag zuerst; gespeichert JJJJ-MM-TT.
 - Kein Geburtsdatum auf Wertungslisten. Klasse E heißt unter DM „E“, unter UIM „Dolphin“, nie „ME“.
 - Parallelslalom nur unter UIM; unter DM fehlt er auch in Texten und Hinweisen (config/catalog.ts hasParallel).
 - Betrieb (16.11.2026): „Anzeigetafel“ (Code `anzeige`; „Tafel“ ist das Aushangbrett), „Start-Freigabe“. Tafel und
@@ -230,16 +251,18 @@ Laden: persistenz/storage.ts bzw. backup.ts → state/migrate.ts migrate() → L
 - Druck: Seitenzahlen zählt jede Liste selbst, nie der Browser; Rand oben/unten höchstens 8 mm (sonst druckt
   Chromium Kopf- und Fußzeilen); Listenfarben nur über --blatt-* (styles/blatt.css).
 - „X“ = nicht gestartet (lib/abmeldung.ts) muss in jedem Regelwerk stehen; „O“ wird nie vergeben.
-- Annahmen nur an einer Stelle: PARALLEL_ANNAHMEN, EINZEL_FESTLEGUNGEN. Belege und Entscheidungen mit Datum als
-  Kommentar (YAML bzw. Code) mitpflegen.
+- Annahmen nur an einer Stelle: PARALLEL_ANNAHMEN, EINZEL_FESTLEGUNGEN, BETRIEB_ANNAHMEN, WKR_ANNAHMEN, SPRACH_ANNAHMEN
+  (i18n/sprachen.ts, A-x des Plans Sprachen). Belege und Entscheidungen mit Datum als Kommentar (YAML bzw. Code) mitpflegen.
 - Datenschutz: Das Repo ist öffentlich. Keine echten Namen, Geburtsdaten oder Einzelergebnisse in Code, Tests,
   Fixtures, Doku, Bildern (Ausnahme: einzelne Vornamen in der Doku, 16.11.2026); keine Pfade zu privaten Dateien
   außerhalb des Repos. Tests mit erfundenen Daten (data/names.ts, data/clubs.ts, Muster `Vor1`/`Nach1`/'Musterclub'),
   Hilfen in src/testHilfen.ts.
-- Doku zweisprachig (24.11.2026): README.md + README.en.md, docs/<name>.md + docs/en/<name>.md (außer entscheidungen,
-  plan-*, vorschlag-*), Bilder docs/bilder/de|en; Änderungen immer in beiden Sprachen. Ganz oben je Datei der
-  Verweis auf die andere Sprache (`Deutsch · [English](en/<name>.md)`); Regeln für Doku und Bilder: docs/technik.md
-  „Doku und Bilder“.
+- Doku (24.11.2026; Sprachen 28.11.2026, SP-03, noch zu bestätigen): README je Sprache mit Katalog – README.md (deutsch,
+  Startseite), README.<id>.md für jede weitere – mit eigenen Bildern docs/bilder/<id>/; die übrige Doku bleibt
+  zweisprachig: docs/<name>.md + docs/en/<name>.md (außer entscheidungen, plan-*, vorschlag-*); Änderungen immer in
+  allen Sprachen der Datei. Ganz oben je Datei die Sprachleiste (`Deutsch · [English](en/<name>.md)`; in den READMEs
+  alle Sprachen mit Katalog in der Folge der Sprachwahl, die eigene ohne Link). Geprüft von src/doku.test.ts; Regeln für
+  Doku und Bilder: docs/technik.md „Doku und Bilder“.
 - Stil: keine Semikolons, einfache Anführungszeichen, 2 Leerzeichen, Kommentare auf Deutsch und mit dem Warum.
 - Keine Abwärtskompatibilität nötig, solange die App in Entwicklung ist (alte Stände, Update-Übergänge).
 
@@ -251,7 +274,10 @@ Laden: persistenz/storage.ts bzw. backup.ts → state/migrate.ts migrate() → L
   zum Code nichts still ändern: datierten Code-Kommentar und docs/funktionen.md bzw. parallelslalom.md vergleichen,
   es gilt die jüngere Entscheidung; im Zweifel den Nutzer fragen und danach die Liste nachziehen.
 - Gezielt testen; volle Suite (`npm run test:leise`) nur am Ende. Nach Typ- oder i18n-Änderungen `npx vue-tsc -b`.
-- Bildschirmfotos klein halten (Ausschnitt, geringe Auflösung). README.md und README.en.md bleiben kurz; Neues gehört
-  nach docs/ (deutsch) und docs/en/ (englisch). Bilder für docs/bilder/de/ (DM „Hafenpokal“, Bundesland) und
-  docs/bilder/en/ (UIM „Harbour Cup“, Land, englische Oberfläche): Regeln in docs/technik.md „Doku und Bilder“
+- Neuer Text: in jeder Sprache mit Katalog (SP-11, nach Glossar und Stilregeln, src/i18n/glossar.yaml ab B0), danach
+  `npx vitest run src/i18n` und `npm run sprachen:bericht`.
+- Bildschirmfotos klein halten (Ausschnitt, geringe Auflösung). Die READMEs bleiben kurz; Neues gehört
+  nach docs/ (deutsch) und docs/en/ (englisch). Bilder für docs/bilder/de/ (DM „Hafenpokal“, Bundesland),
+  docs/bilder/en/ (UIM „Harbour Cup“, Land, englische Oberfläche) und künftig docs/bilder/<id>/ (UIM, Oberfläche der
+  Sprache, Plan Sprachen C2): Regeln in docs/technik.md „Doku und Bilder“
   (nur Beispieldaten, nie Herkunft „Verein“, ≤ 250 KB, ohne Fußzeile).

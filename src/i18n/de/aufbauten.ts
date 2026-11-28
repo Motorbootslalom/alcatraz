@@ -40,7 +40,7 @@ export default {
   'own.issue.AUFBAU_DISZIPLIN': 'Aufbau „{id}“: Eigene Aufbauten gibt es nur für das Manövrieren, nicht für „{disziplin}“.',
   'own.issue.DEFEKT': 'Aufbau „{id}“ lässt sich nicht lesen ({detail}).',
   'own.issue.EN_TITEL_FEHLT':
-    'Position „{titel}“ hat keinen englischen Titel. Auf englischen Listen steht der deutsche; im Assistenten („Bearbeiten“) lässt er sich nachtragen.',
+    'Position „{titel}“ hat keinen englischen Titel. Auf Listen in anderen Sprachen steht der deutsche; im Assistenten („Bearbeiten“) lässt er sich nachtragen.',
 
   'assist.title.neu': 'Eigenen Aufbau anlegen',
   'assist.title.bearbeiten': 'Eigenen Aufbau bearbeiten',
@@ -83,7 +83,7 @@ export default {
   'assist.positionNameEnFor': 'Englischer Name für {position}',
   'assist.positionNameEnTitle':
     'Steht auf englischen und zweisprachigen Listen. Freiwillig: Ohne Eintrag steht dort der deutsche Name.',
-  'assist.noEnglish': 'Ohne englischen Namen – auf englischen Listen steht der deutsche: {names}',
+  'assist.noEnglish': 'Ohne englischen Namen – auf Listen in anderen Sprachen steht der deutsche: {names}',
   'assist.view.none': 'ohne Blick',
   'assist.view.hinten': 'von hinten',
   'assist.view.vorne': 'von vorne',

@@ -417,6 +417,13 @@ describe('Listenoptionen: Seitenaufteilung, Bojen-Seiten, Sprache', () => {
     expect(wkrSpracheFuer(uim, 'par_2', 'steg')).toBe('de+en')
     expect(wkrSpracheFuer(uim, 'racecourse-a', 'steg')).toBe('en')
     expect(wkrSpracheFuer(uim, undefined, 'steg')).toBe('en')
+    // Seit 28.11.2026 (Scheibe A6): Gespeichert wird jede Sprache, die es gibt ('fr' nicht, oben); ob sie gilt, sagt das
+    // Regelwerk – Tschechisch gilt unter der DM nie, auch als Paar nicht (SPRACH_ANNAHMEN.wahlNurWennAngeboten).
+    const cs = setze(zellen('par_1', 'steg', 'zeit'), 'cs' as never)
+    expect(cs.wkrSprachen).toEqual({ par_1: { steg: 'cs', zeit: 'cs' } })
+    expect(wkrSpracheFuer(cs, 'par_1', 'steg')).toBe('de')
+    expect(wkrSpracheFuer(setze(zellen('par_1', 'steg'), 'cs+en' as never), 'par_1', 'steg')).toBe('de')
+    expect(setze(zellen('par_1', 'steg'), 'cs+de' as never).wkrSprachen).toEqual({})
   })
 
   it('Sprache der Bögen folgt den Parcours: Schnellauswahl hängt um, ein entfernter Parcours nimmt seine mit', () => {

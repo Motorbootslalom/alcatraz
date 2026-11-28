@@ -1007,7 +1007,7 @@ describe('Befund 15 des Handy-Tests (21.11.2026): „Mann-über-Bord 3 offen“,
       const a = aktuell(s.state.value, P2)
       await bis(() => !!e.schlange.value[MUEB]?.some((x) => x.key === a.key))
       const start = e.schlange.value[MUEB].find((x) => x.key === a.key)!
-      const z = e.schicke(MUEB, { s: start.key, zellen: zellenAus(leererEntwurf(), maskeFuer(e.sichten.value[MUEB]!, start.klasse, 'liste')!) })!
+      const z = e.schicke(MUEB, { s: start.key, zellen: zellenAus(leererEntwurf(), maskeFuer(e.sichten.value[MUEB]!, start.klasse)!) })!
       await bis(() => e.stufen.value[z].stufe === 'uebernommen')
       expect(werte(s.state.value, a.eintrag!.starter)['erfasst@mueb']).toBe('1')
     }

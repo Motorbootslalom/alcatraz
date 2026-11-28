@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest'
 import { mount } from '@vue/test-utils'
 import FremdeBestandteile from './FremdeBestandteile.vue'
-import { setLocale } from '../i18n'
+import { LOCALES, setLocale } from '../i18n'
 import tweetnaclPaket from '../../node_modules/tweetnacl/package.json'
 import alcatrazPaket from '../../package.json'
 import { GITHUB_URL } from '../lib/build'
@@ -14,10 +14,10 @@ import { GITHUB_URL } from '../lib/build'
 afterEach(() => setLocale('de'))
 
 describe('Fremde Bestandteile', () => {
-  it('nennt tweetnacl (Gerätebetrieb, ab E5) mit seiner Lizenz – deutsch und englisch', () => {
+  it('nennt tweetnacl (Gerätebetrieb, ab E5) mit seiner Lizenz – in jeder Sprache der Oberfläche', () => {
     expect(Object.keys(alcatrazPaket.dependencies)).toContain('tweetnacl')
     expect(tweetnaclPaket.license).toBe('Unlicense')
-    for (const sprache of ['de', 'en'] as const) {
+    for (const { id: sprache } of LOCALES) {
       setLocale(sprache)
       const text = mount(FremdeBestandteile).find('[data-lizenz="tweetnacl"]').text()
       expect(text).toContain('tweetnacl')
@@ -29,7 +29,7 @@ describe('Fremde Bestandteile', () => {
   it('nennt Alcatraz selbst mit seiner Lizenz und dem Repository auf GitHub', () => {
     expect(alcatrazPaket.license).toBe('AGPL-3.0-or-later')
     expect(GITHUB_URL).toBe('https://github.com/Motorbootslalom/alcatraz')
-    for (const sprache of ['de', 'en'] as const) {
+    for (const { id: sprache } of LOCALES) {
       setLocale(sprache)
       const absatz = mount(FremdeBestandteile).find('[data-lizenz="alcatraz"]')
       expect(absatz.text()).toContain('GNU Affero General Public License 3.0')

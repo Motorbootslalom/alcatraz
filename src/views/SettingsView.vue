@@ -9,7 +9,7 @@ import { downloadText, filename, makeFile, parseFile, type FileKind } from '../p
 import { loadLegacyVerzahnung } from '../persistenz/storage'
 import { BESCHRIFTUNGEN, sollgewichtOf } from '../config/catalog'
 import { AUSGLEICH_STUFE_MAX, AUSGLEICH_STUFE_MIN, AUSGLEICH_STUFEN, gewichtText, parseAusgleichStufe } from '../domain/gewicht'
-import { bietetEnglisch, laenderKuerzelFuer, regelwerkSprache } from '../lib/listensprache'
+import { laenderKuerzelFuer, regelwerkSprache, tafelSprachen, waehlbar } from '../lib/listensprache'
 import { useEvent } from '../lib/event'
 import { pruefeKlassen } from '../import/klassenPruefung'
 import { useKonfig } from '../lib/konfig'
@@ -22,7 +22,7 @@ import HerkunftText from '../components/HerkunftText.vue'
 import { POKAL_BESTE_MAX, POKAL_PLATZ_VARIANTEN, POKAL_PUNKTE_MAX, POKAL_VARIANTEN, pokalRegeln, pokalVorgabe, type PokalPlatzVariante } from '../config/pokal'
 import { pokalStichText } from '../lib/pokalBlaetter'
 import { verlustBeimErsetzen } from '../lib/eingabenVerlust'
-import { formatDateTime, t, tn, locale } from '../i18n'
+import { formatDateTime, sprachName, t, tn, locale } from '../i18n'
 import { adresse, sprungziel } from '../lib/router'
 import { starterfeldFest } from '../lib/eingaben'
 import type { AnzeigeEinstellungen, AnzeigeNamen, AnzeigeSprache, ClassId, OriginStyle, ErgebnisFassung, ErgebnisNamen, LaufzettelLayout, ParallelAnordnung, WkrGemeinsamFolge } from '../types'
@@ -78,7 +78,11 @@ onMounted(async () => {
 // Was die Anzeigetafel zeigt (Plan vom 16.11.2026, §4); bedient wird sie im Reiter „Betrieb“. Jedes Feld geht
 // über SET_ANZEIGE, der Reducer prüft es (state/reducer/betrieb.ts normalisiereAnzeige).
 const ANZEIGE_NAMEN: AnzeigeNamen[] = ['aushang', 'voll', 'kurz', 'ohne']
-const ANZEIGE_SPRACHEN: AnzeigeSprache[] = ['regelwerk', 'de', 'en']
+// Zur Wahl: „wie die Listen“ und die Sprachen der Tafel unter dem Regelwerk (lib/listensprache.ts tafelSprachen, SP-06).
+const anzeigeSprachen = computed<AnzeigeSprache[]>(() => ['regelwerk', ...tafelSprachen(state.value.regelwerk)])
+// Eine gemerkte Sprache, die das Regelwerk nicht anbietet, gilt nicht (betrieb/sicht.ts anzeigeSprache): Die Auswahl
+// zeigt dann „wie die Listen“, was die Tafel wirklich spricht – der Stand behält die Wahl (A-17).
+const anzeigeSpracheWahl = computed<AnzeigeSprache>(() => (anzeigeSprachen.value.includes(state.value.anzeige.sprache) ? state.value.anzeige.sprache : 'regelwerk'))
 const setzeAnzeige = (patch: Partial<AnzeigeEinstellungen>) => dispatch({ type: 'SET_ANZEIGE', patch })
 const anzeigeBereiche = computed(() => bereicheZumStand(state.value))
 const anzeigeGezeigt = computed(() => new Set(bereicheZumStand(state.value, { anzeige: true }).map((b) => b.id)))
@@ -265,8 +269,8 @@ const LAUFZETTEL_LAYOUTS: LaufzettelLayout[] = ['seite', 'liste']
 // --- Sprache der Listen ----------------------------------------------------
 // Sie folgt dem Regelwerk (lib/listensprache.ts) und steht hier nur zur Auskunft. Wählen lässt
 // sich die Sprache der Wettkampfrichter-Bögen je Liste – in der WKR-Einteilung, und nur, wo
-// das Regelwerk Englisch anbietet (UIM).
-const spracheWaehlbar = computed(() => bietetEnglisch(state.value.regelwerk))
+// das Regelwerk mehr als eine anbietet (UIM; lib/listensprache.ts waehlbar).
+const spracheWaehlbar = computed(() => waehlbar(state.value.regelwerk))
 const listenSprache = computed(() => regelwerkSprache(state.value.regelwerk))
 // Gemeinsame Bögen mehrerer Klassen (lib/wkrListen.ts gemeinsameBoegen): bei der Clubmeisterschaft immer, bei einer
 // Meisterschaft auf Wunsch (R11-03, 26.11.2026). Sie teilen sich die Leerzeilen je Seite (lib/bogen.ts): mit „Papier
@@ -460,7 +464,7 @@ function takeLegacy() {
     <!-- Die Sprache der Listen ist keine Einstellung: Sie folgt dem Regelwerk. Hier steht, welche gilt. -->
     <p class="note" data-hinweis="listen-sprache" :data-sprache="listenSprache" style="margin-top: 12px">
       <strong>{{ t('listopt.language') }}:</strong>
-      {{ t('listopt.language.rule', { rulebook: regelwerk.label, language: t(`listopt.language.${listenSprache}`) }) }}
+      {{ t('listopt.language.rule', { rulebook: regelwerk.label, language: sprachName(listenSprache) }) }}
       <template v-if="spracheWaehlbar">
         {{ t('listopt.language.sheets') }} <a :href="adresse('veranstaltung', { ziel: 'wkr' })">{{ t('nav.veranstaltung') }} → {{ t('wkr.title') }}</a
         >.
@@ -1063,11 +1067,11 @@ function takeLegacy() {
           :id="`${id}-anzeige-sprache`"
           class="input"
           data-feld="anzeige-sprache"
-          :value="state.anzeige.sprache"
+          :value="anzeigeSpracheWahl"
           @change="setzeAnzeige({ sprache: ($event.target as HTMLSelectElement).value as AnzeigeSprache })"
         >
-          <option v-for="s in ANZEIGE_SPRACHEN" :key="s" :value="s">
-            {{ s === 'regelwerk' ? t('listopt.anzeige.sprache.regelwerk', { language: t(`listopt.language.${listenSprache}`) }) : t(`listopt.language.${s}`) }}
+          <option v-for="s in anzeigeSprachen" :key="s" :value="s">
+            {{ s === 'regelwerk' ? t('listopt.anzeige.sprache.regelwerk', { language: sprachName(listenSprache) }) : sprachName(s) }}
           </option>
         </select>
       </div>

@@ -1,4 +1,5 @@
 import type { PlanState, ClassId, Starter } from '../types'
+import type { SprachCode } from '../i18n/sprachen'
 import { geschlechtKuerzel, parseGeschlecht } from '../domain/geschlecht'
 import { uid } from '../domain/ids'
 import { CLASS_IDS } from '../domain/classes'
@@ -400,8 +401,11 @@ function tsvRow(cells: (string | number)[]): string {
  *
  * Das Geschlecht steht in der Sprache der Oberfläche (`sprache`): deutsch M, W, D, k. A., englisch
  * M, F, D, n/a – wie im Starter-Reiter (Entscheidung 16.11.2026). Der Import liest beide Schreibweisen.
+ * Jede weitere Sprache schreibt die englischen Kürzel, die Spaltenköpfe bleiben deutsch, wie der
+ * Import sie liest – keine fremden Köpfe oder Aliase (A-13, Plan Sprachen 28.11.2026, noch zu
+ * bestätigen): So liest sich jede Datei überall wieder ein.
  */
-export function formatStartersTsv(state: PlanState, sprache: 'de' | 'en' = 'de'): string {
+export function formatStartersTsv(state: PlanState, sprache: SprachCode = 'de'): string {
   const running = canonicalRunningNumbers(state)
   // Die freiwilligen Spalten stehen nur da, wenn sie jemand gefüllt hat – sonst bleibt die Datei, wie sie war.
   // Der Staat heißt „Staat“, nicht „Land“: „Land“ läse der Import sonst als Bundesland (siehe `landIstStaat`).

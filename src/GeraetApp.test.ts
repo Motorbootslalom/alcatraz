@@ -119,7 +119,8 @@ describe('Gerät mit Lese-Link: dieselben Komponenten wie am Bedienrechner', () 
     const imBoot = () => sichtOeffentlich(state.value).bereiche[0].aktuell
     await zeigt(() => startNr(w).exists() && startNr(w).text() === state.value.starters.find((s) => s.id === imBoot()?.starter)?.startNr)
     expect(w.find('.anzeige-app .anzeige').exists()).toBe(true)
-    expect(w.find('.anzeige-logo, .kopf-logo, img').exists()).toBe(false)
+    // Keine Logos – das einzige Bild ist die Flagge der Sprachwahl in der Leiste (SP-10, 28.11.2026).
+    expect(w.find('.anzeige-logo, .kopf-logo, img:not(.flag)').exists()).toBe(false)
     expect(document.title).toContain('Anzeigetafel')
     // Über der Tafel schwebt die Leiste, verborgen, solange alles stimmt und der Zeiger ruht.
     const leiste = w.find('[data-teil="leiste"]')
@@ -293,6 +294,34 @@ describe('Gerät mit Lese-Link: Meldungen statt einer Sicht', () => {
     const w = geraet('#/sehen/kaputt-kaputt')
     await nextTick()
     expect(w.text()).toContain('The link is incomplete or damaged')
+  })
+
+  // SP-10 (28.11.2026): Das Gerät hat eine eigene kleine Sprachwahl – in der Leiste, ohne Leiste bei der Meldung. Sie
+  // stellt die Texte des Geräts, nie die Sprache der Tafel (die kommt mit der Sicht).
+  it('Sprachwahl des Geräts: bei der Meldung ohne Leiste und in der Leiste; die Tafel behält die Sprache ihrer Sicht', async () => {
+    const ohne = geraet('#/sehen/kaputt-kaputt')
+    await nextTick()
+    expect(ohne.find('[data-teil="leiste"]').exists()).toBe(false)
+    const beiMeldung = ohne.find('.geraet-meldung [data-teil="sprachwahl"]')
+    expect(beiMeldung.classes()).toContain('lang-select--geraet')
+    await beiMeldung.find('.lang-button').trigger('click')
+    await ohne.find('.lang-list [data-sprache="en"]').trigger('click')
+    expect(ohne.text()).toContain('The link is incomplete or damaged')
+    setLocale('de')
+
+    const { info } = await bedienrechner()
+    const w = geraet(sehenAdresse(info.anzeige))
+    await zeigt(() => startNr(w).exists())
+    // Genau eine: in der Leiste (sie öffnet nach oben), nicht noch einmal bei einer Meldung.
+    expect(w.findAll('[data-teil="sprachwahl"]').length).toBe(1)
+    const inLeiste = w.find('[data-teil="leiste"] [data-teil="sprachwahl"]')
+    await inLeiste.find('.lang-button').trigger('click')
+    expect(inLeiste.find('.lang-list').classes()).toContain('lang-list--oben')
+    const tafelVorher = w.find('.anzeige-app').text()
+    await inLeiste.find('.lang-list [data-sprache="en"]').trigger('click')
+    expect(w.find('[data-action="raum-verlassen"]').text()).toBe('Leave room')
+    expect(w.find('.anzeige-app').text()).toBe(tafelVorher)
+    expect(document.documentElement.lang).toBe('de')
   })
 })
 

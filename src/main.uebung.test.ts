@@ -41,6 +41,8 @@ describe('main.ts: Übung der WKR-Maske', () => {
     expect(document.querySelector('[data-teil="uebung-wahl"]')).not.toBeNull()
     expect(document.querySelector('.topbar')).toBeNull()
     expect(document.querySelector('[data-teil="uebung"]')?.textContent).toMatch(/^(ÜBUNG|PRACTICE)$/)
+    // Über der Wahl die kleine Sprachwahl des Geräts (SP-10, 28.11.2026) – in der Maske selbst nicht (die spricht die Liste).
+    expect(document.querySelector('[data-teil="uebung-wahl"] [data-teil="sprachwahl"].lang-select--geraet')).not.toBeNull()
 
     const klick = async (selektor: string) => {
       document.querySelector<HTMLElement>(selektor)!.click()
@@ -50,6 +52,7 @@ describe('main.ts: Übung der WKR-Maske', () => {
     await klick('[data-action="uebung-liste"][data-liste="steg-ab"]')
     await klick('[data-action="uebung-start"]')
     expect(document.querySelector('[data-teil="maske"]')).not.toBeNull()
+    expect(document.querySelector('[data-teil="sprachwahl"]')).toBeNull()
     expect(document.querySelector('[data-teil="wkr-kopf"] [data-teil="uebung"]')).not.toBeNull()
     expect(document.querySelectorAll('[data-action="steg-teil"]')).toHaveLength(1)
     await klick('[data-action="haupt"]')

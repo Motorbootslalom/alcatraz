@@ -1,10 +1,12 @@
-import { locale, tIn, type Locale, type MessageKey } from '../i18n'
+import { dezimalzeichen, locale, tIn, type Locale, type MessageKey } from '../i18n'
 import type { AbstandArt } from './ergebnis'
 import { formatClock, formatSeconds, formatTimeDisplay } from './time'
 
 // Texte der Wertungslisten und der Erfassung: Zahlen mit Komma oder Punkt, „disq.“, und die
 // wenigen Spaltenkürzel des Fahrwegs, die ein deutsches Wort sind. Reaktiv, weil die Sprache
-// bei jedem Aufruf gefragt wird.
+// bei jedem Aufruf gefragt wird. Komma oder Punkt sagt i18n `dezimalzeichen` (SPRACHDATEN,
+// A-5, Scheibe A2 vom 28.11.2026) – vorher hieß es hier „Deutsch Komma, sonst Punkt“; die
+// neuen Sprachen schreiben außer Irisch ein Komma.
 //
 // Die Erfassung ist Bedienung und nimmt die Sprache der Oberfläche (die Funktionen unten);
 // die Wertungslisten sind Listen und binden dieselben Funktionen mit {@link ergebnisTexte}
@@ -21,17 +23,18 @@ const SPALTEN: Record<string, MessageKey> = {
 
 /** Die Texte in einer Sprache; `sprache` wird bei jedem Aufruf gefragt. */
 export function ergebnisTexte(sprache: () => Locale) {
-  /** Dezimalkomma im Deutschen, Punkt im Englischen. */
-  const dezimal = (text: string) => (sprache() === 'de' ? text : text.replaceAll(',', '.'))
+  const zeichen = () => dezimalzeichen(sprache())
+  /** Die Zeit-Funktionen (lib/time.ts) schreiben ein Komma; in Sprachen mit Dezimalpunkt wird es ein Punkt. */
+  const dezimal = (text: string) => (zeichen() === ',' ? text : text.replaceAll(',', '.'))
   /** Punkte (Sekunden) als „ss,00“. */
   const sekundenText = (centis: number | null) => (centis === null ? '' : dezimal(formatSeconds(centis)))
   return {
     /** Das Dezimalzeichen der Sprache – so erscheinen Zeiten auch beim Tippen. */
-    dezimalZeichen: (): ',' | '.' => (sprache() === 'de' ? ',' : '.'),
+    dezimalZeichen: zeichen,
     /** Eine Zeit in der Erfassung nach dem Verlassen des Feldes: „mm:ss,00 (ss,00)“. */
     zeitAnzeige: (centis: number) => dezimal(formatTimeDisplay(centis)),
     /** Eine Roh-Eingabe („1,2345“) mit dem Dezimalzeichen der Sprache, zum Weitertippen. */
-    zeitRoh: (roh: string) => (sprache() === 'de' ? roh : roh.replace(',', '.')),
+    zeitRoh: (roh: string) => (zeichen() === ',' ? roh : roh.replace(',', '.')),
     /** Gefahrene Zeit als „mm:ss,00“. */
     zeitText: (centis: number | null) => (centis === null ? '' : dezimal(formatClock(centis))),
     sekundenText,

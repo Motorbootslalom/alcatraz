@@ -1,4 +1,5 @@
 import type { Geschlecht } from '../types'
+import type { SprachCode } from '../i18n/sprachen'
 
 // Das Geschlecht eines Starters – freiwillig, gebraucht allein für die Liste der Fahrer je Team
 // nach Regel 960, Pkt. 3.7 („The list must contain: … Sex“). Vier Werte (Entscheidung des
@@ -39,24 +40,31 @@ export function parseGeschlecht(raw: string): Geschlecht | undefined {
 }
 
 /**
- * Die Kürzel je Sprache (Entscheidung des Nutzers vom 15.11.2026): englisch M, F, D, n/a,
- * deutsch M, W, D, k. A. Gespeichert wird immer M, F, D, nA – nur die Anzeige wechselt.
+ * Die Kürzel (Entscheidung des Nutzers vom 15.11.2026): englisch M, F, D, n/a, deutsch M, W, D,
+ * k. A. Gespeichert wird immer M, F, D, nA – nur die Anzeige wechselt.
  */
-const KUERZEL: Readonly<Record<'de' | 'en', Readonly<Record<Geschlecht, string>>>> = {
+const KUERZEL_EN: Readonly<Record<Geschlecht, string>> = { M: 'M', F: 'F', D: 'D', nA: 'n/a' }
+
+/**
+ * Sprachen mit eigenen Kürzeln – nur Deutsch. Jede andere nimmt die englischen (A-13, Plan
+ * Sprachen 28.11.2026, noch zu bestätigen): Eigene Buchstaben der neuen Sprachen kippten den
+ * Import, der Deutsch und Englisch liest – litauisch „M“ hieße moteris (Frau), ungarisch „F“
+ * férfi (Mann). Darum gibt es dafür auch keine Schreibweisen in SCHREIBWEISEN.
+ */
+const EIGENE_KUERZEL: Readonly<Partial<Record<SprachCode, Readonly<Record<Geschlecht, string>>>>> = {
   de: { M: 'M', F: 'W', D: 'D', nA: 'k. A.' },
-  en: { M: 'M', F: 'F', D: 'D', nA: 'n/a' },
 }
 
 /**
  * Das Kürzel eines Geschlechts in einer Sprache: auf Listen in der Sprache der Liste (englische
  * Listen der UIM M, F, D, n/a; deutsche der DM M, W, D, k. A.), in der Oberfläche (Starter-Reiter)
- * in deren Sprache. Andere Sprachen nehmen das Englische.
+ * in deren Sprache. Andere Sprachen nehmen das Englische ({@link EIGENE_KUERZEL}).
  */
-export function geschlechtKuerzel(g: Geschlecht, sprache: string): string {
-  return (sprache === 'de' ? KUERZEL.de : KUERZEL.en)[g]
+export function geschlechtKuerzel(g: Geschlecht, sprache: SprachCode): string {
+  return (EIGENE_KUERZEL[sprache] ?? KUERZEL_EN)[g]
 }
 
 /** So steht das Geschlecht auf einer Liste ({@link geschlechtKuerzel}); nicht erfasst = leer. */
-export function geschlechtAufListe(g: Geschlecht | undefined, sprache: 'de' | 'en'): string {
+export function geschlechtAufListe(g: Geschlecht | undefined, sprache: SprachCode): string {
   return g === undefined ? '' : geschlechtKuerzel(g, sprache)
 }

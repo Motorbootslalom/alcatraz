@@ -1,6 +1,6 @@
 import type { ClassId, CoPilot, CoPiloten, PunktId, Sprache } from '../types'
 import { configFor } from '../config/konfig'
-import { DEFAULT_AUFBAU, sollgewichtOf } from '../config/catalog'
+import { DEFAULT_AUFBAU, DEFAULT_BESCHRIFTUNG, sollgewichtOf } from '../config/catalog'
 import { CLASS_IDS } from '../domain/classes'
 import { BOOTSNAMEN } from '../data/boote'
 import { NACHNAMEN, VORNAMEN_M, VORNAMEN_W } from '../data/names'
@@ -8,11 +8,12 @@ import { ausgleichAmSteg, type CoPilotStand } from '../lib/ausgleich'
 import { coPilotVorgesehen } from '../lib/besetzung'
 import { liesRef, refKey } from '../betrieb/folge'
 import { laufSchluessel } from '../lib/eingaben'
-import { parcoursName } from '../config/sprache'
-import { regelwerkSprache } from '../lib/listensprache'
+import { hauptSprache, parcoursName } from '../config/sprache'
+import { bietetAn, regelwerkSprache } from '../lib/listensprache'
+import { SPRACH_ANNAHMEN, type SprachCode } from '../i18n/sprachen'
 import { WKR_ANNAHMEN } from './annahmen'
 import { istOhneLauf, liesOhneLauf, listenKennung, ohneLaufKennung, teileVon, TISCH_BEREICH, type ListenTeil } from './liste'
-import { coPilotenJeKlasse, LISTEN_SICHT_FASSUNG, maskenJeKlasse, maskenSprachen, maskenTexte, type ListenBestand, type ListenSicht, type ListenStart } from './sicht'
+import { coPilotenJeKlasse, LISTEN_SICHT_FASSUNG, maskenJeKlasse, punktTitelAus, startTitelAus, type ListenBestand, type ListenSicht, type ListenStart } from './sicht'
 import { OHNE_PUNKT } from './abschluss'
 
 // Übungsmodus der WKR-Maske (W3, Plan docs/plan-wkr-w3.md §3.3, G13, 21.11.2026) – rein, ohne AppState, ohne Store,
@@ -28,6 +29,11 @@ import { OHNE_PUNKT } from './abschluss'
 // in der Sicht – die Sicht trägt weder Regelwerk noch Uhr, und ein neuer Start braucht beides. Gerätekern:
 // geraete/uebung.ts (nächster Start 2–6 s nach dem Abschicken, Rückfall-Takt WKR_ANNAHMEN.uebungTaktSek, Quittung,
 // Beispiel-Rückfrage).
+//
+// Sprache (Plan Sprachen 28.11.2026, Scheibe A7, WKR_ANNAHMEN SG5, A-21): Die Übung beginnt in der Gerätesprache, wenn
+// das Regelwerk sie anbietet (uebungsStand), sonst in seiner; das Regelwerk der Wahl folgt ihr (uebungsRegelwerk). Eine
+// andere Sprache unter „Mehr“ übersetzt das Gerät wie bei jeder Liste (wkr/sprache.ts) – die Sicht der Übung trägt
+// dafür `rw`/`bs` wie die echte, keine zweite Sprache mehr (vorher `andere`).
 
 /** Der Bereich der Übung (taucht nur in der Listen-Kennung auf). */
 export const UEBUNG_BEREICH = 'uebung'
@@ -41,7 +47,7 @@ const VORAB_STEG = 1
 export interface UebungsStand {
   regelwerk: string
   typeId: string
-  /** Sprache der Liste; Vorgabe die des Regelwerks (H5). */
+  /** Sprache der Liste: die gewünschte, wenn das Regelwerk sie anbietet, sonst seine (SG5, vorher immer seine – H5). */
   sprache: Sprache
   /** Laufende Nummer des nächsten noch nicht gezeigten Starts (0 = Nr. 1 im 1. Lauf). */
   naechster: number
@@ -70,16 +76,32 @@ export interface UebungsStand {
 }
 
 /**
+ * Vorgabe-Regelwerk der Wahl in der Übung nach der Gerätesprache (A-21, SG5, 28.11.2026, noch zu bestätigen): das
+ * erste, dessen Listen in ihr stehen (Deutsch → DM), sonst das erste, das sie anbietet, sonst dasselbe für die Sprachen
+ * der Rückfall-Kette (SPRACH_ANNAHMEN.rueckfall: Englisch → UIM). Eine tschechische Oberfläche übt so die UIM – heute
+ * englisch, mit Phase B tschechisch.
+ */
+export function uebungsRegelwerk(regelwerke: readonly string[], sprache: SprachCode): string {
+  for (const s of [sprache, ...SPRACH_ANNAHMEN.rueckfall]) {
+    const r = regelwerke.find((id) => regelwerkSprache(id) === s) ?? regelwerke.find((id) => bietetAn(id, s))
+    if (r !== undefined) return r
+  }
+  return regelwerke[0]
+}
+
+/**
  * Der Anfang einer Übung: `gezeigt` Starts gezeigt (Vorgabe zwei). Der Gerätekern beginnt mit 0 und zeigt selbst, bis
- * seine Schlange einen Start hat (Übungstakt, Nutzer 21.11.2026, WKR_ANNAHMEN.uebungFolgeNachSenden).
+ * seine Schlange einen Start hat (Übungstakt, Nutzer 21.11.2026, WKR_ANNAHMEN.uebungFolgeNachSenden). `sprache`: die
+ * Gerätesprache (SG5) – gilt nur, wenn das Regelwerk sie anbietet, sonst die des Regelwerks (wie eine echte Liste).
  */
 export function uebungsStand(regelwerk: string, typeId: string, sprache?: Sprache, gezeigt: number = GEZEIGT_ANFANG): UebungsStand {
+  const listenSprache = sprache !== undefined && bietetAn(regelwerk, sprache) ? sprache : regelwerkSprache(regelwerk)
   // Knoten (W5.3): nichts wird gezeigt – alle Starter stehen im Bestand.
-  if (ohneLauf({ regelwerk, typeId })) return { regelwerk, typeId, sprache: sprache ?? regelwerkSprache(regelwerk), naechster: 0, offen: [], erledigt: [] }
+  if (ohneLauf({ regelwerk, typeId })) return { regelwerk, typeId, sprache: listenSprache, naechster: 0, offen: [], erledigt: [] }
   return {
     regelwerk,
     typeId,
-    sprache: sprache ?? regelwerkSprache(regelwerk),
+    sprache: listenSprache,
     naechster: gezeigt,
     offen: Array.from({ length: gezeigt }, (_, i) => ({ i, ab: false, an: false })),
   }
@@ -186,8 +208,9 @@ function indexVon(stand: UebungsStand, key: string): number | null {
   return (ref.lauf - 1) * WKR_ANNAHMEN.uebungStarts + nr - 1
 }
 
-function konfigVon(stand: UebungsStand, sprache: Sprache = stand.sprache) {
-  return configFor({ regelwerk: stand.regelwerk, sprache })
+/** Die Konfiguration der Übung – mit der Vorgabe-Beschriftung, die die Sicht als `bs` nennt (wie ein neuer Stand). */
+function konfigVon(stand: Pick<UebungsStand, 'regelwerk' | 'sprache'>, sprache: Sprache = stand.sprache) {
+  return configFor({ regelwerk: stand.regelwerk, sprache, beschriftung: DEFAULT_BESCHRIFTUNG })
 }
 
 /** Die Klassen der Übung: die des Regelwerks, die die Liste haben (sonst alle – dann „entfällt“ überall). */
@@ -247,7 +270,6 @@ export function uebungsCoPiloten(regelwerk: string, klassen: readonly ClassId[])
 
 /** Die Sicht der Übung – Form und Fassung wie vom Bedienrechner (wkr/sicht.ts). */
 export function uebungsSicht(stand: UebungsStand): ListenSicht {
-  const sprachen = maskenSprachen(stand.regelwerk, stand.sprache)
   const listenKonfig = konfigVon(stand)
   const texte = listenKonfig.getBogenTexte()
   const klassen = klassenVon(stand)
@@ -265,7 +287,7 @@ export function uebungsSicht(stand: UebungsStand): ListenSicht {
       key: keyVon(stand, i),
       startNr: String(nrVon(i)),
       klasse: klasseVon(i),
-      titel: texte.lauf(laufVon(stand, i)),
+      titel: startTitelAus({ lauf: laufVon(stand, i) }, texte),
       lauf: laufSchluessel('manoevrieren', laufVon(stand, i)),
       boot: uebungsBoot(klasseVon(i)),
       ...(ag !== null ? { ausgleich: ag } : {}),
@@ -280,7 +302,8 @@ export function uebungsSicht(stand: UebungsStand): ListenSicht {
   const normal = stand.offen.filter((o) => !istExtra(o.i)).map((o) => o.i)
   const lauf = laufNormal(normal.length > 0 ? Math.max(...normal) : stand.naechster)
   const xErlaubt = WKR_ANNAHMEN.xListen.includes(stand.typeId)
-  const maskenKonfig = konfigVon(stand, sprachen.maske)
+  // Masken in EINER Sprache je Knopf, aus „X+en“ X – wie wkr/sicht.ts (SG2).
+  const maskenKonfig = konfigVon(stand, hauptSprache(stand.sprache))
   const bekannt = listenKonfig.getPositions().some((p) => p.typeId === stand.typeId)
   // Knoten (W5.3, KN8): Bestand 1–20 statt Schlange, Punkt `ohne`, Bereich „Am Tisch“.
   const tisch = stand.erledigt !== undefined
@@ -294,24 +317,17 @@ export function uebungsSicht(stand: UebungsStand): ListenSicht {
     titel: bekannt ? listenKonfig.getSheetDef(stand.typeId).title : stand.typeId,
     bereich: tisch ? texte.tisch : parcoursName('Parcours 1', stand.sprache),
     sprache: stand.sprache,
+    rw: stand.regelwerk,
+    bs: DEFAULT_BESCHRIFTUNG,
     modus: 'digital',
     status: 'aktiv',
-    punkt: tisch ? { id: OHNE_PUNKT, titel: texte.alleStarter } : { id: `lauf:${lauf}` as PunktId, titel: texte.lauf(lauf) },
+    punkt: tisch ? { id: OHNE_PUNKT, titel: punktTitelAus(OHNE_PUNKT, [], texte) } : { id: `lauf:${lauf}` as PunktId, titel: punktTitelAus(`lauf:${lauf}` as PunktId, [lauf], texte) },
     abgeschlossen: [],
     schlange: tisch ? [] : schlange,
     danach: tisch ? [] : danach,
     // Parcours-Zeichnung des vorgegebenen Aufbaus (W4-13, GF9) – die Übung kennt keinen eigenen.
     klassen: maskenJeKlasse(listenKonfig, maskenKonfig, stand.typeId, klassen, xErlaubt, DEFAULT_AUFBAU),
     geraete: {},
-  }
-  if (sprachen.andere !== null) {
-    const andere = konfigVon(stand, sprachen.andere)
-    sicht.andere = {
-      sprache: sprachen.andere,
-      titel: bekannt ? andere.getSheetDef(stand.typeId).title : stand.typeId,
-      bereich: tisch ? andere.getBogenTexte().tisch : parcoursName('Parcours 1', sprachen.andere),
-      klassen: maskenTexte(maskenJeKlasse(listenKonfig, andere, stand.typeId, klassen, xErlaubt)),
-    }
   }
   if (teile) sicht.teile = { ab: { status: 'aktiv', abgeschlossen: [] }, an: { status: 'aktiv', abgeschlossen: [] } }
   // Co-Piloten am Steg (CP8): erfunden, durch dieselbe Auswahl und Rechnung wie die echte Sicht (wkr/sicht.ts).

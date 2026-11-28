@@ -16,7 +16,11 @@ Logik in src/lib (CLAUDE.md dort), Zustand nur per dispatch (Actions: src/state/
   der Legende in eigener Höhe. Namensnennung im Fuß: nachweisZeile(seite.texte.sprache) – Sprache des Bogens. Beschreibung je Seite über lib/bogen.ts seiteMitBeschreibung.
   ParallelWkrListen zeigt wie WkrListen darunter ParcoursNachweis (no-print), wenn ein Bogen ein Bild trägt (bogenMitBild). Reiter: WkrListen, ParallelWkrListen,
   WkrVorschau (nie gedruckt; UIM: auch Muster-Runde), WkrEinteilung (Name + Sprache je Parcours/Racecourse × Liste,
-  einteilungsZellen; Tabelle volle Breite, damit 2–3 Personen je Feld lesbar sind).
+  einteilungsZellen; Tabelle volle Breite, damit 2–3 Personen je Feld lesbar sind; Sprachen seit 28.11.2026 über
+  lib/listensprache.ts angeboteneSprachen/waehlbar – nur die angebotenen, unter UIM heute de, en, de+en; je Zelle eine
+  Auswahl mit Kürzeln `wkr-sprache|<parcours>|<liste>`, „Alle auf …“ eine Auswahl mit Eigennamen `wkr-sprache-alle` und
+  Knopf `data-knopf="wkr-sprache-alle"` (aus, solange alle schon so stehen; Hinweis `wkr-sprache-alle-gleich`), Scheibe A6;
+  eine gemerkte, nicht angebotene Sprache zeigt die Zelle als Vorgabe).
 - Wertung: Blätter in `ergebnis/` (eigene Karte: Spalten, Fuß, schräge Zellen, UIM points); Reiter + Stapel:
   ErgebnisListen/…Stapel, ParallelErgebnisListen/…Stapel, EinzelwertungListen/…Stapel, NichtWertenWahl,
   RegelLaeufeHinweis. Mannschaft `pokal/`: PokalPlaetzeBlatt (quer), PokalUimBlatt (hoch); PokalListen, PokalStapel.
@@ -70,7 +74,8 @@ Logik in src/lib (CLAUDE.md dort), Zustand nur per dispatch (Actions: src/state/
   Verbindung, Fingerabdruck, zwei LeseLink, erneuern/beenden mit AppDialog; Logik geraete/host.ts useGeraeteHost),
   LeseLink (QR über QrCode.vue mit der ganzen URL, Link zum Markieren, Kopieren mit Rückmeldung, Öffnen; Slot für
   „erneuern“; E7 auch art `koppeln`), GeraeteLage (Punkt + Wort je VerbindungsLage; auch in GeraetApp); texte.ts
-  fingerabdruckText, uhrzeitText (E7, nie mm/dd). E7: GeraeteKoppeln (Bereiche, QR-Code als Hauptweg
+  fingerabdruckText, uhrzeitText (E7, nie mm/dd; Datum nach SPRACHDATEN `datum` punkt „27.11.“ | iso, 28.11.2026, Test
+  betrieb/texte.test.ts). E7: GeraeteKoppeln (Bereiche, QR-Code als Hauptweg
   `koppeln-hauptweg`; Geräte-Code und Koppel-Link nur im zugeklappten `<details data-teil="koppeln-weg-code">`, offen
   nach „Geräte-Code ausgeben“ – Befund 6, 21.11.2026; GeraetFreigabe zeigt ohne Token `data-teil="ohne-token"`),
   GeraeteListe (Name, Bereiche, entziehen) – beide in GeraeteRaum; GeraetFreigabe (auf dem Gerät, OHNE Store: koppeln,
@@ -154,11 +159,22 @@ Logik in src/lib (CLAUDE.md dort), Zustand nur per dispatch (Actions: src/state/
   Gerät, Reiter `geraet-reiter` Freigabe/Liste). W3.4 (21.11.2026): WkrAbschluss („Liste abschließen“: Summe, Zeilen aus
   `pruefung` mit Tipp → Korrektur `pruef-korrigieren`, Name `wkr-name` Pflicht, `rest-papier` Pflicht bei offenen
   Starts, Ergebnis `abschluss-ergebnis` unterwegs|angenommen|abgelehnt; ersetzt in WkrMaske die Mitte; Band
-  `abschluss-band` G16), WkrMehr (zusätzlich `abschliessen`, Ansicht `modus`/`linkshand`, Sprache `sprache` de|en mit
-  Satz `nur-bedientexte` ohne `andere`, `probe`, `uebung-ende`; auch in Ruhe-Zuständen außer „warte“), WkrProbe (Start
+  `abschluss-band` G16), WkrMehr (zusätzlich `abschliessen`, Ansicht `modus`/`linkshand`, Sprache seit 28.11.2026 als
+  Raster `data-teil="sprachen"` (`.wkr-sprachen`) aller LOCALES unter Eigennamen, Knöpfe `sprache` `data-sprache`,
+  `data-nur-bedien` + Titel bei Sprachen, die das Regelwerk nicht übersetzt (Prop `uebersetzbar` aus wkr/sprache.ts
+  uebersetzbareSprachen, SG6), Satz `nur-bedientexte` bei gewählter solcher Sprache; bei einer Liste aus einem eigenen
+  Aufbau `data-koepfe-bleiben` + Titel und gewählt Satz `eigene-koepfe` (Prop `koepfeBleiben` aus wkr/sprache.ts
+  koepfeBleiben, SG3, Prüfbefund 28.11.2026), `probe`, `uebung-ende`; auch in
+  Ruhe-Zuständen außer „warte“), WkrProbe (Start
   „P“, Schritte code → zurueck → haupt bzw. Vorsteg x → haupt, Takt mit Sperre, OHNE Quelle – sendet nie; WkrDisq/
   WkrVorsteg melden dafür `xNein`), WkrUebung (Wahl Regelwerk × Liste in Oberflächensprache t(), dann WkrGeraet mit
-  oeffneUebung; in GeraetApp für `#/uebung`). WkrGeraet: Ansicht über schreibeAnsicht, Probe je Raum+Liste (`raum`),
+  oeffneUebung; in GeraetApp für `#/uebung`; seit 28.11.2026 Vorgabe-Regelwerk nach der Oberflächensprache
+  (wkr/uebung.ts uebungsRegelwerk, A-21) bis zur eigenen Wahl, `sprache: locale` an oeffneUebung, SG5; jeder Wechsel
+  des Regelwerks – auch der über die Sprachwahl – setzt eine dort fehlende Liste auf „Tor 5“, watch, Prüfbefund 28.11.2026).
+  Sprache der Maske (Plan Sprachen, Scheibe A7, Weg B, 28.11.2026): WkrGeraet rechnet je Liste spracheVon (wkr/sprache.ts
+  maskenSprache: Wahl → Liste „X+en“ → X → ohne Sicht `locale`) und sichtVon (sichtInSprache); WkrMaske/WkrPruefliste
+  bekommen Prop `sprache` (statt `sprache-wahl` liste|andere) und übersetzen Sicht und Schlange selbst (startsInSprache);
+  maskeFuer/probeMaske/bildTreffer/tabellenSpalten nehmen keine Sprache mehr. WkrGeraet: Ansicht über schreibeAnsicht, Probe je Raum+Liste (`raum`),
   Ereignis `uebungEnde`. GeraetFreigabe: Verweis `a[data-action="ueben"]` → `#/uebung`.
   Prüfbefunde W3 (21.11.2026): Korrektur aus `quelle.stand(z)` (nie aus `zellen` der Zeile), WkrDisq/WkrVorsteg mit
   `:key` je Start + `gesperrt`, gedaechtnis.ts („So lassen“/„behalten“ je Quelle und Liste), Ausweichen-Tasten aus den
@@ -207,7 +223,7 @@ Logik in src/lib (CLAUDE.md dort), Zustand nur per dispatch (Actions: src/state/
   GeraeteListe `data-maske="pruefliste"` statt Maskenwahl. Tests: components/wkr/WkrPruefliste.test.ts,
   views/BetriebWkr.test.ts „Knoten am Tisch“, views/BetriebKoppeln.test.ts (Gruppe).
   W5.4 Zeit-Listen (22.11.2026, Plan docs/plan-wkr-w5.md §7, WKR_ANNAHMEN ZT1–ZT4): **WkrZiffern.vue** voll (Prop
-  `zeit`: Taste „,“ (englisch „.“, gespeichert „,“), Anzeige die Uhr „1:23,45“, `ziffern-deutung` „= 1 min 23,45 s“
+  `zeit`: Taste „,“ (Zeichen der Liste aus texte.ts `dezimal` = i18n dezimalzeichen, englisch „.“, gespeichert „,“), Anzeige die Uhr „1:23,45“, `ziffern-deutung` „= 1 min 23,45 s“
   bzw. „so nicht lesbar“ als rote Fläche, `data-lesbar` ja|nein, `ziffern-getippt`); **WkrZeiten.vue** (`data-teil=
   "zeiten"`, `data-anordnung` reiter (Handy) | nebeneinander (Pad); Felder `zeit-feld` mit `data-feld`/`data-stand`
   offen|zeit|unlesbar|keine/`data-aktiv`, `.wkr-zeit-feld--aktiv` umrandet; EIN Ziffernblock fürs aktive Feld, springt
@@ -381,7 +397,11 @@ Logik in src/lib (CLAUDE.md dort), Zustand nur per dispatch (Actions: src/state/
   „zählt erst mit Namen“, 27.11.2026), Satz + Verweis
   `co-pilot-ausgleich` → Einstellungen `?durchschnittsgewichte`), EigeneAufbautenPanel, LogosPanel (Logos der Listen, verkleinert beim Einlesen),
   AufbauAssistent + ZuordnungImBild (Rückgängig mit gezeichnetem Pfeil `svg.zib-pfeil`, 27.11.2026) + BlickErklaerung, VerlaufPanel, OfflinePanel, AppearancePanel, EingabenHinweis,
-  HerkunftWahl (Listenform), SettingsNav. Klein: AppDialog, AppLogo, LocaleFlag, LocaleSelect, ThemeToggle, ToTop,
+  HerkunftWahl (Listenform), SettingsNav. Klein: AppDialog, AppLogo, LocaleFlag (Bild aus flaggen/bilder.ts über
+  SPRACHDATEN `staat`, für jede Sprache; seit 28.11.2026 ohne gezeichnete de/en), LocaleSelect (Eigennamen über i18n
+  sprachName, Folge LOCALES, `data-teil="sprachwahl"`, Einträge `data-sprache`, Liste rollt; `geraet` = kleine Fassung
+  auf Geräten (SP-10: Leiste von GeraetApp/GeraetFreigabe mit `oben`, Meldungen ohne Leiste `.geraet-sprache`, Wahl der
+  Übung `.wkr-uebung-sprache`) – stellt nur die Oberfläche, nie Tafel/Zuschauer/Maske; Test LocaleSelect.test.ts), ThemeToggle, ToTop,
   ParcoursNachweis, FremdeBestandteile (Lizenzvermerke: Alcatraz selbst mit Repository-Link, Flaggen mit MIT-Text,
   tweetnacl, Parcours; neues Paket in `dependencies` → hier nennen, Test FremdeBestandteile.test.ts).
 
@@ -395,7 +415,8 @@ Logik in src/lib (CLAUDE.md dort), Zustand nur per dispatch (Actions: src/state/
 ## Wo ändere ich …
 
 - Wertungslisten (Spaltenkopf, Spaltenfolge, „Qualified“/Finals schräg, Fuß): ergebnis/CLAUDE.md; auch für pokal/*.vue.
-- Bogen-Texte (Nr., WKR, Seite n / m, Klasse, Lauf, Racecourse, Runde): config/sprache.ts bogenTexte().
+- Bogen-Texte (Nr., WKR, Seite n / m, Klasse, Lauf, Racecourse, Runde): i18n de/+en/bogen.ts (`bogen.*`, Runden
+  `parallel.round.*`), zusammengesetzt in config/sprache.ts bogenTexte() (seit 28.11.2026, A-11).
 - Seitenteilung übriger Listen: lib/seiten.ts (SEITEN_VORGABE, Fußhöhen), ListenDokument messen() (MESS_TOLERANZ_*);
   WKR: lib/paging.ts, lib/bogen.ts, Toleranzen in BogenBlatt onLayout; Fuß: ErgebnisFuss, ergebnisFussMm ↔ .erg-fuss.
 

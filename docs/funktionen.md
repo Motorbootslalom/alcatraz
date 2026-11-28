@@ -60,11 +60,22 @@ GitHub. Hilfreich sind:
 - Der Co-Pilot heißt im DM-Reglement „Co-Pilot“, im UIM-Regelbuch „co-driver“.
 - Die Wörter des Parallelslaloms stehen unter [Dummys und Wörter](parallelslalom.md#dummys-und-wörter).
 
-**Sprache:** Die Oberfläche lässt sich jederzeit zwischen Deutsch und Englisch umschalten.
+**Sprache:** Die Oberfläche lässt sich jederzeit zwischen Deutsch und Englisch umschalten. Die Sprachwahl nennt jede
+Sprache mit ihrem eigenen Namen und ihrer Flagge. Ohne gespeicherte Wahl gilt die Sprache des Browsers, kennt die App sie
+nicht, Englisch. Geräte mit Lese- oder Koppel-Link und die Übung der WKR-Maske haben eine eigene kleine Sprachwahl (in
+der Leiste unten bzw. über der Wahl der Übung); sie stellt nur die Texte des Geräts, nie die Anzeigetafel, die
+Zuschauerliste oder die WKR-Maske.
 Die Listen folgen dem Regelwerk, nicht der Oberfläche (`listenSprache`: DM deutsch, UIM englisch).
-Nur die Wettkampfrichter-Bögen lassen sich je Liste und Parcours wählen – deutsch, englisch oder zweisprachig –, und
-nur, wo das Regelwerk Englisch anbietet. Gewählt wird in der WKR-Einteilung neben jedem Namen, weil auf jedem Parcours
-eine eigene Gruppe sitzt (`src/lib/listensprache.ts`, `AppState.wkrSprachen`).
+Nur die Wettkampfrichter-Bögen lassen sich je Liste und Parcours wählen – in jeder Sprache, die das Regelwerk anbietet,
+auch zweisprachig mit Englisch („Deutsch + English“, nie zwei Landessprachen zusammen) –, und nur, wo es mehr als eine
+anbietet (unter UIM heute Deutsch, English, Deutsch + English; unter der DM nur Deutsch). Gewählt wird in der
+WKR-Einteilung neben jedem Namen, weil auf jedem Parcours eine eigene Gruppe sitzt (`src/lib/listensprache.ts`,
+`AppState.wkrSprachen`); „Alle auf …“ darunter ist eine Auswahl mit dem Knopf „Umstellen“. Eine gemerkte Sprache, die
+das Regelwerk nicht (mehr) anbietet – etwa nach einem Wechsel des Regelwerks –, gilt nicht: Der Bogen steht dann in der
+Sprache des Regelwerks, die Wahl bleibt gespeichert und gilt wieder, wenn das Regelwerk zurückkommt (28.11.2026, noch zu
+bestätigen). Zweisprachig steht jeder Text erst in der
+einen, dann in der anderen Sprache („Nr. / No.“); eine Wiederholung im Parallelslalom heißt dort seit dem 28.11.2026
+„Vorlauf – Wiederholung / Preliminary heat – Re-run“.
 
 ## Veranstaltung und Besetzung
 
@@ -141,10 +152,13 @@ Entschieden wird an einer Stelle (`herkunftAnzeige` in `src/lib/origin.ts`).
 
 - **Zuordnung** (`src/domain/flaggen.ts`, `src/domain/staaten.ts`): Die Herkunft ist freier Text am Starter.
   Bundesländer werden an Kürzeln (BY, DE-BY), Namen und gängigen Schreibweisen (NRW, BaWü, Thueringen) erkannt,
-  Staaten an ISO-Codes (DE, DEU), IOC-Kürzeln (GER, NED, SUI) und deutschen und englischen Namen.
-  Bindewörter und „Saint“/„St.“ zählen nicht. Was nicht erkannt wird, steht als Text da; der Reiter „Starter“ nennt es.
-- **Nationen sind international:** Auf einer englischen Liste steht ein erkannter Staat englisch, auch wenn er deutsch
-  eingetragen ist („Litauen“ → „Lithuania“); auf einer deutschen Liste steht er, wie er eingetragen ist.
+  Staaten an ISO-Codes (DE, DEU), IOC-Kürzeln (GER, NED, SUI) und an ihren Namen in allen Sprachen der App, auch in
+  denen, die die Oberfläche noch nicht spricht („Česko“, „Polska“, „Suomi“, „Niemcy“; seit 28.11.2026).
+  Bindewörter und „Saint“/„St.“ zählen nicht, Akzente auch nicht („Cesko“). Was nicht erkannt wird, steht als Text da;
+  der Reiter „Starter“ nennt es.
+- **Nationen sind international:** Auf einer Liste oder Anzeigetafel in einer anderen Sprache als Deutsch steht ein
+  erkannter Staat mit seinem Namen in dieser Sprache, auch wenn er deutsch eingetragen ist (englisch „Litauen“ →
+  „Lithuania“); auf einer deutschen Liste steht er, wie er eingetragen ist.
 - **Kürzel der Länder** (`laenderKuerzel` im Regelwerk, `src/domain/kuerzel.ts`): In beiden Regelwerken tragen
   Staaten das Kürzel des IOC (GER, SUI, NED, LAT) – nach Regel 209 „POSTING OF THE RESULTS“, unter der DM seit dem
   15.11.2026, weil der Verband zum Olympischen Sportbund gehört. Jeder erkannte Staat wird zu diesem Kürzel
@@ -488,7 +502,11 @@ verschwindet nach kurzer Ruhe.
   Grund; ebenso in der Zuschauerliste. Im Parallelslalom heißt es „Vorlauf · 1. Versuch · Wiederholung“ (englisch
   „Preliminary heat · Attempt 1 · Repeat“); wiederholt nur ein Boot, steht die andere Seite als „–“.
 - Das Fenster liest nur und schreibt nie; es folgt dem Bedienfenster sofort und hält den Bildschirm wach.
-- Sprache wie die Listen (DM deutsch, UIM englisch: „Course“, „Attempt“, „Class Dolphin“), umstellbar.
+- Sprache wie die Listen (DM deutsch, UIM englisch: „Course“, „Attempt“, „Class Dolphin“), umstellbar auf jede Sprache,
+  die das Regelwerk anbietet, und immer auf Englisch – unter der DM also Deutsch oder English. Eine Sprache gilt für alle
+  Tafeln, Lese-Links und die Zuschauerliste. Bietet das Regelwerk eine gemerkte Sprache nicht an (etwa nach einem
+  Wechsel des Regelwerks), spricht die Tafel die des Regelwerks; die Wahl bleibt gespeichert (28.11.2026, noch zu
+  bestätigen).
 - Was sie zeigt, kommt aus einer schmalen Sicht (`src/betrieb/sicht.ts`): Startnummer, Name, Klasse und Herkunft der
   Starter, die gerade vorkommen – nie Geburtsdatum, Gewicht, Geschlecht oder erfasste Werte.
 
@@ -750,8 +768,12 @@ Für die wenigen Listen ohne Maske steht beim Zuweisen „Maske folgt – Papier
   Parallelslalom, Steg, Vorsteg). Am Bedienrechner wirkt es wie jedes X: Der Start entfällt in diesem Lauf, auf allen
   Listen und in der Wertung. Wer sich geirrt hat, korrigiert über „Zuletzt“; die Korrektur beginnt ohne X.
 - **Mehr:** Bemerkung, Pausieren (Papier), Abmelden, „Nicht gestartet · Disq. X“, Name, Ansicht („Wie Gerät“ als
-  Vorgabe, Sonne, Hell, Dunkel; Linkshand; dazu Bojen-Reihenfolge, Lage der Zeichnung und Maske), Sprache (die der
-  Liste, umschaltbar; unter UIM wechseln auch Codes und Titel), Probe.
+  Vorgabe, Sonne, Hell, Dunkel; Linkshand; dazu Bojen-Reihenfolge, Lage der Zeichnung und Maske), Sprache, Probe.
+- **Sprache der Maske** (seit 28.11.2026): Vorgabe ist die Sprache der Liste, bei „Deutsch + English“ Deutsch. Unter
+  „Mehr“ stehen alle Sprachen der App unter ihren eigenen Namen; die Wahl gilt für alle Listen des Geräts. In jeder
+  Sprache, die das Regelwerk anbietet (unter UIM Deutsch und Englisch, unter DM nur Deutsch), wechseln auch Codes,
+  Spaltenköpfe, Liste, Parcours, Lauf bzw. Runde und Attempt – das Gerät übersetzt selbst, auf der Leitung geht nichts
+  mehr. In den übrigen wechseln nur die Bedientexte; ein Satz sagt das. Ein von Hand vergebener Parcours-Name bleibt.
 - **Probe:** Nach dem ersten Empfang einer Liste zeigt das Gerät einmal je Raum, Liste und Maske eine Probe mit dem
   Start „P“ – nichts wird gesendet; „Überspringen“ geht immer, „Mehr → Probe“ wiederholt sie.
 - **Pad** (`src/wkr/anordnung.ts`): Quer bis vier Listen nebeneinander, hochkant bis zwei; der ganze Steg als Ablegen
@@ -765,6 +787,10 @@ Für die wenigen Listen ohne Maske steht beim Zuweisen „Maske folgt – Papier
 ([Übung öffnen](https://motorbootslalom.github.io/alcatraz/#/uebung); `src/components/wkr/WkrUebung.vue`):
 Regelwerk (DM-Reglement oder UIM Regel 960), Liste und Maske wählen, dann dieselbe Maske mit erfundenen Starts 1–20
 ohne Namen. Kein Netz, kein Bedienrechner, kein Store; gespeichert wird nur die Ansicht.
+
+- Vorgewählt ist das Regelwerk zur Sprache des Geräts: bei Deutsch die DM, sonst die UIM (seit 28.11.2026). Die Übung
+  beginnt in der Sprache des Geräts, wenn das Regelwerk sie hat – eine deutsche Oberfläche übt die UIM also deutsch –,
+  sonst in der Sprache des Regelwerks.
 
 - Der nächste Start kommt 2–6 Sekunden nach dem Abschicken, gelegentlich auch vorher; hin und wieder kommt eine
   Rückfrage wie im Ernst. Am Steg stehen erfundene Ausgleichsgewichte; jede Klasse fährt ein erfundenes Boot, und am

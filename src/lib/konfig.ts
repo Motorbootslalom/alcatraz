@@ -17,8 +17,9 @@ import { useListenSprache, wkrSpracheAller, wkrSpracheFuer } from './listensprac
  * {@link useBogenKonfig}.
  *
  * `oberflaeche`: für die Erfassung. Sie ist Bedienung, gedruckt wird dort nichts – ihre
- * Spaltenköpfe stehen wie alles um sie herum in der Sprache der Oberfläche (soweit das
- * Regelwerk sie hat; sonst deutsch). Die Bögen, von denen abgetippt wird, können je Parcours
+ * Spaltenköpfe stehen wie alles um sie herum in der Sprache der Oberfläche, soweit das
+ * Regelwerk sie hat; sonst in der Sprache des Regelwerks (A-17, 28.11.2026: unter UIM englisch,
+ * vorher deutsch – config/build.ts wählt). Die Bögen, von denen abgetippt wird, können je Parcours
  * und Liste eine andere Sprache haben; die Spalten sind in jeder dieselben.
  *
  * Die Bezeichnung der Bojen-Seiten gilt immer: Die Erfassung tippt vom Bogen ab und muss
@@ -41,9 +42,10 @@ export function useKonfig(optionen: { oberflaeche?: boolean } = {}): ComputedRef
 /**
  * Die Konfiguration, mit der der Bogen einer Liste auf einem Parcours (im Parallelslalom: auf
  * einem Racecourse) gezeichnet wird: wie {@link useKonfig}, aber in der Sprache, die dort für
- * diese Liste gewählt ist (deutsch, englisch, zweisprachig). Aufbau, Spalten und Kennungen sind
- * in jeder Sprache dieselben – nur die Texte wechseln. `configFor` merkt sich jede Fassung;
- * mehr als drei entstehen nicht. Reaktiv, wenn in einem `computed` oder in der Vorlage aufgerufen.
+ * diese Liste gewählt ist (jede Sprache des Regelwerks, auch ein Paar „X + English“). Aufbau, Spalten
+ * und Kennungen sind in jeder Sprache dieselben – nur die Texte wechseln. `configFor` merkt sich jede
+ * Fassung (bis 32, config/konfig.ts MAX_GEMERKT); so viele Sprachen und Paare wählt niemand auf einmal.
+ * Reaktiv, wenn in einem `computed` oder in der Vorlage aufgerufen.
  */
 export function useBogenKonfig(): (typeId: string, parcoursId: string | undefined) => Konfig {
   const { state } = useStore()

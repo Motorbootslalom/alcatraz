@@ -1,6 +1,6 @@
 import { PARCOURS_HERKUNFT as herkunft } from './parcoursQuelle'
-import { tIn, type MessageKey } from '../i18n'
-import { uebersetzt } from '../config/sprache'
+import type { MessageKey } from '../i18n'
+import { bogenText } from '../config/sprache'
 import type { Sprache } from '../types'
 
 /**
@@ -11,11 +11,11 @@ import type { Sprache } from '../types'
  *
  * In der Sprache des Bogens (`BogenTexte.sprache`), nie in der der Oberfläche – auf gedruckten Blättern gilt die
  * Listensprache (23.11.2026: vorher t(), dann stand auf dem englischen Fahrweg-Bogen einer UIM-Veranstaltung bei
- * deutscher Oberfläche die deutsche Zeile). Zweisprachig je Teil „deutsch / englisch“ wie die übrigen Bogentexte
- * (config/sprache.ts uebersetzt); Adresse und Lizenzname stehen nur einmal.
+ * deutscher Oberfläche die deutsche Zeile). Zweisprachig je Teil „Landessprache / English“ wie die übrigen Bogentexte
+ * (config/sprache.ts bogenText, seit 28.11.2026 für jedes Paar „X+en“); Adresse und Lizenzname stehen nur einmal.
  */
 export function nachweisZeile(sprache: Sprache): string {
-  const text = (key: MessageKey, params?: object) => uebersetzt(sprache, tIn('de', key, params), tIn('en', key, params))
+  const text = (key: MessageKey, params?: object) => bogenText(sprache, key, params)
   const quelle = herkunft.repo.replace(/^https?:\/\//, '')
   return `${text('parcours.credit', { author: herkunft.urheber })} ${text('parcours.creditSource')} ${quelle} (${text('parcours.creditRevision', { commit: herkunft.commit.slice(0, 7) })}) · ${text('parcours.creditLicense')} ${herkunft.lizenz}`
 }

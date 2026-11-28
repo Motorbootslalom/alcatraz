@@ -1,4 +1,5 @@
-import { IOC_FRUEHER, IOC_NUR_AUSGABE, IOC_STAATEN, ISO_STAATEN } from './staaten'
+import { SPRACH_CODES } from '../i18n/sprachen'
+import { IOC_FRUEHER, IOC_NUR_AUSGABE, IOC_STAATEN, ISO_STAATEN, staatNameVomBrowser } from './staaten'
 
 /**
  * Kürzel für die Herkunft (Verein, Bundesland, Land, Gruppe).
@@ -76,16 +77,18 @@ function defaultMap(norm: KuerzelNorm): Map<string, string> {
   if (bekannt) return bekannt
   const map = new Map<string, string>()
   // Länder zuerst, damit ein gleichnamiges Bundesland sie überschreibt (es gibt keins, aber so herum ist es richtig).
-  for (const pair of ISO_STAATEN.split(' ')) {
+  // Die Namen in allen Sprachen der App (A-15, 28.11.2026), wie domain/flaggen.ts staatMap: „Česko“ bekommt CZE auch
+  // unter deutscher Oberfläche. Der erste Name gewinnt, die Sprachen in der Folge von SPRACH_CODES (de, en vor den
+  // neuen). Kennt der Browser die Sprache oder das Land nicht, gibt es eben keine Vorgabe.
+  const laender = ISO_STAATEN.split(' ').map((pair) => {
     const [alpha2, alpha3] = pair.split(':')
-    const kuerzel = (norm === 'ioc' ? iocKuerzel(alpha2) : undefined) ?? alpha3
-    for (const language of ['de', 'en']) {
-      try {
-        const name = new Intl.DisplayNames([language], { type: 'region' }).of(alpha2)
-        if (name && name !== alpha2) map.set(normalizeName(name), kuerzel)
-      } catch {
-        // Der Browser kennt die Sprache oder das Land nicht – dann eben ohne Vorgabe.
-      }
+    return { alpha2, kuerzel: (norm === 'ioc' ? iocKuerzel(alpha2) : undefined) ?? alpha3 }
+  })
+  for (const sprache of SPRACH_CODES) {
+    for (const { alpha2, kuerzel } of laender) {
+      const name = staatNameVomBrowser(alpha2, sprache)
+      const key = name ? normalizeName(name) : ''
+      if (key && !map.has(key)) map.set(key, kuerzel)
     }
   }
   for (const land of BUNDESLAENDER) map.set(normalizeName(land.name), land.code)

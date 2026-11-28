@@ -11,6 +11,7 @@ import { LogoFehler, verkleinereLogo } from '../lib/logoBild'
 import { betriebsStand, festgeschrieben, TEST_PNG_2X1, testLogo, uimParallelStand, zeigeNaechsten } from '../testHilfen'
 import { reducer } from '../state/reducer'
 import { NTFY_VORGABE } from '../geraete/themen'
+import { tafelSprachen } from '../lib/listensprache'
 
 /** Erfundener eigener Aufbau. */
 const hafenfest: RawAufbau = {
@@ -366,7 +367,7 @@ describe('Einstellungen: eigene Aufbauten', () => {
     // Das Regelwerk bietet Englisch an: je Position ein beschriftetes, freiwilliges Feld.
     const englisch = assistent.find('input[aria-label="Englischer Name für Am Kran"]')
     expect(englisch.exists()).toBe(true)
-    expect(assistent.find('.assistent-pruefung').text()).toContain('Ohne englischen Namen – auf englischen Listen steht der deutsche: Am Kran, Hinter der Mole')
+    expect(assistent.find('.assistent-pruefung').text()).toContain('Ohne englischen Namen – auf Listen in anderen Sprachen steht der deutsche: Am Kran, Hinter der Mole')
     await englisch.setValue('At the crane')
     expect(assistent.find('.assistent-pruefung').text()).toContain('steht der deutsche: Hinter der Mole')
 
@@ -881,6 +882,34 @@ describe('Einstellungen: Anzeigetafel', () => {
     store.dispatch({ type: 'SET_REGELWERK', regelwerk: 'uim-2026' })
     await nextTick()
     expect(wrapper.find('[data-feld="anzeige-sprache"] option[value="regelwerk"]').text()).toBe('wie die Listen (English)')
+    // Die übrigen Wahlen heißen mit dem Eigennamen der Sprache aus SPRACHDATEN (A-20, 28.11.2026) – in jeder Oberfläche.
+    const namen = () => wrapper.findAll('[data-feld="anzeige-sprache"] option:not([value="regelwerk"])').map((o) => [o.attributes('value'), o.text()])
+    expect(namen()).toEqual([
+      ['de', 'Deutsch'],
+      ['en', 'English'],
+    ])
+    setLocale('en')
+    await nextTick()
+    expect(namen()).toEqual([
+      ['de', 'Deutsch'],
+      ['en', 'English'],
+    ])
+    setLocale('de')
+    // Zur Wahl steht, was die Tafel unter dem Regelwerk spricht (SP-06, lib/listensprache.ts tafelSprachen) – unter
+    // der DM wie bisher Deutsch und English, unter UIM dazu jede Sprache, die es anbietet.
+    expect(namen().map(([id]) => id)).toEqual([...tafelSprachen('uim-2026')])
+    store.dispatch({ type: 'SET_REGELWERK', regelwerk: 'dm-2026' })
+    await nextTick()
+    expect(namen().map(([id]) => id)).toEqual(['de', 'en'])
+    // Eine gemerkte Sprache, die das Regelwerk nicht anbietet, gilt nicht: Die Auswahl zeigt „wie die Listen“ – das
+    // spricht die Tafel –, der Stand behält die Wahl (A-17).
+    const wahl = () => (wrapper.find('[data-feld="anzeige-sprache"]').element as HTMLSelectElement).value
+    store.dispatch({ type: 'SET_ANZEIGE', patch: { sprache: 'cs' } })
+    await nextTick()
+    expect(store.state.value.anzeige.sprache).toBe('cs')
+    expect(wahl()).toBe('regelwerk')
+    await wrapper.find('[data-feld="anzeige-sprache"]').setValue('en')
+    expect([store.state.value.anzeige.sprache, wahl()]).toEqual(['en', 'en'])
     wrapper.unmount()
   })
 

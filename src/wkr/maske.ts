@@ -11,7 +11,7 @@ import { WKR_ANNAHMEN } from './annahmen'
 import { bojenHalt, katalogFolge, type Weg } from './bojen'
 import type { ListenTeil } from './liste'
 import { liesRef } from '../betrieb/folge'
-import type { ListenSicht, MaskenFeld } from './sicht'
+import type { ListenSicht } from './sicht'
 
 // Die Maske „Knöpfe“ der WKR-Geräte (W3, Plan docs/plan-wkr-w3.md §3.1, 21.11.2026) – rein, ohne DOM, ohne Store,
 // nichts aus geraete/. Aus der Sicht der Liste (wkr/sicht.ts) entsteht der Aufbau der Maske einer Klasse; die Tipps
@@ -181,41 +181,36 @@ export function listeMitBojen(konfig: Konfig, typeId: string, klassen: Iterable<
 }
 
 /**
- * Der Aufbau der Maske einer Klasse. `sprache`: `liste` (Vorgabe) = die Texte der Sicht; `andere` = die zweite
- * Sprache (F13), wenn die Sicht sie trägt – sonst ebenfalls die der Liste. `null`: Die Klasse hat diese Liste nicht
- * (entfällt) oder kommt in der Sicht nicht vor.
+ * Der Aufbau der Maske einer Klasse, mit den Texten der Sicht – in einer anderen Sprache über eine übersetzte Sicht
+ * (wkr/sprache.ts sichtInSprache, Weg B seit 28.11.2026; vorher hier `andere`). `null`: Die Klasse hat diese Liste
+ * nicht (entfällt) oder kommt in der Sicht nicht vor.
  */
-export function maskeFuer(sicht: ListenSicht, klasse: ClassId, sprache: 'liste' | 'andere' = 'liste'): MaskenAufbau | null {
+export function maskeFuer(sicht: ListenSicht, klasse: ClassId): MaskenAufbau | null {
   const k = sicht.klassen[klasse]
   if (!k || !k.felder) return null
-  const anders = sprache === 'andere' ? sicht.andere?.klassen[klasse] : undefined
-  const andereFelder = new Map((anders?.felder ?? []).map((f) => [f.kennung, f]))
-  const titel = anders?.titel ?? k.titel
+  const titel = k.titel
   // Liste ohne Lauf: die Sicht trägt dann den Bestand statt einer Schlange (W5.3).
   const art = maskenArt(k.felder, !!sicht.bestand)
   if (art === 'spaeter') return { art, titel, teile: [], disq: null, bemerkung: null, abschnitte: [], umschalter: false, pruef: [], zeiten: [] }
   if (art === 'pruefliste') {
     const pruef = k.felder
       .filter((f) => f.kind === 'buoy')
-      .map((f) => ({ feld: f.kennung, titel: andereFelder.get(f.kennung)?.label ?? f.label, punkte: WKR_ANNAHMEN.knotenPunkte }))
+      .map((f) => ({ feld: f.kennung, titel: f.label, punkte: WKR_ANNAHMEN.knotenPunkte }))
     return { art, titel, teile: [], disq: null, bemerkung: k.felder.find((f) => f.kind === 'text')?.kennung ?? null, abschnitte: [], umschalter: false, pruef, zeiten: [] }
   }
   // Zeitfelder (W5.4, ZT3): alle Zeitfelder der Liste in ihrer Folge – eine Zeile je Start trägt sie alle.
-  const zeiten: MaskenZeit[] = k.felder.filter((f) => f.kind === 'time').map((f) => ({ feld: f.kennung, titel: andereFelder.get(f.kennung)?.label ?? f.label }))
-
-  const textVon = (feld: MaskenFeld, code: string, art: 'katalog' | 'disq', vorgabe: string) =>
-    andereFelder.get(feld.kennung)?.[art]?.find((e) => e.code === code)?.text ?? vorgabe
+  const zeiten: MaskenZeit[] = k.felder.filter((f) => f.kind === 'time').map((f) => ({ feld: f.kennung, titel: f.label }))
 
   const teile: MaskenTeil[] = k.felder
     .filter((f) => f.kind === 'code')
     .map((f) => ({
       teil: f.teil ?? null,
       feld: f.kennung,
-      titel: andereFelder.get(f.kennung)?.label ?? f.label,
+      titel: f.label,
       codes: (f.katalog ?? []).map((e): MaskenCode => ({
         code: e.code,
         punkte: e.punkte,
-        text: textVon(f, e.code, 'katalog', e.text),
+        text: e.text,
         ...(e.aus ? { aus: true as const } : {}),
         max: e.max,
         ...(e.danach !== undefined ? { danach: e.danach } : {}),
@@ -234,7 +229,7 @@ export function maskeFuer(sicht: ListenSicht, klasse: ClassId, sprache: 'liste' 
       feld: disqFeld.kennung,
       teil: gemeinsam ? null : (disqFeld.teil ?? null),
       codes: disqFeld.disq!.map((d) => {
-        const out: MaskenDisq['codes'][number] = { code: d.code, text: textVon(disqFeld, d.code, 'disq', d.text) }
+        const out: MaskenDisq['codes'][number] = { code: d.code, text: d.text }
         // Gemeinsames Feld einer geteilten Liste: ein Buchstabe nur in den Teilen, deren Code-Feld ihn auch annimmt –
         // so bleibt X am Steg im Ablegen (die Sicht nimmt es dem Anlegen schon weg, F5).
         if (gemeinsam && geteilt) {
@@ -257,11 +252,10 @@ export function maskeFuer(sicht: ListenSicht, klasse: ClassId, sprache: 'liste' 
   for (const f of k.felder) {
     if (f.kind !== 'buoy' || !f.boje) continue
     const b = f.boje
-    const anderes = andereFelder.get(f.kennung)?.boje
     const schluessel = `${b.halt}|${b.weg}`
-    const halt = halte.get(schluessel) ?? { halt: b.halt, titel: anderes?.titel ?? b.titel, weg: b.weg, ...(b.durchfahrt ? { durchfahrt: b.durchfahrt } : {}), bojen: [], folge: b.folge }
-    const disq = (f.disq ?? []).map((d) => ({ code: d.code, text: textVon(f, d.code, 'disq', d.text) }))
-    halt.bojen.push({ feld: f.kennung, unter: anderes?.unter ?? b.unter, spalte: b.spalte, zaehler: !!b.zaehler, punkte: WKR_ANNAHMEN.bojenPunkte, disq })
+    const halt = halte.get(schluessel) ?? { halt: b.halt, titel: b.titel, weg: b.weg, ...(b.durchfahrt ? { durchfahrt: b.durchfahrt } : {}), bojen: [], folge: b.folge }
+    const disq = (f.disq ?? []).map((d) => ({ code: d.code, text: d.text }))
+    halt.bojen.push({ feld: f.kennung, unter: b.unter, spalte: b.spalte, zaehler: !!b.zaehler, punkte: WKR_ANNAHMEN.bojenPunkte, disq })
     halte.set(schluessel, halt)
   }
   const platz = (s: number | null) => (s === null ? 2 : s)
@@ -375,10 +369,10 @@ export function wegVon(a: MaskenAbschnitt): Weg {
  * die Klasse mit den MEISTEN Zeilen (zeigt Speedrunde und Umschalter; bei Gleichstand die erste). `null`: Die Liste
  * hat keine (nur Zeit/Knoten oder keine Klasse mit der Liste) – dann gibt es keine Probe.
  */
-export function probeMaske(sicht: ListenSicht, sprache: 'liste' | 'andere' = 'liste'): MaskenAufbau | null {
+export function probeMaske(sicht: ListenSicht): MaskenAufbau | null {
   let beste: MaskenAufbau | null = null
   for (const k of Object.keys(sicht.klassen) as ClassId[]) {
-    const a = maskeFuer(sicht, k, sprache)
+    const a = maskeFuer(sicht, k)
     // Keine Probe für die Prüfliste am Tisch (W5.3): kein Start, kein Takt – die Maske erklärt sich selbst.
     if (!a || a.art === 'spaeter' || a.art === 'pruefliste') continue
     if (a.art !== 'bojen') return a

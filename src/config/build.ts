@@ -1,15 +1,46 @@
 import { CLASS_IDS } from '../domain/classes'
 import { istKuerzelNorm, type KuerzelNorm } from '../domain/kuerzel'
 import type { CellKind, Column, DisqDef, ErrorDef, ErrorGroup, SheetDef, Sprache, TrennerDesign } from '../types'
-import { STICH_KRITERIEN, type RawAufbauEintrag, type RawConfig, type RawDisq, type RawDisziplin, type RawKatalog, type RawPosition, type RawRegelwerk, type RawSchritt, type RawSpalte, type StichKriterium } from './schema'
+import { STICH_KRITERIEN, type RawAufbauEintrag, type RawConfig, type RawDisq, type RawDisziplin, type RawKatalog, type RawPosition, type RawRegelwerk, type RawRegelwerkTexte, type RawSchritt, type RawSpalte, type RawUebersetzung, type StichKriterium } from './schema'
 import { feldKennungen } from './feld'
 import { findeKombi, kombiReihenfolge } from './kombi'
-import { bogenTexte, uebersetzt, uebersetztBlock, type BogenTexte } from './sprache'
+import { bietetSprache, bogenText, bogenTexte, GRUNDSPRACHE, INLINE_SPRACHE, teileSprache, uebersetzt, uebersetztBlock, type BogenTexte, type TextTabelle } from './sprache'
 import { abwandlung, aufbauIds, mitZeiten, nummerierung } from './zeitnahme'
 import { bildVorgabe } from '../lib/parcoursbild'
+import { isLocale, type Locale } from '../i18n/kern'
+import { SPRACH_ANNAHMEN, type SprachCode } from '../i18n/sprachen'
 
-/** Übersetzt einen Text in die Sprache der Konfiguration. */
-type Uebersetzer = (de: string, en?: string) => string
+/**
+ * Woher die Texte einer Konfiguration kommen (Plan Sprachen 28.11.2026, Scheibe A5, A-10): deutsch aus dem YAML selbst,
+ * Englisch inline (`en`, `titelEn` … im Regelwerk, Positionen in i18n/en.yaml), jede weitere Sprache aus ihrer Datei
+ * config/i18n/<id>.yaml – die Regelwerkstexte dort nach Code (`uebersetzungen.<id>.regelwerke.<regelwerk>`), die
+ * Positionen nach deutschem Wortlaut. Jeder Leser liefert den Text schon in der Sprache der Konfiguration
+ * (config/sprache.ts uebersetzt: zweisprachig je Teil, Rückfall A-6). Vorher nahm ein Uebersetzer `(de, en?)`.
+ */
+interface Leser {
+  /** Ein Regelwerkstext: `de` aus dem YAML, `inline` sein englischer Wortlaut, `ablage` holt ihn aus der Datei einer Sprache. */
+  rw(de: string, inline: string | undefined, ablage: (r: RawRegelwerkTexte) => unknown): string
+  /** Wie `rw`, für ganze Sätze: zweisprachig untereinander (config/sprache.ts uebersetztBlock). */
+  rwBlock(de: string, inline: string | undefined, ablage: (r: RawRegelwerkTexte) => unknown): string
+  /** Titel oder Spaltenname einer Position nach deutschem Wortlaut (`texte`); `inline` = `titelEn` geht vor en.yaml. */
+  pos(de: string, inline?: string): string
+}
+
+/** Nur ein nicht leerer Text zählt – YAML liefert auch Zahlen, `null` oder Objekte. */
+const textOder = (x: unknown): string | undefined => (typeof x === 'string' && x !== '' ? x : undefined)
+
+/**
+ * Die Texte je Teil der Sprache und je Sprache der Kette SPRACH_ANNAHMEN.rueckfall (A-6) – nur die vorhandenen: Was
+ * im Teil fehlt, nimmt config/sprache.ts uebersetzt aus der Kette, die dafür hier schon mitkommt.
+ */
+function jeTeil(teile: readonly SprachCode[], text: (teil: SprachCode) => unknown): Partial<Record<SprachCode, string>> {
+  const out: Partial<Record<SprachCode, string>> = {}
+  for (const teil of new Set([...teile, ...SPRACH_ANNAHMEN.rueckfall])) {
+    const x = textOder(text(teil))
+    if (x !== undefined) out[teil] = x
+  }
+  return out
+}
 
 // Wandelt die geparste (zusammengeführte) YAML-Konfiguration in die interne
 // Darstellung um. Positionen binden Fehler-Kataloge und Hinweise per Verweis ein.
@@ -50,10 +81,10 @@ export interface RegelwerkInfo {
   id: string
   /** Anzeige mit Version, z. B. "DM 2026". */
   label: string
-  /** Angebotene Sprachen der Listen, z. B. [de] oder [de, en]. */
+  /** Angebotene Sprachen der Listen, z. B. [de] oder [de, en] – Einzelsprachen, ein Paar geht, wenn beide Teile hier stehen. */
   sprachen: string[]
-  /** Sprache aller Listen außer den Wettkampfrichter-Bögen; für diese die Vorgabe. */
-  listenSprache: 'de' | 'en'
+  /** Sprache aller Listen außer den Wettkampfrichter-Bögen; für diese die Vorgabe. Immer eine Sprache mit Katalog. */
+  listenSprache: Locale
   /** Kürzel der Länder auf den Listen: ISO oder IOC (domain/kuerzel.ts `KuerzelNorm`). */
   laenderKuerzel: KuerzelNorm
   /** Klassen dieses Regelwerks. */
@@ -130,27 +161,31 @@ function resolveTokens(text: string, tokens: Record<string, string>): string {
   return text.replace(re, (m) => tokens[m] ?? m)
 }
 
-function katalogRows(kat: RawKatalog | undefined, t: Uebersetzer): ErrorDef[] | undefined {
+function katalogRows(kid: string, kat: RawKatalog | undefined, l: Leser): ErrorDef[] | undefined {
   // Höchstzahl und Buchstabe danach (24.11.2026) nur, wo das YAML sie nennt – Bogen und Legende lesen sie nicht.
   return kat?.fehler.map((f) => ({
     code: String(f.code),
-    text: t(f.text, f.en),
+    text: l.rw(f.text, f.en, (r) => r.kataloge?.[kid]?.fehler?.[String(f.code)]),
     punkte: f.punkte,
     ...(f.max !== undefined ? { max: f.max } : {}),
     ...(f.danach !== undefined ? { danach: String(f.danach) } : {}),
   }))
 }
 
-function katalogTitel(kat: RawKatalog, t: Uebersetzer): string | undefined {
-  return kat.titel === undefined ? undefined : t(kat.titel, kat.titelEn)
+/**
+ * Titel eines Katalogs. Auf den Listen steht er teils mit Doppelpunkt, als Überschrift der Legende
+ * (`ohneDoppelpunkt`) ohne – in jeder Sprache für sich, bevor ein Paar sie verbindet.
+ */
+function katalogTitel(kid: string, kat: RawKatalog, l: Leser, ohneDoppelpunkt = false): string | undefined {
+  const form = (x: unknown) => (ohneDoppelpunkt && typeof x === 'string' ? x.replace(/:\s*$/, '') : x)
+  return kat.titel === undefined ? undefined : l.rw(form(kat.titel) as string, form(kat.titelEn) as string | undefined, (r) => form(r.kataloge?.[kid]?.titel))
 }
 
 function toColumn(
   sp: RawSpalte,
   tokens: Record<string, string>,
   kataloge: Record<string, RawKatalog>,
-  t: Uebersetzer,
-  texte: Record<string, string>,
+  l: Leser,
   posKatalog?: string,
   positionId?: string,
 ): Column {
@@ -168,14 +203,14 @@ function toColumn(
   }
   return {
     key: sp.key ?? '',
-    label: t(sp.label ?? '', texte[sp.label ?? '']),
+    label: l.pos(sp.label ?? ''),
     kind: TYP_TO_KIND[sp.typ as Exclude<RawSpalte['typ'], 'trenner'>] ?? 'text',
     felder: feldKennungen(sp, posKatalog, positionId),
     // `subKopf`: was auf dem Bogen steht, wenn es von der Kennung abweicht (Start/Ziel nur mit der Seite).
     sub: (sp.subKopf ?? sp.sub)?.map((x) => resolveTokens(x, subTokens)),
     pointsCol: sp.punkteSpalte,
     einzeln: sp.einzeln,
-    errorTable: sp.katalog ? katalogRows(kataloge[sp.katalog], t) : undefined,
+    errorTable: sp.katalog ? katalogRows(sp.katalog, kataloge[sp.katalog], l) : undefined,
     grow: sp.breite,
     trenner: sp.trenner,
     subTrenner: sp.subTrenner,
@@ -194,8 +229,7 @@ function buildColumns(
   spalten: RawSpalte[],
   tokens: Record<string, string>,
   kataloge: Record<string, RawKatalog>,
-  t: Uebersetzer,
-  texte: Record<string, string>,
+  l: Leser,
   posSubTrenner?: TrennerDesign,
   posKatalog?: string,
   positionId?: string,
@@ -207,7 +241,7 @@ function buildColumns(
       pending = sp.design ?? 'fett'
       continue
     }
-    const col = toColumn(sp, tokens, kataloge, t, texte, posKatalog, positionId)
+    const col = toColumn(sp, tokens, kataloge, l, posKatalog, positionId)
     if (pending) {
       col.trenner = pending
       pending = undefined
@@ -221,12 +255,14 @@ function buildColumns(
 }
 
 /** Disqualifikationen einer Position: alle, keine oder die eines Bereichs. */
-function resolveDisq(pos: RawPosition, all: RawDisq[], t: Uebersetzer): DisqDef[] | undefined {
+function resolveDisq(pos: RawPosition, all: RawDisq[], l: Leser): DisqDef[] | undefined {
   if (!pos.disq || pos.disq === 'keine') return undefined
   const bereich = pos.disq
   const liste = bereich === 'alle' ? all : all.filter((d) => !d.bereiche || d.bereiche.includes(bereich))
-  return liste.map((d) => ({ code: String(d.code), text: t(d.text, d.en) }))
+  return liste.map((d) => disqDef(d, l))
 }
+
+const disqDef = (d: RawDisq, l: Leser): DisqDef => ({ code: String(d.code), text: l.rw(d.text, d.en, (r) => r.disqualifikationen?.[String(d.code)]) })
 
 /** Disziplin → Kennungen ohne Dubletten; alles andere (auch die frühere Listenform) ergibt nichts. */
 function vorgabeListen(raw: unknown): Record<string, string[]> {
@@ -300,10 +336,13 @@ function wertungJeDisziplin(roh: unknown): Record<string, DisziplinWertung> {
   return out
 }
 
-/** Nur eine Sprache, die das Regelwerk anbietet; sonst seine erste (ohne Angabe: deutsch). */
-function listenSprache(rw: RawRegelwerk): 'de' | 'en' {
-  const angeboten = (rw.sprachen ?? ['de']).filter((s): s is 'de' | 'en' => s === 'de' || s === 'en')
-  return angeboten.find((s) => s === rw.listenSprache) ?? angeboten[0] ?? 'de'
+/**
+ * Nur eine Sprache, die das Regelwerk anbietet und für die es einen Katalog gibt (die Listen außer den Bögen setzen
+ * ihre Texte über i18n texteIn); sonst seine erste solche, ohne Angabe die Grundsprache (A-10). Vorher fest „de oder en“.
+ */
+function listenSprache(rw: RawRegelwerk): Locale {
+  const angeboten = (rw.sprachen ?? [GRUNDSPRACHE]).filter(isLocale)
+  return angeboten.find((s) => s === rw.listenSprache) ?? angeboten[0] ?? GRUNDSPRACHE
 }
 
 /** Kenndaten eines Regelwerks; fehlende Angaben bekommen neutrale Standardwerte. */
@@ -311,7 +350,7 @@ export function regelwerkInfo(rw: RawRegelwerk): RegelwerkInfo {
   return {
     id: rw.id ?? 'standard',
     label: [rw.name ?? rw.id ?? 'Standard', rw.version].filter((x) => x !== undefined).join(' '),
-    sprachen: rw.sprachen ?? ['de'],
+    sprachen: rw.sprachen ?? [GRUNDSPRACHE],
     listenSprache: listenSprache(rw),
     // Unbekanntes meldet die Prüfung (validate.ts); es gilt dann ISO wie ohne Angabe.
     laenderKuerzel: istKuerzelNorm(rw.laenderKuerzel) ? rw.laenderKuerzel : 'iso',
@@ -327,34 +366,67 @@ export function regelwerkInfo(rw: RawRegelwerk): RegelwerkInfo {
   }
 }
 
-function buildLegende(raw: RawConfig, sprache: Sprache): LegendeModel {
-  const t: Uebersetzer = (de, en) => uebersetzt(sprache, de, en)
-  const einheit = t(raw.einheit ?? 'Punkte', raw.einheitEn)
+function buildLegende(raw: RawConfig, sprache: Sprache, l: Leser): LegendeModel {
+  const t = (key: Parameters<typeof bogenText>[1]) => bogenText(sprache, key)
+  const einheit = raw.einheit === undefined ? t('bogen.legende.punkte') : l.rw(raw.einheit, raw.einheitEn, (r) => r.einheit)
+  // Die Quelle steht nur einmal, im letzten Teil der Sprache: ein Paar „X + English“ nennt das Rulebook englisch,
+  // wie bisher „de+en“ (vorher `sprache === 'de' ? 'de' : 'en'`).
+  const teile = teileSprache(sprache)
+  const quellSprache = teile[teile.length - 1]
   return {
     texte: {
-      titel: t('Legende: Fehlerpunkte und Disqualifikationen', 'Legend: penalties and disqualifications'),
-      fehlercodes: `${t('Fehlercodes', 'Penalty codes')} (${einheit})`,
-      ohneCode: t('Ohne Code (Strafe direkt eintragen)', 'Without code (enter the penalty directly)'),
-      disq: t('Disqualifikation', 'Disqualification'),
+      titel: t('bogen.legende.titel'),
+      fehlercodes: `${t('bogen.legende.fehlercodes')} (${einheit})`,
+      ohneCode: t('bogen.legende.ohneCode'),
+      disq: t('bogen.disq'),
     },
-    quelle: raw.quelle === undefined ? undefined : uebersetzt(sprache === 'de' ? 'de' : 'en', raw.quelle, raw.quelleEn),
-    // Der Katalog-Titel steht auf den Listen teils mit Doppelpunkt, als
-    // Überschrift auf der Legende ohne.
-    gruppen: Object.values(raw.kataloge ?? {}).map((k) => ({
-      title: katalogTitel({ ...k, titel: k.titel?.replace(/:\s*$/, ''), titelEn: k.titelEn?.replace(/:\s*$/, '') }, t),
-      rows: katalogRows(k, t) ?? [],
+    quelle: raw.quelle === undefined ? undefined : uebersetzt(quellSprache, regelwerkTabelle(raw, [quellSprache], raw.quelle, raw.quelleEn, (r) => r.quelle)),
+    gruppen: Object.entries(raw.kataloge ?? {}).map(([kid, k]) => ({
+      title: katalogTitel(kid, k, l, true),
+      rows: katalogRows(kid, k, l) ?? [],
     })),
     direkt: (raw.direktpunkte ?? []).map((d) => ({
-      titel: t(d.titel, d.titelEn),
-      text: t(d.text, d.en),
+      titel: l.rw(d.titel, d.titelEn, (r) => r.direktpunkte?.[d.titel]?.titel),
+      text: l.rw(d.text, d.en, (r) => r.direktpunkte?.[d.titel]?.text),
       punkte: d.punkte,
     })),
-    disq: (raw.disqualifikationen ?? []).map((d) => ({ code: String(d.code), text: t(d.text, d.en) })),
-    fehlerHinweis: raw.fehlerHinweis && uebersetztBlock(sprache, raw.fehlerHinweis, raw.fehlerHinweisEn),
-    hinweise: (raw.legendeHinweise ?? []).map((h) =>
-      typeof h === 'string' ? h : uebersetztBlock(sprache, h.text, h.en),
+    disq: (raw.disqualifikationen ?? []).map((d) => disqDef(d, l)),
+    fehlerHinweis: raw.fehlerHinweis && l.rwBlock(raw.fehlerHinweis, raw.fehlerHinweisEn, (r) => r.fehlerHinweis),
+    // Ein Hinweis als bloßer Text hat keinen englischen Wortlaut; die Ablage einer Sprache nennt ihn in der Folge des Regelwerks.
+    hinweise: (raw.legendeHinweise ?? []).map((h, i) =>
+      typeof h === 'string' ? l.rwBlock(h, undefined, (r) => r.legendeHinweise?.[i]) : l.rwBlock(h.text, h.en, (r) => r.legendeHinweise?.[i]),
     ),
   }
+}
+
+/** Die Ablage einer Sprache für dieses Regelwerk (`uebersetzungen.<id>.regelwerke.<regelwerk>`, A-10). */
+function regelwerkAblage(raw: RawConfig, teil: SprachCode): RawRegelwerkTexte | undefined {
+  const ablage = raw.uebersetzungen?.[teil]?.regelwerke?.[raw.id ?? '']
+  return ablage && typeof ablage === 'object' ? ablage : undefined
+}
+
+/**
+ * Ein Regelwerkstext je Teil der Sprache: deutsch aus dem YAML, Englisch inline (geht vor), jede weitere Sprache aus
+ * ihrer Ablage. Für die Inline-Sprache liest es keine Ablage – ihr Wortlaut steht im Regelwerk (A-10).
+ */
+function regelwerkTabelle(raw: RawConfig, teile: readonly SprachCode[], de: string, inline: string | undefined, ablage: (r: RawRegelwerkTexte) => unknown): TextTabelle {
+  const fremd = jeTeil(
+    teile.filter((teil) => teil !== INLINE_SPRACHE),
+    (teil) => {
+      const r = regelwerkAblage(raw, teil)
+      return r ? ablage(r) : undefined
+    },
+  )
+  return { ...fremd, de, ...(textOder(inline) ? { [INLINE_SPRACHE]: inline } : {}) }
+}
+
+/**
+ * Die Sprache einer Konfiguration (A-17): die gewünschte, wenn das Regelwerk jeden Teil anbietet, sonst die des
+ * Regelwerks (`listenSprache`, unter UIM englisch) – vorher fiel sie auf Deutsch. Die Wahl bleibt im Zustand
+ * erhalten und greift wieder, sobald zurückgewechselt wird.
+ */
+function spracheFuer(regelwerk: RegelwerkInfo, gewuenscht: Sprache): Sprache {
+  return bietetSprache(regelwerk.sprachen, gewuenscht) ? gewuenscht : regelwerk.listenSprache
 }
 
 export function buildConfig(
@@ -362,23 +434,43 @@ export function buildConfig(
   opts?: { raeumlich?: boolean; sprache?: Sprache; schema?: string },
 ): ResolvedConfig {
   const regelwerk = regelwerkInfo(raw)
-  // Englisch nur, wenn das Regelwerk es anbietet (die Wahl bleibt im Zustand
-  // erhalten und greift wieder, sobald zurückgewechselt wird).
-  const sprache: Sprache = regelwerk.sprachen.includes('en') ? (opts?.sprache ?? 'de') : 'de'
-  const t: Uebersetzer = (de, en) => uebersetzt(sprache, de, en)
-  const englisch = raw.uebersetzungen?.en ?? {}
-  const englischTexte = englisch.texte ?? {}
-  const allDisqs: DisqDef[] = (raw.disqualifikationen ?? []).map((d) => ({
-    code: String(d.code),
-    text: t(d.text, d.en),
-  }))
+  const sprache = spracheFuer(regelwerk, opts?.sprache ?? GRUNDSPRACHE)
+  const teile = teileSprache(sprache)
+  const ablagen: Record<string, RawUebersetzung | undefined> = raw.uebersetzungen ?? {}
+  const t = (texte: TextTabelle) => uebersetzt(sprache, texte)
+  /** Positionstexte je Teil nach deutschem Wortlaut (`texte`); für Englisch steht `texte` in i18n/en.yaml. */
+  const positionsTabelle = (de: string, inline?: string): TextTabelle => ({
+    ...jeTeil(teile, (teil) => ablagen[teil]?.texte?.[de]),
+    de,
+    ...(textOder(inline) ? { [INLINE_SPRACHE]: inline } : {}),
+  })
+  const l: Leser = {
+    rw: (de, inline, ablage) => t(regelwerkTabelle(raw, teile, de, inline, ablage)),
+    rwBlock: (de, inline, ablage) => uebersetztBlock(sprache, regelwerkTabelle(raw, teile, de, inline, ablage)),
+    pos: (de, inline) => t(positionsTabelle(de, inline)),
+  }
+  /**
+   * Menünamen (SP-08, noch zu bestätigen): Eine Sprache übersetzt sie erst, wenn ihre Datei einen Block `menue` hat –
+   * dann aus `menue` (Positionen mit eigenem Menünamen) bzw. `texte` (sonst steht der Titel im Menü). Ohne den Block
+   * bleiben sie deutsch wie bisher; Englisch hat ihn noch nicht (i18n/en.yaml).
+   */
+  const menueName = (pos: RawPosition): string =>
+    t({
+      ...jeTeil(teile, (teil) => {
+        const ablage = ablagen[teil]
+        if (!ablage?.menue) return undefined
+        return pos.menue ? ablage.menue[pos.menue] : ablage.texte?.[pos.titel]
+      }),
+      de: pos.menue ?? pos.titel,
+    })
+  const allDisqs: DisqDef[] = (raw.disqualifikationen ?? []).map((d) => disqDef(d, l))
   const kataloge = raw.kataloge ?? {}
   const hinweise = raw.hinweise ?? {}
   const tokens = raw.bezeichnungen ?? {}
   const raeumlich = opts?.raeumlich ?? false
 
   function sheetDef(pos: RawPosition): SheetDef {
-    const disqTable = resolveDisq(pos, raw.disqualifikationen ?? [], t)
+    const disqTable = resolveDisq(pos, raw.disqualifikationen ?? [], l)
     // Spalten, die es im gewählten Regelwerk nicht gibt (z. B. einzelne Knoten).
     const ohne = raw.ohneSpalten?.[pos.id] ?? []
     const spalten = pos.spalten.filter((sp) => !sp.key || !ohne.includes(sp.key))
@@ -398,12 +490,7 @@ export function buildConfig(
       resolveTokens(text, tk)
         .split('\n')
         .filter((l) => l.trim() !== '')
-    // Der englische Hinweis nutzt dieselben Kürzel, nur die Langnamen sind englisch.
     const schemaId = opts?.schema ?? raw.beschriftungen?.[0]?.id ?? ''
-    const noteEn = pos.hinweis ? englisch.hinweise?.[pos.hinweis] : undefined
-    const noteDe = noteRaw && (sprache !== 'en' || !noteEn) ? noteZeilen(noteRaw, posTokens) : []
-    const noteEnZeilen =
-      noteEn && sprache !== 'de' ? noteZeilen(noteEn, { ...posTokens, ...englisch.bezeichnungen?.[schemaId] }) : []
     // Spalten-eigene Kataloge (in Reihenfolge, ohne Dubletten) → Legende zeigt
     // die Blöcke nebeneinander (z. B. Steg Ablegen / Anlegen).
     const groupIds: string[] = []
@@ -412,45 +499,68 @@ export function buildConfig(
     }
     const errorGroups: ErrorGroup[] | undefined =
       groupIds.length > 0
-        ? groupIds.map((id) => ({ title: katalogTitel(kataloge[id], t), rows: katalogRows(kataloge[id], t) ?? [] }))
+        ? groupIds.map((id) => ({ title: katalogTitel(id, kataloge[id], l), rows: katalogRows(id, kataloge[id], l) ?? [] }))
         : undefined
     // Listen mit Fehlercodes: Hinweis aus dem Regelwerk (z. B. „kombinierbar“).
     const hatCodes = !!kat || groupIds.length > 0
-    const hinweisDe = hatCodes && raw.fehlerHinweis && sprache !== 'en' ? [raw.fehlerHinweis] : []
-    const hinweisEn = hatCodes && raw.fehlerHinweisEn && sprache !== 'de' ? [raw.fehlerHinweisEn] : []
-    const noteLinks = [...noteDe, ...hinweisDe].join('\n')
-    const noteRechts = [...noteEnZeilen, ...hinweisEn].join('\n')
+    // Hinweis der Position und Hinweis zu den Codes je Teil der Sprache – zweisprachig nebeneinander (`legendNoteSpalten`),
+    // jede Sprache in ihrer Spalte. Der übersetzte Hinweis nutzt dieselben Kürzel, nur die Langnamen der Bojen-Seiten
+    // stehen in seiner Sprache (`bezeichnungen` je Schema). Fehlt die Übersetzung, gilt die Kette A-6; ergibt sie für
+    // den zweiten Teil dieselbe Quelle wie für den ersten, bleibt er leer (vorher: noteDe/noteEn).
+    const hinweisIn = (teil: SprachCode): { quelle: SprachCode; zeilen: string[] } => {
+      for (const s of [teil, ...SPRACH_ANNAHMEN.rueckfall]) {
+        if (s === GRUNDSPRACHE) return { quelle: s, zeilen: noteRaw ? noteZeilen(noteRaw, posTokens) : [] }
+        const text = pos.hinweis ? textOder(ablagen[s]?.hinweise?.[pos.hinweis]) : undefined
+        if (text) return { quelle: s, zeilen: noteZeilen(text, { ...posTokens, ...ablagen[s]?.bezeichnungen?.[schemaId] }) }
+      }
+      return { quelle: GRUNDSPRACHE, zeilen: noteRaw ? noteZeilen(noteRaw, posTokens) : [] }
+    }
+    const fehlerHinweisIn = (teil: SprachCode): { quelle: SprachCode; zeilen: string[] } => {
+      if (!hatCodes || !raw.fehlerHinweis) return { quelle: teil, zeilen: [] }
+      const tabelle = regelwerkTabelle(raw, [teil], raw.fehlerHinweis, raw.fehlerHinweisEn, (r) => r.fehlerHinweis)
+      for (const s of [teil, ...SPRACH_ANNAHMEN.rueckfall]) {
+        const text = tabelle[s]
+        if (text) return { quelle: s, zeilen: [text] }
+      }
+      return { quelle: GRUNDSPRACHE, zeilen: [raw.fehlerHinweis] }
+    }
+    const [notes1, notes2] = teile.map(hinweisIn)
+    const [codes1, codes2] = teile.map(fehlerHinweisIn)
+    const noteErste = notes1.zeilen
+    const noteZweite = notes2 && notes2.quelle !== notes1.quelle ? notes2.zeilen : []
+    const codesZweite = codes2 && codes2.quelle !== codes1.quelle ? codes2.zeilen : []
+    const noteLinks = [...noteErste, ...codes1.zeilen].join('\n')
+    const noteRechts = [...noteZweite, ...codesZweite].join('\n')
     const legendNote = [noteLinks, noteRechts].filter(Boolean).join('\n')
     // Hängt die Fehler-Spalte von der Klasse ab, gibt es eine Legende ohne Codes: ohne
     // Fehlerpunkte, ohne den Hinweis dazu und ohne die MüB-Buchstaben.
     const codeJeKlasse = spalten.some((sp) => sp.typ === 'code' && sp.klassen)
     const ohneCodes = codeJeKlasse
       ? {
-          legendNote: [...noteDe, ...noteEnZeilen].join('\n') || undefined,
+          legendNote: [...noteErste, ...noteZweite].join('\n') || undefined,
           legendNoteSpalten:
-            noteDe.length > 0 && noteEnZeilen.length > 0
-              ? ([noteDe.join('\n'), noteEnZeilen.join('\n')] as [string, string])
+            noteErste.length > 0 && noteZweite.length > 0
+              ? ([noteErste.join('\n'), noteZweite.join('\n')] as [string, string])
               : undefined,
-          disqTable: resolveDisq({ ...pos, disq: pos.disq === 'mueb' ? 'parcours' : pos.disq }, raw.disqualifikationen ?? [], t),
+          disqTable: resolveDisq({ ...pos, disq: pos.disq === 'mueb' ? 'parcours' : pos.disq }, raw.disqualifikationen ?? [], l),
         }
       : undefined
     return {
       typeId: pos.id,
-      title: t(pos.titel, pos.titelEn || englischTexte[pos.titel]),
+      title: l.pos(pos.titel, pos.titelEn),
       titelDe: pos.titel,
-      // Menüs gehören zur Bedienleiste und bleiben deutsch.
-      menuLabel: pos.menue ?? pos.titel,
+      menuLabel: menueName(pos),
       orientation: pos.ausrichtung === 'quer' ? 'landscape' : 'portrait',
       showLauf: pos.lauf !== false,
       ...(pos.einmalJeStarter === true ? { einmalJeStarter: true } : {}),
       klassen: pos.klassen?.map((k) => String(k)),
-      columns: buildColumns(spalten, posTokens, kataloge, t, englischTexte, pos.subTrenner, pos.katalog, pos.id),
+      columns: buildColumns(spalten, posTokens, kataloge, l, pos.subTrenner, pos.katalog, pos.id),
       sumColumnKey: pos.summeSpalte,
-      errorTable: katalogRows(kat, t),
-      errorTableTitle: kat && katalogTitel(kat, t),
+      errorTable: pos.katalog ? katalogRows(pos.katalog, kat, l) : undefined,
+      errorTableTitle: kat && pos.katalog ? katalogTitel(pos.katalog, kat, l) : undefined,
       errorGroups,
       disqTable,
-      disqTableTitle: `${t('Disqualifikation', 'Disqualification')}${raw.id ? ` (${regelwerk.label})` : ''}:`,
+      disqTableTitle: `${bogenText(sprache, 'bogen.disq')}${raw.id ? ` (${regelwerk.label})` : ''}:`,
       disqZweispaltig: (!!pos.bild || !!pos.bildImBrowser) && Math.abs(pos.bildDrehung ?? 0) !== 90,
       showDisqTable: !!disqTable && disqTable.length > 0,
       legendNote: legendNote || undefined,
@@ -573,7 +683,7 @@ export function buildConfig(
 
   return {
     regelwerk,
-    legende: buildLegende(raw, sprache),
+    legende: buildLegende(raw, sprache, l),
     bogenTexte: bogenTexte(sprache, raw.klassenNamen),
     positions: allePositionen,
     aufbauten,

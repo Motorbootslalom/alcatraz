@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, ref, shallowRef } from 'vue'
-import { t, type MessageKey } from '../../i18n'
+import { computed, onBeforeUnmount, ref, shallowRef, watch } from 'vue'
+import { locale, t, type MessageKey } from '../../i18n'
 import { hasParallel } from '../../config/catalog'
 import { liesAnsicht, mitMaskenWahl, schreibeAnsicht, type Ablage } from '../../geraete/ablage'
 import type { ErfassungsQuelle } from '../../geraete/erfassen'
@@ -8,9 +8,11 @@ import { oeffneUebung } from '../../geraete/uebung'
 import { GERAET } from '../../geraete/paket'
 import type { ListenTeil } from '../../wkr/liste'
 import { WKR_ANNAHMEN } from '../../wkr/annahmen'
+import { uebungsRegelwerk } from '../../wkr/uebung'
 import type { MaskenWahl } from '../../wkr/maskenWahl'
 import { useWirksamerModus } from './systemModus'
 import WkrGeraet from './WkrGeraet.vue'
+import LocaleSelect from '../LocaleSelect.vue'
 import '../../styles/wkr-geraet.css'
 
 /**
@@ -20,7 +22,11 @@ import '../../styles/wkr-geraet.css'
  * kein Transport, keine Ablage, kein Netz. Gemerkt wird nur die Ansicht (WkrGeraet; der WKR-Name des Abschlusses
  * nicht). Der Kopf sagt dauerhaft „ÜBUNG“: hier oben als Band, in der Maske im Kopf (WkrKopf, eigene Farbe + Wort).
  *
- * Die Wahl spricht die Sprache der Geräte-Oberfläche (t), die Maske danach die der Liste bzw. des Regelwerks (H5).
+ * Die Wahl spricht die Sprache der Geräte-Oberfläche (t). Über der Wahl die kleine Sprachwahl des Geräts (SP-10,
+ * 28.11.2026). Seit Scheibe A7 (28.11.2026, WKR_ANNAHMEN SG5, A-21, ersetzt H5) folgt ihr die Übung: Vorgabe-Regelwerk
+ * nach der Gerätesprache (wkr/uebung.ts uebungsRegelwerk – Deutsch → DM, sonst UIM), bis der WKR selbst eines wählt,
+ * und die Liste beginnt in ihr, wenn das Regelwerk sie anbietet (sonst in seiner). „Mehr → Sprache“ wirkt danach wie
+ * bei jeder Liste sofort (WkrGeraet übersetzt).
  *
  * Bojen-Listen (W4.2, Plan docs/plan-wkr-w4.md §5.3, P12, 21.11.2026): „Tor 1/3/5“ (gate135), „Tor 2/4/5“ (gate245),
  * „Parcours mit Start/Ziel“ (parcoursms), nur unter UIM „Parallelslalom, Racecourse A“ (parallelparcours) – dort nur
@@ -70,15 +76,23 @@ const REGELWERKE = [
 /** Die Wahl in der Ansicht des Geräts – gelesen beim Öffnen; „Wie Gerät“ folgt dem System live (GF1, 21.11.2026). */
 const wahlModus = liesAnsicht(props.ablage === undefined ? undefined : props.ablage).modus
 const modus = useWirksamerModus(() => wahlModus)
-const regelwerk = ref<(typeof REGELWERKE)[number]['id']>('dm-2026')
+type RegelwerkId = (typeof REGELWERKE)[number]['id']
+/** Vom WKR gewählt; bis dahin folgt das Regelwerk der Gerätesprache (A-21) – auch nach einem Wechsel der Sprachwahl. */
+const regelwerkGewaehlt = ref<RegelwerkId | null>(null)
+const regelwerk = computed<RegelwerkId>(() => regelwerkGewaehlt.value ?? (uebungsRegelwerk(REGELWERKE.map((r) => r.id), locale.value) as RegelwerkId))
 const wahl = ref<Wahl>('tor5')
 const quelle = shallowRef<ErfassungsQuelle | null>(null)
 const listen = computed(() => LISTEN.filter((l) => !l.nurParallel || hasParallel(regelwerk.value)))
 const gewaehlt = computed(() => listen.value.find((l) => l.wahl === wahl.value) ?? LISTEN.find((l) => l.wahl === 'tor5')!)
-function waehleRegelwerk(id: (typeof REGELWERKE)[number]['id']): void {
-  regelwerk.value = id
-  if (!listen.value.some((l) => l.wahl === wahl.value)) wahl.value = 'tor5'
+function waehleRegelwerk(id: RegelwerkId): void {
+  regelwerkGewaehlt.value = id
 }
+// Gilt für JEDEN Wechsel des Regelwerks – auch den stillen über die Sprachwahl darüber (A-21): Gibt es die gewählte
+// Liste dort nicht (Parallelslalom unter DM), zeigt die Wahl „Tor 5“ gedrückt, statt keine Liste zu drücken und beim
+// Start still eine andere zu üben (Prüfbefund 28.11.2026). `pre`: vor dem Zeichnen, die Knöpfe stimmen sofort.
+watch(regelwerk, () => {
+  if (!listen.value.some((l) => l.wahl === wahl.value)) wahl.value = 'tor5'
+})
 
 const padGross = typeof window !== 'undefined' && Math.min(window.innerWidth, window.innerHeight) >= WKR_ANNAHMEN.padAbKurzeSeite
 const maske = ref<MaskenWahl>(WKR_ANNAHMEN.maskeVorgabePadBild && padGross ? 'bild' : 'knoepfe')
@@ -95,7 +109,8 @@ const mitMaske = computed(() => MASKEN.value.length > 1)
 function starte(): void {
   quelle.value?.stop()
   const l = gewaehlt.value
-  const q = oeffneUebung({ regelwerk: regelwerk.value, typeId: l.typeId, ...(l.teil ? { teil: l.teil } : {}), ...(props.taktMs ? { taktMs: props.taktMs } : {}) })
+  // Die Liste in der Gerätesprache, wenn das Regelwerk sie hat (SG5) – sonst in seiner (uebungsStand prüft das).
+  const q = oeffneUebung({ regelwerk: regelwerk.value, typeId: l.typeId, sprache: locale.value, ...(l.teil ? { teil: l.teil } : {}), ...(props.taktMs ? { taktMs: props.taktMs } : {}) })
   const ablage = props.ablage === undefined ? undefined : props.ablage
   const m = MASKEN.value.includes(maske.value) ? maske.value : 'knoepfe'
   if (mitMaske.value) for (const a of q.listen.value) schreibeAnsicht(mitMaskenWahl(liesAnsicht(ablage), null, a.liste, m), ablage)
@@ -112,6 +127,7 @@ onBeforeUnmount(ende)
   <WkrGeraet v-if="quelle" :quelle="quelle" :ablage="ablage" :bildschirm-kann-aus="bildschirmKannAus" @uebung-ende="ende" />
   <div v-else class="wkr-geraet wkr-uebung-wahl" data-teil="uebung-wahl" :data-modus="modus" data-uebung="true">
     <p class="wkr-uebung wkr-uebung--band" data-teil="uebung">{{ t('wkr.geraet.uebung') }}</p>
+    <div class="wkr-uebung-sprache"><LocaleSelect geraet /></div>
     <h1>{{ t('wkr.geraet.uebung.titel') }}</h1>
     <p class="wkr-hinweis">{{ t('wkr.geraet.uebung.hint') }}</p>
     <fieldset class="wkr-feldgruppe">

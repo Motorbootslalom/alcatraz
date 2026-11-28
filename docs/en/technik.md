@@ -274,6 +274,12 @@ People in tests and sample data are made up (`src/data/names.ts`).
 The commands for targeted and full runs are in the project map under [Befehle](../../CLAUDE.md#befehle) (German).
 The pre-commit hook (`.githooks/pre-commit`) runs `npm run check` before every commit.
 
+Documentation and translations have their own tests (language plan, 28.11.2026): `src/doku.test.ts` requires a README
+with the same language bar for every interface language, every linked image at most 250 KB and the same file names in
+`docs/bilder/<id>/`; `src/i18n/i18n.test.ts` checks every language folder `src/i18n/<id>/` (placeholders, plural
+forms, Unicode NFC, script, at most 5 % untranslated texts). `npm run sprachen:bericht` only gives hints on short texts
+that are too long, inconsistent and untranslated texts (script `scripts/sprachen-bericht.ts`, runs with Node).
+
 The CI (`.github/workflows/ci.yml`) runs `npm run check` and `npm run build:all`.
 The deployment to GitHub Pages (`.github/workflows/deploy.yml`, on push to `master`) runs the tests, builds and also
 ships the single-file version as `alcatraz.html`.

@@ -109,6 +109,18 @@ describe('Fenster der Anzeigetafel', () => {
     expect(document.documentElement.classList.contains('anzeige-fenster')).toBe(false)
   })
 
+  // Plan Sprachen §4 A3 (28.11.2026): `lang` der Seite folgt der Tafel-Sprache, nicht der Oberfläche (A-23).
+  it('Sprache der Seite und Titel in der Sprache der Tafel – auch bei deutscher Oberfläche', async () => {
+    const { bedienung, w } = await imBetrieb()
+    expect(document.documentElement.lang).toBe('de')
+    bedienung.dispatch({ type: 'SET_ANZEIGE', patch: { sprache: 'en' } })
+    ereignis()
+    await flushPromises()
+    expect(document.documentElement.lang).toBe('en')
+    expect(document.title).toBe('Display board – Musterpokal 2026')
+    expect(w.find('.anzeige').exists()).toBe(true)
+  })
+
   it('zwei Fenster: Eine Eingabe im Bedienfenster lässt das DOM der Tafel unberührt, „Nächster Start“ ändert es', async () => {
     const { bedienung, lese, w } = await imBetrieb()
     expect(startNr(w)).toBe('E01')

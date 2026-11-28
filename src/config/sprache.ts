@@ -1,46 +1,149 @@
-import type { Sprache } from '../types'
-import { zerlegeRerun } from '../planung/parallelRunden'
+import type { ParallelRunde, Sprache } from '../types'
+import { rundenName } from '../planung/parallelRunden'
+import { SPRACH_ANNAHMEN, SPRACH_CODES, sprachName, type SprachCode } from '../i18n/sprachen'
+import { tIn, type Locale, type MessageKey, type Params } from '../i18n/kern'
 
-// Sprachen der Listen und Fehlertexte. Ein Regelwerk nennt in `sprachen`, was es
-// anbietet; die Bedienleiste bleibt immer deutsch.
+// Sprachen der Listen und Fehlertexte (Plan Sprachen 28.11.2026, Scheibe A5). Ein Regelwerk nennt in `sprachen`, was es
+// anbietet; zweisprachig gibt es nur „X + English“ (A-9). Texte kommen aus drei Quellen, zusammengesetzt wird hier:
+// die YAML-Texte (deutsch, Englisch inline, die übrigen aus config/i18n/<id>.yaml – A-10) über `uebersetzt`, die
+// festen Texte der Bögen aus den i18n-Katalogen (`bogen.*`, A-11) über `bogenText`/`bogenTexte`.
+// Rein: i18n/kern.ts und i18n/sprachen.ts haben weder Vue noch Speicher.
+
+/** Die Sprache der YAML-Texte selbst (text, titel …) – ein Regelwerk ohne `sprachen` bietet nur sie (A-10). */
+export const GRUNDSPRACHE: Locale = SPRACH_ANNAHMEN.ablage.grund
+
+/** Die Sprache, deren Texte inline im Regelwerk und in config/i18n/en.yaml stehen (`en`, `titelEn` …, A-10). */
+export const INLINE_SPRACHE: Locale = SPRACH_ANNAHMEN.ablage.inline
+
+/** Die zweite Sprache jedes Paars (A-9). */
+const PAAR_MIT = SPRACH_ANNAHMEN.paareMit
+
+/** Die Teile einer Sprache: eine allein oder die beiden eines Paars, die Landessprache zuerst. */
+export function teileSprache(sprache: Sprache): [SprachCode] | [SprachCode, SprachCode] {
+  const [erste, zweite] = sprache.split('+') as [SprachCode, SprachCode | undefined]
+  return zweite ? [erste, zweite] : [erste]
+}
 
 /**
+ * Die eine Sprache, wo nur eine Platz hat: die Sprache selbst, bei einem Paar „X+en“ die Landessprache X (Scheibe A7,
+ * 28.11.2026; vorher nur „de+en“ → de, WKR_ANNAHMEN G9, jetzt SG2) – so trägt die WKR-Maske eine Sprache je Knopf.
+ */
+export function hauptSprache(sprache: Sprache): SprachCode {
+  return teileSprache(sprache)[0]
+}
+
+/** Eine Sprache der Listen zur Wahl: Kennung, Eigenname (sprachName) und Kürzel für die Zelle („CS+EN“). */
+export interface SprachEintrag {
+  id: Sprache
+  name: string
+  kurz: string
+}
+
+/**
+ * Alle Sprachen der Listen: die zwölf aus SPRACH_CODES, dahinter je Landessprache ihr Paar mit Englisch (A-9) – die
+ * Folge der Sprachwahl, also wie bisher Deutsch, English, Deutsch + English vor den neuen.
  * `kurz`: für die Wahl in einer Zelle der WKR-Einteilung, neben dem Namen – dort ist kein Platz
  * für „Deutsch + English“ (Entscheidung des Nutzers vom 15.11.2026: platzsparend je Zelle).
+ * `name`: der Eigenname aus i18n/sprachen.ts sprachName (A-20, seit 28.11.2026 – eine Stelle für Sprachnamen).
+ * Was ein Regelwerk davon anbietet: {@link sprachenFuer}.
  */
-export const SPRACHEN: Array<{ id: Sprache; name: string; kurz: string }> = [
-  { id: 'de', name: 'Deutsch', kurz: 'DE' },
-  { id: 'en', name: 'English', kurz: 'EN' },
-  { id: 'de+en', name: 'Deutsch + English', kurz: 'DE+EN' },
-]
+export const SPRACHEN: ReadonlyArray<SprachEintrag> = [
+  ...SPRACH_CODES,
+  ...SPRACH_CODES.filter((s) => s !== PAAR_MIT).map((s) => `${s}+${PAAR_MIT}` as Sprache),
+].map((id) => ({ id, name: sprachName(id), kurz: id.toUpperCase() }))
 
 export function isSprache(x: unknown): x is Sprache {
   return SPRACHEN.some((s) => s.id === x)
 }
 
+/** Bietet ein Regelwerk mit diesen `sprachen` die Sprache an? Bei einem Paar müssen es beide Teile sein. */
+export function bietetSprache(sprachen: readonly string[], sprache: Sprache): boolean {
+  return teileSprache(sprache).every((teil) => sprachen.includes(teil))
+}
+
+/** Die Einträge von {@link SPRACHEN}, die ein Regelwerk mit diesen `sprachen` anbietet – in derselben Folge. */
+export function sprachenFuer(sprachen: readonly string[]): ReadonlyArray<SprachEintrag> {
+  return SPRACHEN.filter((s) => bietetSprache(sprachen, s.id))
+}
+
 /**
- * Text in der Sprache; zweisprachig auf einer Zeile: „deutsch / englisch“. Enthält
+ * Ein Text je Sprache: deutsch immer (der Wortlaut der YAML-Dateien), die übrigen, soweit es sie gibt – Englisch
+ * inline, jede weitere aus ihrer Datei (A-10).
+ */
+export type TextTabelle = { de: string } & Partial<Record<SprachCode, string>>
+
+/**
+ * Der Text einer Sprache aus der Tabelle. Fehlt er oder ist er leer, gilt die Kette SPRACH_ANNAHMEN.rueckfall (A-6:
+ * Englisch, dann Deutsch) – ein Loch auf einem tschechischen Bogen zeigt Englisch, die Sprache des Regelwerks.
+ */
+function textIn(teil: SprachCode, texte: TextTabelle): string {
+  for (const s of [teil, ...SPRACH_ANNAHMEN.rueckfall]) {
+    if (s === GRUNDSPRACHE) return texte.de
+    const text = texte[s]
+    if (text) return text
+  }
+  return texte.de
+}
+
+/**
+ * Jeder Teil der Sprache für sich, dann verbunden. Stehen beide Teile gleich da (Übersetzung fehlt, oder sie schreibt
+ * sich gleich: Start, Disq., Σ), steht der Text nur einmal.
+ */
+function paar(sprache: Sprache, text: (teil: SprachCode) => string, verbinde: (erster: string, zweiter: string) => string): string {
+  const [erste, zweite] = teileSprache(sprache)
+  const erster = text(erste)
+  if (!zweite) return erster
+  const zweiter = text(zweite)
+  return zweiter === erster ? erster : verbinde(erster, zweiter)
+}
+
+/** Auf einer Zeile: „Tor 1 / Gate 1“; enthält der erste Teil selbst „ / “ (Tor 1 / 3 / 5), trennt „ · “ die Sprachen. */
+const aufEinerZeile = (erster: string, zweiter: string) => `${erster}${erster.includes(' / ') ? ' · ' : ' / '}${zweiter}`
+
+/**
+ * Text in der Sprache; zweisprachig auf einer Zeile: „Landessprache / English“. Enthält
  * der Text selbst „ / “ (Tor 1 / 3 / 5), trennt „ · “ die beiden Sprachen.
  */
-export function uebersetzt(sprache: Sprache, de: string, en?: string): string {
-  if (sprache === 'de' || !en || en === de) return de
-  if (sprache === 'en') return en
-  return `${de}${de.includes(' / ') ? ' · ' : ' / '}${en}`
+export function uebersetzt(sprache: Sprache, texte: TextTabelle): string {
+  return paar(sprache, (teil) => textIn(teil, texte), aufEinerZeile)
 }
 
 /** Wie {@link uebersetzt}, für ganze Sätze: zweisprachig untereinander. */
-export function uebersetztBlock(sprache: Sprache, de: string, en?: string): string {
-  if (sprache === 'de' || !en || en === de) return de
-  return sprache === 'en' ? en : `${de}\n${en}`
+export function uebersetztBlock(sprache: Sprache, texte: TextTabelle): string {
+  return paar(sprache, (teil) => textIn(teil, texte), (erster, zweiter) => `${erster}\n${zweiter}`)
 }
+
+/**
+ * Ein Text der i18n-Kataloge auf dem Blatt (A-11): in der Sprache des Bogens, zweisprachig je Teil wie
+ * {@link uebersetzt}. Hat eine Sprache noch keinen Katalog, gilt die Kette von tIn (A-6).
+ */
+export function bogenText(sprache: Sprache, key: MessageKey, params?: Params): string {
+  return paar(sprache, (teil) => tIn(teil, key, params), aufEinerZeile)
+}
+
+/** Der Vorgabename eines Parcours (state/reducer/verzahnung.ts: „Parcours n“) – nur er wird übersetzt. */
+const VORGABE_PARCOURS = /^Parcours (\d+)$/
 
 /** Siehe {@link BogenTexte.parcoursName}. */
 export function parcoursName(name: string, sprache: Sprache): string {
-  const n = /^Parcours (\d+)$/.exec(name.trim())
-  return n ? uebersetzt(sprache, `Parcours ${n[1]}`, `Course ${n[1]}`) : name
+  const n = VORGABE_PARCOURS.exec(name.trim())
+  return n ? bogenText(sprache, 'bogen.parcours', { n: n[1] }) : name
 }
 
-/** Feste Texte auf den Listen (außer den Spaltennamen, siehe i18n/en.yaml). */
+/**
+ * Ein Parcours-Name, wie er auf dem Blatt steht, in einer anderen Sprache (Scheibe A7, 28.11.2026, WKR_ANNAHMEN SG4):
+ * Nur wenn `text` genau so aus einem Vorgabenamen „Parcours n“ in `von` entstand, steht er in `nach`; ein Eigenname
+ * (von Hand vergeben) und alles Unbekannte bleibt, wie es ist. Für das WKR-Gerät, das den Namen im Stand nicht kennt.
+ */
+export function parcoursNameIn(text: string, von: Sprache, nach: Sprache): string {
+  for (const [n] of text.matchAll(/\d+/g)) {
+    const vorgabe = `Parcours ${n}`
+    if (parcoursName(vorgabe, von) === text) return parcoursName(vorgabe, nach)
+  }
+  return text
+}
+
+/** Feste Texte auf den Listen (außer den Spaltennamen, siehe i18n/en.yaml); Wortlaut in i18n/<id>/bogen.ts. */
 export interface BogenTexte {
   /**
    * Die Sprache, in der diese Texte stehen – für Texte, die aus i18n kommen und auf demselben Blatt stehen
@@ -73,10 +176,8 @@ export interface BogenTexte {
   parcoursName(name: string): string
   seite(n: number, von: number): string
   /**
-   * Listen des Parallelslaloms (lib/parallelBogen.ts). Englisch nach Regel 960: „racecourse“
-   * (Pkt. 4.4: „each running on a separate racecourse“), „attempt“ (Pkt. 4.4: „Each driver
-   * shall have two attempts“), die Runden nach Pkt. 5.2.2 („Parallel slalom preliminary heat /
-   * semi-finals / finals“) und Pkt. 5.2.6 („must re-run both attempts“). Den Dummy kennt die
+   * Listen des Parallelslaloms (lib/parallelBogen.ts). Englisch nach Regel 960: „racecourse“, „attempt“, die Runden
+   * nach Pkt. 5.2.2 und 5.2.6 (Belege in i18n/en/bogen.ts und planung/parallelRunden.ts). Den Dummy kennt die
    * Regel nicht – er ist Organisation.
    */
   start: string
@@ -95,47 +196,36 @@ export interface BogenTexte {
 }
 
 export function bogenTexte(sprache: Sprache, klassenNamen: Record<string, string> = {}): BogenTexte {
-  const t = (de: string, en: string) => uebersetzt(sprache, de, en)
+  const t = (key: MessageKey, params?: Params) => bogenText(sprache, key, params)
+  const name = (id: string) => klassenNamen[id] ?? id
   return {
     sprache,
-    nr: t('Nr.', 'No.'),
-    klasseKurz: t('Kl.', 'Cl.'),
-    // Englisch nach dem UIM Circuit Rulebook: „race official“ (Regel 960, Pkt. 1: „all race
-    // officials must be familiar with the UIM Formula Future rules“). „Judge“ ist dort allein der
-    // „Protest Judge“ (Pkt. 3.6) – eine andere Rolle.
-    wkr: `${t('WKR', 'Race official')}:`,
-    wkrPlatzhalter: t('Name Wettkampfrichter*in', 'Name of race official'),
-    unterschrift: t('Unterschrift WKR', 'Signature of race official'),
-    rueckseite: t(
-      'Beschreibung (Fehlerpunkte, Disqualifikationen, Parcours) steht auf der Rückseite - zum Lesen das Blatt nach oben klappen.',
-      'Description (penalties, disqualifications, racecourse) is on the back - fold the sheet upwards to read it.',
-    ),
-    klasse: (id) => `${t('Klasse', 'Class')} ${klassenNamen[id] ?? id}`,
-    klassen: (ids) => `${t('Klassen', 'Classes')} ${ids.map((id) => klassenNamen[id] ?? id).join(', ')}`,
-    fortsetzung: t('Fortsetzung', 'continued'),
-    nachmeldungen: t('Nachmeldungen', 'Late entries'),
-    klasseName: (id) => klassenNamen[id] ?? id,
-    lauf: (n) => t(`${n}. Lauf`, `Attempt ${n}`),
-    parcoursName: (name) => parcoursName(name, sprache),
-    seite: (n, von) => `${t('Seite', 'Page')} ${n} / ${von}`,
-    start: 'Start',
-    attempt: t('Versuch', 'Attempt'),
-    dummy: 'Dummy',
-    entfaellt: t('entfällt', 'cancelled'),
-    racecourse: (kennung) => t(`Parcours ${kennung}`, `Racecourse ${kennung}`),
-    tisch: t('Am Tisch', 'At the table'),
-    alleStarter: t('Alle Starter', 'All drivers'),
-    runde: (runde) => {
-      // Rundennamen stehen doppelt (auch i18n parallel.round.*, planung/parallelRunden.ts rundenName) – beide gleich
-      // halten. Seit 21.11.2026 eigene Runden „Kleines Finale“/„Small final“ und „Finale“/„Final“ (Entscheidung vom 15.11.2026).
-      const namen: Record<string, string> = { pre: t('Vorlauf', 'Preliminary heat'), semi: t('Halbfinale', 'Semi-finals'), small: t('Kleines Finale', 'Small final'), final: t('Finale', 'Final') }
-      const name = (r: string): string | undefined => namen[r]
-      // Eine Wiederholung nennt ihre Runde und ab der zweiten ihre Nummer – gebaut wie
-      // `rundenName` (planung/parallelRunden.ts), damit sich auf dem Papier die Wiederholung zum
-      // Vorlauf von der zum Halbfinale und die erste von der zweiten unterscheidet.
-      const rerun = zerlegeRerun(runde as Parameters<typeof zerlegeRerun>[0])
-      const wiederholung = rerun && rerun.n > 1 ? t(`${rerun.n}. Wiederholung`, `Re-run ${rerun.n}`) : t('Wiederholung', 'Re-run')
-      return name(runde) ?? (rerun ? `${name(rerun.basis)} – ${wiederholung}` : wiederholung)
-    },
+    nr: t('bogen.nr'),
+    klasseKurz: t('bogen.klasseKurz'),
+    wkr: `${t('bogen.wkr')}:`,
+    wkrPlatzhalter: t('bogen.wkrPlatzhalter'),
+    unterschrift: t('bogen.unterschrift'),
+    rueckseite: t('bogen.rueckseite'),
+    // Nur das Wort ist übersetzt, der Name der Klasse steht einmal dahinter: „Klasse / Class Dolphin“.
+    klasse: (id) => `${t('bogen.klasse')} ${name(id)}`,
+    klassen: (ids) => `${t('bogen.klassen')} ${ids.map(name).join(', ')}`,
+    fortsetzung: t('bogen.fortsetzung'),
+    nachmeldungen: t('bogen.nachmeldungen'),
+    klasseName: name,
+    lauf: (n) => t('bogen.lauf', { n }),
+    parcoursName: (n) => parcoursName(n, sprache),
+    seite: (n, von) => `${t('bogen.seite')} ${n} / ${von}`,
+    start: t('bogen.start'),
+    attempt: t('bogen.attempt'),
+    dummy: t('bogen.dummy'),
+    entfaellt: t('bogen.entfaellt'),
+    racecourse: (kennung) => t('bogen.racecourse', { kennung }),
+    tisch: t('bogen.tisch'),
+    alleStarter: t('bogen.alleStarter'),
+    // Dieselben Schlüssel wie die Oberfläche (parallel.round.*, rundenName – A-11): Eine Wiederholung nennt ihre
+    // Runde und ab der zweiten ihre Nummer, damit sich auf dem Papier die Wiederholung zum Vorlauf von der zum
+    // Halbfinale und die erste von der zweiten unterscheidet. Zweisprachig je Sprache für sich: „Vorlauf –
+    // Wiederholung / Preliminary heat – Re-run“.
+    runde: (runde) => paar(sprache, (teil) => rundenName(runde as ParallelRunde, (key, params) => tIn(teil, key, params)), aufEinerZeile),
   }
 }

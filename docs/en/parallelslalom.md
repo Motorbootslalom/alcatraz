@@ -207,7 +207,7 @@ The assignment of race officials has a second table for the parallel slalom with
 course).
 The names are stored in `einteilung` under the fixed IDs `racecourse-a`/`racecourse-b` –
 in the backup, not in the template.
-The language of the sheet (German, English, bilingual) is next to each name.
+The language of the sheet (any language of the rulebook, also bilingual with English) is next to each name.
 It applies per racecourse and sheet, separately from manoeuvring (decision of 15.11.2026).
 
 ## Starting order per racecourse
@@ -648,8 +648,10 @@ The race officials can also enter data on their own device in the parallel slalo
 - The heats are called “Preliminary heat”, “Semi-finals”, “Small final”, “Final”, “Re-run”
   (“Small final” instead of the rulebook wording “compete for the 3rd and 4th place”, decision of 15.11.2026).
   Since 21.11.2026 the small final is a heat of its own; the former addition “(3rd and 4th place)” is dropped because
-  the heat says it (interpreted during implementation, confirmed 26.11.2026). The heat names are kept twice: i18n
-  `parallel.round.*` (via `rundenName`) and `bogenTexte().runde` in `src/config/sprache.ts` – keep both the same.
+  the heat says it (interpreted during implementation, confirmed 26.11.2026). Since 28.11.2026 the heat names exist
+  only once: the user interface and the sheets read i18n `parallel.round.*` (via `rundenName`; `bogenTexte().runde`
+  in `src/config/sprache.ts` calls it per language). On a bilingual sheet a re-run therefore reads “Vorlauf –
+  Wiederholung / Preliminary heat – Re-run”.
 - German: Vorlauf, Halbfinale, Kleines Finale, Finale, Wiederholung.
 - Do not confuse: the heat “Re-run” (German “Wiederholung”) follows a tie. The
   [repeat after a breakdown](#repeat-after-a-breakdown) repeats an attempt after a technical breakdown and is called

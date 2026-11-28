@@ -46,6 +46,9 @@ Der Host (Bedienrechner) ist die einzige Wahrheit: Geräte bekommen nie den AppS
 - `geraet.ts` (E6) – oeffneLeseLink(text, umgebung?) → {ok, geraet: LeseGeraet} | link-ungueltig | fassung (lage);
   LeseGeraet {art anzeige|zuschauer, paket, fingerabdruck, anzeige/zuschauer (shallowRef, nach Inhalt), versatz,
   hostZeit(jetzt), status, fehler, fassung host-neuer|host-aelter, beendet, start, stop, verlasse}; NEULADEN_SPERRE_MS.
+  Eine `sicht.sprache` ohne Katalog in diesem Programm (Host neuer, mehr Sprachen) zeigt es als i18n/kern.ts
+  RUECKFALL_SPRACHE (isLocale, SPRACH_ANNAHMEN.rueckfall A-6, 28.11.2026) – sonst blieben Tafel und Zuschauerliste
+  leer; abgelegt wird die Sicht, wie sie kam (Test geraet.test.ts „Tafel-Sprache, die das Programm nicht kennt“).
 - E7 Kern (20.11.2026, Oberfläche folgt): `aufgaben.ts` (Aufgabe `startfreigabe` {bereiche}; STARTFREIGABE_ACTIONS =
   Positivliste BETRIEB_* ohne ZURUECKSETZEN; bereinige → nur Reducer-Felder; erlaubteAction/darf(action, aufgaben,
   stand); Meldung '*' nie), `geraeteName.ts` (geraeteArt → i18n `geraete.name.<art>`, eindeutigerName), `koppeln.ts`
@@ -183,13 +186,15 @@ Der Host (Bedienrechner) ist die einzige Wahrheit: Geräte bekommen nie den AppS
   Teil-Schlange, X), `uebung`/`verbunden`/`entzogen`; Typ **ErfassungsQuelle** = was die Maske liest. `uebung.ts`
   oeffneUebung({regelwerk, typeId, teil?, sprache?, uhr?, taktMs?, saat?, folgeMs?}) – dieselbe Schnittstelle ohne
   Transport, Ablage und Store (Quittung nach 300 ms, Beispiel-Rückfrage beim 5. Start; Teil-Gerät erledigt den anderen
-  Teil mit). Übungstakt (Nutzer 21.11.2026, WKR_ANNAHMEN Y1–Y3): beginnt mit einem Start; nach dem Abschicken ohne
+  Teil mit; `sprache` = Gerätesprache, gilt nur, wenn das Regelwerk sie anbietet – SG5, 28.11.2026; eine andere unter
+  „Mehr“ übersetzt WkrGeraet, der Kern baut nichts neu). Übungstakt (Nutzer 21.11.2026, WKR_ANNAHMEN Y1–Y3): beginnt mit einem Start; nach dem Abschicken ohne
   eigenen gezeigten Start (ohne `vorab`) kommt der nächste nach UEBUNG_FOLGE_MS 2–6 s, jeder UEBUNG_FRUEH_JEDER 4.–6.
   gezeigte zieht einen weiteren vorab nach sich (ein Timer `kommt`, zufallAus(saat)); taktMs (30 s) nur Rückfall ohne
   Eingabe; Steg-Anlegen zeigt, bis einer anlegen kann. Maskentests mit `folgeMs: [0, 0]` (GeraetWkr.test.ts SOFORT). aufgaben.ts: ListenAufgabe `maske?` ('knoepfe'|'bild'|'text', MASKEN_VORGABEN) und `fest?: true` (F14; nur
   bekannte Werte). ablage.ts: `alcatraz.geraet.ansicht` (liesAnsicht/schreibeAnsicht: modus geraet|sonne|hell|dunkel – Vorgabe
   `geraet` = Wie Gerät (GF1, 21.11.2026); ein anderer Modus gilt nur mit `modusGewaehlt: true` im Speicher, damit die
-  alte Vorgabe `sonne` nicht als Wahl zählt (Prüfbefund 21.11.2026) –, hand, sprache?, name?; verlasseRaum löscht nur `name`) und `alcatraz.geraet.probe` (probeErledigt/merkeProbe
+  alte Vorgabe `sonne` nicht als Wahl zählt (Prüfbefund 21.11.2026) –, hand, sprache? (seit 28.11.2026 jede Locale,
+  isLocale aus i18n/kern – Plan Sprachen A7, SG2), name?; verlasseRaum löscht nur `name`) und `alcatraz.geraet.probe` (probeErledigt/merkeProbe
   je Raum und Liste; pruefeRaum/verlasseRaum räumen). Tests: wkr.test.ts „W3.1“, uebung.test.ts, ablage.test.ts,
   aufgaben.test.ts.
 
@@ -465,7 +470,7 @@ Der Host (Bedienrechner) ist die einzige Wahrheit: Geräte bekommen nie den AppS
 - W1: Die Gruppe einer Liste trägt dieselbe `sv` wie ko (SICHT_FASSUNG, der Transport kennt nur eine); die Form der
   Listen-Sicht steht innen als `lv` (wkr/sicht.ts LISTEN_SICHT_FASSUNG). F7 (neu laden, „Bedienrechner aktualisieren“)
   löst NUR `sv` aus – eine Sicht mit anderer `lv` verwirft erfassen.ts still (istListenSicht), die Liste stünde ohne
-  Meldung. Deshalb hebt jede neue `lv` auch `sv` an (Prüfbefund 27.11.2026, lv 14 → sv 9; wkr/sicht.test.ts hält beide
+  Meldung. Deshalb hebt jede neue `lv` auch `sv` an (Prüfbefund 27.11.2026, lv 14 → sv 9; lv 15 → sv 10 seit 28.11.2026; wkr/sicht.test.ts hält beide
   zusammen fest, geraet.test.ts „gekoppeltes Gerät … Host neuer“). Still quittiert wird nur, wer die Gruppe hat –
   sonst wartete das Gerät auf eine Sicht, die es nicht lesen kann. Akku/wartend liegen im Register (Raum), nicht in
   `alcatraz.geraete.wkr`.

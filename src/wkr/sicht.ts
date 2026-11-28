@@ -1,14 +1,14 @@
-import type { AppState, CellKind, ClassId, CoPilotRolle, PunktId, Sprache, StartRef, WkrPunkt, WkrStatus } from '../types'
+import type { AppState, CellKind, ClassId, CoPilotRolle, ParallelRunde, PunktId, Sprache, StartRef, WkrPunkt, WkrStatus } from '../types'
 import { configFor, type Konfig } from '../config/konfig'
 import { codeKlassenOf } from '../config/catalog'
-import type { BogenTexte } from '../config/sprache'
+import { hauptSprache, type BogenTexte } from '../config/sprache'
 import type { Column } from '../types'
 import { bereicheZumStand, betriebVon, laeufeVonPunkt, lage, rundeVonPunkt } from '../betrieb/folge'
 import { defFuerKlasse } from '../lib/bogen'
 import { erfasstKennung, listenFelder, teilHaken, werteVon } from '../lib/eingaben'
 import { codeHoechstens } from '../lib/codes'
 import { ausgleichAmSteg, coPilotenAmSteg, type CoPilotStand } from '../lib/ausgleich'
-import { bietetEnglisch, wkrSpracheFuer } from '../lib/listensprache'
+import { wkrSpracheFuer } from '../lib/listensprache'
 import { RACECOURSE_PARCOURS } from '../lib/parallelSchluessel'
 import { geraetVonZeile } from '../state/reducer/wkr'
 import { abgeschlossenePunkte, abschlussVon, OHNE_PUNKT, TEILE } from './abschluss'
@@ -77,8 +77,12 @@ import { geraeteKennung, listenSeite } from './versuch'
  * 14 seit den Co-Piloten am Steg (Nutzer 27.11.2026, WKR_ANNAHMEN CP1–CP10): `coPiloten` je Klasse an der Steg-Liste –
  * ein altes Gerät zeigte sie nicht, der WKR am Steg sähe nicht, wer als Co-Pilot ins Boot gehört. Zusammen mit `sv` 9,
  * damit ein altes Gerät wirklich neu lädt statt still stehen zu bleiben (CP9).
+ * 15 seit der Maske in jeder Sprache (Plan Sprachen 28.11.2026, Scheibe A7, Weg B, WKR_ANNAHMEN SG1–SG6): `rw`
+ * (Regelwerk), `bs` (Beschriftung) und `eigen` (Liste aus einem eigenen Aufbau); `andere` (die eine zweite Sprache
+ * seit 3) entfällt – das Gerät übersetzt selbst (wkr/sprache.ts sichtInSprache). Ein altes Gerät fände seine zweite
+ * Sprache nicht mehr; zusammen mit `sv` 10 lädt es neu.
  */
-export const LISTEN_SICHT_FASSUNG = 14
+export const LISTEN_SICHT_FASSUNG = 15
 
 /**
  * Hinweise des Bedienrechners an die Geräte einer Liste (Rückkanal, nur Codes und Startnummer): prüfen, Papier
@@ -155,7 +159,7 @@ export interface ListenBestand {
   erledigt: boolean
 }
 
-/** Ein Feld der Maske, aufgelöst für eine Klasse und in der Sprache der Liste. */
+/** Ein Feld der Maske, aufgelöst für eine Klasse und in der Sprache der Maske (der Liste, aus „X+en“ X – SG2). */
 export interface MaskenFeld {
   kennung: string
   kind: CellKind
@@ -217,27 +221,6 @@ export interface ListenGeraet {
   abweichend?: string[]
 }
 
-/** Ein Feld der Maske in der anderen Sprache: nur Texte – Art, Teil und Punkte stehen einmal in `klassen`. */
-export interface AndereFeld {
-  kennung: string
-  label: string
-  katalog?: { code: string; text: string }[]
-  disq?: { code: string; text: string }[]
-  /** Nur die Bogentexte der Boje in der anderen Sprache (W4.1). */
-  boje?: { titel: string; unter: string }
-}
-
-/**
- * Die Maske in der anderen Sprache (F13, W3): nur, wenn das Regelwerk beide Sprachen hat (UIM; DM kennt kein
- * Englisch). Nur Texte, keine Werte, keine Namen.
- */
-export interface ListenAndere {
-  sprache: 'de' | 'en'
-  titel: string
-  bereich: string
-  klassen: Partial<Record<ClassId, { titel: string; felder: AndereFeld[] | null }>>
-}
-
 /**
  * Parcours-Zeichnung der Klasse auf dieser Liste (Nutzer 21.11.2026, W4-13, GF9): dieselbe Angabe wie das Bild des
  * Bogens (lib/bogen.ts BogenBild – Datei aus `kurse.bilder` der Klasse, Dimmen/Ausblenden der Position, Drehung). Nur
@@ -256,8 +239,23 @@ export interface ListenSicht {
   /** Name der Liste und des Bereichs in der Sprache der Liste (F13). */
   titel: string
   bereich: string
-  /** Sprache der Liste, wie ihr Bogen (lib/listensprache.ts wkrSpracheFuer), auch zweisprachig. */
+  /**
+   * Sprache der Liste, wie ihr Bogen (lib/listensprache.ts wkrSpracheFuer), auch zweisprachig – Titel, Bereich, Punkt
+   * und Starts stehen so; die Masken (`klassen`) in einer Sprache, aus „X+en“ in X (config/sprache.ts hauptSprache,
+   * SG2). Eine auf dem Gerät übersetzte Sicht (wkr/sprache.ts sichtInSprache) trägt hier die Sprache ihrer Texte.
+   */
   sprache: Sprache
+  /**
+   * Regelwerk und Beschriftung des Stands (seit Fassung 15, Plan Sprachen Weg B, SG1): Damit baut das Gerät dieselben
+   * Masken in einer anderen Sprache (configFor) – nur die Texte, die Struktur bleibt die vom Host.
+   */
+  rw: string
+  bs: string
+  /**
+   * Die Liste stammt aus einem eigenen Aufbau (seit Fassung 15, SG3): Das Gerät kennt ihn nicht und übersetzt nur Codes,
+   * Disq.-Buchstaben und Titel, nie Spalten- und Bojenköpfe. Fehlt bei mitgelieferten Listen.
+   */
+  eigen?: true
   modus: 'digital' | 'papier' | 'beides'
   status: 'aktiv' | 'pausiert' | 'abgemeldet'
   /** Laufender Punkt; an einer Liste ohne Lauf (W5.3) immer `ohne` („Knoten“ – die ganze Liste). */
@@ -270,8 +268,6 @@ export interface ListenSicht {
   danach: ListenStart[]
   /** Je Klasse die Maske; `null` = die Klasse hat diese Liste nicht (entfällt). */
   klassen: Partial<Record<ClassId, { titel: string; felder: MaskenFeld[] | null; bild?: MaskenBild }>>
-  /** Dieselben Masken in der anderen Sprache (F13), nur unter einem Regelwerk mit [de, en]. */
-  andere?: ListenAndere
   geraete: Record<string, ListenGeraet>
   /**
    * Name des Wettkampfrichters dieser Liste aus der WKR-Einteilung der Veranstaltung (Nutzer 21.11.2026, W3-13, WN1) –
@@ -329,8 +325,8 @@ function bojenTexte(columns: readonly Column[], zelle: string): { titel: string;
 }
 
 /**
- * Die Masken je Klasse einer Liste, in der Sprache von `sprachKonfig` – geteilt von {@link sichtListe} und der Übung
- * (wkr/uebung.ts), damit beide dieselbe Maske bauen. `konfig` ist die des Stands (welche Klasse die Liste hat);
+ * Die Masken je Klasse einer Liste, in der Sprache von `sprachKonfig` – geteilt von {@link sichtListe}, der Übung
+ * (wkr/uebung.ts) und der Übersetzung auf dem Gerät (wkr/sprache.ts, Weg B), damit alle dieselbe Maske bauen. `konfig` ist die des Stands (welche Klasse die Liste hat);
  * `null` = die Klasse hat diese Liste nicht (entfällt) oder die Liste ist unbekannt. X „nicht gestartet“ nur, wo F5 es
  * erlaubt (`xErlaubt`: die Liste darf es; am Steg nur im Teil Ablegen und in gemeinsamen Spalten).
  */
@@ -400,43 +396,25 @@ export function coPilotenJeKlasse(stand: CoPilotStand, klassen: MaskenJeKlasse):
   return Object.keys(out).length > 0 ? out : undefined
 }
 
-/** Nur die Texte der Masken – für `andere` (Feld für Feld neu, wie die ganze Sicht). */
-export function maskenTexte(klassen: MaskenJeKlasse): ListenAndere['klassen'] {
-  const out: ListenAndere['klassen'] = {}
-  for (const [k, v] of Object.entries(klassen) as [ClassId, NonNullable<MaskenJeKlasse[ClassId]>][]) {
-    out[k] = {
-      titel: v.titel,
-      felder:
-        v.felder?.map((f) => {
-          const a: AndereFeld = { kennung: f.kennung, label: f.label }
-          if (f.katalog) a.katalog = f.katalog.map((e) => ({ code: e.code, text: e.text }))
-          if (f.disq) a.disq = f.disq.map((d) => ({ code: d.code, text: d.text }))
-          if (f.boje) a.boje = { titel: f.boje.titel, unter: f.boje.unter }
-          return a
-        }) ?? null,
-    }
-  }
-  return out
-}
-
 /**
- * Sprache der Maske (G9): eine Sprache je Knopf – bei zweisprachiger Liste Deutsch, die andere ist dann Englisch.
- * `andere` nur, wenn das Regelwerk Englisch anbietet.
+ * Der Titel eines Punkts aus seinen Teilen (wie betrieb/sicht.ts sichtPunkt): „Alle Starter“ am Tisch, die Runde bzw.
+ * die Läufe des Punkts („1. Lauf“, mit „Versuche nacheinander“ „1. Lauf / 2. Lauf“). Geteilt mit wkr/sprache.ts, das
+ * denselben Titel auf dem Gerät in einer anderen Sprache baut (SG4).
  */
-export function maskenSprachen(regelwerk: string, sprache: Sprache): { maske: 'de' | 'en'; andere: 'de' | 'en' | null } {
-  const maske = sprache === 'en' ? 'en' : 'de'
-  return { maske, andere: bietetEnglisch(regelwerk) ? (maske === 'de' ? 'en' : 'de') : null }
-}
-
-/** Der Titel eines Punkts in der Sprache der Liste (wie betrieb/sicht.ts sichtPunkt). */
-function punktTitel(stand: AppState, punkt: PunktId, texte: BogenTexte): string {
+export function punktTitelAus(punkt: WkrPunkt, laeufe: readonly number[], texte: BogenTexte): string {
+  if (punkt === OHNE_PUNKT) return texte.alleStarter
   const runde = rundeVonPunkt(punkt)
   if (runde !== undefined) return texte.runde(runde)
-  return laeufeVonPunkt(stand, punkt).map((n) => texte.lauf(n)).join(' / ')
+  return laeufe.map((n) => texte.lauf(n)).join(' / ')
+}
+
+/** Der Titel eines Starts aus Lauf bzw. Runde und Attempt („1. Lauf“, „Semi-finals · Attempt 2“) – wie punktTitelAus. */
+export function startTitelAus(teil: { lauf: number } | { runde: ParallelRunde; attempt: number }, texte: BogenTexte): string {
+  return 'runde' in teil ? `${texte.runde(teil.runde)} · ${texte.attempt} ${teil.attempt}` : texte.lauf(teil.lauf)
 }
 
 function startTitel(ref: StartRef, texte: BogenTexte): string {
-  return ref.art === 'p' ? `${texte.runde(ref.runde)} · ${texte.attempt} ${ref.attempt}` : texte.lauf(ref.lauf)
+  return startTitelAus(ref.art === 'p' ? { runde: ref.runde, attempt: ref.attempt } : { lauf: ref.lauf }, texte)
 }
 
 /**
@@ -534,9 +512,13 @@ export function sichtListe(stand: AppState, konfig: Konfig, liste: Liste, extra:
     : []
   const klassenIds = [...l.folge.map((e) => e.klasse), ...inSchlange.map((s) => s.klasse), ...spaeter.map((s) => s.klasse), ...bestand.map((b) => b.klasse)]
   const xErlaubt = WKR_ANNAHMEN.xListen.includes(liste.typeId)
-  const sprachen = maskenSprachen(stand.regelwerk, sprache)
-  const konfigIn = (sp: Sprache) => (sp === sprache ? sprachKonfig : configFor({ regelwerk: stand.regelwerk, sprache: sp, beschriftung: stand.beschriftung, eigeneAufbauten: stand.eigeneAufbauten }))
-  const klassen = maskenJeKlasse(konfig, konfigIn(sprachen.maske), liste.typeId, klassenIds, xErlaubt, stand.aufbau)
+  // Die Masken in EINER Sprache je Knopf (SG2, vorher G9): zweisprachige Liste „X+en“ → X. Jede andere Sprache baut das
+  // Gerät selbst (Weg B, wkr/sprache.ts) – die Sicht trägt dafür `rw`/`bs`/`eigen`, keine zweite Sprache mehr.
+  const maskenSprache = hauptSprache(sprache)
+  const maskenKonfig = maskenSprache === sprache ? sprachKonfig : configFor({ regelwerk: stand.regelwerk, sprache: maskenSprache, beschriftung: stand.beschriftung, eigeneAufbauten: stand.eigeneAufbauten })
+  const klassen = maskenJeKlasse(konfig, maskenKonfig, liste.typeId, klassenIds, xErlaubt, stand.aufbau)
+  // Aus einem eigenen Aufbau (SG3): Ohne die eigenen Aufbauten kennt die Konfiguration die Liste nicht – so auch das Gerät.
+  const eigen = bekannt && !configFor({ regelwerk: stand.regelwerk, beschriftung: stand.beschriftung }).getPositions().some((p) => p.typeId === liste.typeId)
 
   const abgeschlossen = abgeschlossenePunkte(stand.wkr, kennung, undefined, !!teile)
   const punkt = tisch ? null : l.laufend
@@ -567,15 +549,18 @@ export function sichtListe(stand: AppState, konfig: Konfig, liste: Liste, extra:
     titel: bekannt ? sprachKonfig.getSheetDef(liste.typeId).title : liste.typeId,
     bereich,
     sprache,
+    rw: stand.regelwerk,
+    bs: stand.beschriftung,
     modus: eintrag?.modus ?? 'papier',
     status: eintrag?.status ?? 'aktiv',
-    punkt: tisch ? { id: OHNE_PUNKT, titel: texte.alleStarter } : punkt !== null ? { id: punkt, titel: punktTitel(stand, punkt, texte) } : null,
+    punkt: tisch ? { id: OHNE_PUNKT, titel: punktTitelAus(OHNE_PUNKT, [], texte) } : punkt !== null ? { id: punkt, titel: punktTitelAus(punkt, laeufeVonPunkt(stand, punkt), texte) } : null,
     abgeschlossen,
     schlange: inSchlange.map(start),
     danach: spaeter.map(start),
     klassen,
     geraete,
   }
+  if (eigen) sicht.eigen = true
   // WKR-Name aus der Einteilung (W3-13, WN1): nur dieser Liste, als Text neu (nie das Objekt der Einteilung).
   const name = einteilungsName(stand, liste)
   if (name !== '') sicht.wkrName = name
@@ -599,16 +584,6 @@ export function sichtListe(stand: AppState, konfig: Konfig, liste: Liste, extra:
   // letzte des Laufs auf dem Weg zum Anlegen (Prüfbefund 21.11.2026, R6-10).
   const lauf = tisch ? null : laufLage(stand, konfig, liste.bereich, (key) => ganzeSchlange.some((x) => x.key === key))
   if (lauf) sicht.laeuft = { punkt: lauf.punkt, unterwegs: [...lauf.unterwegs], offen: lauf.offen }
-  if (sprachen.andere !== null) {
-    const andereKonfig = konfigIn(sprachen.andere)
-    const at = andereKonfig.getBogenTexte()
-    sicht.andere = {
-      sprache: sprachen.andere,
-      titel: bekannt ? andereKonfig.getSheetDef(liste.typeId).title : liste.typeId,
-      bereich: tisch ? at.tisch : liste.racecourse !== null ? at.racecourse(liste.racecourse) : info ? at.parcoursName(info.name) : liste.bereich,
-      klassen: maskenTexte(maskenJeKlasse(konfig, andereKonfig, liste.typeId, klassenIds, xErlaubt)),
-    }
-  }
   if (teile) {
     // Status je Teil: Ist die ganze Liste pausiert/abgemeldet, gilt das für jeden Teil (Befund 21.11.2026: Ein Gerät für
     // den ganzen Steg meldete sich ab, die Sicht sagte je Teil weiter „aktiv“ – die Maske zeigte den nächsten Start).

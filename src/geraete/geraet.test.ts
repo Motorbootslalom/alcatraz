@@ -358,6 +358,29 @@ describe('Bedienrechner → ntfy → Handy', () => {
     t.stop()
   })
 
+  it('eine Tafel-Sprache, die das Programm nicht kennt (Host neuer, Plan Sprachen A-6): Englisch statt einer leeren Tafel', async () => {
+    const raum = neuerRaum(SERVER)
+    const t = new HostTransport({ server: SERVER, speicher: hostSpeicherImSpeicher(raum), sichtFassung: SICHT_FASSUNG, zeiten: SCHNELL })
+    await t.start()
+    await bis(() => t.status.value === 'verbunden')
+    const { stand } = grosserStand()
+    const roh = sichtOeffentlich(stand, { logos: false })
+    t.verteile(OEFFENTLICH, json({ ...roh, sprache: 'xx' }))
+    t.verteile(ZUSCHAUER, json({ ...sichtZuschauer(roh), sprache: 'xx' }))
+    const speicher = handy()
+    const g = lese(packeLesePaket(lesePaket(raum, 'a')), speicher)
+    const z = lese(packeLesePaket(lesePaket(raum, 'z')))
+    await g.start()
+    await z.start()
+    await bis(() => g.anzeige.value !== null && z.zuschauer.value !== null)
+    expect([g.anzeige.value!.sprache, z.zuschauer.value!.sprache]).toEqual(['en', 'en'])
+    expect(g.anzeige.value!.kopf).toBe(roh.kopf)
+    // Abgelegt wird, was kam – nach einem Update kennt das Gerät die Sprache vielleicht.
+    // (Eine bekannte Sprache bleibt unverändert – das zeigen die Vergleiche mit tafelSicht oben.)
+    expect(JSON.parse(speicher.daten.get(ABLAGE.sicht)!).sicht.sicht.sprache).toBe('xx')
+    t.stop()
+  })
+
   it('ein ungültiger Link verbindet nichts und legt nichts ab', async () => {
     const speicher = handy()
     expect(oeffneLeseLink('Unsinn', { ablage: speicher })).toEqual({ ok: false, code: 'link-ungueltig' })

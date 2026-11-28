@@ -1,4 +1,5 @@
 import nacl from 'tweetnacl'
+import { isLocale, type Locale } from '../i18n/kern'
 import { fromBase64Url, isBase64Url, toBase64Url } from './transport/ntfy/codec'
 import { istGeraetId } from './transport/protokoll'
 import { leereHerkunft, leererEingang, liesEingangWert, liesHerkunftWert, type WkrEingang, type WkrHerkunft } from './wkrEingang'
@@ -483,8 +484,11 @@ export interface GeraetAnsicht {
   modus: AnsichtWahl
   /** Bedienhand: links spiegelt den Fuß der Maske (Hauptknopf links). */
   hand: 'rechts' | 'links'
-  /** Gewählte Sprache (F13); fehlt = Sprache der Liste. */
-  sprache?: 'de' | 'en'
+  /**
+   * Gewählte Sprache der Maske (F13); fehlt = Sprache der Liste. Seit dem 28.11.2026 jede Sprache mit Katalog (Plan
+   * Sprachen, Scheibe A7, SG1/SG2) – vorher nur de | en, eine andere fiel beim nächsten Laden still weg.
+   */
+  sprache?: Locale
   /** Zuletzt beim Abschluss eingegebener WKR-Name (G12), vorbelegt beim nächsten Abschluss. */
   name?: string
   /** Erklärung der Übung zugeklappt (Nutzer 21.11.2026, W3-15, GF4) – fehlt = offen. */
@@ -565,7 +569,7 @@ function ansichtAus(wert: unknown): GeraetAnsicht {
   if (!istObjekt(wert)) return out
   if ((wert.modus === 'sonne' || wert.modus === 'hell' || wert.modus === 'dunkel') && wert.modusGewaehlt === true) out.modus = wert.modus
   if (wert.hand === 'links' || wert.hand === 'rechts') out.hand = wert.hand
-  if (wert.sprache === 'de' || wert.sprache === 'en') out.sprache = wert.sprache
+  if (isLocale(wert.sprache)) out.sprache = wert.sprache
   if (wert.uebungErklaerungZu === true) out.uebungErklaerungZu = true
   if (typeof wert.name === 'string' && wert.name.trim() !== '' && wert.name.length <= NAME_MAX) out.name = wert.name
   if (istObjekt(wert.bojenFolge)) {

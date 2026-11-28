@@ -42,7 +42,7 @@ export default {
   'own.issue.AUFBAU_DISZIPLIN': 'Setup “{id}”: own setups exist for manoeuvring only, not for “{disziplin}”.',
   'own.issue.DEFEKT': 'Setup “{id}” cannot be read ({detail}).',
   'own.issue.EN_TITEL_FEHLT':
-    'Position “{titel}” has no English title. English lists show the German one; you can add it in the assistant (“Edit”).',
+    'Position “{titel}” has no English title. Lists in other languages show the German one; you can add it in the assistant (“Edit”).',
 
   'assist.title.neu': 'Create own setup',
   'assist.title.bearbeiten': 'Edit own setup',
@@ -85,7 +85,7 @@ export default {
   'assist.positionNameEnFor': 'English name for {position}',
   'assist.positionNameEnTitle':
     'Shown on English and bilingual lists. Optional: without it, the German name is shown there.',
-  'assist.noEnglish': 'No English name – English lists show the German one: {names}',
+  'assist.noEnglish': 'No English name – lists in other languages show the German one: {names}',
   'assist.view.none': 'no view',
   'assist.view.hinten': 'from behind',
   'assist.view.vorne': 'from the front',

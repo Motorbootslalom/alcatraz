@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { BUNDESLAENDER, defaultKuerzel, kuerzelOf } from './kuerzel'
+import { BUNDESLAENDER, defaultKuerzel, iocKuerzel, kuerzelOf } from './kuerzel'
+import { ISO_STAATEN } from './staaten'
+import { SPRACH_CODES } from '../i18n/sprachen'
 
 describe('Kürzel der Herkunft', () => {
   it('kennt alle 16 Bundesländer mit ihrem ISO-Code', () => {
@@ -35,6 +37,30 @@ describe('Kürzel der Herkunft', () => {
     expect(defaultKuerzel('Bayern', 'ioc')).toBe('BY')
     expect(kuerzelOf('Deutschland', {})).toBe('DEU')
     expect(kuerzelOf('Deutschland', { Deutschland: 'D' }, 'ioc')).toBe('D')
+  })
+
+  // Plan Sprachen (28.11.2026, §1.8, Scheibe A4; SPRACH_ANNAHMEN A-15): in allen zwölf Sprachen, auch ohne Katalog.
+  it('kennt Länder in allen zwölf Sprachen der App – jeder Name des Browsers mit dem Kürzel seines Staates', () => {
+    let zahl = 0
+    for (const sprache of SPRACH_CODES) {
+      const namen = new Intl.DisplayNames([sprache], { type: 'region' })
+      for (const paar of ISO_STAATEN.split(' ')) {
+        const [alpha2, alpha3] = paar.split(':')
+        const name = namen.of(alpha2)
+        if (!name || name === alpha2) continue
+        zahl++
+        expect(defaultKuerzel(name), `${sprache}: ${name}`).toBe(alpha3)
+        expect(defaultKuerzel(name, 'ioc'), `${sprache}: ${name}`).toBe(iocKuerzel(alpha2) ?? alpha3)
+      }
+    }
+    expect(zahl).toBeGreaterThan(SPRACH_CODES.length * 200)
+    expect(defaultKuerzel('Česko', 'ioc')).toBe('CZE')
+    expect(defaultKuerzel('Niemcy', 'ioc')).toBe('GER')
+    expect(defaultKuerzel('Lettország', 'ioc')).toBe('LAT')
+    expect(defaultKuerzel('Šveicarija', 'ioc')).toBe('SUI')
+    expect(defaultKuerzel('Éire')).toBe('IRL')
+    // Bundesländer bleiben deutsch benannt.
+    expect(defaultKuerzel('Bayern', 'ioc')).toBe('BY')
   })
 
   it('hat für Vereine keine Vorgabe', () => {

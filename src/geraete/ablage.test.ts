@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { LOCALES } from '../i18n/kern'
 import {
   ABLAGE,
   beendeRaum,
@@ -535,6 +536,14 @@ describe('Ansicht und Probe der WKR-Maske (W3.1)', () => {
     // Sprache zurück auf „wie die Liste“: undefined löscht.
     schreibeAnsicht({ sprache: undefined }, localStorage)
     expect(liesAnsicht(localStorage).sprache).toBeUndefined()
+    // Jede Sprache mit Katalog bleibt gemerkt (Plan Sprachen, Scheibe A7, SG2 – vorher nur de/en); eine ohne Katalog fällt weg.
+    for (const { id } of LOCALES) {
+      schreibeAnsicht({ sprache: id }, localStorage)
+      expect(liesAnsicht(localStorage).sprache).toBe(id)
+    }
+    localStorage.setItem(ABLAGE.ansicht, JSON.stringify({ modus: 'geraet', hand: 'links', sprache: 'xx' }))
+    expect(liesAnsicht(localStorage).sprache).toBeUndefined()
+    schreibeAnsicht({ sprache: undefined }, localStorage)
     // Kaputtes fällt Feld für Feld auf die Vorgabe.
     localStorage.setItem(ABLAGE.ansicht, JSON.stringify({ modus: 'grell', hand: 'links', sprache: 'fr', name: 'x'.repeat(61) }))
     expect(liesAnsicht(localStorage)).toEqual({ modus: 'geraet', hand: 'links' })

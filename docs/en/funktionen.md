@@ -62,11 +62,22 @@ GitHub. Helpful are:
 - The co-driver is called “Co-Pilot” in the DM-Reglement, “co-driver” in the UIM rulebook.
 - The terms of the parallel slalom are listed under [Dummies and terms](parallelslalom.md#dummies-and-terms).
 
-**Language:** The user interface can be switched between German and English at any time.
+**Language:** The user interface can be switched between German and English at any time. The language selector names
+each language by its own name, with its flag. Without a saved choice the browser language applies, or English if the app
+does not know it. Devices with a read or pairing link and the practice of the race official form have a small language
+selector of their own (in the bar at the bottom, or above the practice choice); it only sets the texts of the device,
+never the display board, the spectator list or the race official form.
 The lists follow the rulebook, not the user interface (`listenSprache`: DM German, UIM English).
-Only the race officials' sheets can be chosen per list and racecourse – German, English or bilingual –, and only where
-the rulebook offers English. The choice is made in the race official assignment next to each name, because a group of
-its own sits at each racecourse (`src/lib/listensprache.ts`, `AppState.wkrSprachen`).
+Only the race officials' sheets can be chosen per list and racecourse – in any language the rulebook offers, also
+bilingual with English (“Deutsch + English”, never two national languages together) –, and only where it offers more
+than one (under UIM today Deutsch, English, Deutsch + English; under the DM only German). The choice is made in the race
+official assignment next to each name, because a group of its own sits at each racecourse (`src/lib/listensprache.ts`,
+`AppState.wkrSprachen`); “Set all to …” below is a selection with the button “Apply”. A remembered language the rulebook
+does not (or no longer) offer – after a change of rulebook, say – does not apply: the sheet is then in the language of
+the rulebook, the choice stays saved and applies again when the rulebook returns (28.11.2026, to be confirmed).
+Bilingual sheets show each text
+first in one language, then in the other (“Nr. / No.”); since 28.11.2026 a re-run in the parallel slalom reads
+“Vorlauf – Wiederholung / Preliminary heat – Re-run” there.
 
 ## Event and assignments
 
@@ -144,10 +155,13 @@ It is decided in one place (`herkunftAnzeige` in `src/lib/origin.ts`).
 
 - **Matching** (`src/domain/flaggen.ts`, `src/domain/staaten.ts`): The origin is free text on the driver.
   German states are recognised by abbreviations (BY, DE-BY), names and common spellings (NRW, BaWü, Thueringen),
-  countries by ISO codes (DE, DEU), IOC codes (GER, NED, SUI) and German and English names.
-  Conjunctions and “Saint”/“St.” do not count. Whatever is not recognised is shown as text; the “Drivers” tab names it.
-- **Nations are international:** On an English list a recognised country appears in English, even if it was entered
-  in German (“Litauen” → “Lithuania”); on a German list it appears as it was entered.
+  countries by ISO codes (DE, DEU), IOC codes (GER, NED, SUI) and by their names in all languages of the app, including
+  those the interface does not speak yet (“Česko”, “Polska”, “Suomi”, “Niemcy”; since 28.11.2026).
+  Conjunctions and “Saint”/“St.” do not count, nor do accents (“Cesko”). Whatever is not recognised is shown as text;
+  the “Drivers” tab names it.
+- **Nations are international:** On a list or display board in a language other than German a recognised country
+  appears with its name in that language, even if it was entered in German (in English “Litauen” → “Lithuania”); on a
+  German list it appears as it was entered.
 - **Country codes** (`laenderKuerzel` in the rulebook, `src/domain/kuerzel.ts`): In both rulebooks countries carry the
   IOC code (GER, SUI, NED, LAT) – according to rule 209 “POSTING OF THE RESULTS”, under the DM since 15.11.2026,
   because the association belongs to the German Olympic Sports Confederation. Every recognised country becomes this
@@ -497,7 +511,10 @@ disappears after a short rest.
   reason; likewise in the spectator list. In the parallel slalom it reads “Preliminary heat · Attempt 1 · Repeat”
   (German “Vorlauf · 1. Versuch · Wiederholung”); if only one boat repeats, the other side is shown as “–”.
 - The window only reads and never writes; it follows the operating window at once and keeps the screen awake.
-- Language as the lists (DM German, UIM English: “Course”, “Attempt”, “Class Dolphin”), can be changed.
+- Language as the lists (DM German, UIM English: “Course”, “Attempt”, “Class Dolphin”), can be changed to any language
+  the rulebook offers and always to English – under the DM, German or English. One language applies to all boards,
+  read links and the spectator list. If the rulebook does not offer a remembered language (after a change of rulebook,
+  say), the board speaks the language of the rulebook; the choice stays saved (28.11.2026, to be confirmed).
 - What it shows comes from a narrow view (`src/betrieb/sicht.ts`): race number, name, class and origin of the
   drivers currently appearing – never date of birth, weight, gender or entered values.
 
@@ -768,8 +785,12 @@ For the few lists without a form, assigning shows “Form to follow – paper”
   X: the start is dropped in this attempt, on all lists and in scoring. Whoever made a mistake corrects it via
   “Recent”; the correction starts without X.
 - **More:** remarks, pause (paper), sign off, “Did not start · Disq. X”, name, display (“Like device” as
-  default, Sun, Light, Dark; left-handed; plus buoy order, position of the drawing and form), language (that of the
-  list, switchable; under UIM codes and titles change too), trial run.
+  default, Sun, Light, Dark; left-handed; plus buoy order, position of the drawing and form), language, trial run.
+- **Language of the form** (since 28.11.2026): the default is the language of the list, German for “Deutsch +
+  English”. “More” lists all languages of the app under their own names; the choice applies to all lists of the
+  device. In every language the rulebook offers (under UIM German and English, under the DM only German) codes, column
+  heads, list, course, run or round and attempt change too – the device translates itself, nothing more goes over the
+  line. In the others only the operating texts change; a sentence says so. A course name given by hand stays.
 - **Trial run:** After first receiving a list, the device shows a trial run once per room, list and form with the
   start “P” – nothing is sent; “Skip” always works, “More → Trial run” repeats it.
 - **Tablet** (`src/wkr/anordnung.ts`): in landscape up to four lists side by side, in portrait up to two; the whole
@@ -783,6 +804,10 @@ For the few lists without a form, assigning shows “Form to follow – paper”
 ([open the practice](https://motorbootslalom.github.io/alcatraz/#/uebung); `src/components/wkr/WkrUebung.vue`):
 choose rulebook (DM-Reglement or UIM rule 960), list and form, then the same form with made-up starts 1–20
 without names. No network, no operating computer, no store; only the display settings are saved.
+
+- The rulebook preselected follows the language of the device: the DM for German, otherwise UIM (since 28.11.2026).
+  The practice starts in the language of the device if the rulebook has it – a German interface practises UIM in
+  German –, otherwise in the language of the rulebook.
 
 - The next start comes 2–6 seconds after sending, occasionally also earlier; now and then a query comes as in earnest.
   At the pontoon there are made-up extra weights; every class has a made-up boat, and at the pontoon there are made-up

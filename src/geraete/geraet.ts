@@ -2,6 +2,7 @@ import type { GeraeteTyp } from './transport/protokoll'
 import { ref, shallowRef, watch, type Ref, type ShallowRef } from 'vue'
 import type { OeffentlicheSicht, ZuschauerSicht } from '../types'
 import { SICHT_FASSUNG } from '../betrieb/sicht'
+import { isLocale, RUECKFALL_SPRACHE } from '../i18n/kern'
 import { ABLAGE, geraetAblage, pruefeRaum, SICHT_GUELTIG_MS, sichtAblage, verlasseRaum, type Ablage, type RaumBezug } from './ablage'
 import { liesLeseLink, PAKET_FASSUNG } from './paket'
 import { fingerabdruck, type LesePaket } from './transport/ntfy/raum'
@@ -105,6 +106,15 @@ function istSicht(wert: unknown, art: LeseArt): boolean {
   return art === 'zuschauer' || Array.isArray(wert.auswahl)
 }
 
+/**
+ * Eine Tafel-Sprache, die dieses Programm nicht kennt (Host mit neuerer Fassung und mehr Sprachen), wird zur
+ * Rückfall-Sprache (SPRACH_ANNAHMEN.rueckfall, A-6): Die Komponenten lesen `sicht.sprache` als Locale – unbekannt
+ * blieben Tafel und Zuschauerliste sonst leer. Die Texte der Sicht kommen ohnehin fertig vom Host.
+ */
+function mitBekannterSprache(sicht: unknown): unknown {
+  return istObjekt(sicht) && !isLocale(sicht.sprache) ? { ...sicht, sprache: RUECKFALL_SPRACHE } : sicht
+}
+
 function vorgabeAblage(): Ablage | null {
   try {
     return typeof localStorage === 'undefined' ? null : localStorage
@@ -190,10 +200,11 @@ export function lesegeraetAus(
   let transport: GeraetTransport | null = null
   const beobachtet: number[] = []
 
-  const setze = (sicht: unknown) => {
-    const neu = JSON.stringify(sicht)
+  const setze = (roh: unknown) => {
+    const neu = JSON.stringify(roh)
     if (neu === text) return
     text = neu
+    const sicht = mitBekannterSprache(roh)
     if (art === 'anzeige') anzeige.value = sicht as OeffentlicheSicht | null
     else zuschauer.value = sicht as ZuschauerSicht | null
   }

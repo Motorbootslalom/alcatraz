@@ -12,7 +12,7 @@ import { normalisiereEingaben, nurStarter } from '../lib/eingaben'
 import { istKennung } from '../lib/qr'
 import { configFor } from '../config/konfig'
 import { isSprache } from '../config/sprache'
-import { bietetEnglisch, regelwerkSprache } from '../lib/listensprache'
+import { bietetAn, regelwerkSprache, waehlbar } from '../lib/listensprache'
 import { pokalWert } from '../config/pokal'
 import { normalisiereAbgemeldet, normalisiereAbgemeldetBis } from '../lib/abmeldung'
 import { istOriginStyle } from '../lib/origin'
@@ -391,12 +391,14 @@ function ohneFinalListen(listenStand: unknown): unknown {
  * Kennt der Aufrufer die Sprache der Oberfläche, wird SIE je Liste eingetragen – wer unter UIM
  * deutsch bedient hat, druckte deutsche Bögen und soll nach dem Update nicht stillschweigend
  * englische bekommen. Ist sie unbekannt, gilt die Sprache des Regelwerks. Unter einem
- * Regelwerk ohne Englisch wirkte die Wahl nie – sie wird nicht übernommen.
+ * Regelwerk ohne Wahl (DM) wirkte sie nie – sie wird nicht übernommen; ebenso eine Sprache, die
+ * das Regelwerk nicht anbietet (seit 28.11.2026, SPRACH_ANNAHMEN.wahlNurWennAngeboten).
  */
 function alteWkrSprachen(alt: unknown, regelwerk: string, eigeneAufbauten: readonly RawAufbau[], oberflaeche?: string): Record<string, Sprache> {
-  if (!bietetEnglisch(regelwerk)) return {}
+  if (!waehlbar(regelwerk)) return {}
   const wieOberflaeche = alt === 'ui' || alt === undefined
-  const sprache = isSprache(alt) ? alt : wieOberflaeche && isSprache(oberflaeche) ? oberflaeche : undefined
+  const angeboten = (x: unknown): x is Sprache => isSprache(x) && bietetAn(regelwerk, x)
+  const sprache = angeboten(alt) ? alt : wieOberflaeche && angeboten(oberflaeche) ? oberflaeche : undefined
   // Was der Vorgabe des Regelwerks entspricht, wird nicht eingetragen und folgt ihm weiter.
   if (!sprache || (wieOberflaeche && sprache === regelwerkSprache(regelwerk))) return {}
   return Object.fromEntries(configFor({ regelwerk, eigeneAufbauten }).getPositions().map((p) => [p.typeId, sprache]))

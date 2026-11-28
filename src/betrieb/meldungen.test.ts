@@ -1,18 +1,25 @@
 import { describe, expect, it } from 'vitest'
-import { tIn } from '../i18n'
+import { LOCALES, tIn } from '../i18n'
 import { MELDUNG_MAX } from '../state/reducer/betrieb'
 import { reducer } from '../state/reducer'
 import { betriebsStand } from '../testHilfen'
 import { sichtOeffentlich } from './sicht'
 import { ALLE_VORLAGEN, MELDUNGS_VORLAGEN, gruppenTitel, vorlagenMeldung, vorlagenText, vorlagenTitel } from './meldungen'
 
-// Meldungsvorlagen (B-8): Daten hier, Texte in i18n de/ und en/betrieb.ts.
+// Meldungsvorlagen (B-8): Daten hier, Texte in i18n <id>/betrieb.ts jeder Sprache.
+
+/**
+ * Die Vorlagen jedes Sprachordners, auch eines noch nicht eingetragenen (Plan Sprachen 28.11.2026, §5.4, Scheibe A8):
+ * Finnisch, Ungarisch und Estnisch werden hier zuerst knapp – das soll die Übersetzung (Phase B) sehen, bevor die
+ * Sprache in LOCALES steht.
+ */
+const betriebTeile = import.meta.glob<Record<string, string>>('../i18n/*/betrieb.ts', { eager: true, import: 'default' })
 
 describe('Meldungsvorlagen', () => {
-  it('nach Anlass gruppiert, jede mit Titel und Text in beiden Sprachen, eindeutig', () => {
+  it('nach Anlass gruppiert, jede mit Titel und Text in jeder Sprache mit Katalog, eindeutig', () => {
     expect(MELDUNGS_VORLAGEN.map((g) => g.gruppe)).toEqual(['begruessung', 'dank', 'pause', 'stoerung'])
     expect(new Set(ALLE_VORLAGEN.map((v) => v.id)).size).toBe(ALLE_VORLAGEN.length)
-    for (const sprache of ['de', 'en'] as const) {
+    for (const { id: sprache } of LOCALES) {
       for (const g of MELDUNGS_VORLAGEN) expect(tIn(sprache, gruppenTitel(g.gruppe)).trim(), g.gruppe).not.toBe('')
       const titel = ALLE_VORLAGEN.map((v) => tIn(sprache, vorlagenTitel(v.id)))
       expect(new Set(titel).size, sprache).toBe(titel.length)
@@ -22,6 +29,17 @@ describe('Meldungsvorlagen', () => {
         // Passt ungekürzt auf die Tafel – auch mit einem langen Namen.
         expect(vorlagenText(v.id, sprache, 'x'.repeat(60)).length, v.id).toBeLessThanOrEqual(MELDUNG_MAX)
         expect(text, v.id).not.toContain('{')
+      }
+    }
+  })
+
+  it('jeder Sprachordner, auch ein noch nicht eingetragener: jede Vorlage passt mit einem langen Namen auf die Tafel', () => {
+    expect(Object.keys(betriebTeile).length).toBeGreaterThanOrEqual(LOCALES.length)
+    for (const [pfad, teil] of Object.entries(betriebTeile)) {
+      for (const v of ALLE_VORLAGEN) {
+        // Wie vorlagenText, nur ohne Katalog: Der Ordner muss dafür nicht eingetragen sein.
+        const text = teil[`meldung.vorlage.${v.id}`].replaceAll('{veranstaltung}', 'x'.repeat(60))
+        expect(text.length, `${pfad} ${v.id}`).toBeLessThanOrEqual(MELDUNG_MAX)
       }
     }
   })

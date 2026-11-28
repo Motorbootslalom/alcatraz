@@ -1,6 +1,6 @@
 import { onUnmounted, ref, toValue, watch, type MaybeRefOrGetter, type Ref } from 'vue'
-import { locale, type Locale } from '../i18n'
-import { adressbuch, ADRESSEN, liesAdresse, liesVollbild, schreibeAdresse, schreibeVollbild, VIEWS, type AdressTabelle, type Ort, type ReiterNamen, type ReiterView, type Sprungziel, type ViewName, type Vollbild } from './adressen'
+import { locale, LOCALES, type Locale } from '../i18n'
+import { adressbuch, adressTabelle, liesAdresse, liesVollbild, schreibeAdresse, schreibeVollbild, VIEWS, type AdressTabelle, type Ort, type ReiterNamen, type ReiterView, type Sprungziel, type ViewName, type Vollbild } from './adressen'
 
 /**
  * Winziger Hash-Router. Bewusst kein vue-router: Der Hash funktioniert auch
@@ -14,8 +14,9 @@ import { adressbuch, ADRESSEN, liesAdresse, liesVollbild, schreibeAdresse, schre
 export { VIEWS }
 export type { ViewName, Sprungziel }
 
-// Jede Sprache der Oberfläche braucht ihre Tabelle – fehlt eine, schlägt der Typecheck hier fehl.
-const TABELLEN: Record<Locale, AdressTabelle> = ADRESSEN
+// Jede Sprache der Oberfläche hat ihre Tabelle: eigene Wörter nur de und en, jede weitere die englischen, abgeleitet
+// (lib/adressen.ts adressTabelle, A-7) – eine neue Sprache in LOCALES braucht hier nichts.
+const TABELLEN = Object.fromEntries(LOCALES.map((l) => [l.id, adressTabelle(l.id)])) as Record<Locale, AdressTabelle>
 const BUCH = adressbuch(TABELLEN)
 
 /** Die Adresse des Fensters in ihren Teilen (interne Namen). */

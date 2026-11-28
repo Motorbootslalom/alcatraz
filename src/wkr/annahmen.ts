@@ -418,6 +418,8 @@ export const WKR_ANNAHMEN = {
    * (G9, F13) Sprache der Maske: Vorgabe die der Liste, `de+en` → `de` (zwei Zeilen je Knopf kosten Platz im
    * Daumenbereich). Umschalten wechselt Bedientexte immer, Kataloge und Titel nur, wenn die Sicht `andere` trägt –
    * also das Regelwerk beide Sprachen hat (UIM; DM hat kein Englisch). Bestätigt 21.11.2026 (W3-11).
+   * Abgelöst 28.11.2026 durch SG1/SG2 (Plan Sprachen, Scheibe A7): jede Sprache des Regelwerks, „X+en“ → X, ohne
+   * `andere` – der Grundsatz (eine Sprache je Knopf, Vorgabe die der Liste) bleibt.
    */
   spracheDerListe: true,
   /**
@@ -512,7 +514,8 @@ export const WKR_ANNAHMEN = {
   entwurfImAusgang: true,
   /**
    * (H5) Die Übungs-Sicht nimmt die Sprache des Regelwerks (DM deutsch, UIM englisch) wie eine echte Liste.
-   * Bestätigt 21.11.2026 (W3-23).
+   * Bestätigt 21.11.2026 (W3-23). Abgelöst 28.11.2026 durch SG5 (Übung in der Gerätesprache, wenn das Regelwerk sie
+   * hat; sonst weiter die des Regelwerks).
    */
   uebungSpracheRegelwerk: true,
   // --- W3.2 Bedienrechner: Liste zuweisen (beim Bau 21.11.2026, J1–J5; J4, J5 bestätigt 21.11.2026, J1–J3 nicht) ---
@@ -643,7 +646,7 @@ export const WKR_ANNAHMEN = {
   /**
    * (L5) Sprache: Die Wahl der Sprache der Liste heißt „keine eigene Wahl“ (das Gerät folgt dann der Liste); eine
    * andere Wahl gilt für alle Listen des Geräts. Zweisprachige Liste (`de+en`): Vorgabe deutsch (G9).
-   * Bestätigt 21.11.2026 (W3-42).
+   * Bestätigt 21.11.2026 (W3-42). Abgelöst 28.11.2026 durch SG2 (dieselbe Regel für jede Sprache, „X+en“ → X).
    */
   spracheListeOhneWahl: true,
   /**
@@ -2612,4 +2615,61 @@ export const WKR_ANNAHMEN = {
    * Bestätigt 26.11.2026 (R11-09): ein Tipp setzt D, mit Prellschutz.
    */
   codeDanachPrellschutz: true,
+
+  // --- Sprache am Gerät (Plan Sprachen 28.11.2026, docs/plan-sprachen.md §3.2 „Weg B“, Scheibe A7; SG1–SG6 beim Bau
+  // 28.11.2026, noch zu bestätigen – A-16 in i18n/sprachen.ts SPRACH_ANNAHMEN.maskeAufDemGeraet) ---
+  /**
+   * (SG1) Die WKR-Maske spricht jede Sprache, die das Regelwerk anbietet (heute UIM de/en, DM nur de; mit Phase B unter
+   * UIM alle zwölf) – übersetzt gerätelokal: Die Sicht trägt nur ihre eigene Sprache und dazu Regelwerk, Beschriftung
+   * und „eigener Aufbau“ (`rw`/`bs`/`eigen`), wkr/sprache.ts sichtInSprache baut daraus mit configFor dieselben Masken
+   * in der gewählten Sprache und übernimmt NUR Texte (nach Kennung bzw. Code). Struktur, Codes, Punkte, `max`,
+   * `danach`, Buchstaben kommen immer vom Host; was nicht trifft, behält den Text der Liste. `andere` (die eine zweite
+   * Sprache auf der Leitung, bis 43 % der Sicht) entfällt; 0 Byte mehr für jede weitere Sprache, auch ohne Netz.
+   * 28.11.2026, noch zu bestätigen.
+   */
+  spracheAmGeraet: true,
+  /** (SG1) Fassung der Listen-Sicht seit Weg B (wkr/sicht.ts LISTEN_SICHT_FASSUNG 15, mit `sv` 10). 28.11.2026. */
+  spracheAmGeraetFassung: 15,
+  /**
+   * (SG2) Vorgabe ist die Sprache der Liste, aus „X+en“ wird X (wie bisher aus de+en Deutsch, G9) – dann heißen Gerät,
+   * Bogen und Rückfragen gleich (SP-05). Die Wahl unter „Mehr“ gilt für alle Listen des Geräts; die Sprache der Liste zu
+   * wählen heißt „keine eigene Wahl“ (L5). Gemerkt wird jede Sprache mit Katalog (geraete/ablage.ts, isLocale). Neu beim
+   * Bau: Solange noch keine Sicht da ist („Verbinde …“), spricht das Gerät die Sprache seiner Oberfläche (SP-10) statt
+   * fest Deutsch. 28.11.2026, noch zu bestätigen.
+   */
+  spracheVorgabeListe: true,
+  /**
+   * (SG3) Eigene Aufbauten (`eigen`): Das Gerät kennt sie nicht – übersetzt werden nur Fehlercodes und Disq.-Buchstaben
+   * (sie hängen am Regelwerk) sowie Klasse, Bereich, Punkt und Starts; Spalten- und Bojenköpfe und der Name der Liste
+   * bleiben in der Sprache der Liste. Weg A (der Host schickt bis zu zwei gewünschte Sprachen) bleibt die Reserve, falls
+   * eigene Aufbauten unter UIM wirklich vorkommen. 28.11.2026, noch zu bestätigen. Prüfbefund 28.11.2026: Gegenüber
+   * vorher (`andere` vom Host) ist das ein Verlust – unter UIM sah ein WKR in der anderen Sprache auch die Köpfe eines
+   * eigenen Aufbaus übersetzt. Damit die gemischte Maske nicht wie ein Fehler aussieht, sagt „Mehr → Sprache“ es
+   * (Satz `eigene-koepfe`, Titel am Knopf; wkr/sprache.ts koepfeBleiben) – als Frage auf der Fragenseite.
+   * Unbekanntes Beschriftungsschema `bs` (Host neuer) oder ein Kopf, den die Liste anders schrieb (andere Fassung der
+   * Positionen): Spalten- und Bojenköpfe bleiben ebenso in der Sprache der Liste (SG4-Regel auch für die Köpfe).
+   */
+  spracheEigeneNurCodes: true,
+  /**
+   * (SG4) Titel in der Sprache der Maske: Name der Liste, Bereich (Parcours, Racecourse, Am Tisch), Punkt („1. Lauf“,
+   * mit „Versuche nacheinander“ alle Läufe, „Preliminary heat“) und die Starts („Attempt 1“) – gebaut aus `bogen.*` und
+   * den Kennungen (Liste, Punkt, Lauf-Schlüssel). Ein Titel wechselt nur, wenn die Sprache der Liste ihn GENAU so
+   * geschrieben hätte; ein von Hand vergebener Parcours-Name ist ein Eigenname und bleibt. Neu gegenüber `andere`, das
+   * nur Liste und Bereich übersetzte. 28.11.2026, noch zu bestätigen.
+   */
+  spracheTitelInMaskensprache: true,
+  /**
+   * (SG5, A-21) Übung in der Gerätesprache (Oberfläche des Geräts, SP-10): Die Liste beginnt in ihr, wenn das Regelwerk
+   * sie anbietet, sonst in seiner (vorher immer seine, H5); das Regelwerk der Wahl folgt ihr, bis der WKR eines wählt
+   * (wkr/uebung.ts uebungsRegelwerk: Deutsch → DM, sonst UIM). „Mehr → Sprache“ wirkt in der Übung sofort, auf demselben
+   * Weg wie bei einer echten Liste (die Übung baut dafür nichts neu). 28.11.2026, noch zu bestätigen.
+   */
+  spracheUebungGeraet: true,
+  /**
+   * (SG6) „Mehr → Sprache“ ist ein Raster aller Sprachen mit Katalog unter ihren Eigennamen (A-20), nicht nur der des
+   * Regelwerks. Eine Sprache, die das Regelwerk nicht übersetzt (unter DM alle außer Deutsch), trägt den Satz „Codes und
+   * Titel bleiben in der Sprache der Liste …“ als Titel und – gewählt – darunter (`nur-bedientexte`); die Bedientexte
+   * wechseln trotzdem. 28.11.2026, noch zu bestätigen.
+   */
+  spracheHinweisUnuebersetzt: true,
 } as const

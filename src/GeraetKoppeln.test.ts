@@ -182,6 +182,28 @@ describe('Gerät: koppeln', () => {
     expect(w.find('.geraet-meldung').attributes('data-meldung')).toBe('ohne')
     expect(w.text()).toContain('nicht gekoppelt')
   })
+
+  // SP-10 (28.11.2026): eigene kleine Sprachwahl – ohne Leiste bei der Meldung, gekoppelt in der Leiste unten.
+  it('Sprachwahl des Geräts: bei der Meldung ohne Kopplung und in der Leiste der Start-Freigabe', async () => {
+    const ohne = geraet('#/geraet')
+    await nextTick()
+    const beiMeldung = ohne.find('.geraet-meldung [data-teil="sprachwahl"]')
+    await beiMeldung.find('.lang-button').trigger('click')
+    await beiMeldung.find('.lang-list [data-sprache="en"]').trigger('click')
+    expect(ohne.text()).not.toContain('nicht gekoppelt')
+    setLocale('de')
+    ohne.unmount()
+    wrappers.splice(wrappers.indexOf(ohne), 1)
+
+    const { h } = await bedienrechner()
+    const { w } = await mitCode(h, NUR_1)
+    expect(w.findAll('[data-teil="sprachwahl"]').length).toBe(1)
+    const inLeiste = w.find('[data-teil="leiste"] [data-teil="sprachwahl"]')
+    await inLeiste.find('.lang-button').trigger('click')
+    expect(inLeiste.find('.lang-list').classes()).toContain('lang-list--oben')
+    await inLeiste.find('.lang-list [data-sprache="en"]').trigger('click')
+    expect(w.find('[data-teil="leiste"] [data-action="entkoppeln"]').text()).toBe('Unpair device')
+  })
 })
 
 describe('Gerät: Start-Freigabe vom Handy', () => {

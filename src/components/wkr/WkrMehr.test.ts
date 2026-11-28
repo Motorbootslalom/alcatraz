@@ -6,6 +6,7 @@ import { liesAnsicht, mitMaskenWahl, schreibeAnsicht, type Ablage, type GeraetAn
 import type { ErfassungsQuelle } from '../../geraete/erfassen'
 import type { MaskenWahl } from '../../wkr/maskenWahl'
 import WkrGeraet from './WkrGeraet.vue'
+import WkrMehr from './WkrMehr.vue'
 
 /**
  * „Mehr → Ansicht“ und „Klasse vorziehen“ (Nutzer 24.11.2026) über die Übung ohne Netz:
@@ -185,5 +186,29 @@ describe('„Klasse vorziehen“ ganz unten (Nutzer 24.11.2026, Y5)', () => {
     expect(vorziehen.compareDocumentPosition(ansicht) & Node.DOCUMENT_POSITION_PRECEDING).toBeTruthy()
     await klick(w, '[data-action="uebung-vorziehen"]')
     expect(w.find('[data-teil="uebung-vorziehen"]').exists()).toBe(false)
+  })
+})
+
+describe('Sprache bei einer Liste aus einem eigenen Aufbau (SG3, Prüfbefund 28.11.2026)', () => {
+  async function mehr(props: { sprache: 'de' | 'en'; koepfeBleiben?: ('de' | 'en')[] }) {
+    const w = mount(WkrMehr, {
+      attachTo: document.body,
+      props: { mitBemerkung: false, bemerkung: '', status: 'aktiv', modus: 'geraet', hand: 'rechts', listenSprache: 'en', uebersetzbar: ['de', 'en'], uebung: false, ...props },
+    })
+    wrappers.push(w)
+    await w.find('[data-action="mehr"]').trigger('click')
+    return w
+  }
+
+  it('gewählte Sprache, in der die Köpfe bleiben: ein Satz sagt es – sonst keiner; der Knopf trägt ihn als Titel', async () => {
+    const w = await mehr({ sprache: 'de', koepfeBleiben: ['de'] })
+    expect(w.find('[data-teil="eigene-koepfe"]').text()).toBe('Eigener Aufbau: Name der Liste, Spalten- und Bojenköpfe bleiben in der Sprache der Liste, nur Codes und Disq.-Texte wechseln.')
+    expect(w.find('[data-teil="nur-bedientexte"]').exists()).toBe(false)
+    const de = w.find('[data-action="sprache"][data-sprache="de"]')
+    expect([de.attributes('data-koepfe-bleiben'), de.attributes('title')]).toEqual(['true', w.find('[data-teil="eigene-koepfe"]').text()])
+    expect(w.find('[data-action="sprache"][data-sprache="en"]').attributes('title')).toBeUndefined()
+    // Mitgelieferte Liste (nichts bleibt) oder die Sprache der Liste: kein Satz.
+    expect((await mehr({ sprache: 'de' })).find('[data-teil="eigene-koepfe"]').exists()).toBe(false)
+    expect((await mehr({ sprache: 'en', koepfeBleiben: ['de'] })).find('[data-teil="eigene-koepfe"]').exists()).toBe(false)
   })
 })

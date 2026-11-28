@@ -196,13 +196,120 @@ describe('Konfigurations-Validierung', () => {
   it('meldet fehlende Übersetzungen, wenn das Regelwerk Englisch anbietet', () => {
     const ohneEn = bundledRegelwerke['uim-2026'].replace(', en: "Additional touch of the starting pontoon"', '')
     const issues = errors(validateConfigTexts({ ...texte, regelwerke: { ...bundledRegelwerke, 'uim-2026': ohneEn } }))
-    expect(issues.map((i) => i.code)).toContain('MISSING_EN')
+    expect(issues.map((i) => i.code)).toContain('MISSING_TEXT')
+    // Seit 28.11.2026 (A-12) MISSING_TEXT mit der Sprache – vorher MISSING_EN.
+    expect(issues.find((i) => i.code === 'MISSING_TEXT')?.params).toEqual({ sprache: 'en', was: 'Fehler-Code "3"' })
     const ohneWort = positionenText((t) => t.replace('"Bemerkung": "Remarks"', ''))
     const issues2 = errors(validateConfigTexts({ ...texte, positionen: ohneWort }))
-    expect(issues2.find((i) => i.code === 'MISSING_EN')?.message).toContain('Bemerkung')
+    expect(issues2.find((i) => i.code === 'MISSING_TEXT')?.message).toContain('Bemerkung')
     // Ein mitgelieferter Titel ohne Übersetzung bleibt ein Fehler; nur eigene Aufbauten dürfen frei benennen.
     const ohneTitel = positionenText((t) => t.replace('"Steg": "Pontoon"', ''))
-    expect(errors(validateConfigTexts({ ...texte, positionen: ohneTitel })).map((i) => i.code)).toContain('MISSING_EN')
+    expect(errors(validateConfigTexts({ ...texte, positionen: ohneTitel })).map((i) => i.code)).toContain('MISSING_TEXT')
+  })
+
+  describe('eine weitere Sprache aus config/i18n/<id>.yaml (Plan Sprachen, A-10/A-12)', () => {
+    // Gebaute Eingabe für eine angenommene Sprache (Tschechisch hat noch keine Datei): ein Regelwerk mit Disq.,
+    // Katalog, Fehlern ohne Code und Hinweisen; die Texte nur zum Prüfen, keine Übersetzung.
+    const regelwerk = {
+      id: 'probe-2026',
+      sprachen: ['de', 'en', 'cs'],
+      quelle: 'Quelle',
+      quelleEn: 'Source',
+      einheit: 'Punkte',
+      einheitEn: 'points',
+      fehlerHinweis: 'Kombinierbar.',
+      fehlerHinweisEn: 'Can be combined.',
+      legendeHinweise: [{ text: 'Hinweis', en: 'Note' }],
+      disqualifikationen: [{ code: 'A', text: 'Fehlstart', en: 'False start' }, { code: 'X', text: 'Nicht gestartet', en: 'Did not start' }],
+      kataloge: { k: { titel: 'Katalog:', titelEn: 'Catalogue:', fehler: [{ code: 1, text: 'Eins', en: 'One', punkte: 5 }, { code: 2, text: 'Zwei', en: 'Two', punkte: 5 }] } },
+      direktpunkte: [{ titel: 'Bojen', titelEn: 'Buoys', text: 'Berührung', en: 'Touch', punkte: 5 }],
+      positionen: [{ id: 'steg', titel: 'Steg', spalten: [{ key: 'b', label: 'Bemerkung', typ: 'text' as const }] }],
+    }
+    const tschechisch = {
+      texte: { Steg: 'cs Steg', Bemerkung: 'cs Bemerkung' },
+      regelwerke: {
+        'probe-2026': {
+          quelle: 'cs Quelle',
+          einheit: 'cs Punkte',
+          fehlerHinweis: 'cs Kombinierbar.',
+          legendeHinweise: ['cs Hinweis'],
+          disqualifikationen: { A: 'cs Fehlstart', X: 'cs Nicht gestartet' },
+          kataloge: { k: { titel: 'cs Katalog:', fehler: { 1: 'cs Eins', 2: 'cs Zwei' } } },
+          direktpunkte: { Bojen: { titel: 'cs Bojen', text: 'cs Berührung' } },
+        },
+      },
+    }
+    const englisch = { texte: { Steg: 'Pontoon', Bemerkung: 'Remarks' } }
+    const pruefe = (cs: unknown, weiter: object = {}) =>
+      validateRawConfig({ ...regelwerk, ...weiter, uebersetzungen: { en: englisch, cs: cs as never } }).filter((i) => i.severity === 'error')
+    const mitCode = (code: string, cs: unknown, weiter?: object) => pruefe(cs, weiter).filter((i) => i.code === code).map((i) => i.params?.was)
+
+    it('vollständig: kein Befund', () => {
+      expect(pruefe(tschechisch)).toEqual([])
+    })
+
+    it('MISSING_TEXT: jeder fehlende Text der Sprache, mit ihr als Parameter', () => {
+      const rw = tschechisch.regelwerke['probe-2026']
+      const ohne = {
+        texte: { Steg: 'cs Steg' },
+        regelwerke: { 'probe-2026': { ...rw, einheit: undefined, legendeHinweise: [], disqualifikationen: { A: 'cs Fehlstart' }, kataloge: { k: { fehler: { 1: 'cs Eins', 2: '' } } }, direktpunkte: { Bojen: { titel: 'cs Bojen' } } } },
+      }
+      expect(mitCode('MISSING_TEXT', ohne).sort()).toEqual(
+        ['Disqualifikation "X"', 'Titel des Katalogs "k"', 'Fehler-Code "2"', 'Fehler ohne Code "Bojen"', 'einheit', 'Hinweis "Hinweis"', 'Spaltenname "Bemerkung" (i18n/cs.yaml)'].sort(),
+      )
+      expect(pruefe(ohne).every((i) => i.params?.sprache === 'cs')).toBe(true)
+      // Ganz ohne Datei fehlt alles – auch der Titel der Position.
+      expect(mitCode('MISSING_TEXT', undefined)).toContain('Titel "Steg" (i18n/cs.yaml)')
+      // Eine Sprache, die das Regelwerk nicht anbietet, prüft niemand.
+      expect(pruefe(undefined, { sprachen: ['de', 'en'] })).toEqual([])
+    })
+
+    it('UNKNOWN_TEXT: Einträge ohne Gegenstück im Regelwerk (Tippfehler im Code)', () => {
+      const rw = tschechisch.regelwerke['probe-2026']
+      const zuviel = {
+        ...tschechisch,
+        regelwerke: {
+          'probe-2026': {
+            ...rw,
+            legendeHinweise: ['cs Hinweis', 'cs zu viel'],
+            disqualifikationen: { ...rw.disqualifikationen, Q: 'cs ?' },
+            kataloge: { k: { ...rw.kataloge.k, fehler: { ...rw.kataloge.k.fehler, 12: 'cs Zwölf' } }, gibtsnicht: { titel: 'cs ?' } },
+            direktpunkte: { ...rw.direktpunkte, Knoten: { titel: 'cs Knoten', text: 'cs Knoten' } },
+          },
+        },
+      }
+      expect(mitCode('UNKNOWN_TEXT', zuviel).sort()).toEqual(
+        ['Disqualifikation "Q"', 'Fehler-Code "12" (Katalog "k")', 'Katalog "gibtsnicht"', 'Fehler ohne Code "Knoten"', '2 legendeHinweise, das Regelwerk hat 1'].sort(),
+      )
+      // Englisch steht im Regelwerk selbst – ein Abschnitt dafür in i18n/en.yaml wäre ein zweiter Wortlaut.
+      const enMitRegelwerk = validateRawConfig({ ...regelwerk, uebersetzungen: { en: { ...englisch, regelwerke: { 'probe-2026': {} } }, cs: tschechisch } })
+      expect(enMitRegelwerk.filter((i) => i.code === 'UNKNOWN_TEXT').map((i) => i.params?.sprache)).toEqual(['en'])
+    })
+
+    it('Menünamen (SP-08) nur, wenn die Sprache sie übersetzt – dann jeden', () => {
+      const mitMenue = { ...regelwerk, positionen: [{ ...regelwerk.positionen[0], menue: 'Steg (Ablegen / Anlegen)' }] }
+      expect(mitCode('MISSING_TEXT', tschechisch, mitMenue)).toEqual([])
+      expect(mitCode('MISSING_TEXT', { ...tschechisch, menue: {} }, mitMenue)).toEqual(['Menüname "Steg (Ablegen / Anlegen)" (i18n/cs.yaml)'])
+      expect(mitCode('MISSING_TEXT', { ...tschechisch, menue: { 'Steg (Ablegen / Anlegen)': 'cs Menü' } }, mitMenue)).toEqual([])
+    })
+
+    it('BAD_SPRACHE: jede Sprache aus SPRACH_CODES, sonst ein Fehler – in `sprachen` und unter `uebersetzungen`', () => {
+      const codes = (raw: Parameters<typeof validateRawConfig>[0]) => validateRawConfig(raw).filter((i) => i.code === 'BAD_SPRACHE').map((i) => i.where)
+      expect(codes({ sprachen: ['de', 'cs', 'ga'] })).toEqual([])
+      expect(codes({ sprachen: ['de', 'fr'] })).toEqual(['sprachen'])
+      // Ein Paar ist keine Sprache des Regelwerks: Es entsteht aus zweien, die es anbietet (A-9).
+      expect(codes({ sprachen: ['de', 'de+en'] })).toEqual(['sprachen'])
+      expect(codes({ uebersetzungen: { xx: {} } })).toEqual(['uebersetzungen.xx'])
+      expect(validateRawConfig({ sprachen: ['de', 'fr'] }).find((i) => i.code === 'BAD_SPRACHE')?.message).toContain('cs, et, ga')
+    })
+
+    it('Lader: je Sprache aus aufbauten.yaml `sprachen` eine Datei i18n/<id>.yaml; eine unbekannte Kennung bricht ab', () => {
+      expect(quellDateien('dateien: [alcatraz]\nsprachen: [en, cs]')).toEqual(['einstellungen', 'i18n/en', 'i18n/cs', 'aufbauten/gemeinsam', 'aufbauten/alcatraz'])
+      expect(() => quellDateien('sprachen: [en, fr]')).toThrow('unbekannte Sprache "fr"')
+      // Zwei Sprachen legen sich nebeneinander, die Regelwerkstexte stehen je Sprache darunter (A-10).
+      const zusammen = mergePositionen([{ uebersetzungen: { en: { texte: { Steg: 'Pontoon' } } } }, { uebersetzungen: { cs: { regelwerke: { 'uim-2026': { einheit: 'x' } } } } }])
+      expect(Object.keys(zusammen.uebersetzungen ?? {})).toEqual(['en', 'cs'])
+    })
   })
 
   it('meldet unbekannte Bereiche, Buchstaben-Listen und ungültige Codes', () => {

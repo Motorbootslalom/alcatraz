@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { mount, type VueWrapper } from '@vue/test-utils'
 import { nextTick } from 'vue'
+import { setLocale } from '../../i18n'
 import { oeffneUebung } from '../../geraete/uebung'
 import type { Ablage } from '../../geraete/ablage'
 import type { ErfassungsQuelle } from '../../geraete/erfassen'
@@ -67,6 +68,8 @@ describe('Übung: Erklärung nach dem Abschicken aus dem Bild, der Kopf bleibt (
     const rollen = rollSpion()
     const w = mount(WkrUebung, { attachTo: document.body, props: { ablage: ablage(), taktMs: 3_600_000 } })
     wrappers.push(w)
+    // Ausdrücklich die DM: Vorgabe ist seit A-21 (28.11.2026) das Regelwerk der Gerätesprache, in happy-dom Englisch → UIM.
+    await w.find('[data-action="uebung-regelwerk"][data-regelwerk="dm-2026"]').trigger('click')
     await w.find('[data-action="uebung-start"]').trigger('click')
     await nextTick()
     await nextTick()
@@ -282,5 +285,72 @@ describe('„↩ Rückgängig“ im Fuß: Pfeil nach links (Nutzer 26.11.2026, R
       expect(w.find('[data-action="rueckgaengig"]').text()).toBe(text)
       expect(w.find('[data-action="rueckgaengig"] svg').exists()).toBe(false)
     }
+  })
+})
+
+describe('Übung in der Gerätesprache (Plan Sprachen 28.11.2026, Scheibe A7, WKR_ANNAHMEN SG5, A-21)', () => {
+  afterEach(() => setLocale('en'))
+
+  const gedrueckt = (w: VueWrapper) => w.findAll('[data-action="uebung-regelwerk"]').filter((b) => b.attributes('aria-pressed') === 'true').map((b) => b.attributes('data-regelwerk'))
+
+  it('Vorgabe-Regelwerk folgt der Sprache des Geräts (Deutsch → DM, sonst UIM), bis der WKR eines wählt', async () => {
+    setLocale('de')
+    const w = mount(WkrUebung, { attachTo: document.body, props: { ablage: ablage(), taktMs: 3_600_000 } })
+    wrappers.push(w)
+    expect(gedrueckt(w)).toEqual(['dm-2026'])
+    setLocale('en')
+    await nextTick()
+    expect(gedrueckt(w)).toEqual(['uim-2026'])
+    // Selbst gewählt: bleibt, auch wenn die Sprache wechselt.
+    await w.find('[data-action="uebung-regelwerk"][data-regelwerk="dm-2026"]').trigger('click')
+    setLocale('de')
+    await nextTick()
+    setLocale('en')
+    await nextTick()
+    expect(gedrueckt(w)).toEqual(['dm-2026'])
+  })
+
+  it('Sprachwechsel nach der Listenwahl stellt das Regelwerk um: fehlt die Liste dort, ist „Tor 5“ gedrückt und wird geübt (Prüfbefund 28.11.2026)', async () => {
+    setLocale('en')
+    const w = mount(WkrUebung, { attachTo: document.body, props: { ablage: ablage(), taktMs: 3_600_000 } })
+    wrappers.push(w)
+    const liste = (w: VueWrapper) => w.findAll('[data-action="uebung-liste"]').filter((b) => b.attributes('aria-pressed') === 'true').map((b) => b.attributes('data-liste'))
+    expect(gedrueckt(w)).toEqual(['uim-2026'])
+    await w.find('[data-action="uebung-liste"][data-liste="parallel"]').trigger('click')
+    expect(liste(w)).toEqual(['parallel'])
+    // Deutsch → DM (A-21): den Parallelslalom gibt es dort nicht – die Wahl springt sichtbar auf Tor 5.
+    setLocale('de')
+    await nextTick()
+    expect(gedrueckt(w)).toEqual(['dm-2026'])
+    expect(liste(w)).toEqual(['tor5'])
+    // Zurück auf Englisch: Tor 5 bleibt gewählt (die frühere Wahl kommt nicht still zurück); eine Liste, die es in beiden
+    // gibt, bleibt beim Wechsel stehen.
+    setLocale('en')
+    await nextTick()
+    expect(liste(w)).toEqual(['tor5'])
+    await w.find('[data-action="uebung-liste"][data-liste="mueb"]').trigger('click')
+    setLocale('de')
+    await nextTick()
+    expect(liste(w)).toEqual(['mueb'])
+  })
+
+  it('UIM mit deutscher Oberfläche: die Liste beginnt deutsch (das Regelwerk hat Deutsch) – „Mehr → Sprache“ zeigt sie als Sprache der Liste', async () => {
+    fenster(390, 844)
+    setLocale('de')
+    const w = mount(WkrUebung, { attachTo: document.body, props: { ablage: ablage(), taktMs: 3_600_000 } })
+    wrappers.push(w)
+    await w.find('[data-action="uebung-regelwerk"][data-regelwerk="uim-2026"]').trigger('click')
+    await w.find('[data-action="uebung-liste"][data-liste="mueb"]').trigger('click')
+    await w.find('[data-action="uebung-start"]').trigger('click')
+    await nextTick()
+    await nextTick()
+    expect(w.find('[data-action="haupt"]').text()).toBe('Fehlerfrei ✓')
+    expect(w.find('[data-teil="wkr-kopf"] [data-teil="uebung"]').text()).toBe('ÜBUNG')
+    await w.find('[data-action="mehr"]').trigger('click')
+    expect(w.find('[data-action="sprache"][data-sprache="de"]').attributes('aria-pressed')).toBe('true')
+    // Englisch übersetzt auch die Codes (UIM hat beide): kein Satz „nur Bedientexte“.
+    await w.find('[data-action="sprache"][data-sprache="en"]').trigger('click')
+    expect(w.find('[data-action="haupt"]').text()).toBe('No penalty ✓')
+    expect(w.find('[data-teil="nur-bedientexte"]').exists()).toBe(false)
   })
 })

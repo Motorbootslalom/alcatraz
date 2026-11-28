@@ -11,7 +11,7 @@
 export interface RawDisq {
   code: string
   text: string
-  /** Englischer Text (Pflicht, wenn das Regelwerk `sprachen: [de, en]` nennt). */
+  /** Englischer Text (Pflicht, wenn das Regelwerk `en` in `sprachen` nennt; weitere Sprachen: config/i18n/<id>.yaml). */
   en?: string
   /**
    * Auf welchen Listen der Buchstabe steht (Position → `disq: <Bereich>`), z. B.
@@ -105,7 +105,11 @@ export interface RawRegelwerk {
   /** Anzeigename ohne Version (z. B. "DM"). */
   name?: string
   version?: string | number
-  /** Angebotene Sprachen der Listen: [de] (Standard) oder [de, en]. */
+  /**
+   * Angebotene Sprachen der Listen: [de] (Standard), [de, en] oder weitere aus i18n/sprachen.ts SPRACH_CODES – für jede
+   * außer Deutsch und Englisch mit ihren Texten in config/i18n/<id>.yaml (A-10). Ein Paar „X+en“ ist wählbar, wenn
+   * beide Teile hier stehen (A-9).
+   */
   sprachen?: string[]
   /**
    * In dieser Sprache stehen alle Listen außer den Wettkampfrichter-Bögen (Starter-, Gewichts-,
@@ -319,9 +323,11 @@ export interface RawPosition {
   /**
    * Englischer Titel, wo er nicht in i18n/en.yaml steht: für frei benannte Positionen eigener
    * Aufbauten (der Assistent fragt ihn ab, wenn das Regelwerk Englisch anbietet). Geht vor.
-   * Fehlt beides, steht auch auf englischen Listen der deutsche Titel.
+   * Fehlt beides, steht auch auf englischen Listen der deutsche Titel. Jede weitere Sprache ohne eigenen Eintrag in
+   * ihrer Datei nimmt ihn (Kette A-6, A-18).
    */
   titelEn?: string
+  /** Name im Menü der Bedienleiste, wenn er vom Titel abweicht (übersetzt nur über `uebersetzungen.<id>.menue`, SP-08). */
   menue?: string
   ausrichtung?: 'hoch' | 'quer'
   /** Lauf im Kopf zeigen? false z. B. bei Knoten (nur einmal abgenommen). */
@@ -554,7 +560,11 @@ export interface RawLaufzettel {
   schritteLetzterLauf?: RawSchritt[]
 }
 
-/** Übersetzung der Positionen in eine Sprache (i18n/<sprache>.yaml). */
+/**
+ * Übersetzung in eine Sprache (i18n/<sprache>.yaml, `uebersetzungen.<sprache>`; Plan Sprachen 28.11.2026, A-10):
+ * Positionen nach deutschem Wortlaut, Regelwerke nach Code. Englisch hat hier nur die Positionen – seine
+ * Regelwerkstexte stehen inline im Regelwerk (`en`, `titelEn` …).
+ */
 export interface RawUebersetzung {
   /** Deutscher Titel/Spaltenname → übersetzter Text. */
   texte?: Record<string, string>
@@ -562,6 +572,32 @@ export interface RawUebersetzung {
   hinweise?: Record<string, string>
   /** Bezeichnungs-Schema → übersetzte Tokens (Langnamen der Bojen-Seiten). */
   bezeichnungen?: Record<string, Record<string, string>>
+  /**
+   * Menüname einer Position (`menue`) → übersetzter Name (SP-08, noch zu bestätigen). Freiwillig: Erst mit dem Block
+   * übersetzt eine Sprache ihre Menünamen (Positionen ohne `menue` dann über `texte`), und die Prüfung verlangt jeden.
+   */
+  menue?: Record<string, string>
+  /** Regelwerk-ID → seine Texte in dieser Sprache (nicht für Englisch, das inline steht). */
+  regelwerke?: Record<string, RawRegelwerkTexte>
+}
+
+/**
+ * Texte eines Regelwerks in einer weiteren Sprache (A-10), geschlüsselt nach dem, was sich nicht mit dem Wortlaut
+ * ändert: Disq. nach Buchstabe, Fehler nach Katalog-ID und Code. Fehler ohne Code (`direktpunkte`) haben nur ihren
+ * deutschen Titel als Kennung, `legendeHinweise` stehen in der Folge des Regelwerks. Was fehlt, meldet die Prüfung
+ * (MISSING_TEXT), was kein Gegenstück hat, ebenso (UNKNOWN_TEXT).
+ */
+export interface RawRegelwerkTexte {
+  quelle?: string
+  einheit?: string
+  fehlerHinweis?: string
+  /** Buchstabe → Text. */
+  disqualifikationen?: Record<string, string>
+  /** Katalog-ID → Titel und Fehler (Code → Text). */
+  kataloge?: Record<string, { titel?: string; fehler?: Record<string, string> }>
+  /** Deutscher Titel (z. B. „Bojen“) → Titel und Text. */
+  direktpunkte?: Record<string, { titel?: string; text?: string }>
+  legendeHinweise?: string[]
 }
 
 /** Die zusammengeführten Positions-Dateien (merge-positionen.ts). */

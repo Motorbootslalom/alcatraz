@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { FINALS, istFinale, istRunde, loeseAuf, mitKlasse, mitVorlaufPlan, PARALLEL_RUNDEN, rundenName, vergleicheRunden, verzahneRunde, normalisierePlaene, plaetzeVon, rechneVorlauf, rundenText, schreibeFest, vorlaufPlan, type PlanQuelle } from './parallelRunden'
 import { rundeVon, zerlegeAttempt } from '../lib/parallelSchluessel'
-import { tIn } from '../i18n'
+import { LOCALES, tIn } from '../i18n'
 import { bogenTexte } from '../config/sprache'
 import type { ClassId, ParallelPlaene, Starter } from '../types'
 
@@ -185,11 +185,16 @@ describe('Namen der Runden', () => {
     expect(rundeVon('parallel:small')).toBe('small')
     expect(zerlegeAttempt('parallel:small/2')).toEqual({ runde: 'small', attempt: 2 })
     expect((['final', 'small', 'rerun-semi-1', 'semi', 'pre'] as const).slice().sort(vergleicheRunden)).toEqual(['pre', 'semi', 'rerun-semi-1', 'small', 'final'])
-    // Rundennamen stehen doppelt: i18n (rundenName) und Bogentexte (config/sprache.ts) – beide gleich.
-    for (const sprache of ['de', 'en'] as const) {
+    // Rundennamen lesen seit 28.11.2026 (Plan Sprachen, A-11) auf Bogen und Oberfläche dieselben Schlüssel
+    // (parallel.round.* über rundenName) – vorher standen sie doppelt. Einsprachig also genau rundenName …
+    for (const { id: sprache } of LOCALES) {
       const t = (key: Parameters<Parameters<typeof rundenName>[1]>[0], params?: Record<string, string | number>) => tIn(sprache, key, params)
       for (const r of ['pre', 'semi', 'small', 'final', 'rerun-pre-1', 'rerun-semi-2'] as const) expect(bogenTexte(sprache).runde(r)).toBe(rundenName(r, t))
     }
+    // … zweisprachig jede Sprache für sich, dann verbunden (vorher „Vorlauf / Preliminary heat – Wiederholung / Re-run“).
+    expect(bogenTexte('de+en').runde('semi')).toBe('Halbfinale / Semi-finals')
+    expect(bogenTexte('de+en').runde('rerun-pre-1')).toBe('Vorlauf – Wiederholung / Preliminary heat – Re-run')
+    expect(bogenTexte('de+en').runde('rerun-semi-2')).toBe('Halbfinale – 2. Wiederholung / Semi-finals – Re-run 2')
     expect(rundenName('small', (k) => tIn('de', k))).toBe('Kleines Finale')
     expect(rundenName('small', (k) => tIn('en', k))).toBe('Small final')
     expect(rundenName('final', (k) => tIn('en', k))).toBe('Final')

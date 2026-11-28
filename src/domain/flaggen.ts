@@ -1,6 +1,7 @@
 import type { OriginMode } from '../types'
+import { SPRACH_ANNAHMEN, SPRACH_CODES } from '../i18n/sprachen'
 import { BUNDESLAENDER } from './kuerzel'
-import { IOC_STAATEN, ISO_STAATEN, STAAT_NAMEN, STAAT_NAMEN_FEST } from './staaten'
+import { IOC_STAATEN, ISO_STAATEN, STAAT_NAMEN, STAAT_NAMEN_FEST, STAAT_NAMEN_FEST_STELLE, staatNameVomBrowser } from './staaten'
 
 /**
  * Welche Flagge zu einer Herkunftsangabe gehört.
@@ -22,9 +23,11 @@ export interface Flagge {
 }
 
 /**
- * Text vergleichbar machen: klein, ohne Akzente und Umlautpunkte (ö → o), ß → ss, nur
- * Buchstaben und Ziffern. „Baden-Württemberg“, „baden wuerttemberg“ und „BADENWÜRTTEMBERG“
- * sollen dasselbe sein – die Schreibweise mit „ue“ deckt `varianten` ab.
+ * Text vergleichbar machen: klein, ohne Akzente und Umlautpunkte (ö → o), ß → ss, ł → l,
+ * đ → d, nur Buchstaben und Ziffern. „Baden-Württemberg“, „baden wuerttemberg“ und
+ * „BADENWÜRTTEMBERG“ sollen dasselbe sein – die Schreibweise mit „ue“ deckt `varianten` ab.
+ * ł und đ zerfallen nicht in Grundbuchstabe und Akzent (wie in persistenz/backup.ts slug, A-19):
+ * Ohne die Ersetzung trennten sie Wörter, und „Lotwa“ fände das polnische „Łotwa“ nicht.
  *
  * Bindewörter zwischen anderen Wörtern zählen nicht, und „Saint“/„Sankt“ gilt wie „St.“:
  * „Bosnia and Herzegovina“, „Bosnia & Herzegovina“ und „Bosnien-Herzegowina“ (bis auf das w)
@@ -35,6 +38,8 @@ export function flaggenSchluessel(text: string): string {
   const woerter = text
     .toLowerCase()
     .replace(/ß/g, 'ss')
+    .replace(/ł/g, 'l')
+    .replace(/đ/g, 'd')
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
     .split(/[^a-z0-9]+/)
@@ -46,7 +51,12 @@ export function flaggenSchluessel(text: string): string {
     .join('')
 }
 
-const BINDEWOERTER = new Set(['and', 'und'])
+/**
+ * „und“ in den Sprachen der App (SPRACH_CODES, seit 28.11.2026, A-15), ohne Akzent wie im Schlüssel: de, en, cs/sk „a“,
+ * pl/hr „i“, hu „és“, lt „ir“, lv „un“, et/fi „ja“, ga „agus“ – „Bosna i Hercegovina“ gilt wie „Bosna & Hercegovina“.
+ * Nur zwischen anderen Wörtern: Der Test, dass kein Name zweier Staaten zusammenfällt, gilt mit ihnen (flaggen.test.ts).
+ */
+const BINDEWOERTER = new Set(['and', 'und', 'a', 'i', 'es', 'ir', 'un', 'ja', 'agus'])
 
 /** Beide Schlüssel eines Namens: Umlaut ohne Punkte (o) und umschrieben (oe). */
 function varianten(name: string): string[] {
@@ -128,16 +138,15 @@ function staatMap(): Map<string, string> {
   }
   for (const [name, code] of Object.entries(STAAT_NAMEN)) for (const key of varianten(name)) setze(key, code)
   for (const [code, namen] of Object.entries(STAAT_NAMEN_FEST)) for (const name of namen) for (const key of varianten(name)) setze(key, code)
-  for (const sprache of ['de', 'en']) {
-    try {
-      const namen = new Intl.DisplayNames([sprache], { type: 'region' })
-      for (const alpha2 of ALPHA3.keys()) {
-        if (alpha2.length !== 2) continue
-        const name = namen.of(alpha2)
-        if (name && name !== alpha2) for (const key of varianten(name)) setze(key, alpha2)
-      }
-    } catch {
-      // Der Browser kennt die Sprache nicht – dann gelten Codes und die eigenen Namen.
+  // Die Namen vom Browser in ALLEN Sprachen der App (A-15), nicht nur in denen mit Katalog: Eine tschechische Mannschaft
+  // trägt sich als „Česko“ ein, gleich in welcher Sprache die Oberfläche läuft. Die Folge von SPRACH_CODES ist der
+  // Vorrang (de, en vor den neuen); über alle zwölf fällt kein Name zweier Staaten zusammen (flaggen.test.ts). Kennt
+  // der Browser eine Sprache nicht, gelten Codes und die festen Namen.
+  for (const sprache of SPRACH_CODES) {
+    for (const alpha2 of ALPHA3.keys()) {
+      if (alpha2.length !== 2) continue
+      const name = staatNameVomBrowser(alpha2, sprache)
+      if (name) for (const key of varianten(name)) setze(key, alpha2)
     }
   }
   staaten = map
@@ -167,24 +176,42 @@ export function flaggeVon(name: string, mode: OriginMode): Flagge | undefined {
   return undefined
 }
 
-/** Der ausgeschriebene Name zur Flagge – ihre Textalternative. Staaten in der gewünschten Sprache. */
+/**
+ * Namen der eigenen Kennungen ohne Code eines Staates (Landesteile des Vereinigten Königreichs, Europaflagge), im Paar
+ * [de, en] wie `STAAT_NAMEN_FEST`. Nie vom Browser: GB-SCT kennt Intl nicht, und EU hieße dort „Europäische Union“ –
+ * gemeint ist eine Mannschaft „Europa“. Jede andere Sprache nimmt den englischen Namen (Rückfall-Kette, flaggenName),
+ * nicht den Code, den niemand liest (Plan Sprachen §1.8, 28.11.2026).
+ */
+const EIGENE_NAMEN: Readonly<Record<string, readonly [de: string, en: string]>> = {
+  'GB-ENG': ['England', 'England'],
+  'GB-SCT': ['Schottland', 'Scotland'],
+  'GB-WLS': ['Wales', 'Wales'],
+  'GB-NIR': ['Nordirland', 'Northern Ireland'],
+  EU: ['Europa', 'Europe'],
+}
+
+/** Der Name in genau einer Sprache: der feste, wo es ihn gibt (derselbe in jedem Browser), sonst der des Browsers. */
+function staatNameIn(code: string, sprache: string): string | undefined {
+  const stelle = STAAT_NAMEN_FEST_STELLE[sprache]
+  const eigen = EIGENE_NAMEN[code]
+  if (eigen) return stelle === undefined ? undefined : eigen[stelle]
+  const fest = STAAT_NAMEN_FEST[code]
+  return fest && stelle !== undefined ? fest[stelle] : staatNameVomBrowser(code, sprache)
+}
+
+/**
+ * Der ausgeschriebene Name zur Flagge – ihre Textalternative, und auf Listen und der Tafel der übersetzte Name
+ * (lib/origin.ts, SP-07). Staaten in der gewünschten Sprache: feste Namen gehen vor (derselbe Name in jedem Browser),
+ * sonst der des Browsers. Fehlt beides – eigene Kennungen in einer Sprache ohne festen Namen, ein Browser ohne die
+ * Sprache –, gilt die Kette der fehlenden Texte (SPRACH_ANNAHMEN.rueckfall, englisch zuerst), zuletzt der Code.
+ */
 export function flaggenName(flagge: Flagge, sprache: string = 'de'): string {
   if (flagge.art === 'bundesland') return BUNDESLAENDER.find((l) => l.code === flagge.code)?.name ?? flagge.code
-  const eigene: Record<string, readonly [string, string]> = {
-    'GB-ENG': ['England', 'England'],
-    'GB-SCT': ['Schottland', 'Scotland'],
-    'GB-WLS': ['Wales', 'Wales'],
-    'GB-NIR': ['Nordirland', 'Northern Ireland'],
-    EU: ['Europa', 'Europe'],
+  for (const s of [sprache, ...SPRACH_ANNAHMEN.rueckfall]) {
+    const name = staatNameIn(flagge.code, s)
+    if (name) return name
   }
-  const fest = eigene[flagge.code] ?? STAAT_NAMEN_FEST[flagge.code]
-  // Die festen Namen gehen vor: derselbe Name in jedem Browser. Andere Sprachen und Staaten liefert Intl.
-  if (fest && (sprache === 'de' || sprache === 'en')) return fest[sprache === 'en' ? 1 : 0]
-  try {
-    return new Intl.DisplayNames([sprache], { type: 'region' }).of(flagge.code) ?? flagge.code
-  } catch {
-    return flagge.code
-  }
+  return flagge.code
 }
 
 /**

@@ -1,11 +1,13 @@
 import { describe, expect, it } from 'vitest'
+import { DEFAULT_BESCHRIFTUNG } from '../config/catalog'
 import { configFor, type Konfig } from '../config/konfig'
 import { listenFelder } from '../lib/eingaben'
 import type { ClassId } from '../types'
 import { WKR_ANNAHMEN } from './annahmen'
-import { teileVon, type ListenTeil } from './liste'
+import { listenKennung, teileVon, type ListenTeil } from './liste'
 import { bojenVon, disqFuer, maskeFuer, tippe, tippeBoje, tippeBojenDisq, leererEntwurf, zellenAus, type MaskenAufbau } from './maske'
 import { maskenJeKlasse, type ListenSicht } from './sicht'
+import { sichtInSprache } from './sprache'
 import { eingabenAus, kopfGruppen, tabellenSpalten, zeileAusEingaben, zelleAusEingabe, type TabellenSpalte } from './tabelle'
 import { wertGilt } from './zeile'
 
@@ -101,12 +103,16 @@ describe('Spalten wie der Bogen', () => {
     expect(an.filter((s) => !s.teil).map((s) => s.feld)).toEqual(gemeinsam)
   })
 
-  it('zweite Sprache (UIM): Köpfe aus `andere`', () => {
-    const sicht = { ...sichtMit(UIM, 'gate135') } as ListenSicht
-    sicht.andere = { sprache: 'de', titel: '', bereich: '', klassen: Object.fromEntries(Object.entries(sicht.klassen).map(([k, v]) => [k, { titel: v!.titel, felder: v!.felder?.map((f) => ({ kennung: f.kennung, label: f.label, ...(f.boje ? { boje: { titel: `${f.boje.titel}*`, unter: f.boje.unter } } : {}) })) ?? null }])) }
-    const aufbau = maskeFuer(sicht, '5')!
-    const spalten = tabellenSpalten(sicht, '5', aufbau, undefined, 'andere')
-    expect(spalten.filter((s) => s.art === 'boje').every((s) => s.titel.endsWith('*'))).toBe(true)
+  it('zweite Sprache (UIM, Weg B seit 28.11.2026): Köpfe aus der auf dem Gerät übersetzten Sicht', () => {
+    const sicht: ListenSicht = { ...sichtMit(configFor({ regelwerk: 'uim-2026', sprache: 'en' }), 'gate135'), sprache: 'en', rw: 'uim-2026', bs: DEFAULT_BESCHRIFTUNG, liste: listenKennung({ bereich: 'par_1', typeId: 'gate135', racecourse: null }), titel: '', bereich: '', punkt: null, schlange: [], danach: [] }
+    const de = sichtInSprache(sicht, 'de')
+    expect(de).not.toBe(sicht)
+    const spalten = tabellenSpalten(de, '5', maskeFuer(de, '5')!, undefined)
+    const en = tabellenSpalten(sicht, '5', maskeFuer(sicht, '5')!, undefined)
+    // Dieselben Felder in derselben Folge; die Köpfe der Bojen deutsch („Tor 1“ statt „Gate 1“).
+    expect(spalten.map((s) => s.feld)).toEqual(en.map((s) => s.feld))
+    const tor1 = (x: TabellenSpalte[]) => x.find((s) => s.feld.startsWith('t1a|'))!.titel
+    expect([tor1(spalten), tor1(en)]).toEqual(['Tor 1', 'Gate 1'])
   })
 
   it('kopfGruppen: gleiche Titel mit Unterspalten nebeneinander zusammengefasst', () => {

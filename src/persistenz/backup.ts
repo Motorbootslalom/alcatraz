@@ -195,13 +195,20 @@ function betriebUmgehaengt(current: AppState, neu: readonly string[]): Betrieb {
   return { bereiche: parallel ? { ...bereiche, [PARALLEL]: parallel } : bereiche }
 }
 
-/** Text → Teil eines Dateinamens: klein, ohne Umlaute und Sonderzeichen. */
+/**
+ * Text → Teil eines Dateinamens: klein, ohne Umlaute und Sonderzeichen. Die Zerlegung (NFKD) nimmt die Zeichen der
+ * Akzente ab („Č“ → „c“, „ő“ → „o“); ł und đ haben keine Zerlegung und würden sonst zu „-“ (A-19, Plan Sprachen
+ * 28.11.2026, noch zu bestätigen: „Łódź“ → „lodz“, „Đakovo“ → „dakovo“). Die übrigen Buchstaben der zwölf Sprachen
+ * zerlegen sich von selbst (slug-Test).
+ */
 export function slug(text: string): string {
   return text
     .toLowerCase()
     .normalize('NFKD')
     .replace(/[\u0300-\u036f]/g, '')
     .replace(/ß/g, 'ss')
+    .replace(/ł/g, 'l')
+    .replace(/đ/g, 'd')
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '')
 }

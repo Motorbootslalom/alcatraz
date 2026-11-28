@@ -20,6 +20,7 @@
     "test:geaendert": "vitest run --changed",
     "check": "vue-tsc -b && vitest run",
     "parcours:sync": "node scripts/parcours-sync.ts",
+    "sprachen:bericht": "node scripts/sprachen-bericht.ts",
     "prepare": "git config core.hooksPath .githooks || true"
   },
   "dependencies": {

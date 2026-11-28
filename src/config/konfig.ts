@@ -23,7 +23,7 @@ import {
   type Pruefung,
 } from './eigene'
 import { ueberwachungsLuecken, type UeberwachungsLuecke } from './validate'
-import type { BogenTexte } from './sprache'
+import { GRUNDSPRACHE, type BogenTexte } from './sprache'
 import { mergePositionen, quellDateien } from './merge-positionen'
 import regelwerkListe from './regelwerke.yaml?raw'
 import aufbauListe from './aufbauten.yaml?raw'
@@ -104,7 +104,10 @@ export function resolveRegelwerkId(id: string | undefined): string {
 export interface KonfigWahl {
   /** Kennung des Regelwerks; unbekannte fallen auf das erste zurück. */
   regelwerk?: string
-  /** Sprache der Listen; wirkt nur, wenn das Regelwerk Englisch anbietet. */
+  /**
+   * Sprache der Listen; wirkt nur, wenn das Regelwerk jeden Teil anbietet – sonst gilt seine Sprache (A-17,
+   * config/build.ts). Fehlt sie: die Grundsprache der YAML-Texte (deutsch).
+   */
   sprache?: Sprache
   /** Bezeichnungs-Schema der Bojen (z. B. `rl`, `ia`); unbekannte gelten als Vorgabe. */
   beschriftung?: string
@@ -317,8 +320,10 @@ function erzeuge(wahl: Required<Omit<KonfigWahl, 'beschriftung'>> & { beschriftu
 // Zwischenspeicher je Auswahl. Der Schlüssel ist der Inhalt, nicht die Identität: Der
 // Stand wird bei jedem Laden neu aus JSON gelesen, die eigenen Aufbauten sind dann
 // andere Objekte mit demselben Inhalt. Begrenzt, damit er über einen langen Wettkampftag
-// nicht wächst (jede Änderung an eigenen Aufbauten ist eine neue Auswahl).
-const MAX_GEMERKT = 12
+// nicht wächst (jede Änderung an eigenen Aufbauten ist eine neue Auswahl). 32 statt 12 seit dem
+// 28.11.2026 (Plan Sprachen §2.4): Bögen in mehreren Sprachen und Paaren, Tafel, Erfassung und WKR-Sicht brauchen
+// je Sprache eine Fassung und bauten bei 12 ständig neu.
+const MAX_GEMERKT = 32
 const gemerkt = new Map<string, Konfig>()
 
 /**
@@ -328,7 +333,7 @@ const gemerkt = new Map<string, Konfig>()
  */
 export function configFor(wahl: KonfigWahl = {}): Konfig {
   const regelwerk = resolveRegelwerkId(wahl.regelwerk)
-  const sprache = wahl.sprache ?? 'de'
+  const sprache = wahl.sprache ?? GRUNDSPRACHE
   const eigeneAufbauten = wahl.eigeneAufbauten ?? []
   // Ein unbekanntes Schema ist die Vorgabe – und soll auch denselben Eintrag treffen.
   const beschriftung = ROH_QUELLE.beschriftungen?.some((b) => b.id === wahl.beschriftung) ? wahl.beschriftung : undefined

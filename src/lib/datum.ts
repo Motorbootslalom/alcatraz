@@ -6,8 +6,15 @@
  *
  * Gelesen wird jede dieser Schreibweisen, gleich in welcher Oberfläche – getippt oder eingefügt:
  * - 2019-12-01, auch 2019-12-1
- * - 01.12.2019, 1.12.2019, auch mit Leerzeichen nach dem Punkt
- * - 01/12/2019, 1/12/2019 – mit Schrägstrich IMMER Tag zuerst, nie Monat/Tag
+ * - 01.12.2019, 1.12.2019, auch mit Leerzeichen nach dem Punkt (1. 12. 2019, tschechisch und
+ *   slowakisch) und mit einem Punkt am Ende (01.12.2019., kroatisch und lettisch)
+ * - 2019. 12. 01., auch 2019.12.01 – das Jahr zuerst mit Punkten (ungarisch); steht das Jahr vorn,
+ *   ist die Folge Jahr, Monat, Tag nie mehrdeutig
+ * - 01/12/2019, 1/12/2019 – mit Schrägstrich IMMER Tag zuerst, nie Monat/Tag (auch 2019/12/01
+ *   bleibt unbekannt)
+ * Die Schreibweisen der neuen Sprachen (Plan Sprachen 28.11.2026, A-4, noch zu bestätigen) gelten
+ * unabhängig von der Sprache der Oberfläche, wie die übrigen: Wer ein Datum aus einer
+ * ungarischen Meldeliste einfügt, soll es nicht erst umschreiben müssen.
  * Ein Datum, das es nicht gibt (31.02.2019, Monat 13), heißt `ungueltig`, alles andere, was
  * keinem Muster folgt, `unbekannt`. Gespeichert wird JJJJ-MM-TT wie bisher.
  *
@@ -16,8 +23,12 @@
 export type DatumGelesen = { art: 'leer' } | { art: 'ok'; iso: string } | { art: 'ungueltig' } | { art: 'unbekannt' }
 
 const ISO = /^(\d{4})-(\d{1,2})-(\d{1,2})$/
-// Tag zuerst, Punkt oder Schrägstrich, beide Trenner gleich.
-const TAG_ZUERST = /^(\d{1,2})\s*([./])\s*(\d{1,2})\s*\2\s*(\d{4})$/
+// Tag zuerst mit Punkten; ein Punkt am Ende ist erlaubt (hr, lv: „01.12.2019.“).
+const TAG_ZUERST_PUNKT = /^(\d{1,2})\s*\.\s*(\d{1,2})\s*\.\s*(\d{4})(?:\s*\.)?$/
+// Tag zuerst mit Schrägstrichen – ohne Punkt am Ende, der gehört zu keiner Schreibweise mit Schrägstrich.
+const TAG_ZUERST_STRICH = /^(\d{1,2})\s*\/\s*(\d{1,2})\s*\/\s*(\d{4})$/
+// Jahr zuerst mit Punkten (hu: „2019. 12. 01.“), Punkt am Ende erlaubt. Mit Schrägstrich nie (Tag zuerst, oben).
+const JAHR_ZUERST_PUNKT = /^(\d{4})\s*\.\s*(\d{1,2})\s*\.\s*(\d{1,2})(?:\s*\.)?$/
 
 const zwei = (n: number) => String(n).padStart(2, '0')
 
@@ -44,12 +55,18 @@ export function istTag(iso: unknown): iso is string {
   return m !== null && isoDatum(m[1], Number(m[2]), Number(m[3])) === iso
 }
 
+/** Die Teile eines Datums nach einer der Schreibweisen oben, sonst `null`. */
+function teileVon(s: string): { jahr: string; monat: string; tag: string } | null {
+  const jahrZuerst = s.match(ISO) ?? s.match(JAHR_ZUERST_PUNKT)
+  if (jahrZuerst) return { jahr: jahrZuerst[1], monat: jahrZuerst[2], tag: jahrZuerst[3] }
+  const tagZuerst = s.match(TAG_ZUERST_PUNKT) ?? s.match(TAG_ZUERST_STRICH)
+  return tagZuerst ? { jahr: tagZuerst[3], monat: tagZuerst[2], tag: tagZuerst[1] } : null
+}
+
 export function liesDatum(text: string): DatumGelesen {
   const s = text.trim()
   if (s === '') return { art: 'leer' }
-  const iso = s.match(ISO)
-  const tagZuerst = iso ? null : s.match(TAG_ZUERST)
-  const teile = iso ? { jahr: iso[1], monat: iso[2], tag: iso[3] } : tagZuerst ? { jahr: tagZuerst[4], monat: tagZuerst[3], tag: tagZuerst[1] } : null
+  const teile = teileVon(s)
   if (!teile) return { art: 'unbekannt' }
   const ergebnis = isoDatum(teile.jahr, Number(teile.monat), Number(teile.tag))
   return ergebnis ? { art: 'ok', iso: ergebnis } : { art: 'ungueltig' }

@@ -11,7 +11,8 @@ clipboard, scanner, logoBild.
   codeHoechstens/codesUeberMax mit WKR_ANNAHMEN.codeMaxAllgemein, 24.11.2026), `disq.ts`, `time.ts`, `scoring.ts` (Zeilenpunkte), `abmeldung.ts` (X: NICHT_GESTARTET),
   `eingabenVerlust.ts`, `gridnav.ts`.
 - Manövrieren: `ergebnis.ts` (klassenErgebnis → laufListe, gesamtListe, platziert; Streichläufe, stichSchluessel),
-  `ergebnisBlaetter.ts`, `ergebnisText.ts` (SPALTEN → results.col.*, ergebnisTexte(sprache)), `listenStand.ts`
+  `ergebnisBlaetter.ts`, `ergebnisText.ts` (SPALTEN → results.col.*, ergebnisTexte(sprache); Komma/Punkt nur über i18n
+  `dezimalzeichen`), `listenStand.ts`
   (Zeitpunkt je Liste, WERTUNG), `disziplinen.ts`. Einzel/Mannschaft: `einzelwertung.ts` (EINZEL_FESTLEGUNGEN;
   Stichentscheid 24.11.2026: letzte gefahrene Runde des Parallelslaloms, dann die vorletzte – gefahreneRunden, `zeit2`),
   `pokal.ts` (pokalKlassen + disziplinen → einzelwertungen), `pokalBlaetter.ts` (usePokalWertung), `teamListe.ts`.
@@ -34,13 +35,21 @@ clipboard, scanner, logoBild.
   papierSparen), `bogen.ts` (Modell, bogenSeiten; Bild: das der Klasse aus `bildErzeugen` oder BogenAuftrag.`bild` (Parallelslalom),
   `ohneBild` gewinnt; BogenBild.`streifen` = flach neben der Legende; bogenMitBild für die Namensnennung am Bildschirm,
   seiteMitBeschreibung statt hasDescription auf Druckseiten), `listen.ts` (veranstaltungsListen), `laufzettel.ts` (messBoegen,
-  buildLaufzettel, zettelSchritte), `laufzettelText.ts` (SCHRITTE), `starterlisten.ts`, `druckdatei.ts`, `namen.ts`,
-  `origin.ts` (Herkunft, Kürzel, Flagge), `ausgleich.ts`, `besetzung.ts`, `qr.ts`, `einteilung.ts` (WKR-Namen UND
+  buildLaufzettel, zettelSchritte), `laufzettelText.ts` (SCHRITTE; schrittIn nimmt seit 28.11.2026 jede Locale – Wortlaut
+  des Regelwerks in seiner Inline-Sprache, sonst Katalog, sonst Kette A-6), `starterlisten.ts`, `druckdatei.ts`, `namen.ts`,
+  `origin.ts` (Herkunft, Kürzel, Flagge; ein erkannter Staat steht in der Sprache der Liste/Sicht, nur in
+  SPRACH_ANNAHMEN.herkunftWieEingetragen (de) wie eingetragen – SP-07, 28.11.2026; Erkennung und Namen in allen zwölf
+  Sprachen: domain/flaggen.ts, kuerzel.ts, staaten.ts staatNameVomBrowser), `ausgleich.ts`, `besetzung.ts`, `qr.ts`, `einteilung.ts` (WKR-Namen UND
   Sprache je Parcours und Liste: setzeSprache, normalisiereSprachen; einteilungsZellen = gedruckte Zellen).
 - Aufbau (21.11.2026, mit Vue): `aufbau.ts` useSchrittweise – lange Listen Stück für Stück einhängen (Ladebalken,
   AUFBAU, setzeSchrittweise; Tests: aus). Teuer war das Zeichnen/Messen, nicht die Berechnung (Kopfkommentar).
 - Seiten: `paging.ts` (WKR-Bögen, gleicht aus, Blöcke unteilbar), `seiten.ts` (übrige Listen; `gebunden` = Zeilen einer
-  Zelle mit rowspan), `doppelseitig.ts`. Sprache: `konfig.ts`, `listensprache.ts`, `event.ts`.
+  Zelle mit rowspan), `doppelseitig.ts`. Sprache: `konfig.ts` (Erfassung in der Oberflächensprache, sonst der des
+  Regelwerks – A-17, config/build.ts wählt), `listensprache.ts` (Scheibe A6, 28.11.2026: angeboteneSprachen(regelwerk)
+  = Einträge aus config/sprache.ts sprachenFuer, bietetAn, waehlbar = mehr als eine – statt bietetEnglisch;
+  wkrSpracheFuer nimmt eine gemerkte Sprache nur, wenn das Regelwerk sie anbietet; tafelSprachen(regelwerk) = Sprachen
+  der Anzeigetafel: angebotene Einzelsprachen + Listensprache + SPRACH_ANNAHMEN.tafelImmer, nur mit Katalog, SP-06),
+  `event.ts`.
 - Anzeigetafel (16.11.2026): `fit.ts` (fitLine/fitBlock/fitZeilen, v-fit, v-fit-block, v-fit-zeilen; nur mounted/updated,
   kein ResizeObserver; fitBlock misst die natürliche Höhe mit `flex-grow: 0` und passt vor jeder Messung die Zeilen an),
   `anzeigeFenster.ts` (oeffneAnzeige = window.open `#/anzeige[/<bereich>]`, E3 oeffneZuschauer = `#/zuschauer`;
@@ -49,7 +58,11 @@ clipboard, scanner, logoBild.
   Vollbild, Mauszeiger weg nach 2,5 s; AnzeigeApp und GeraetApp), `wachBleiben.ts` (E8: halteWach/useWachBleiben(aktiv) =
   Screen Wake Lock, neu bei visibilitychange, still ohne API; AnzeigeApp, ZuschauerApp, GeraetApp mit Hinweis). Logik des Betriebs: src/betrieb/ (eigene Karte).
 - Betrieb: `offline.ts` (E6: holeNeueFassung = gezieltes Selbst-Update eines Geräts, nur aus GeraetApp), `update.ts`, `verlauf.ts` (ARTEN), `merken.ts`, `scan.ts`, `scanner.ts`, `router.ts`,
-  `adressen.ts`, `theme.ts`, `build.ts` (E6: PAGES_URL – Ziel der Lese-Links unter file://; GITHUB_URL/anleitungUrl – Anleitung nach Sprache, 24.11.2026), `clipboard.ts`, `bogenZoom.ts`, `datum.ts` (liesDatum, excelSeriennummer),
+  `adressen.ts` (eigene Wörter nur de/en in ADRESSEN, jede weitere Sprache über adressTabelle die englischen, A-7,
+  28.11.2026; router.ts baut die Tabellen aus LOCALES), `theme.ts`, `build.ts` (E6: PAGES_URL – Ziel der Lese-Links unter
+  file://; GITHUB_URL/anleitungUrl – Anleitung nach Sprache, 24.11.2026; seit 28.11.2026 abgeleitet `README.<id>.md`,
+  deutsch `#readme`, A-8 – ANLEITUNG_URL entfällt), `clipboard.ts`, `bogenZoom.ts`, `datum.ts` (liesDatum: ISO, TT.MM.JJJJ auch mit Punkt am Ende, JJJJ. MM. TT. –
+  seit 28.11.2026, A-4 –, TT/MM/JJJJ; excelSeriennummer),
   `serverAdresse.ts` (E6: normalisiereServer, serverEinstellung – Adresse des ntfy-Servers, rein, ohne tweetnacl, für
   Reducer, migrate und Einstellungen; geraete/themen.ts reicht sie weiter).
 - Aus der `saat` (Reducer und Oberfläche): `beispielwerte.ts`, `beispieldaten.ts` (Beispiel-Besetzung, -gewichte,
@@ -57,7 +70,8 @@ clipboard, scanner, logoBild.
   `reihenfolge.ts` (je Klasse nach Spalte, stabil, fehlende hinten; mische; 21.11.2026 Stufen naechsteSortierung ↓ ↑ keine,
   SortierWahl = Stufe + Folge je Klasse, gleicheFolge statt istGeordnet – mit Startnummern-Bereichen sortiert der Reducer je Größengruppe); `saat.ts` neueSaat – nur Oberfläche.
 - Parcours, Assistent: parcoursQuelle, parcoursVertrag (auch Node), parcoursbild, parcoursNachweis (nachweisZeile(sprache) =
-  Zeile im Fuß gedruckter Bögen, Sprache des Bogens aus BogenTexte.sprache, nie t()), assistent(Texte).
+  Zeile im Fuß gedruckter Bögen, Sprache des Bogens aus BogenTexte.sprache über config/sprache.ts bogenText, nie t()),
+  assistent(Texte).
   Parallelslalom-Zeichnung (R8-19, 22.11.2026; seit 23.11.2026 eine Bahn, R9-05…07, WKR_ANNAHMEN BD8–BD10):
   parcoursVertrag.ts PARALLEL_QUELLE (`dist/parallel/alcatraz_Parcours/ParallelSlalom.svg` = Eine-Bahn-Ausgabe des
   Parcours-Repos, ohne Steg) /PARALLEL_DATEI, PARALLEL_BAHN 'A', parallelBojeId(n)/parallelStartId(seite) (IDs des
@@ -131,4 +145,5 @@ clipboard, scanner, logoBild.
 ## Tests
 
 `npx vitest run src/lib/parallel src/lib/einzelwertung`, nach Name `-t "Stich"`; Mustertest Einstellung: teamListe.
-Ohne eigene Testdatei (u. a.): disziplinen, parallelSchluessel, parallelStartliste, ergebnisText, laufzettelText, namen.
+Ohne eigene Testdatei (u. a.): disziplinen, parallelSchluessel, parallelStartliste, laufzettelText, namen.
+ergebnisText.test.ts (28.11.2026): Dezimalzeichen je Sprache aus SPRACHDATEN (i18n `dezimalzeichen`, A-5).

@@ -1,5 +1,5 @@
 import { computed, inject, provide, type ComputedRef, type InjectionKey } from 'vue'
-import { tIn, tnIn, type Locale, type MessageKey } from '../../i18n'
+import { dezimalzeichen, tIn, tnIn, type Locale, type MessageKey } from '../../i18n'
 import { istNichtGestartet, zeitDeutung, zeitUhr, type MaskenAufbau } from '../../wkr/maske'
 import type { KeineZeitGrund } from '../../types'
 import type { ZeilenStufe } from '../../geraete/erfassen'
@@ -15,6 +15,12 @@ type Params = Record<string, string | number>
 
 export interface WkrText {
   sprache: ComputedRef<Locale>
+  /**
+   * Dezimalzeichen der Liste (i18n `dezimalzeichen`, A-5): Zeit-Taste, Uhr, „Zuletzt“ (Gewichte über domain/gewicht.ts
+   * gewichtText mit `sprache`, dasselbe Zeichen). Gespeichert wird immer mit Komma (ZT2). Hier, damit kein Teil der
+   * Maske eigens zwischen Sprachen unterscheidet.
+   */
+  dezimal: ComputedRef<',' | '.'>
   w(key: MessageKey, params?: Params): string
   wn(key: MessageKey, n: number, params?: Params): string
 }
@@ -24,6 +30,7 @@ const WKR_TEXT: InjectionKey<WkrText> = Symbol('wkr-text')
 function textFuer(sprache: ComputedRef<Locale>): WkrText {
   return {
     sprache,
+    dezimal: computed(() => dezimalzeichen(sprache.value)),
     w: (key, params) => tIn(sprache.value, key, params),
     wn: (key, n, params) => tnIn(sprache.value, key, n, params),
   }
@@ -90,7 +97,7 @@ export function zellenText(
   if (aufbau?.disq && !titel.has(aufbau.disq.feld)) titel.set(aufbau.disq.feld, t.w('wkr.geraet.disq'))
   if (aufbau?.bemerkung) titel.set(aufbau.bemerkung, t.w('wkr.geraet.bemerkung'))
   const folge = [...new Set([...titel.keys(), ...Object.keys(zellen)])]
-  const komma = t.sprache.value === 'en' ? '.' : ','
+  const komma = t.dezimal.value
   for (const feld of [...folge, ...Object.keys(keineZeit).filter((f) => !folge.includes(f))]) {
     const name = titel.get(feld)
     if (keineZeit[feld] && !zellen[feld]) {

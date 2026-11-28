@@ -11,10 +11,11 @@ import aufbauten from './de/aufbauten'
 import verlauf from './de/verlauf'
 import betrieb from './de/betrieb'
 import wkrGeraet from './de/wkrGeraet'
+import bogen from './de/bogen'
 
 /**
  * Deutscher Katalog – zugleich die Quelle aller Schlüssel. Jede weitere Sprache
- * muss genau diese Schlüssel liefern (siehe index.ts).
+ * muss genau diese Schlüssel liefern (siehe kern.ts).
  *
  * Schreibweisen: `{name}` ist ein Platzhalter; „Einzahl | Mehrzahl“ wird von
  * `tn()` nach der Zahl `{n}` ausgewählt.
@@ -36,4 +37,5 @@ export default {
   ...verlauf,
   ...betrieb,
   ...wkrGeraet,
+  ...bogen,
 } as const satisfies Record<string, string>

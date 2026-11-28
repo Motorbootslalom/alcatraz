@@ -11,7 +11,7 @@ import { holeNeueFassung } from './lib/offline'
 import { useTafelFenster } from './lib/tafelFenster'
 import { useUhr } from './lib/uhr'
 import { useWachBleiben } from './lib/wachBleiben'
-import { t, tIn } from './i18n'
+import { locale, t, tIn } from './i18n'
 import { fingerabdruckText } from './components/betrieb/texte'
 import AnzeigeTafel from './components/anzeige/AnzeigeTafel.vue'
 import ZuschauerListe from './components/zuschauer/ZuschauerListe.vue'
@@ -19,6 +19,7 @@ import GeraeteLage from './components/betrieb/GeraeteLage.vue'
 import AppDialog from './components/AppDialog.vue'
 import GeraetFreigabe from './components/betrieb/GeraetFreigabe.vue'
 import WkrUebung from './components/wkr/WkrUebung.vue'
+import LocaleSelect from './components/LocaleSelect.vue'
 
 /**
  * Eigene Wurzel für ein fremdes Gerät mit Lese-Link (`#/sehen/<paket>`, Etappe E6, Plan vom 16.11.2026 §4; src/main.ts
@@ -38,6 +39,11 @@ import WkrUebung from './components/wkr/WkrUebung.vue'
  *
  * W3.4 (21.11.2026, G13): `#/uebung` zeigt die Übung der WKR-Maske (components/wkr/WkrUebung.vue) – ohne Store, ohne
  * Kopplung, ohne Netz (geraete/uebung.ts); ein Lese- oder Koppel-Gerät ruht dabei (gestoppt wie beim Wechsel).
+ *
+ * Sprache (SP-10, 28.11.2026, SPRACH_ANNAHMEN.geraeteMitSprachwahl): eine kleine Sprachwahl (LocaleSelect `geraet`) in
+ * der Leiste unten und bei den Meldungen ohne Leiste – sie stellt nur die Texte des Geräts (Verbindung, Knöpfe,
+ * Meldungen), nie Tafel oder Zuschauerliste: Die sprechen die Sprache ihrer Sicht. GeraetFreigabe und WkrUebung haben
+ * ihre eigene an denselben Stellen.
  *
  * Das Paket des Lese-Links bleibt in der Adresse (Abweichung von Plan §4, beim Bau von E6 am 16.11.2026, bestätigt 26.11.2026, R11-19):
  * Lesezeichen und Neuladen brauchen es, und geraet.ts legt den Link-Text nicht ab. Nach „Raum verlassen“ steht nur
@@ -128,19 +134,25 @@ watchEffect(() => {
   html.classList.add('geraet-fenster')
   html.classList.toggle('freigabe-fenster', !!freigabe.value || uebung.value)
 })
-watchEffect(() => {
-  // Den Titel der Start-Freigabe setzt GeraetFreigabe selbst.
-  if (freigabe.value) return
-  if (uebung.value) {
-    document.title = t('wkr.geraet.uebung.titel')
-    return
-  }
-  const s = tafel.value ?? liste.value
-  const titel = s ? tIn(s.sprache, art.value === 'anzeige' ? 'anzeige.titel' : 'zuschauer.titel') : t('geraete.sehen.titel')
-  document.title = [titel, s?.kopf].filter(Boolean).join(' – ')
-  // Sprache von Tafel bzw. Liste (Vorlesen, Silbentrennung); ohne Sicht bleibt die der Seite.
-  if (s) document.documentElement.lang = s.sprache
-})
+watchEffect(
+  () => {
+    // Den Titel der Start-Freigabe setzt GeraetFreigabe selbst.
+    if (freigabe.value) return
+    if (uebung.value) {
+      document.title = t('wkr.geraet.uebung.titel')
+      return
+    }
+    const s = tafel.value ?? liste.value
+    const titel = s ? tIn(s.sprache, art.value === 'anzeige' ? 'anzeige.titel' : 'zuschauer.titel') : t('geraete.sehen.titel')
+    document.title = [titel, s?.kopf].filter(Boolean).join(' – ')
+    // Sprache von Tafel bzw. Liste (Vorlesen, Silbentrennung); ohne Sicht bleibt die der Seite. Liest `locale` und läuft
+    // nach dem Rendern: Stellt die Sprachwahl des Geräts (SP-10) die Oberfläche um, setzt i18n/index.ts `lang` auf die
+    // Oberfläche – danach gilt hier wieder die Sprache der Sicht.
+    void locale.value
+    if (s) document.documentElement.lang = s.sprache
+  },
+  { flush: 'post' },
+)
 
 const frageVerlassen = ref(false)
 function verlasse(): void {
@@ -224,6 +236,8 @@ onBeforeUnmount(() => {
         <h1>{{ t('geraete.sehen.keinLink') }}</h1>
         <p>{{ t('geraete.sehen.keinLink.hint') }}</p>
       </template>
+      <!-- Ohne Leiste (kein, kaputter oder beendeter Raum): die Sprachwahl hier, sonst in der Leiste (SP-10). -->
+      <div v-if="!geraet || geraet.beendet.value" class="geraet-sprache"><LocaleSelect geraet /></div>
     </section>
 
     <!-- Leiste unten: Verbindung, Fingerabdruck, Vollbild, „Raum verlassen“. Über der Tafel nur mit dem Mauszeiger (oder
@@ -244,6 +258,7 @@ onBeforeUnmount(() => {
       <span v-if="bildschirmKannAus" class="note" data-teil="wach">{{ t('geraete.sehen.bildschirmKannAus') }}</span>
       <span class="geraet-fingerabdruck" data-teil="fingerabdruck">{{ t('geraete.sehen.fingerabdruck', { f: fingerabdruckText(geraet.fingerabdruck) }) }}</span>
       <span class="geraet-knoepfe">
+        <LocaleSelect geraet oben />
         <button v-if="art === 'anzeige'" type="button" class="btn sm" data-action="vollbild" @click="vollbildUmschalten">{{ t('geraete.sehen.vollbild') }}</button>
         <button type="button" class="btn sm" data-action="raum-verlassen" @click="frageVerlassen = true">{{ t('geraete.sehen.verlassen') }}</button>
       </span>

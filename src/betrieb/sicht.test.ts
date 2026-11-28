@@ -3,7 +3,8 @@ import { reducer } from '../state/reducer'
 import { laufSchluessel } from '../lib/eingaben'
 import { BETRIEB_STARTER, betriebsStand, betriebStarter, festgeschrieben, testLogo, uimParallelStand, zeigeNaechsten } from '../testHilfen'
 import { refKey } from './folge'
-import { sichtOeffentlich, sichtZuschauer } from './sicht'
+import { anzeigeSprache, sichtOeffentlich, sichtZuschauer } from './sicht'
+import { tafelSprachen } from '../lib/listensprache'
 import type { AppState, OeffentlicheSicht } from '../types'
 
 // Die öffentliche Sicht: was Anzeigetafel, Zuschauer und Start-Freigabe vom Stand sehen. Alle Starter
@@ -135,7 +136,7 @@ describe('Öffentliche Sicht', () => {
     // R11-11): Wiederholung nach Ausfall – SichtBereich.wiederholung, SichtStart.wiederholung/abgebrochen. Fassung 8
     // (27.11.2026, R13-01): SichtBereich.gefahren in jeder Sicht. Fassung 9 (27.11.2026, Prüfbefund): Form unverändert,
     // zählt mit der Listen-Sicht (lv 14) mit – nur `sv` lässt ein Gerät mit altem Programm neu laden (F7).
-    expect(dm.sv).toBe(9)
+    expect(dm.sv).toBe(10)
     expect(Object.keys(dm.einst).sort()).toEqual(['amSteg', 'davor', 'parcoursName', 'vorSteg'])
     expect(schluessel(dm).has('parallelAnordnung')).toBe(false)
     // UIM mit Parallelslalom: die Einstellung (Vorgabe A links) – auch entfernte Anzeigetafeln (ab E6) lesen nur die Sicht.
@@ -154,7 +155,7 @@ describe('Öffentliche Sicht', () => {
     const s0 = imBetrieb()
     const s = reducer(s0, { type: 'WIEDERHOLUNG_AUSFALL', bereich: P1, ref: m('k1', 1), zeit: 70_000 })
     const sicht = sichtOeffentlich(s)
-    expect(sicht.sv).toBe(9)
+    expect(sicht.sv).toBe(10)
     const b = sicht.bereiche[0]
     // Jeder Bereich trägt die Listen (auch leer); `gefahren` seit Fassung 8 (R13-01) ebenso – ohne den abgebrochenen.
     expect(sicht.bereiche.map((x) => x.wiederholung.length)).toEqual([1, 0])
@@ -179,7 +180,7 @@ describe('Öffentliche Sicht', () => {
   it('Fassung 8 (R13-01, 27.11.2026): `gefahren` in jeder Sicht – Starts wie alle anderen, ohne Abmeldungen; nie in der Zuschauersicht', () => {
     const s = imBetrieb()
     const sicht = sichtOeffentlich(s)
-    expect(sicht.sv).toBe(9)
+    expect(sicht.sv).toBe(10)
     const b = sicht.bereiche[0]
     expect(b.gefahren).toEqual([
       { key: m('k1', 1), starter: 'k1', lauf: 1, punkt: 'lauf:1', titel: '1. Lauf' },
@@ -199,7 +200,7 @@ describe('Öffentliche Sicht', () => {
     const key = s0.betrieb.bereiche.parallel.gezeigt[0].ref
     const s = reducer(s0, { type: 'WIEDERHOLUNG_AUSFALL', bereich: 'parallel', ref: key, nur: 'b', zeit: 9000 })
     const sicht = sichtOeffentlich(s)
-    expect(sicht.sv).toBe(9)
+    expect(sicht.sv).toBe(10)
     const b = sicht.bereiche.find((x) => x.id === 'parallel')!
     const [, , , a, bId] = JSON.parse(key) as [string, string, number, string, string]
     expect(b.wiederholung).toEqual([{ key, starter: bId, lauf: 1, punkt: 'runde:pre', titel: 'Preliminary heat · Attempt 1 · Repeat', paar: { attempt: 1, a: null, b: bId }, wiederholung: true, abbrueche: 1 }])
@@ -309,6 +310,24 @@ describe('Öffentliche Sicht', () => {
     // „Versuche nacheinander“: ein Punkt mit beiden Versuchen.
     const nacheinander = sichtOeffentlich(reducer(s, { type: 'SET_VERSUCHE_NACHEINANDER', on: true }))
     expect(nacheinander.bereiche[0].punkt).toEqual({ id: 'lauf:1', titel: 'Attempt 1 / Attempt 2', laeufe: [1, 2] })
+  })
+
+  it('Sprache der Tafel (SP-06, A-17): eine gemerkte, die das Regelwerk nicht anbietet, gilt nicht – die Wahl bleibt', () => {
+    // DM: Deutsch und Englisch (Englisch für Gäste unter jedem Regelwerk), wie bisher.
+    const dm = imBetrieb()
+    expect(sichtOeffentlich(dm).sprache).toBe('de')
+    expect(sichtOeffentlich(reducer(dm, { type: 'SET_ANZEIGE', patch: { sprache: 'en' } })).sprache).toBe('en')
+    // Tschechisch gemerkt (unter UIM gewählt, dann zur DM gewechselt, oder aus einer Vorlage): Die Tafel spricht die
+    // Sprache des Regelwerks, der Stand behält die Wahl, und die Sicht trägt nie eine Sprache ohne Katalog.
+    const cs = reducer(dm, { type: 'SET_ANZEIGE', patch: { sprache: 'cs' } })
+    expect(cs.anzeige.sprache).toBe('cs')
+    expect(sichtOeffentlich(cs).sprache).toBe('de')
+    expect(sichtZuschauer(sichtOeffentlich(cs)).sprache).toBe('de')
+    // Unter UIM gilt sie erst, wenn das Regelwerk sie anbietet und es ihren Katalog gibt (Phase B). Die Werte sperren
+    // hier das Regelwerk – anzeigeSprache liest nur Einstellung und Regelwerk.
+    const uim = { anzeige: cs.anzeige, regelwerk: 'uim-2026' }
+    expect(anzeigeSprache(uim)).toBe((tafelSprachen('uim-2026') as readonly string[]).includes('cs') ? 'cs' : 'en')
+    for (const sprache of ['regelwerk', 'de', 'en'] as const) expect(anzeigeSprache({ ...uim, anzeige: { ...uim.anzeige, sprache } }), sprache).toBe(sprache === 'regelwerk' ? 'en' : sprache)
   })
 
   it('zeitunabhängig und nach Inhalt stabil: Eine Eingabe ändert die Sicht nicht, ein neuer Start schon', () => {

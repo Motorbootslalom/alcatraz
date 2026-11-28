@@ -266,7 +266,8 @@ export function zuAufbau(entwurf: Entwurf): RawAufbau {
 /**
  * Die Spalten, deren Titel es auf Englisch nicht gibt: weder im Entwurf (`titelEn`) noch in
  * den mitgelieferten Übersetzungen (`texte` aus i18n/en.yaml, deutscher Titel → englischer).
- * Auf englischen Listen steht dort der deutsche Titel. Spalten, die entfallen, zählen nicht.
+ * Auf Listen in anderen Sprachen steht dort der deutsche Titel (jede weitere Sprache fällt auf den englischen
+ * zurück, A-18, 28.11.2026). Spalten, die entfallen, zählen nicht.
  */
 export function ohneEnglischenTitel(entwurf: Entwurf, texte: Readonly<Record<string, string>>): Spalte[] {
   return entwurf.spalten.filter((s) => {

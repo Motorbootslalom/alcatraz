@@ -163,10 +163,13 @@ export default {
   'wkr.geraet.ansicht.hell': 'Hell',
   'wkr.geraet.ansicht.dunkel': 'Dunkel',
   'wkr.geraet.ansicht.links': 'Linkshand',
+  // Die Namen der Sprachen stehen nicht im Katalog: Eigennamen aus i18n/sprachen.ts sprachName (A-20, 28.11.2026).
   'wkr.geraet.sprache': 'Sprache',
-  'wkr.geraet.sprache.de': 'Deutsch',
-  'wkr.geraet.sprache.en': 'English',
-  'wkr.geraet.sprache.nurBedien': 'Die Codes bleiben in der Sprache der Liste – das Regelwerk kennt nur eine.',
+  // Neu gefasst 28.11.2026 (Plan Sprachen, Scheibe A7, SG6): Es gibt mehr als zwei Sprachen – der Satz nennt den
+  // Grund für genau die gewählte, nicht „das Regelwerk kennt nur eine“.
+  'wkr.geraet.sprache.nurBedien': 'Codes und Titel bleiben in der Sprache der Liste – das Regelwerk hat sie in dieser Sprache nicht.',
+  // Prüfbefund 28.11.2026 (WKR_ANNAHMEN SG3): Liste aus einem eigenen Aufbau – das Gerät übersetzt nur, was am Regelwerk hängt.
+  'wkr.geraet.sprache.eigeneKoepfe': 'Eigener Aufbau: Name der Liste, Spalten- und Bojenköpfe bleiben in der Sprache der Liste, nur Codes und Disq.-Texte wechseln.',
   'wkr.geraet.probe': 'Probe',
   'wkr.geraet.uebung.ende': 'Übung verlassen',
   // Übung: andere Klasse vorziehen (Nutzer 22.11.2026, R7-45, WKR_ANNAHMEN Y4).

@@ -29,7 +29,9 @@ start release.
   Stand macht state/reducer/betrieb.ts. E4: paarStarts (beide Attempts eines Paares einer Runde), ansPunktende
   nimmt auch mehrere Kennungen; im Parallelslalom gehen hinterDenZeiger/ansPunktende je Runde; planPartner.
 - `meldungen.ts` (E2) – MELDUNGS_VORLAGEN (Gruppe, Kennung, Art), vorlagenText (Tafel-Sprache, `{veranstaltung}`),
-  vorlagenTitel/gruppenTitel (Schlüssel für t()), vorlagenMeldung(sicht, vorlage). Texte: i18n `meldung.vorlage.*`.
+  vorlagenTitel/gruppenTitel (Schlüssel für t()), vorlagenMeldung(sicht, vorlage). Texte: i18n `meldung.vorlage.*`
+  in jeder Sprache; meldungen.test.ts prüft jede Sprache mit Katalog (LOCALES) und seit Scheibe A8 (Plan Sprachen,
+  28.11.2026) jeden Sprachordner, auch einen noch nicht eingetragenen: mit 60 Zeichen Name ≤ MELDUNG_MAX.
 - `sicht.ts` – sichtOeffentlich(stand, {logos}) → OeffentlicheSicht: die EINE Stelle für den Datenschutz-Zuschnitt;
   sichtZuschauer(sicht) → ZuschauerSicht (E3): daraus abgeleitet, schmaler (Im Boot, `frei`, „Boot fehlt“, Meldung).
   E4: SichtStart.paar {attempt, a, b} – leere Seite `null` ohne Grund; `starter` = erste Seite, die fährt; titel
@@ -156,7 +158,8 @@ start release.
   `abstaende` und `einst.amSteg/vorSteg`; sv 4 = E4, `SichtStart.paar`, Bereich `parallel`; sv 5 =
   `einst.parallelAnordnung`; sv 7 = Wiederholung nach Ausfall; sv 8 = `gefahren` in jeder Sicht, R13-01; sv 9 =
   Form gleich, zählt mit der Listen-Sicht `lv` 14 mit – jede neue `lv` hebt `sv` mit an, weil nur `sv` ein Gerät mit
-  altem Programm neu laden lässt, F7; wkr/sicht.test.ts hält beide fest, Prüfbefund 27.11.2026).
+  altem Programm neu laden lässt, F7; wkr/sicht.test.ts hält beide fest, Prüfbefund 27.11.2026; sv 10 = ebenso mit
+  `lv` 15, WKR-Maske in jeder Sprache, Plan Sprachen Scheibe A7, 28.11.2026).
   Zeitunabhängig (K28): „seit“ und Wartezeiten rechnet der Bildschirm mit `jetzt + versatz` (prognose.ts), nie Reducer
   oder Sicht; `abstaende` ändert sich nur mit Gezeigtem/Einstellungen.
   Zuschauersicht: genaue Schlüssel im Test, auch verschachtelt (Start, Starter, Herkunft, Punkt, Meldung, Klasse) –
@@ -169,6 +172,12 @@ start release.
 - planEvent wird je Planungsstand einmal gerechnet (WeakMap über parcoursList → starters, dazu boats/class4Small in
   folge.ts) – Stände nie verändern, immer neu anlegen.
 - Texte der Tafel in deren Sprache (tIn(sicht.sprache), Bogentexte in der Sicht); Bedienung in der Oberflächensprache.
+  Die Tafel-Sprache kommt NUR aus sicht.ts anzeigeSprache (Scheibe A6, 28.11.2026): „regelwerk“ oder eine gemerkte
+  Sprache, die lib/listensprache.ts tafelSprachen unter dem Regelwerk anbietet (seine Einzelsprachen mit Katalog + immer
+  Englisch, SPRACH_ANNAHMEN.tafelImmer, SP-06) – sonst die des Regelwerks (A-17). Die Sicht trägt darum immer eine
+  Locale; AnzeigeSprache im Stand ist 'regelwerk' | SprachCode. Neue Werte von `sicht.sprache` (Phase B) heben `sv`.
+  sicht.ts und meldungen.ts holen tIn aus dem reinen `i18n/kern.ts`, nie aus `i18n/index.ts` (zöge Vue und das Lesen
+  der Oberflächensprache aus localStorage mit; SPRACH_ANNAHMEN.moduleGetrennt, 28.11.2026).
   Start-Freigabe zeigt Namen nach der öffentlichen Einstellung (`namen: 'ohne'` ⇒ auch dort keine).
 - Schreib-Spione in Tests an der Instanz (`vi.spyOn(localStorage, 'setItem')`): localStorage ist dort eine eigene
   Klasse (test-setup.ts), ein Spion an Storage.prototype sieht nichts. Echter Start mit `#/anzeige`: src/main.test.ts.

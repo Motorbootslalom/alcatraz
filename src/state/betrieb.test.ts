@@ -4,6 +4,7 @@ import { refKey, lage } from '../betrieb/folge'
 import { laufSchluessel } from '../lib/eingaben'
 import { betriebsStand, festgeschrieben, zeigeNaechsten } from '../testHilfen'
 import { MELDUNG_MAX, normalisiereAnzeige, normalisiereBetrieb } from './reducer/betrieb'
+import { SPRACH_CODES } from '../i18n/sprachen'
 import type { AppState } from '../types'
 
 // Die Actions des Betriebs (Anzeigetafel, Start-Freigabe): bedingt bzw. idempotent, unverändert = derselbe
@@ -128,6 +129,14 @@ describe('Einstellungen der Anzeigetafel (SET_ANZEIGE)', () => {
     const kaputt = reducer(n, { type: 'SET_ANZEIGE', patch: { namen: 'alle' as 'voll', sprache: 'fr' as 'de', herkunft: 'bunt' as 'kurz' } })
     expect([kaputt.anzeige.namen, kaputt.anzeige.sprache, kaputt.anzeige.herkunft]).toEqual(['aushang', 'regelwerk', 'lang'])
     expect(reducer(n, { type: 'SET_ANZEIGE', patch: { abstaende: { E: 45, X: 50, '1': 5 } as never } }).anzeige.abstaende).toEqual({ E: 45, '1': 30 })
+  })
+
+  it('Sprache der Tafel (SP-06, 28.11.2026): gespeichert wird jede aus SPRACH_CODES – ob sie gilt, entscheidet die Sicht', () => {
+    const s = fest()
+    expect(s.anzeige.sprache).toBe('regelwerk')
+    for (const sprache of SPRACH_CODES) expect(reducer(s, { type: 'SET_ANZEIGE', patch: { sprache } }).anzeige.sprache, sprache).toBe(sprache)
+    for (const kaputt of ['fr', 'de+en', 'DE', 7, null]) expect(normalisiereAnzeige({ sprache: kaputt }).sprache, String(kaputt)).toBe('regelwerk')
+    expect(normalisiereAnzeige({ sprache: 'cs' }).sprache).toBe('cs')
   })
 
   it('Lage von Racecourse A und B (16.11.2026): vier Werte, Vorgabe A links; Unbekanntes wird die Vorgabe', () => {

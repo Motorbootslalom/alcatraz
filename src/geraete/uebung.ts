@@ -51,7 +51,11 @@ export interface UebungsOptionen {
   typeId: string
   /** Steg: nur Ablegen bzw. Anlegen üben (F16); ohne = ganzer Steg. */
   teil?: ListenTeil
-  /** Sprache der Liste; Vorgabe die des Regelwerks. */
+  /**
+   * Gewünschte Sprache der Liste – die Gerätesprache (WkrUebung, SG5); gilt nur, wenn das Regelwerk sie anbietet
+   * (wkr/uebung.ts uebungsStand), sonst und ohne Angabe die des Regelwerks. Eine andere Sprache unter „Mehr“ übersetzt
+   * WkrGeraet wie bei jeder Liste (wkr/sprache.ts) – der Kern baut dafür nichts neu.
+   */
   sprache?: Sprache
   /** Uhr (Tests); Vorgabe Date.now. */
   uhr?: () => number

@@ -57,21 +57,20 @@ const ART: Partial<Record<string, SpaltenArt>> = { buoy: 'boje', code: 'code', d
 
 /**
  * Die Spalten der Zeile einer Klasse (TB3): Reihenfolge und Köpfe wie der Bogen (MaskenFeld in der Folge der Sicht =
- * Spalten des Bogens), Texte der gewählten Sprache (`andere`, F13). Nur Felder, die die Maske dieses Teils trägt (am
+ * Spalten des Bogens), Texte der Sicht – in einer anderen Sprache die übersetzte (wkr/sprache.ts, Weg B seit
+ * 28.11.2026). Nur Felder, die die Maske dieses Teils trägt (am
  * Steg die eigenen plus die gemeinsamen) – so schickt die Tabelle nie ein Feld, das die Knöpfe nicht auch schicken.
  */
-export function tabellenSpalten(sicht: ListenSicht, klasse: ClassId, aufbau: MaskenAufbau, teil: ListenTeil | undefined, sprache: 'liste' | 'andere' = 'liste'): TabellenSpalte[] {
+export function tabellenSpalten(sicht: ListenSicht, klasse: ClassId, aufbau: MaskenAufbau, teil: ListenTeil | undefined): TabellenSpalte[] {
   const felder = sicht.klassen[klasse]?.felder
   if (!felder) return []
   const traegt = new Set(Object.keys(zellenAus(leererEntwurf(), aufbau, teil)))
-  const andere = new Map((sprache === 'andere' ? (sicht.andere?.klassen[klasse]?.felder ?? []) : []).map((f) => [f.kennung, f]))
   const out: TabellenSpalte[] = []
   for (const f of felder) {
     const art = ART[f.kind]
     if (!art || !traegt.has(f.kennung)) continue
-    const a = andere.get(f.kennung)
-    const titel = f.boje ? (a?.boje?.titel ?? f.boje.titel) : (a?.label ?? f.label)
-    const unter = f.boje ? (a?.boje?.unter ?? f.boje.unter) : ''
+    const titel = f.boje ? f.boje.titel : f.label
+    const unter = f.boje ? f.boje.unter : ''
     out.push({ feld: f.kennung, art, titel: titel.replace(/:\s*$/, ''), unter, ...(f.teil ? { teil: f.teil } : {}) })
   }
   return out

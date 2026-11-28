@@ -1,6 +1,7 @@
 import type { OriginMode, OriginStyle, Starter } from '../types'
 import { defaultKuerzel, eigenesKuerzel, iocKuerzel, type KuerzelNorm } from '../domain/kuerzel'
 import { flaggeVon, flaggenName, hatFlaggen, type Flagge } from '../domain/flaggen'
+import { SPRACH_ANNAHMEN } from '../i18n/sprachen'
 import type { MessageKey } from '../i18n'
 
 /** Das Feld des Starters, in dem die gewählte Herkunft steht. */
@@ -80,7 +81,10 @@ export interface HerkunftAnzeige {
  *
  * Nationen sind international (Entscheidung des Nutzers vom 15.11.2026): Auf einer englischen
  * Liste steht ein erkannter Staat mit seinem englischen Namen („Litauen“ → „Lithuania“) bzw.
- * seinem Kürzel – nie der deutsche Name. Auf einer deutschen Liste steht er, wie er eingetragen ist.
+ * seinem Kürzel – nie der deutsche Name. Seit 28.11.2026 (SP-07, noch zu bestätigen) gilt das für
+ * jede Sprache: Eine tschechische Tafel zeigt „Německo“ (domain/flaggen.ts flaggenName). Nur in der
+ * Sprache, in der eingetragen wird (SPRACH_ANNAHMEN.herkunftWieEingetragen, Deutsch), steht er, wie
+ * er eingetragen ist. Wertungslisten unter UIM bleiben englisch (SP-01) bzw. beim IOC-Kürzel.
  * `eingabe`: keine Liste, sondern die Angabe selbst (Starter-Reiter, Tabelle der Kürzel) – dort
  * steht der Name immer so, wie er eingetragen ist; `sprache` gilt dann nur für die Textalternative.
  */
@@ -98,8 +102,8 @@ export function herkunftAnzeige(
   const kurz = (name && kurzVon(name, erkannt, own, norm)) || name
   const mitFlagge = stil !== 'lang' && stil !== 'kurz'
   const flagge = mitFlagge ? erkannt : undefined
-  /** Der ausgeschriebene Name auf der Liste: englisch der englische des erkannten Staates. */
-  const lang = !eingabe && sprache === 'en' && erkannt?.art === 'staat' ? flaggenName(erkannt, 'en') : name
+  /** Der ausgeschriebene Name auf der Liste: ein erkannter Staat in der Sprache der Liste (SP-07). */
+  const lang = !eingabe && erkannt?.art === 'staat' && !wieEingetragen(sprache) ? flaggenName(erkannt, sprache) : name
   // Ohne Flagge (nicht erkannt) bleibt von „nur Flagge“ das Kürzel – sonst stünde nichts da.
   const text = stil === 'lang' || stil === 'flagge-lang' ? lang : stil === 'flagge' && flagge ? '' : kurz
   const druck = stil === 'flagge' && flagge ? kurz : ''
@@ -117,6 +121,11 @@ export function herkunftAnzeige(
     klartext,
     mass: (flagge ? FLAGGE_ZEICHEN : '') + klartext,
   }
+}
+
+/** Steht ein erkannter Staat in dieser Sprache so da, wie er eingetragen ist (SP-07)? */
+function wieEingetragen(sprache: string): boolean {
+  return (SPRACH_ANNAHMEN.herkunftWieEingetragen as readonly string[]).includes(sprache)
 }
 
 /** Das Kürzel einer Herkunft (siehe `herkunftAnzeige`); `''`, wenn es keins gibt. */

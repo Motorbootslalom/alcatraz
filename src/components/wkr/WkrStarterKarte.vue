@@ -42,7 +42,7 @@ const props = defineProps<{
   coPilotPlatz?: readonly (readonly ListenCoPilot[])[]
 }>()
 const { w, sprache } = useWkrText()
-const kgText = (kg: number) => gewichtText(kg, sprache.value === 'en' ? 'en' : 'de')
+const kgText = (kg: number) => gewichtText(kg, sprache.value)
 /** Die Klammer hinter einem Co-Piloten wie auf der Papierliste (components/AusgleichListen.vue coAg). */
 const coPilotAg = (c: ListenCoPilot) =>
   c.ausgleich === 'fehlt' ? w('wkr.geraet.coPilot.fehlt') : typeof c.ausgleich === 'number' && c.ausgleich > 0 ? w('wkr.geraet.coPilot.ag', { kg: kgText(c.ausgleich) }) : ''

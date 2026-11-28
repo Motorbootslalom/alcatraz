@@ -2595,12 +2595,17 @@ fieldset.lockable:disabled .drag-handle {
   outline-color: var(--logo-accent);
 }
 
+/* Rollt, wenn die Sprachen nicht mehr unter den Kopf passen (zwölf Einträge am Handy quer, Plan Sprachen §1.5). */
 .lang-list {
   position: absolute;
   right: 0;
   top: calc(100% + 4px);
   z-index: 20;
   min-width: 100%;
+  max-height: min(70vh, 440px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  box-sizing: border-box;
   margin: 0;
   padding: 4px;
   list-style: none;
@@ -2609,6 +2614,32 @@ fieldset.lockable:disabled .drag-handle {
   background: var(--panel);
   color: var(--text);
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+}
+
+/* Für die Leiste am unteren Rand eines Geräts: nach oben öffnen, sonst läge die Liste unter dem Bildschirmrand. */
+.lang-list--oben {
+  top: auto;
+  bottom: calc(100% + 4px);
+}
+
+/*
+ * Kleine Sprachwahl auf Geräten ohne Store (SP-10: Leiste von GeraetApp/GeraetFreigabe, Meldungen, Wahl der Übung):
+ * Farben vom Umfeld – über der Anzeigetafel --anzeige-*, sonst das Farbschema –, nicht die des dunklen Kopfs.
+ */
+.lang-select--geraet {
+  display: inline-block;
+  font-size: 14px;
+}
+
+.lang-select--geraet .lang-button {
+  min-height: 44px;
+  border-color: color-mix(in srgb, currentColor 35%, transparent);
+  background: transparent;
+  color: inherit;
+}
+
+.lang-select--geraet .lang-list {
+  text-align: left;
 }
 
 .lang-list li {
@@ -2632,10 +2663,12 @@ fieldset.lockable:disabled .drag-handle {
   color: var(--accent);
 }
 
+/* Flagge der Sprachwahl (components/LocaleFlag.vue): Bild 3:2 aus country-flag-icons wie die Herkunft auf den Listen. */
 .flag {
-  width: 20px;
+  width: 18px;
   height: 12px;
   flex: none;
+  object-fit: cover;
   border-radius: 2px;
   box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25);
 }

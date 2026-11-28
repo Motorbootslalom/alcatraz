@@ -1,5 +1,6 @@
 import type { Meldung, MeldungArt, OeffentlicheSicht } from '../types'
-import { tIn, type Locale, type MessageKey } from '../i18n'
+// Aus dem reinen Kern (i18n/kern.ts): Vorlagen braucht auch betrieb/, ohne die Oberfläche zu laden.
+import { tIn, type Locale, type MessageKey } from '../i18n/kern'
 
 // Vorlagen für wiederkehrende Meldungen auf der Anzeigetafel (Lastenheft der Tafel B-8): Begrüßung, Dank,
 // Pause, Störung. Texte nach dem Tafel-Prototyp (data/messages.ts), dort aus der bisherigen Word-Lösung

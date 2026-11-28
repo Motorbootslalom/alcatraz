@@ -1022,6 +1022,14 @@
   font-weight: 800;
 }
 
+/* Sprachen unter „Mehr“ als Raster (Plan Sprachen, Scheibe A7, SG6, 28.11.2026): mit zwölf Sprachen wäre eine Reihe
+   ein Flickenteppich verschieden breiter Knöpfe – gleich breite Zellen, so viele, wie nebeneinander passen. */
+.wkr-sprachen {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8em, 1fr));
+  gap: var(--wkr-abstand);
+}
+
 /* P17: Auf Bojen-Listen braucht die Mitte den Platz – Nummer 80 px (wie bei niedrigen Handys). */
 .wkr-maske--bojen {
   --wkr-startnr: 80px;
@@ -1250,6 +1258,12 @@
 .wkr-uebung-wahl h1 {
   margin: 0;
   font-size: 26px;
+}
+
+/* Sprachwahl des Geräts über der Wahl der Übung (SP-10, 28.11.2026): rechts, aus dem Weg der Wahl. */
+.wkr-uebung-sprache {
+  display: flex;
+  justify-content: flex-end;
 }
 
 .wkr-uebung-listen {

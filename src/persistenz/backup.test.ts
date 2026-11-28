@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { fileStamp, filename, makeFile, parseFile } from './backup'
+import { fileStamp, filename, makeFile, parseFile, slug } from './backup'
 import { loadState, saveState, STATE_KEY } from './storage'
 import { emptyState } from '../state/reducer'
 import type { AppState, Starter } from '../types'
@@ -215,6 +215,23 @@ describe('Dateien', () => {
     expect(filename('vorlage', 'Vorlage', filled(), at)).toBe('alcatraz-vorlage-2026-11-11_2305.json')
     // In der englischen Oberfläche heißen auch die Dateien englisch.
     expect(filename('sicherung', 'Backup', filled(), at)).toBe('alcatraz-backup-30-mowepokal-2026-2026-11-11_2305.json')
+  })
+
+  it('Dateinamen aus Namen der zwölf Sprachen: Akzente fallen weg, ł → l, đ → d (A-19, 28.11.2026)', () => {
+    expect(slug('Łódź Cup')).toBe('lodz-cup')
+    expect(slug('Đakovo 2026')).toBe('dakovo-2026')
+    expect(slug('Mistrovství ČR – Říčany')).toBe('mistrovstvi-cr-ricany')
+    expect(slug('Győr Kupa, Ősz')).toBe('gyor-kupa-osz')
+    expect(slug('Šiaulių taurė')).toBe('siauliu-taure')
+    expect(slug('Liepāja, Ķegums')).toBe('liepaja-kegums')
+    expect(slug('Pärnu Õhtu')).toBe('parnu-ohtu')
+    expect(slug('Kymijoen ÄÖÅ')).toBe('kymijoen-aoa')
+    expect(slug('Corn na hÉireann')).toBe('corn-na-heireann')
+    expect(slug('Ľubovňa Ŕ Ô')).toBe('lubovna-r-o')
+    expect(slug('Möwe Größe')).toBe('mowe-grosse')
+    // Kein Buchstabe der zwölf Sprachen bleibt als „-“ übrig.
+    const buchstaben = 'äöüßčďěňřšťůžľĺŕôąćęłńóśźżđćéíáúőűąčęėįšųūžāēģīķļņõåÁÉÍÓÚ'
+    for (const b of buchstaben) expect(slug(`a${b}a`), b).toMatch(/^a[a-z]+a$/)
   })
 })
 

@@ -1,13 +1,12 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, ref, useId } from 'vue'
 import { useStore } from '../state/store'
 import { useKonfig } from '../lib/konfig'
 import { useEvent } from '../lib/event'
 import { einteilungsListen, einteilungsZellen, listeGilt, type WkrZelle } from '../lib/einteilung'
-import { t } from '../i18n'
+import { sprachName, t } from '../i18n'
 import { adresse } from '../lib/router'
-import { bietetEnglisch, regelwerkSprache, wkrSpracheFuer } from '../lib/listensprache'
-import { SPRACHEN } from '../config/sprache'
+import { angeboteneSprachen, regelwerkSprache, waehlbar, wkrSpracheFuer } from '../lib/listensprache'
 import { parallelListen } from '../lib/parallelBogen'
 import { RACECOURSE_PARCOURS, RACECOURSES, type Racecourse } from '../lib/parallelSchluessel'
 import type { Parcours, Sprache } from '../types'
@@ -29,12 +28,15 @@ import type { Parcours, Sprache } from '../types'
  * (WkrVorschau.vue) zeigt im Bogenkopf den Namen, der hier eingeteilt ist, nimmt aber keinen an
  * (Entscheidung des Nutzers vom 15.11.2026 – ein Name auf einem Beispielbogen war unlogisch).
  *
- * Hier steht auch die Sprache des Bogens (deutsch, englisch, zweisprachig) – je Zelle, also je
+ * Hier steht auch die Sprache des Bogens (jede Sprache des Regelwerks, auch zweisprachig mit Englisch) – je Zelle, also je
  * Liste UND Parcours, gleich neben dem Namen: Sie hängt daran, wer an der Position sitzt, und
  * auf den Parcours sitzen ganz getrennte Gruppen (Entscheidung des Nutzers vom 15.11.2026; vorher
- * eine Spalte je Liste für alle Parcours). Wählbar nur, wo das Regelwerk Englisch anbietet
- * (lib/listensprache.ts); „alle auf …“ stellt alle Zellen um. Die Zeilen nennen die Listen in
- * der Sprache des Regelwerks – die Sprache der Bögen kann ja je Parcours eine andere sein.
+ * eine Spalte je Liste für alle Parcours). Zur Wahl steht, was das Regelwerk anbietet, und nur,
+ * wenn es mehr als eine Sprache ist (lib/listensprache.ts angeboteneSprachen/waehlbar; Plan Sprachen,
+ * Scheibe A6, 28.11.2026): je Zelle eine Auswahl mit Kürzeln, „Alle auf …“ eine Auswahl mit Eigennamen
+ * und einem Knopf, der alle Zellen umstellt – bei bis zu 23 Sprachen und Paaren passt keine Knopfreihe
+ * mehr. Die Zeilen nennen die Listen in der Sprache des Regelwerks – die Sprache der Bögen kann ja je
+ * Parcours eine andere sein.
  *
  * Parallelslalom (nur unter einem Regelwerk, das ihn kennt): eine zweite Tabelle mit den
  * race officials der beiden Racecourses A und B – je Racecourse Zeit, Steg (pontoon) und
@@ -68,10 +70,13 @@ function setzeRacecourse(rc: Racecourse, typeId: string, name: string) {
 }
 
 // --- Sprache der Bögen je Liste und Parcours ---------------------------------
-const spracheWaehlbar = computed(() => bietetEnglisch(state.value.regelwerk))
+const spracheWaehlbar = computed(() => waehlbar(state.value.regelwerk))
+// Nur was das Regelwerk anbietet (config/sprache.ts SPRACHEN kennt seit 28.11.2026 alle zwölf Sprachen und elf Paare);
+// unter UIM heute Deutsch, English, Deutsch + English. Eine gemerkte Wahl, die das Regelwerk nicht anbietet, zeigt die
+// Zelle als die geltende Vorgabe (wkrSpracheFuer, SPRACH_ANNAHMEN.wahlNurWennAngeboten).
+const SPRACHEN = computed(() => angeboteneSprachen(state.value.regelwerk))
 const vorgabeSprache = computed(() => regelwerkSprache(state.value.regelwerk))
 const spracheVon = (parcoursId: string, typeId: string) => wkrSpracheFuer(state.value, parcoursId, typeId)
-const sprachName = (sprache: Sprache) => SPRACHEN.find((s) => s.id === sprache)?.name ?? sprache
 function setzeSprache(zellen: readonly WkrZelle[], sprache: Sprache) {
   // Was der Vorgabe des Regelwerks entspricht, steht nicht im Stand: So folgt es ihr weiter.
   dispatch({ type: 'SET_WKR_SPRACHE', zellen, sprache: sprache === vorgabeSprache.value ? null : sprache })
@@ -83,6 +88,22 @@ function setzeSprache(zellen: readonly WkrZelle[], sprache: Sprache) {
 const alleZellen = computed<WkrZelle[]>(() => einteilungsZellen(konfig.value, state.value, parallelZeilen.value.map((l) => l.id)))
 /** Stehen alle Bögen der Veranstaltung auf dieser Sprache? */
 const alleAuf = (sprache: Sprache) => alleZellen.value.length > 0 && alleZellen.value.every((z) => spracheVon(z.parcoursId, z.typeId) === sprache)
+/** Die Sprache aller Bögen, wenn sie gleich ist, sonst `null`. */
+const gemeinsameSprache = computed(() => SPRACHEN.value.find((s) => alleAuf(s.id))?.id ?? null)
+// „Alle auf …“: die Auswahl merkt sich nur, was gerade gewählt, aber noch nicht umgestellt ist (Bedienauswahl, nicht
+// im Stand). Ohne eigene Wahl – oder wenn das Regelwerk sie nicht mehr anbietet – steht die gemeinsame Sprache aller
+// Bögen da, sonst die Vorgabe des Regelwerks.
+const alleId = useId()
+const alleWahl = ref<Sprache | null>(null)
+const alleZiel = computed<Sprache>(() => {
+  const wahl = alleWahl.value
+  if (wahl !== null && SPRACHEN.value.some((s) => s.id === wahl)) return wahl
+  return gemeinsameSprache.value ?? vorgabeSprache.value
+})
+function alleUmstellen() {
+  setzeSprache(alleZellen.value, alleZiel.value)
+  alleWahl.value = null
+}
 
 function setze(p: Parcours, typeId: string, name: string) {
   dispatch({ type: 'SET_WKR_NAME', parcoursId: p.id, typeId, name })
@@ -221,24 +242,28 @@ function weiter(p: Parcours, typeId: string) {
          Manövrierens und die der Racecourses A und B. Zwischen den Tabellen las es sich wie ein
          Schalter nur für die obere. -->
     <template v-if="spracheWaehlbar && parcours.length > 0">
+      <!-- Auswahl mit Knopf statt einer Knopfreihe: Das Regelwerk kann bis zu 23 Sprachen und Paare anbieten. Der
+           Knopf ist aus, solange schon alle Bögen auf der gewählten stehen. -->
       <div class="row wkr-sprache-alle" style="align-items: center; gap: 10px; margin-top: 10px">
-        <span>{{ t('wkr.languageAll') }}</span>
-        <div class="segmented" role="group" :aria-label="t('wkr.languageAll')">
-          <button
-            v-for="s in SPRACHEN"
-            :key="s.id"
-            type="button"
-            :data-alle-sprache="s.id"
-            :class="alleAuf(s.id) ? 'active' : ''"
-            :aria-pressed="alleAuf(s.id)"
-            @click="setzeSprache(alleZellen, s.id)"
-          >
-            {{ s.name }}
-          </button>
-        </div>
+        <label :for="alleId">{{ t('wkr.languageAll') }}</label>
+        <select
+          :id="alleId"
+          class="input"
+          data-feld="wkr-sprache-alle"
+          :value="alleZiel"
+          @change="alleWahl = ($event.target as HTMLSelectElement).value as Sprache"
+        >
+          <option v-for="s in SPRACHEN" :key="s.id" :value="s.id">{{ s.name }}</option>
+        </select>
+        <button type="button" class="btn" data-knopf="wkr-sprache-alle" :disabled="alleAuf(alleZiel)" @click="alleUmstellen">
+          {{ t('wkr.languageAllApply') }}
+        </button>
+        <span v-if="gemeinsameSprache" class="hint" data-hinweis="wkr-sprache-alle-gleich">{{
+          t('wkr.languageAllSame', { language: sprachName(gemeinsameSprache) })
+        }}</span>
       </div>
       <p class="note" data-hinweis="wkr-sprache">
-        {{ t('wkr.languageNote', { language: t(`listopt.language.${vorgabeSprache}`) }) }}
+        {{ t('wkr.languageNote', { language: sprachName(vorgabeSprache) }) }}
         <template v-if="parallelZeilen.length > 0">{{ t('wkr.languageAllParallel') }}</template>
       </p>
     </template>

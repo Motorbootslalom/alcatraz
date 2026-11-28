@@ -646,9 +646,11 @@ export const BETRIEB_ANNAHMEN = {
   speicherorte: true,
   /**
    * (16) Die Anzeigetafel spricht wie die Listen die Sprache des Regelwerks (DM deutsch, UIM
-   * englisch), als Einstellung änderbar (`anzeige.sprache`). 16.11.2026.
+   * englisch), als Einstellung änderbar (`anzeige.sprache`). 16.11.2026. Welche Sprachen zur Wahl stehen und was
+   * gilt, wenn das Regelwerk eine gemerkte nicht anbietet: i18n/sprachen.ts SPRACH_ANNAHMEN.tafelImmer (SP-06) und
+   * rueckfallRegelwerkssprache (A-17), seit 28.11.2026 (Plan Sprachen, Scheibe A6).
    */
-  spracheVorgabe: 'regelwerk' as 'regelwerk' | 'de' | 'en',
+  spracheVorgabe: 'regelwerk' as const,
   /**
    * (17) Wo was hingehört: Start-Freigabe, Koppeln und Geräteliste im Reiter „Betrieb“; Anzeigetafel,
    * Startfolge, Startabstände und Verbindung als Einstellungen (views/SettingsView.vue) – Einstellungen

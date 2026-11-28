@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
-import type { Locale } from '../../i18n'
+import { locale, type Locale } from '../../i18n'
 import type { ErfassungsQuelle } from '../../geraete/erfassen'
 import { liesAnsicht, maskeGewaehlt, merkeProbe, mitMaskenWahl, probeErledigt, schreibeAnsicht, type Ablage, type GeraetAnsicht, type RaumBezug } from '../../geraete/ablage'
 import { maskenArt, probeMaske } from '../../wkr/maske'
@@ -9,6 +9,7 @@ import { parcoursSvg } from '../../lib/parcoursQuelle'
 import { anordnung as ordne, type Spalte } from '../../wkr/anordnung'
 import { erlaubteMasken, maskeAufGeraet, wirksameMaske, type MaskenWahl } from '../../wkr/maskenWahl'
 import { liesListe, teileVon } from '../../wkr/liste'
+import { maskenSprache, sichtInSprache, startsInSprache } from '../../wkr/sprache'
 import { WKR_ANNAHMEN } from '../../wkr/annahmen'
 import type { ListenAufgabe } from '../../geraete/aufgaben'
 import WkrMaske from './WkrMaske.vue'
@@ -31,9 +32,12 @@ import '../../styles/wkr-geraet.css'
  * seit 22.11.2026 auch die Bojen-Folge je Liste (`bojenFolge`: Rückweg gedreht/Fahrtfolge/untereinander), die Maske
  * und Probe bekommen (vorher „Wie der Parcours liegt“, `bojen`, entfernt); seit 24.11.2026 ebenso die Lage des Bilds je
  * Liste (`bildLage`: Drehung 0/90/180/270, seit 26.11.2026 benannt „Start/Ziel links/oben/rechts/unten“, BL3/BL7).
- * Die Sprache der Maske ist die der Liste (F13, G9: zweisprachig → deutsch), umgeschaltet über die Ansicht – nie die
- * der Geräte-Oberfläche. Farben nur über --wkr-* (styles/wkr-geraet.css) je `data-modus` – dem wirksamen Modus
- * (`data-wahl` trägt die Wahl, auch `geraet`).
+ * Die Sprache der Maske ist die der Liste (F13; zweisprachig „X+en“ → X, SG2), umgeschaltet über die Ansicht – nie
+ * die der Geräte-Oberfläche (die gilt nur, solange noch keine Sicht da ist). Seit dem 28.11.2026 jede Sprache mit
+ * Katalog (Plan Sprachen, Scheibe A7, Weg B, SG1): Die Sicht kommt in der Sprache der Liste, übersetzt wird hier je
+ * Liste (wkr/sprache.ts sichtInSprache, gemerkt je Sicht und Sprache) – Maske, Prüfliste und Probe bekommen die
+ * übersetzte Sicht bzw. die Sprache dazu. Farben nur über --wkr-* (styles/wkr-geraet.css) je `data-modus` – dem
+ * wirksamen Modus (`data-wahl` trägt die Wahl, auch `geraet`).
  *
  * W3.4 (21.11.2026): „Mehr → Ansicht/Sprache“ schreibt hier die Ansicht (schreibeAnsicht; nimmt der Speicher sie nicht,
  * gilt sie bis zum Neuladen). Der WKR-Name des Abschlusses wird gemerkt (G12) – in der Übung nicht (dort bleibt nur
@@ -105,12 +109,21 @@ const aktiv = computed(() => {
   const gesucht = props.nurListe ?? reiter.value
   return listen.value.find((a) => a.liste === gesucht) ?? (props.nurListe ? null : (listen.value[0] ?? null))
 })
-const sicht = computed(() => (aktiv.value ? (props.quelle.sichten.value[aktiv.value.liste] ?? null) : null))
+/** Die Sicht einer Liste, wie sie kam (Sprache der Liste). */
+const rohVon = (liste: string) => props.quelle.sichten.value[liste] ?? null
+/** Sprache der Maske je Liste (SG2): die Wahl unter „Mehr“, sonst die der Liste; ohne Sicht die der Oberfläche. */
+const spracheVon = (liste: string): Locale => maskenSprache(rohVon(liste), ansicht.value.sprache, locale.value)
+/** Die Sicht einer Liste in der Sprache der Maske (SG1) – dieselbe Referenz, wenn nichts zu übersetzen ist. */
+const sichtVon = (liste: string) => {
+  const s = rohVon(liste)
+  return s ? sichtInSprache(s, spracheVon(liste)) : null
+}
 
-const sprache = computed<Locale>(() => ansicht.value.sprache ?? (sicht.value?.sprache === 'en' ? 'en' : 'de'))
+// Bedientexte in der Sprache der aktiven Liste (bei mehreren Listen auf dem Pad die gewählte bzw. die erste).
+const sprache = computed<Locale>(() => (aktiv.value ? spracheVon(aktiv.value.liste) : maskenSprache(null, ansicht.value.sprache, locale.value)))
 const { w } = stelleWkrText(sprache)
 
-const titelVon = (liste: string) => props.quelle.sichten.value[liste]?.titel || abgemeldet.value.find((a) => a.liste === liste)?.titel || '…'
+const titelVon = (liste: string) => sichtVon(liste)?.titel || abgemeldet.value.find((a) => a.liste === liste)?.titel || '…'
 
 // --- Anordnung (W5.1, PD1–PD3) ---
 const fenster = useFenster()
@@ -144,18 +157,16 @@ const spalten = computed<SpaltenInhalt[]>(() => {
   })
 })
 const reiterListen = computed(() => anordnung.value.reiter)
-const sichtVon = (liste: string) => props.quelle.sichten.value[liste] ?? null
 /** Liste ohne Lauf (am Tisch, W5.3): die Sicht trägt den Bestand – dann die Prüfliste statt der Maske mit Schlange. */
-const istPruefliste = (liste: string) => !!sichtVon(liste)?.bestand
-const spracheWahlVon = (liste: string) => (ansicht.value.sprache && sichtVon(liste)?.andere?.sprache === ansicht.value.sprache ? 'andere' : 'liste')
+const istPruefliste = (liste: string) => !!rohVon(liste)?.bestand
 const abmeldungVon = (liste: string) => abgemeldet.value.find((a) => a.liste === liste) ?? null
 const seiteVon = computed(() => anordnung.value.seite ?? (pad.value ? ('kompakt' as const) : null))
 
 // --- Maskenwahl (F14, MW1–MW2) ---
-const bojenListe = (liste: string) => Object.values(sichtVon(liste)?.klassen ?? {}).some((k) => !!k?.felder && maskenArt(k.felder) === 'bojen')
+const bojenListe = (liste: string) => Object.values(rohVon(liste)?.klassen ?? {}).some((k) => !!k?.felder && maskenArt(k.felder) === 'bojen')
 /** Reine Zeit-Liste (W5.4): feste Art Ziffernblock – keine Maskenwahl (W5.5, MW1). */
 const zeitListe = (liste: string) => {
-  const mit = Object.values(sichtVon(liste)?.klassen ?? {}).filter((k) => !!k?.felder)
+  const mit = Object.values(rohVon(liste)?.klassen ?? {}).filter((k) => !!k?.felder)
   return mit.length > 0 && mit.every((k) => maskenArt(k!.felder!) === 'zeit')
 }
 function maskenVon(a: ListenAufgabe): { erlaubt: MaskenWahl[]; wirksam: MaskenWahl; fest: boolean; aus: MaskenWahl[] } {
@@ -176,24 +187,24 @@ function waehleMaske(liste: string, m: MaskenWahl): void {
 const probeBildVon = (liste: string) => {
   const s = sichtVon(liste)
   const a = aufgabeVon(liste)
-  return s && a && maskenVon(a).wirksam === 'bild' ? probeBild(s, parcoursSvg, spracheWahlVon(liste)) : null
+  return s && a && maskenVon(a).wirksam === 'bild' ? probeBild(s, parcoursSvg) : null
 }
 const probeAufbauVon = (liste: string) => {
   const s = sichtVon(liste)
-  return probeBildVon(liste)?.aufbau ?? (s ? probeMaske(s, spracheWahlVon(liste)) : null)
+  return probeBildVon(liste)?.aufbau ?? (s ? probeMaske(s) : null)
 }
-const probeTeilVon = (a: ListenAufgabe) => (sichtVon(a.liste)?.teile ? (a.teil ?? 'ab') : undefined)
+const probeTeilVon = (a: ListenAufgabe) => (rohVon(a.liste)?.teile ? (a.teil ?? 'ab') : undefined)
 /** Listen, deren Probe gerade läuft. */
 const proben = ref<ReadonlySet<string>>(new Set())
 watch(
-  () => spalten.value.map((x) => `${x.aufgabe.liste}|${!!sichtVon(x.aufgabe.liste)}|${!!probeAufbauVon(x.aufgabe.liste)}|${maskenVon(x.aufgabe).wirksam}`).join(','),
+  () => spalten.value.map((x) => `${x.aufgabe.liste}|${!!rohVon(x.aufgabe.liste)}|${!!probeAufbauVon(x.aufgabe.liste)}|${maskenVon(x.aufgabe).wirksam}`).join(','),
   () => {
     const r = props.raum
     if (!r || props.quelle.entzogen.value) return
     const neu = new Set(proben.value)
     for (const { aufgabe } of spalten.value) {
       const l = aufgabe.liste
-      if (!sichtVon(l) || !probeAufbauVon(l) || abmeldungVon(l)) continue
+      if (!rohVon(l) || !probeAufbauVon(l) || abmeldungVon(l)) continue
       // TB2 (W5.5): Die Tabelle ist für Geübte – keine Probe von selbst.
       if (WKR_ANNAHMEN.tabelleOhneProbe && maskenVon(aufgabe).wirksam === 'text') continue
       if (!probeErledigt(r, l, ablage(), maskenVon(aufgabe).wirksam)) neu.add(l)
@@ -223,7 +234,8 @@ const ohneHttps = typeof window !== 'undefined' && window.isSecureContext === fa
 // --- PD4: ein Rundenband über Racecourse A und B, wenn beide denselben Start als nächsten haben ---
 const rundenBand = computed<string | null>(() => {
   if (!WKR_ANNAHMEN.rundenBandBeiGleichemPaar || spalten.value.length < 2) return null
-  const kopf = (liste: string) => props.quelle.schlange.value[liste]?.[0] ?? null
+  // Der Titel des Starts in der Sprache der Maske (SG4), wie Kopf und Karte darunter.
+  const kopf = (liste: string) => startsInSprache(props.quelle.schlange.value[liste] ?? [], rohVon(liste), spracheVon(liste))[0] ?? null
   const parallel = spalten.value.filter((x) => !!liesListe(x.aufgabe.liste)?.racecourse)
   if (parallel.length !== 2) return null
   const [a, b] = parallel.map((x) => ({ l: liesListe(x.aufgabe.liste)!, k: kopf(x.aufgabe.liste) }))
@@ -312,7 +324,7 @@ const imBand = (liste: string) => !!rundenBand.value && !!liesListe(liste)?.race
             :key="`pruef|${x.aufgabe.liste}`"
             :quelle="quelle"
             :aufgabe="x.aufgabe"
-            :sprache-wahl="spracheWahlVon(x.aufgabe.liste)"
+            :sprache="spracheVon(x.aufgabe.liste)"
             :hand="ansicht.hand"
             :pad="pad"
             :name="ansicht.name ?? ''"
@@ -323,7 +335,7 @@ const imBand = (liste: string) => !!rundenBand.value && !!liesListe(liste)?.race
             :key="`${x.aufgabe.liste}|${x.spalte.teil ?? ''}`"
             :quelle="quelle"
             :aufgabe="x.aufgabe"
-            :sprache-wahl="spracheWahlVon(x.aufgabe.liste)"
+            :sprache="spracheVon(x.aufgabe.liste)"
             :hand="ansicht.hand"
             :modus="ansicht.modus"
             :name="ansicht.name ?? ''"

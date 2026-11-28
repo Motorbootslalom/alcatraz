@@ -1,4 +1,6 @@
-import { t, type MessageKey } from '../i18n'
+import { t, type Locale, type MessageKey } from '../i18n'
+import { INLINE_SPRACHE, uebersetzt } from '../config/sprache'
+import type { SprachCode } from '../i18n/sprachen'
 
 // Die Arbeitsschritte der Auswertung auf dem Laufzettel stehen in config/einstellungen.yaml –
 // deutsch, wie alles dort. In einer anderen Sprache der Oberfläche werden die mitgelieferten
@@ -23,9 +25,15 @@ const SCHRITTE: Record<string, MessageKey> = {
 export const schrittText = (text: string, uebersetze: (key: MessageKey) => string = t) => (SCHRITTE[text] ? uebersetze(SCHRITTE[text]) : text)
 
 /**
- * Ein Arbeitsschritt in der Sprache der Liste: Nennt das Regelwerk den englischen Wortlaut
- * selbst (`en`, nach dem Regelbuch formuliert), gilt er auf englischen Zetteln; sonst die
- * Übersetzung der mitgelieferten Schritte.
+ * Ein Arbeitsschritt in der Sprache der Liste: Nennt das Regelwerk den Wortlaut selbst (`en`, nach dem Regelbuch
+ * formuliert – inline, A-10), gilt er in seiner Sprache; sonst die Übersetzung der mitgelieferten Schritte; einen
+ * eigenen Schritt des Regelwerks ohne sie trägt die Kette A-6 (Englisch, wenn es ihn nennt, sonst Deutsch). Für
+ * Deutsch und Englisch wie bisher (Scheibe A5, 28.11.2026: vorher nur `'de' | 'en'`).
  */
-export const schrittIn = (schritt: { text: string; en?: string }, sprache: 'de' | 'en', uebersetze: (key: MessageKey) => string = t) =>
-  sprache === 'en' && schritt.en ? schritt.en : schrittText(schritt.text, uebersetze)
+export function schrittIn(schritt: { text: string; en?: string }, sprache: Locale, uebersetze: (key: MessageKey) => string = t): string {
+  const eigen: Partial<Record<SprachCode, string>> = schritt.en ? { [INLINE_SPRACHE]: schritt.en } : {}
+  const eigener = eigen[sprache]
+  if (eigener) return eigener
+  if (SCHRITTE[schritt.text]) return uebersetze(SCHRITTE[schritt.text])
+  return uebersetzt(sprache, { ...eigen, de: schritt.text })
+}

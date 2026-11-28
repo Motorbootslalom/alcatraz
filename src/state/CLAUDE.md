@@ -111,6 +111,11 @@
 - Tor 5 zieht zentral in reducer() um, nicht je Action; LOAD_STATE/RESET_ALL nicht, Vorlage in apply() selbst.
 - wkrSprachen wie einteilung (Parcours → Liste → Sprache): SET_PARCOURS_PRESET/REMOVE_PARCOURS hängen beide um; migrate
   verteilt Altes je Liste auf alle Parcours (normalisiereSprachen); als Einstellung in der Vorlage (mit deren Parcours).
+  Gespeichert wird jede Sprache, die es gibt (isSprache, auch `cs` unter der DM) – ob sie gilt, sagt erst
+  lib/listensprache.ts wkrSpracheFuer nach dem Regelwerk (SPRACH_ANNAHMEN.wahlNurWennAngeboten, Scheibe A6, 28.11.2026);
+  migrate alteWkrSprachen übernimmt die alte eine Sprache nur, wenn das Regelwerk sie anbietet (waehlbar/bietetAn).
+  Ebenso `anzeige.sprache`: normalisiereAnzeige nimmt jede aus SPRACH_CODES, betrieb/sicht.ts anzeigeSprache fällt
+  zurück (SP-06, A-17).
 - Beispieldaten-Actions (FILL_BEISPIELWERTE, FILL_BEISPIEL_BESETZUNG, FILL_BEISPIELGEWICHTE, FILL_BEISPIEL_BOOTE,
   FILL_BEISPIEL_CO_PILOTEN) bringen nur die `saat`; was gefüllt wird, rechnet der Reducer aus dem Stand (konfigVon,
   lib/besetzung.ts besetzungsKlassen/coPilotKlassen). Die Rückfrage vor dem Ersetzen stellt die Oberfläche

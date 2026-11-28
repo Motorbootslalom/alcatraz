@@ -1,5 +1,6 @@
 import type { Flagge } from '../domain/flaggen'
 import type { Locale } from '../i18n'
+import type { SprachCode } from '../i18n/sprachen'
 import type { ClassId } from './starter'
 import type { ParallelRunde } from './planung'
 import type { LogoBild } from './einstellungen'
@@ -116,8 +117,12 @@ export interface Betrieb {
 /** Namen auf der Anzeigetafel: wie der Aushang der Wertungslisten, voll, Nachname gekürzt oder keine. */
 export type AnzeigeNamen = 'aushang' | 'voll' | 'kurz' | 'ohne'
 
-/** Sprache der Anzeigetafel: die der Listen (Regelwerk) oder fest. */
-export type AnzeigeSprache = 'regelwerk' | 'de' | 'en'
+/**
+ * Sprache der Anzeigetafel: die der Listen (Regelwerk) oder fest eine der Sprachen (SP-06). Gespeichert wird jede aus
+ * SPRACH_CODES; ob sie unter dem Regelwerk gilt, entscheidet betrieb/sicht.ts anzeigeSprache (sonst die des
+ * Regelwerks, A-17) – die Sicht trägt darum immer eine Locale.
+ */
+export type AnzeigeSprache = 'regelwerk' | SprachCode
 
 /**
  * Wo Racecourse A und B auf der Anzeigetafel liegen (nur Parallelslalom, also nur UIM): nebeneinander (A bzw. B links)
@@ -371,9 +376,10 @@ export interface OeffentlicheSicht {
    * SichtStart.wiederholung/abgebrochen, 26.11.2026; 8: SichtBereich.gefahren in jeder Sicht – die Start-Freigabe auf
    * dem Handy löst die Wiederholung aus, Nutzer 27.11.2026, R13-01; 9: Form unverändert – zählt mit der Listen-Sicht
    * `lv` 14 mit, weil nur `sv` ein Gerät mit altem Programm neu laden lässt, betrieb/sicht.ts SICHT_FASSUNG, Prüfbefund
-   * 27.11.2026). Gilt auch für die Zuschauersicht.
+   * 27.11.2026; 10: Form unverändert – zählt mit `lv` 15 mit, die WKR-Maske in jeder Sprache, Plan Sprachen Scheibe A7,
+   * 28.11.2026). Gilt auch für die Zuschauersicht.
    */
-  sv: 9
+  sv: 10
   /** Kopfzeile; '' = keine. */
   kopf: string
   /** Name der Veranstaltung (ab sv 2) – für `{veranstaltung}` in den Meldungsvorlagen (betrieb/meldungen.ts). */

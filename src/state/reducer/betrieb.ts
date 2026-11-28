@@ -13,6 +13,7 @@ import { istOriginStyle } from '../../lib/origin'
 import { serverEinstellung } from '../../lib/serverAdresse'
 import { BETRIEB_ANNAHMEN } from '../../betrieb/annahmen'
 import { WKR_ANNAHMEN } from '../../wkr/annahmen'
+import { SPRACH_CODES } from '../../i18n/sprachen'
 import { bereichBekannt, bereicheZumStand, bereichFest, bereichLeer, betriebVon, istParallel, istPunktId, lage, liesRef, PARALLEL_BEREICH, programm, spurenVon, wartetAufWiederholung, type BereichLage } from '../../betrieb/folge'
 import { ansPunktende, beweglich, einsteigen, hinterDenZeiger, klasseVor, paarStarts, planPartner, schnappschuss, verschiebe, webeNeu } from '../../betrieb/schritte'
 
@@ -84,7 +85,9 @@ export const ABSTAND_MAX = STARTABSTAND_MAX
 
 const MELDUNG_ARTEN: readonly MeldungArt[] = ['info', 'stoerung', 'pause']
 const NAMEN: readonly AnzeigeNamen[] = ['aushang', 'voll', 'kurz', 'ohne']
-const SPRACHEN: readonly AnzeigeSprache[] = ['regelwerk', 'de', 'en']
+// Jede Sprache aus SPRACH_CODES (SP-06): Ob sie unter dem Regelwerk gilt, entscheidet erst betrieb/sicht.ts
+// anzeigeSprache – die Einstellung reist mit der Vorlage und übersteht einen Wechsel des Regelwerks.
+const SPRACHEN: readonly AnzeigeSprache[] = ['regelwerk', ...SPRACH_CODES]
 /** Die Lagen von Racecourse A und B auf der Anzeigetafel, in der Folge der Auswahl (SettingsView). */
 export const PARALLEL_ANORDNUNGEN: readonly ParallelAnordnung[] = ['a-links', 'b-links', 'a-oben', 'b-oben']
 /** Wie die Start-Freigabe auf Rückstand der WKR-Erfassung reagiert (W2, F4), in der Folge der Auswahl (SettingsView). */

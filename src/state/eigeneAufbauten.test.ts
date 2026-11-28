@@ -147,7 +147,7 @@ describe('Eigene Aufbauten unter einem Regelwerk mit Englisch (UIM)', () => {
     expect(pruefung.aufbauten).toEqual([frei()])
     const hinweis = pruefung.hinweise.find((h) => h.code === 'EN_TITEL_FEHLT')!
     expect(hinweis.params.titel).toBe('Alle Tore am Stadthafen')
-    expect(hinweis.message).toContain('Auf englischen Listen steht der deutsche')
+    expect(hinweis.message).toContain('Auf Listen in anderen Sprachen steht der deutsche')
     // Unter DM gibt es kein Englisch und damit auch keinen Hinweis.
     expect(configFor().pruefeEigeneAufbauten({ aufbauten: [frei()] }).hinweise.map((h) => h.code)).not.toContain('EN_TITEL_FEHLT')
   })

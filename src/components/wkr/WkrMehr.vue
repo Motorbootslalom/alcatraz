@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
-import type { Locale } from '../../i18n'
+import { LOCALES, sprachName, type Locale } from '../../i18n'
 import type { AnsichtWahl, GeraetAnsicht } from '../../geraete/ablage'
 import { BOJEN_FOLGEN, type BojenFolge } from '../../wkr/maske'
 import { BILD_LAGE_SEITE, BILD_LAGEN, lageVonDrehung, type BildLage } from '../../wkr/bild'
@@ -15,9 +15,11 @@ import { useWkrText } from './texte'
 /**
  * „Mehr“ (W3.3/W3.4, Plan §5.1/§5.7/§5.8/§5.9): Bemerkung zum Start, der Status der Liste bzw. des eigenen Steg-Teils
  * (Pausieren, Abmelden mit Rückfrage, Weiter digital), die Ansicht (Wie Gerät/Sonne/Hell/
- * Dunkel, Linkshand; G1, GF1), die Sprache (F13/G9: Vorgabe die der Liste; schaltet die Bedientexte immer, Codes und
- * Titel nur, wenn die Sicht `andere` trägt – sonst sagt ein Satz, warum sie bleiben), „Probe“ (G10) und in der Übung
- * „Übung verlassen“. Die Bemerkung zählt nicht als Tipp (H2) und geht mit der Zeile des Starts.
+ * Dunkel, Linkshand; G1, GF1), die Sprache (F13; seit dem 28.11.2026 ein Raster aller Sprachen mit Katalog unter
+ * ihren Eigennamen, Plan Sprachen Scheibe A7, SG1/SG6: Vorgabe die der Liste; schaltet die Bedientexte immer, Codes und
+ * Titel in jeder Sprache, die das Regelwerk anbietet – `uebersetzbar`, wkr/sprache.ts –, sonst sagt ein Satz, warum
+ * sie bleiben), „Probe“ (G10) und in der Übung „Übung verlassen“. Die Bemerkung zählt nicht als Tipp (H2) und geht mit
+ * der Zeile des Starts.
  * Nutzer 24.11.2026 (WKR_ANNAHMEN NG1): „Nicht gestartet · Disq. X“ für den gezeigten Start (`nichtGestartet` =
  * Startnummer, sonst nicht angeboten) – erst nach einer großen Rückfrage („23 nicht gestartet?“ mit dem Satz, was
  * eingetragen wird), weil X den Start in diesem Lauf auf allen Listen und in der Wertung entfallen lässt. Ersetzt
@@ -68,11 +70,16 @@ const props = withDefaults(
     mitStatus?: boolean
     modus: AnsichtWahl
     hand: 'rechts' | 'links'
-    /** Sprache, in der die Maske gerade spricht, und die der Liste (Vorgabe). */
+    /** Sprache, in der die Maske gerade spricht, und die der Liste (Vorgabe, „X+en“ → X). */
     sprache: Locale
     listenSprache: Locale
-    /** Trägt die Sicht die Masken in der anderen Sprache (UIM)? */
-    mitAndere: boolean
+    /** Sprachen, in denen auch Codes und Titel wechseln (das Regelwerk bietet sie an, SG1); in den übrigen nur die Bedientexte (SG6). */
+    uebersetzbar: readonly Locale[]
+    /**
+     * Sprachen, in denen Name der Liste, Spalten- und Bojenköpfe trotzdem bleiben – Liste aus einem eigenen Aufbau (SG3,
+     * wkr/sprache.ts koepfeBleiben; Prüfbefund 28.11.2026). Gewählt sagt ein Satz das (`eigene-koepfe`).
+     */
+    koepfeBleiben?: readonly Locale[]
     uebung: boolean
     /** Startnummer des gezeigten Starts, wenn „Nicht gestartet“ geht (Liste mit eigenem Disq.-Feld, nicht Korrektur). */
     nichtGestartet?: string | null
@@ -96,7 +103,7 @@ const props = withDefaults(
      */
     nachweis?: boolean
   }>(),
-  { mitStatus: true, nichtGestartet: null, bojenFolge: null, bildLage: null, wkrName: null, masken: null, vorziehen: null, nachweis: false },
+  { mitStatus: true, koepfeBleiben: () => [], nichtGestartet: null, bojenFolge: null, bildLage: null, wkrName: null, masken: null, vorziehen: null, nachweis: false },
 )
 const emit = defineEmits<{
   bemerkung: [text: string]
@@ -137,9 +144,10 @@ const frageNg = ref(false)
 
 // „Wie Gerät“ zuerst: die Vorgabe (GF1, Nutzer 21.11.2026 P-18) – dahin kommt man nach einem Wechsel zurück.
 const MODI: AnsichtWahl[] = ['geraet', 'sonne', 'hell', 'dunkel']
-const SPRACHEN: ('de' | 'en')[] = ['de', 'en']
+/** Alle Sprachen mit Katalog in der Folge der Sprachwahl (A-20) – nicht nur die des Regelwerks (SG6). */
+const SPRACHEN: readonly Locale[] = LOCALES.map((l) => l.id)
 /** Die Sprache der Liste heißt „keine eigene Wahl“ – dann folgt das Gerät der Liste, auch wenn sie wechselt. */
-function waehleSprache(s: 'de' | 'en'): void {
+function waehleSprache(s: Locale): void {
   emit('ansicht', { sprache: s === props.listenSprache ? undefined : s })
 }
 /** Sichtbar sind alle erlaubten Masken; nicht gebaute bzw. auf diesem Gerät nicht mögliche (TB1) ausgegraut. */
@@ -296,7 +304,9 @@ const lageGezeigt = computed<BildLage>(() => props.bildLage?.wahl ?? lageVonDreh
 
       <fieldset class="wkr-feldgruppe" data-teil="sprache">
         <legend>{{ w('wkr.geraet.sprache') }}</legend>
-        <div class="wkr-reihe">
+        <!-- Raster (SG6): eine Sprache, die das Regelwerk nicht übersetzt, trägt `data-nur-bedien` und den Satz als Titel;
+             bei einem eigenen Aufbau (SG3) eine, in der die Köpfe bleiben, `data-koepfe-bleiben` und deren Satz. -->
+        <div class="wkr-sprachen" data-teil="sprachen">
           <button
             v-for="s in SPRACHEN"
             :key="s"
@@ -305,14 +315,18 @@ const lageGezeigt = computed<BildLage>(() => props.bildLage?.wahl ?? lageVonDreh
             data-ziel="klein"
             data-action="sprache"
             :data-sprache="s"
+            :data-nur-bedien="!uebersetzbar.includes(s) || undefined"
+            :data-koepfe-bleiben="koepfeBleiben.includes(s) || undefined"
+            :title="!uebersetzbar.includes(s) ? w('wkr.geraet.sprache.nurBedien') : koepfeBleiben.includes(s) ? w('wkr.geraet.sprache.eigeneKoepfe') : undefined"
             :lang="s"
             :aria-pressed="sprache === s"
             @click="waehleSprache(s)"
           >
-            {{ w(`wkr.geraet.sprache.${s}`) }}
+            {{ sprachName(s) }}
           </button>
         </div>
-        <p v-if="sprache !== listenSprache && !mitAndere" class="wkr-hinweis" data-teil="nur-bedientexte">{{ w('wkr.geraet.sprache.nurBedien') }}</p>
+        <p v-if="!uebersetzbar.includes(sprache)" class="wkr-hinweis" data-teil="nur-bedientexte">{{ w('wkr.geraet.sprache.nurBedien') }}</p>
+        <p v-else-if="koepfeBleiben.includes(sprache)" class="wkr-hinweis" data-teil="eigene-koepfe">{{ w('wkr.geraet.sprache.eigeneKoepfe') }}</p>
       </fieldset>
 
       <div class="wkr-reihe">

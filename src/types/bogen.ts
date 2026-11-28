@@ -2,6 +2,7 @@
 // Disqualifikationskataloge, Sprache.
 // Unverändert aus dem Fehlerpunkte-Prototyp übernommen, damit dessen
 // Konfigurationsschicht ohne Umbau darauf baut.
+import type { SprachCode } from '../i18n/sprachen'
 
 /**
  * Design einer Spalten-Trennlinie. `linie` ist die gewöhnliche dünne Linie zwischen zwei Zellen –
@@ -13,8 +14,13 @@ export type TrennerDesign = 'fett' | 'doppelt' | 'gepunktet' | 'gestrichelt' | '
 /** Gerät einer Zeitspalte: elektronische Zeiterfassung (Lichtschranke) oder Stoppuhr. */
 export type Geraet = 'elektronisch' | 'stoppuhr'
 
-/** Sprache der Listen und Fehlertexte: deutsch, englisch oder beides. */
-export type Sprache = 'de' | 'en' | 'de+en'
+/**
+ * Sprache der Listen und Fehlertexte: eine Sprache aus i18n/sprachen.ts SPRACH_CODES oder ein Paar „X+en“ für jede
+ * Landessprache X, X zuerst – nie zwei Landessprachen zusammen (Nutzer 28.11.2026, SPRACH_ANNAHMEN.paareMit, A-9).
+ * Welche davon ein Regelwerk anbietet, sagt sein `sprachen`; die Teile eines Werts liefert config/sprache.ts
+ * teileSprache. Vorher nur 'de' | 'en' | 'de+en' (Plan Sprachen, Scheibe A5).
+ */
+export type Sprache = SprachCode | `${Exclude<SprachCode, 'en'>}+en`
 
 /**
  * Kennung einer Position/Liste. Frei konfigurierbar (siehe config/aufbauten.yaml),

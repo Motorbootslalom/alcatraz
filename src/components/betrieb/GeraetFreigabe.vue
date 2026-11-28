@@ -19,6 +19,7 @@ import AppDialog from '../AppDialog.vue'
 import GeraeteLage from './GeraeteLage.vue'
 import StartFreigabe from './StartFreigabe.vue'
 import WkrGeraet from '../wkr/WkrGeraet.vue'
+import LocaleSelect from '../LocaleSelect.vue'
 import { fingerabdruckText, startZeile } from './texte'
 
 /**
@@ -48,6 +49,8 @@ import { fingerabdruckText, startZeile } from './texte'
  *   schickt dann nichts mehr. Bildschirm wach: GeraetApp (E8), solange diese Seite offen ist.
  * - W3.4 (21.11.2026): WkrGeraet bekommt den Raum (`raum` = u/r/s des Pakets) für die Probe je Raum und Liste (G10);
  *   im Koppel-Formular (und ohne Gerät) der Verweis „Üben ohne Verbindung“ → `#/uebung` (G13, GeraetApp ohne Store).
+ * - Sprache (SP-10, 28.11.2026): kleine Sprachwahl (LocaleSelect `geraet`) in der Leiste unten, ohne Leiste bei der
+ *   Meldung – nur für die Texte des Geräts; die WKR-Maske spricht weiter die Sprache ihrer Liste (L5, „Mehr → Sprache“).
  * - „Gerät entkoppeln“ löscht Kopplung und Schlüssel auf dem Gerät (verlasse); im Register des Hosts bleibt es, bis
  *   es dort entzogen wird – der Host erfährt davon nichts (keine Nachricht ohne Rechte, kein Kontingent dafür).
  */
@@ -332,10 +335,13 @@ function entkopple(): void {
       <p v-if="lage.art === 'ohne' || lage.art === 'entkoppelt'">
         <a class="btn" :href="UEBUNG_ADRESSE" data-action="ueben">{{ t('wkr.geraet.uebung.link') }}</a>
       </p>
+      <!-- Ohne Leiste: die Sprachwahl des Geräts hier (SP-10), sonst in der Leiste unten. -->
+      <div class="geraet-sprache"><LocaleSelect geraet /></div>
     </section>
 
     <section v-else-if="geraet.beendet.value" class="geraet-meldung" role="status" data-meldung="beendet">
       <h1>{{ t('geraete.sehen.beendet') }}</h1>
+      <div class="geraet-sprache"><LocaleSelect geraet /></div>
     </section>
 
     <template v-else>
@@ -464,6 +470,7 @@ function entkopple(): void {
       <span v-if="bildschirmKannAus" class="note" data-teil="wach">{{ t('geraete.sehen.bildschirmKannAus') }}</span>
       <span class="geraet-fingerabdruck" data-teil="fingerabdruck">{{ t('geraete.sehen.fingerabdruck', { f: fingerabdruckText(geraet.fingerabdruck) }) }}</span>
       <span class="geraet-knoepfe">
+        <LocaleSelect geraet oben />
         <button type="button" class="btn sm" data-action="entkoppeln" @click="frageEntkoppeln = true">{{ t('geraete.freigabe.entkoppeln') }}</button>
       </span>
     </footer>

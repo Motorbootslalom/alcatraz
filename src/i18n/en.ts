@@ -1,4 +1,4 @@
-import type { Catalog } from './index'
+import type { Catalog } from './kern'
 import allgemein from './en/allgemein'
 import veranstaltung from './en/veranstaltung'
 import starter from './en/starter'
@@ -12,6 +12,7 @@ import aufbauten from './en/aufbauten'
 import verlauf from './en/verlauf'
 import betrieb from './en/betrieb'
 import wkrGeraet from './en/wkrGeraet'
+import bogen from './en/bogen'
 
 /**
  * English catalogue. Must provide exactly the keys of `de.ts`.
@@ -31,6 +32,7 @@ const en: Catalog = {
   ...verlauf,
   ...betrieb,
   ...wkrGeraet,
+  ...bogen,
 }
 
 export default en

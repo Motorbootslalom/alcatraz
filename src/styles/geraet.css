@@ -34,8 +34,14 @@ html.geraet-fenster body {
 .geraet-knoepfe {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 8px;
   margin-left: auto;
+}
+
+/* Sprachwahl des Geräts bei einer Meldung ohne Leiste (SP-10, 28.11.2026; in der Leiste steht sie bei den Knöpfen). */
+.geraet-sprache {
+  margin-top: 24px;
 }
 
 .geraet-fingerabdruck {
