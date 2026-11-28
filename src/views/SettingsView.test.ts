@@ -4,7 +4,7 @@ import { nextTick } from 'vue'
 import SettingsView from './SettingsView.vue'
 import { downloadText, makeFile } from '../persistenz/backup'
 import { createStore, storeKey, type Store } from '../state/store'
-import { setLocale } from '../i18n'
+import { setLocale, SPRACHDATEN } from '../i18n'
 import { configFor } from '../config/konfig'
 import type { RawAufbau } from '../config/schema'
 import { LogoFehler, verkleinereLogo } from '../lib/logoBild'
@@ -883,17 +883,18 @@ describe('Einstellungen: Anzeigetafel', () => {
     await nextTick()
     expect(wrapper.find('[data-feld="anzeige-sprache"] option[value="regelwerk"]').text()).toBe('wie die Listen (English)')
     // Die übrigen Wahlen heißen mit dem Eigennamen der Sprache aus SPRACHDATEN (A-20, 28.11.2026) – in jeder Oberfläche.
+    // Unter UIM aus dem Regelwerk gerechnet (seit Scheibe B1 mit Čeština und العربية; vorher fest Deutsch, English).
     const namen = () => wrapper.findAll('[data-feld="anzeige-sprache"] option:not([value="regelwerk"])').map((o) => [o.attributes('value'), o.text()])
-    expect(namen()).toEqual([
+    const erwartet = tafelSprachen('uim-2026').map((id) => [id, SPRACHDATEN[id].endonym])
+    expect(erwartet.slice(0, 2)).toEqual([
       ['de', 'Deutsch'],
       ['en', 'English'],
     ])
+    expect(erwartet).toEqual(expect.arrayContaining([['cs', 'Čeština'], ['ar', 'العربية']]))
+    expect(namen()).toEqual(erwartet)
     setLocale('en')
     await nextTick()
-    expect(namen()).toEqual([
-      ['de', 'Deutsch'],
-      ['en', 'English'],
-    ])
+    expect(namen()).toEqual(erwartet)
     setLocale('de')
     // Zur Wahl steht, was die Tafel unter dem Regelwerk spricht (SP-06, lib/listensprache.ts tafelSprachen) – unter
     // der DM wie bisher Deutsch und English, unter UIM dazu jede Sprache, die es anbietet.

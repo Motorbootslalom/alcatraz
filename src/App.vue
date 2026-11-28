@@ -99,7 +99,9 @@ function commitLabel(): string {
         </div>
         <div class="topbar-spacer" />
         <div class="event-line">
-          <template v-if="state.eventName">{{ state.eventName }} · {{ state.eventJahr }} · </template>
+          <!-- Name in <bdi> (Scheibe B1, Probebild 28.11.2026): Ein lateinischer Name in arabischer Oberfläche zog sonst
+               Jahr und Starterzahl in seinen Lauf von links nach rechts – „40“ stand am anderen Ende als „متسابقًا“. -->
+          <template v-if="state.eventName"><bdi>{{ state.eventName }}</bdi> · {{ state.eventJahr }} · </template>
           {{ tn('app.starters', state.starters.length) }}
         </div>
         <ThemeToggle />

@@ -1,0 +1,740 @@
+# =====================================================================================================================
+# Glossar Polnisch (pl) – Stilregeln und die Begriffe aus begriffe.yaml (Plan Sprachen 28.11.2026, §5.3/§5.4, Phase B)
+# =====================================================================================================================
+# Format im Kopf von begriffe.yaml: je id `text` (Grundform wie `en`), `stamm` (was jede gebeugte Form enthält – der
+# Bericht sucht ihn ohne Rücksicht auf Groß/klein als Teilzeichenkette), `kurz` (feste Kurzform, Pflicht bei `kurz: true`;
+# ist das Wort selbst kurz genug, steht es hier ungekürzt), `hinweis` (Unsicherheit, Abgrenzung, Fallen der Beugung).
+# Begriffe mit `unuebersetzt` stehen hier nicht.
+#
+# Maschinell erstellt 28.11.2026, noch zu bestätigen: Es gibt im Projekt keinen Muttersprachler (SP-12). Fachwörter nach
+# polnischer Seemanns- und Sportsprache (Knoten, Manöver, Wertung); wo es keine Fachsprache gibt, verständlich und
+# überall gleich. Datenschutz: keine echten Namen – das Repo ist öffentlich.
+#
+# Polnische Beugung: Mehrere Wörter wechseln im Stamm den Laut (łódź – łodzi, boja – boi, meta – mecie, płeć – płci).
+# Dann gibt es keinen Stamm, den jede Form enthält; der `stamm` deckt die meisten Formen, der `hinweis` nennt die
+# übrigen – dort meldet der Bericht eine Lücke, die keine ist.
+
+stil:
+  anrede: >-
+    Förmlich im Sinn von A-22 heißt auf Polnisch: unpersönlich. Keine Anrede mit „Pan/Pani/Państwo“ (verlangt das
+    Geschlecht und wirkt in Software steif), kein „ty“/„Twój“ im Fließtext. Hinweise, Erklärungen, Meldungen unpersönlich
+    mit „można“, „należy“, „trzeba“, Passiv und den Formen auf -no/-to („Zapisano.“, „Wydrukowano 3 listy.“) – so
+    entfällt auch das Geschlecht im Präteritum („wybrałeś/wybrałaś“). Bitten mit „Proszę“ + Infinitiv („Proszę wpisać
+    datę w formacie {pattern}, np. {example}.“).
+  knoepfe: >-
+    Wie Windows, Android und iOS auf Polnisch: Imperativ 2. Person Singular, kurz („Drukuj“, „Zapisz“, „Cofnij“, „Usuń“,
+    „Sparuj“, „Zamknij kanał“) – in Polen die neutrale Befehlsform der Plattformen, kein Duzen. Rückfragen (Titel eines
+    Dialogs) als Infinitiv-Frage („Usunąć rundę dla {class}?“, „Zamknąć kanał?“), der bestätigende Knopf im Imperativ
+    („Usuń rundę“). Reiter, Überschriften und Spaltenköpfe als Substantiv („Ważenie“, „Ustawienia“, „Wyniki“). Wo en
+    Großbuchstaben hat (Knöpfe der WKR-Maske „OUTWARD“/„RETURN“, Band „PRACTICE“), ebenso: „TAM“, „POWRÓT“, „TRENING“.
+  anfuehrungszeichen: >-
+    Polnisch „…” – unten U+201E, oben rechts U+201D (nicht das deutsche “ U+201C); innen «…»; Apostroph ’. Nie die
+    englischen “…” übernehmen. Namen von Reitern und Knöpfen im Satz ebenso: w zakładce „Ustawienia”.
+  datum: >-
+    SPRACHDATEN.pl.datum = punkt: Tag.Monat.Jahr mit führender Null, „01.12.2019“. `date.pattern` = „DD.MM.RRRR“
+    (dzień, miesiąc, rok – so auf polnischen Formularen üblich). Monate und Wochentage klein („1 grudnia 2019“, nur im
+    Fließtext). Uhrzeit 24 Stunden mit Doppelpunkt „14:05“. Gelesen werden auch 2019-12-01 und 1.12.2019 (A-4).
+  dezimalzeichen: >-
+    Komma (SPRACHDATEN.pl.dezimal): „2,5 kg“, „61,30 s“; Zahl und Einheit mit Leerzeichen; Tausender, wo nötig, mit
+    Leerzeichen, nie mit Punkt. Ordnungszahlen mit Punkt: „1. próba“, „2. miejsce“. Abkürzungen ohne Punkt, wenn sie
+    mit dem letzten Buchstaben des Wortes enden („nr“, „pkt“, „m-ce“), sonst mit Punkt („kl.“, „str.“, „dyskw.“, „śr.“).
+  zahlformen: >-
+    SPRACHDATEN.pl.plural = one | few | many – drei Formen in dieser Folge, getrennt durch „ | “ (Intl.PluralRules pl,
+    geprüft 28.11.2026). one: genau 1. few: Endziffer 2–4, aber nicht 12–14 (2, 3, 4, 22, 23, 24, 102, 122 …). many:
+    jede andere ganze Zahl (0, 5–21, 25–31 …, auch 21, 31, 101 – Endziffer 1 außer der 1 selbst). Brüche sind bei Intl
+    `other`, das nicht in der Folge steht → die letzte Form (many) gilt (A-2); richtig wäre polnisch der Genitiv
+    Einzahl („2,5 próby“) – darum Brüche nie über tn(), sondern mit Einheit. Personen (męskoosobowe: zawodnik, sędzia,
+    współkierowca) nehmen bei 2–4 die Genitiv-Fügung wie bei 5 („2 zawodników“, gelesen „dwóch zawodników“): few =
+    many, Verb in der 3. Person Singular, im Präteritum Neutrum („2 zawodników wystartowało“) – so passt derselbe Satz
+    zu beiden Formen; „dwaj zawodnicy“ ist richtig, verlangt aber ein anderes Verb und geht bei 22, 23 … nicht. Sachen
+    haben drei verschiedene Formen, das Verb bei few im Plural („2 próby zostały“), bei many im Singular Neutrum („5 prób
+    zostało“).
+  zahlformen_beispiele:
+    vorlage_starter: '{n} zawodnik | {n} zawodników | {n} zawodników'
+    '1': 1 zawodnik – one
+    '2': 2 zawodników – few (gelesen „dwóch zawodników“)
+    '5': 5 zawodników – many
+    '11': 11 zawodników – many
+    '21': 21 zawodników – many (Endziffer 1, aber nicht 1)
+    '22': 22 zawodników – few
+    vorlage_sache: '{n} próba | {n} próby | {n} prób'
+    sache: 1 próba (one) · 2 próby (few) · 5 prób (many) · 11 prób (many) · 21 prób (many) · 22 próby (few)
+  gross_klein: >-
+    Überschriften, Reiter, Knöpfe und Spaltenköpfe im Satzbau: nur das erste Wort groß („Klasyfikacja drużynowa“,
+    „Kolejność startów“ – nie „Klasyfikacja Drużynowa“); Eigennamen groß („Dolphin“, „Formula Future“). Nach einem
+    Doppelpunkt klein. Adjektive zu Sprachen und Völkern klein („angielski“), Bewohner groß („Polak“). Kürzel wie sie
+    sind (CZB, UIM, O.O.D.).
+  laenge: >-
+    Kurzschlüssel (nav.*, *.reiter.*, results.col.*, individual.col.*, short.*, bogen.*, Knöpfe der WKR-Maske bis 16
+    Zeichen in en) höchstens max(1,5 × en, en + 6) Zeichen wie pruefung.ts laengenGrenze – „Gate 1“ (6) → 12: „Bramka 1“
+    passt; „Late entries“ (12) → 18: „Zgłoszenia po terminie“ (22) zu lang, darum „Późne zgłoszenia“ (16). Polnisch
+    läuft rund ein Viertel länger als en; wo es eng wird, die festen Kurzformen unten (`kurz`) und gängige Abkürzungen
+    (nr, pkt, kl., str., śr., ur., zgł., dyskw.) – keine eigenen Kürzel erfinden.
+  zeichen: >-
+    Polnische Buchstaben immer (ą ć ę ł ń ó ś ź ż, in NFC), nie durch a c e l … ersetzt. Gedankenstrich „–“ mit
+    Leerzeichen, Auslassung „…“, Pfeile (→ ←) und ✓ ✕ wie in en.
+  geschlecht: >-
+    Generisches Maskulinum für Rollen (zawodnik, sędzia, współkierowca) wie im Regelwerk. Wo ein Präteritum das
+    Geschlecht verlangte, umformulieren („brak startu“ statt „nie wystartował“, unpersönlich „wpisano“); „(a)“ nur, wo
+    nichts anderes geht.
+  unuebersetzt: >-
+    Wie A-22 und begriffe.yaml `unuebersetzt`: Dolphin, Formula Future, O.O.D., UIM, IOC, Codes und Disq.-Buchstaben
+    (6, 2x6, 20, A, D, J, X …), Bojen-Kürzel (H/R, R/L, I/A), Σ, Dummy, Alcatraz, ntfy, Platzhalter {name}, URLs,
+    Startnummern, Zeiten, Einheiten, Lizenz-, Geräte- und Dienstnamen, M/F (A-13). Sie werden nicht gebeugt und
+    stehen hinter einem polnischen Wort („decyzja O.O.D.“, „klasa Dolphin“, „pozycja Dummy“, „punkty UIM“).
+  weitere_woerter: >-
+    Vorschlag, damit die Pakete gleich sprechen (nicht im Glossar geprüft): Regelwerk = regulamin; „rule 960“ = przepis
+    960; „point 4.4“ = pkt 4.4; Reiter = zakładka; Zurück in der Navigation („← Back“) = Wstecz (nie „Powrót“ – das ist
+    der Rückweg des Parcours); Abmelden eines WKR-Geräts von seiner Liste („sign off“) = wylogować się (nie „wycofać“ –
+    das ist withdraw); Vorname = imię; Jahrgang = rocznik; Gewicht = waga; Knoten-Prüfliste am Gerät („checklist“ der
+    Maske) = lista kontrolna (nicht karta obiegowa); Klampe in der Zeichnung = knaga.
+  probebilder: >-
+    Aus den Probebildern der Pilotsprachen cs und ar (Scheibe B1, 28.11.2026: Handy 390 × 844, Anzeigetafel
+    1280 × 720, WKR-Bogen A4) – gilt in jeder Sprache zusätzlich zur Längengrenze: (1) Hauptknöpfe im Fuß der
+    WKR-Maske (wkr.geraet.fehlerfrei, fehlerfrei.ab/.an, inOrdnung) haben am Handy 145 px für den Text bei 24 px fett,
+    rund 10 Zeichen je Zeile. Kein Wort darin länger als 10 Zeichen: Sonst trennt der Browser (hyphens: auto) mitten
+    im Wort („Bez penali-“ + „zace ✓“); dann ein kürzeres, gängiges Wort statt des Glossarbegriffs. Das ✓ darf in die
+    zweite Zeile rutschen – auch Englisch tut es („No penalty ✓“). (2) Zeilenköpfe der Bojen-Maske („Tor 1“ aus
+    config/i18n/<id>.yaml `texte`) sind 4,2em breit, etwa 7 Zeichen; länger rutscht die Nummer in die zweite Zeile
+    („Branka“ / „1“) – erlaubt, nicht dafür kürzen. (3) Spaltenköpfe der Bögen im Paar „X / English“ brechen
+    ausgewogen (styles/bogen.css `text-wrap: balance`); ein Teil bis etwa 10 Zeichen steht über zwei Tor-Spalten in
+    einer Zeile. (4) Ein Platzhalter {klasse} bringt sein eigenes Wort im Nominativ mit („Kategorie Dolphin“, „الفئة
+    Dolphin“): davor keine Fügung, die eine gebeugte oder kleingeschriebene Klasse verlangte, sondern ein Gedankenstrich
+    („Trať – {klasse}“). (5) Was der Code setzt, nicht im Text vorwegnehmen: Silbentrennung, Richtung (Bidi),
+    Dezimalzeichen, Isolierung lateinischer Namen im arabischen Satz.
+
+begriffe:
+  # -------------------------------------------------------------------------------------------------------------------
+  # Rulebook (Regel 960)
+  # -------------------------------------------------------------------------------------------------------------------
+  driver:
+    text: zawodnik
+    stamm: zawodni
+    hinweis: >-
+      Das Sportwort für den, der fährt („lista zawodników“). Nicht „kierowca“ (klingt nach Auto) und nicht „pilot“.
+      Der Stamm deckt zawodnik, zawodnicy, zawodników, zawodniczka.
+  race_official:
+    text: sędzia
+    stamm: sędzi
+    kurz: sędzia
+    hinweis: >-
+      WKR = sędzia (Plan §5.3), Mehrzahl sędziowie, Genitiv sędziego/sędziów; „lista sędziego“, „arkusz sędziego“,
+      Reiter „Sędziowie“. Kurzform = das Wort selbst (Lektorat 28.11.2026, vorher „sędz.“): Mit sechs Zeichen ist es
+      kürzer als en „Race official“ (13, auch auf Bögen ungekürzt), und „sędz.“ ist kein eingeführtes Kürzel – es
+      spart ein Zeichen und sieht nach Schlamperei aus. Unsicher: ob ein polnischer Verband ein eigenes Wort für den
+      Richter an einer Position führt (im Kanuslalom „sędzia bramkowy“); der Protest Judge wäre „sędzia protestowy“ und
+      kommt nicht vor.
+  racecourse:
+    text: trasa
+    stamm: tras
+    kurz: trasa
+    hinweis: >-
+      Die Strecke, die ein Boot abfährt; im Parallelslalom „Trasa A“/„Trasa B“ (wie die Kurse im Parallelslalom des
+      Skisports), in Spaltenköpfen der Teil der Strecke („Bramka 5 + trasa“). Abgegrenzt von „tor“ (course).
+  course:
+    text: tor
+    stamm: tor
+    hinweis: >-
+      Der aufgebaute Parcours der Verzahnung („Tor 1“, „Tor 2“, Genitiv toru, Lokativ torze). Unsicher, ob „tor“ und
+      „trasa“ so herum am besten trennen. Der kurze Stamm steckt auch in historia, autor, monitor – der Bericht
+      übersieht dort eine Lücke eher, als dass er eine falsche meldet.
+  attempt:
+    text: próba
+    stamm: prób
+    kurz: próba
+    hinweis: >-
+      Wie in polnischen Sportregeln „zawodnik ma dwie próby“; „1. próba“ für „1st att.“ – das Wort ist kurz genug, eine
+      Abkürzung braucht es nicht. Die Falle „2nd and 3rd attempt each element“: „2. i 3. próba na każdym elemencie“ –
+      dasselbe Wort wie im Regelwerk. Darum heißt die Probe am Gerät (trial run) „test“, nie „próba“. Unsicher: Für eine
+      Fahrt durch einen Slalom sagt man polnisch oft „przejazd“ („dwa przejazdy“, Kanu- und Skislalom); „próba“ bleibt,
+      weil nur es auch den Anlauf an einem Element trägt wie das englische „attempt“.
+  element:
+    text: element
+    stamm: elem
+    hinweis: Lokativ „elemencie“ – darum der kurze Stamm.
+  manoeuvring:
+    text: manewrowanie
+    stamm: manewr
+  parallel_slalom:
+    text: slalom równoległy
+    stamm: równoleg
+    kurz: slalom równ.
+    hinweis: >-
+      Ungekürzt 17 Zeichen, passt fast überall (en 15 → Grenze 22); „slalom równ.“ nur, wo es eng ist. Der Stamm ist
+      der unterscheidende Teil (slalomie równoległym, slalomu równoległego).
+  stage:
+    text: etap
+    stamm: etap
+    hinweis: >-
+      Gewerteter Abschnitt der Meisterschaft (Manövrieren, Parallelslalom). Polnisch „etap“ heißt auch die Etappe
+      einer Rundfahrt, ist aber für „Phase/Abschnitt“ geläufig; unsicher. Die Disziplin („discipline“) heißt
+      „konkurencja“ – nicht dasselbe Wort nehmen.
+  heat:
+    text: runda
+    stamm: rund
+    hinweis: Nie „przejazd“ oder „próba“ (das ist attempt). Lokativ „w rundzie“ enthält den Stamm.
+  preliminary_heat:
+    text: runda eliminacyjna
+    stamm: eliminac
+    kurz: eliminacje
+  semi_final:
+    text: półfinał
+    stamm: półfina
+    kurz: półfinał
+    hinweis: Lokativ „w półfinale“ – darum der Stamm ohne „ł“.
+  final:
+    text: finał
+    stamm: fina
+    hinweis: Lokativ „w finale“ – darum der Stamm ohne „ł“.
+  re_run:
+    text: dogrywka
+    stamm: dogryw
+    kurz: dogrywka
+    hinweis: >-
+      Das polnische Sportwort für die Entscheidung nach Gleichstand (remis). Nie „powtórka/powtórzenie“ – das ist die
+      Wiederholung nach Ausfall (repeat). Auch Name der Runde.
+  qualified:
+    text: zakwalifikowany
+    stamm: kwalifik
+    kurz: kwal.
+    hinweis: >-
+      Vermerk der Vorlaufliste; weiblich „zakwalifikowana“, darum auf Listen besser das neutrale Kürzel „kwal.“, in
+      Sätzen „kwalifikuje się do półfinału“ (nicht „awansuje“ – ohne Stamm). 15 Zeichen = Grenze für „Qualified“ (9).
+      Der Stamm steckt auch in „dyskwalifikacja“ – steht dort statt „zakwalifikowany“ das Gegenteil, übersieht es der
+      Bericht.
+  gate:
+    text: bramka
+    stamm: bram
+    kurz: bramka
+    hinweis: >-
+      Wie im Kanuslalom; „Bramka 5“, Genitiv Plural „bramek“, Lokativ „bramce“. „Entering gate 5“ = „wjazd do bramki 5“.
+  buoy:
+    text: boja
+    stamm: boj
+    kurz: boja
+    hinweis: >-
+      Genitiv und Lokativ Singular und Genitiv Plural heißen „boi“ („dotknięcie boi“, „na boi“) und enthalten den
+      Stamm nicht – dort meldet der Bericht eine Lücke, die keine ist. Nicht „pława“ (Seezeichen).
+  pontoon:
+    text: pomost
+    stamm: pomo
+    kurz: pomost
+    hinweis: >-
+      Falscher Freund: „ponton“ ist polnisch ein Schlauchboot – nie für pontoon. Der Stamm ist so kurz wegen des Lokativs
+      „na pomoście“; er steckt leider auch in „pomoc“ (Hilfe).
+  leaving:
+    text: odejście
+    stamm: odejś
+    kurz: odejście
+    hinweis: >-
+      Wie in der polnischen Bootsführer-Ausbildung „odejście od pomostu“ (Spalte „Odejście“). Kurzform ungekürzt
+      (Lektorat 28.11.2026, vorher „odej.“): 8 Zeichen liegen unter der Grenze von „Leav.“ (11), und „odej.“ läse man
+      neben Strafsekunden leicht als „odejmij/odejmowanie“ (abziehen). Unsicher gegen „odbicie od pomostu“
+      (umgangssprachlich). Achtung: „podejście“ (Annäherung) enthält den Stamm auch – für Anlegen darum „cumowanie“,
+      nicht „podejście“ (auf dem Bogen sonst „Odejście“/„Podejście“, nur ein Buchstabe Unterschied).
+  mooring:
+    text: cumowanie
+    stamm: cumow
+    kurz: cumowanie
+    hinweis: >-
+      Anlegen am Steg ohne Aufprall und im Stillstand; Spalte „Cumowanie“. Kurzform ungekürzt wie bei „Odejście“
+      (Lektorat 28.11.2026, vorher „cumow.“): 9 Zeichen unter der Grenze von „Moor.“ (11), und das Paar der Steg-Spalten
+      sieht gleich aus. Nie „Cum.“.
+  start:
+    text: start
+    stamm: star
+    kurz: Start
+    hinweis: >-
+      „Start“ bleibt auf den Bögen in jeder Sprache (A-22); in Sätzen gebeugt (startu, starty, startów). Der Stamm ohne
+      „t“ wegen des Lokativs „na starcie“; er steckt auch in „wystarczy“.
+  finish:
+    text: meta
+    stamm: met
+    kurz: meta
+    hinweis: >-
+      „Start/Meta“, „linia mety“ (finishing line). Der Lokativ „na mecie“ enthält den Stamm nicht – Lücke, die keine
+      ist; „za linią mety“ umgeht es.
+  man_over_board:
+    text: człowiek za burtą
+    stamm: burt
+    kurz: CZB
+    hinweis: >-
+      So heißt das Manöver in der polnischen Segel- und Motorbootausbildung („manewr człowiek za burtą“, kurz „CZB“).
+      Unsicher: Auf Plottern und unter Seglern ist auch in Polen „MOB“ geläufig; „CZB“ bleibt, weil jede Sprache ihre
+      eigene Kurzform bilden soll (begriffe.yaml).
+  safety_belt:
+    text: koło ratunkowe
+    stamm: ratunkow
+  knot:
+    text: węzeł
+    stamm: węz
+    kurz: węzeł
+    hinweis: >-
+      Mehrzahl węzły, Genitiv węzła; der seltene Lokativ „węźle“ enthält den Stamm nicht. „Knots pen.“ = „Kary za węzły“
+      (13 Zeichen, Grenze 16 – kein eigenes Kürzel „węzł.“), „Best time incl. knots pen.“ = „Najlepszy czas z karami za
+      węzły“.
+  reef_knot:
+    text: węzeł płaski
+    stamm: płask
+    kurz: płaski
+  bowline:
+    text: węzeł ratowniczy
+    stamm: ratownicz
+    kurz: ratowniczy
+    hinweis: Im Spaltenkopf nur „Ratowniczy“ – „Węzeł ratowniczy“ (16) liegt über der Grenze von „Bowline“ (13).
+  clove_hitch:
+    text: wyblinka
+    stamm: wybli
+    kurz: wyblinka
+    hinweis: Lokativ „wyblince“ – darum der Stamm ohne „nk“.
+  half_hitch:
+    text: półsztyk
+    stamm: półsztyk
+    kurz: półsztyk
+    hinweis: >-
+      Der polnische Fachausdruck für den halben Schlag (begriffe.yaml). Die Zeichnung des Regelwerks zeigt ihn an
+      einer Klampe („knaga“); deutsch heißt die Spalte darum „Klampe“ – polnisch bleibt es beim Knoten.
+  sheet_bend:
+    text: węzeł szotowy
+    stamm: szotow
+    kurz: szotowy
+  penalty:
+    text: kara
+    stamm: kar
+    kurz: kary
+    hinweis: >-
+      „punkty karne“, „sekundy karne“; Spaltenkopf „Kary“ (Strafsekunden). Der Stamm deckt kara, kary, karze, karami,
+      karne – und leider auch „karta“.
+  including_penalties:
+    text: z karami
+    stamm: kar
+    kurz: z karami
+    hinweis: >-
+      „Czas z karami“ (Time incl. pen.), „Najlepszy czas z karami za węzły“. Nicht „wliczając kary“ – „wlicz-“ ist das
+      Wort für „not scored“.
+  disqualification:
+    text: dyskwalifikacja
+    stamm: dyskwalif
+    kurz: dyskw.
+    hinweis: Kurzform „Dyskw.“ auf Bögen und Knöpfen („Dyskw. X“); „disqualified“ = zdyskwalifikowany (enthält den Stamm).
+  results:
+    text: wyniki
+    stamm: wynik
+    kurz: wyniki
+  overall_results:
+    text: wyniki łączne
+    stamm: łączn
+    hinweis: >-
+      Ergebnis einer Klasse über alle Versuche einer Stage, „Manewrowanie – łącznie“. Bewusst nicht „klasyfikacja
+      generalna“ (klingt nach der ganzen Meisterschaft, das ist hier die Einzelwertung); unsicher.
+  ranking:
+    text: miejsce
+    stamm: miejsc
+    kurz: m-ce
+    hinweis: >-
+      Platz auf der Liste; „m-ce“ ist das polnische Kürzel in Ergebnistabellen. „Results sorted by ranking“ = „wyniki
+      według miejsc“. „Ranking“ als Art der Mannschaftswertung („cup.variant“) eher „sposób punktacji“ – dort meldet
+      der Bericht eine Lücke, die zu prüfen ist.
+  uim_points:
+    text: punkty UIM
+    stamm: punkt
+    kurz: pkt UIM
+  dead_heat:
+    text: remis
+    stamm: remis
+    hinweis: >-
+      Gleichstand („sytuacje remisowe“, „zasada rozstrzygania remisów“); der geteilte Platz selbst darf „ex aequo“
+      heißen („zawodnicy zajmują miejsce ex aequo“). Unsicher, ob Zeit-Sportarten „remis“ so nennen.
+  team_competition:
+    text: klasyfikacja drużynowa
+    stamm: drużynow
+    kurz: drużynowa
+    hinweis: Ungekürzt 22 Zeichen, passt (en 16 → Grenze 24). Nie „kl. drużynowa“ – „kl.“ ist die Klasse.
+  individual_competition:
+    text: klasyfikacja indywidualna
+    stamm: indywidual
+  team:
+    text: drużyna
+    stamm: drużyn
+  class:
+    text: klasa
+    stamm: klas
+    kurz: kl.
+    hinweis: >-
+      Altersklasse („klasa Dolphin“, „klasa 3“). Der Stamm steckt auch in „klasyfikacja“ – der Bericht übersieht dort
+      eine fehlende Klasse eher.
+  boat:
+    text: łódź
+    stamm: łód
+    hinweis: >-
+      Wie im Regelwerk („łodzie, silniki i wyposażenie“). Wechsel ó/o: łodzi, łodzie, łodzią enthalten den Stamm nicht –
+      dort meldet der Bericht eine Lücke, die keine ist („typ łodzi“, „brak łodzi“). Nicht „ponton“, auch wenn es ein
+      Schlauchboot ist: das Wort läge zu nah an pontoon (pomost).
+  co_driver:
+    text: współkierowca
+    stamm: współkierow
+    hinweis: >-
+      Deutsch Co-Pilot, Regelwerk co-driver. Nicht „pilot“ (im Rallyesport der Beifahrer, auf See der Lotse) – unsicher,
+      ob „opiekun“ (Begleiter) in Polen üblicher wäre.
+  race_number:
+    text: numer startowy
+    stamm: numer
+    kurz: nr
+    hinweis: >-
+      Für „race number“ und „start number“ dasselbe; „Nr“ (ohne Punkt) im Spaltenkopf. Die Nummer selbst bleibt.
+  extra_weight:
+    text: balast
+    stamm: balast
+    kurz: balast
+    hinweis: >-
+      Wie das Regelwerk („ballast required“); kurz und für Spaltenköpfe geeignet. Länger wäre „obciążenie wyrównawcze“.
+      Der seltene Lokativ „balaście“ enthält den Stamm nicht.
+  average_weight:
+    text: średnia waga
+    stamm: średni
+    kurz: śr. waga
+  date_of_birth:
+    text: data urodzenia
+    stamm: urodz
+    kurz: data ur.
+  sex:
+    text: płeć
+    stamm: płeć
+    kurz: płeć
+    hinweis: Genitiv „płci“ enthält den Stamm nicht (Lücke, die keine ist). Kürzel M/F bleiben (A-13).
+  surname:
+    text: nazwisko
+    stamm: nazwisk
+    kurz: nazwisko
+    hinweis: Der Familienname; der Vorname heißt „imię“.
+  nationality:
+    text: narodowość
+    stamm: narodow
+  posting:
+    text: wywieszenie
+    stamm: wywie
+    hinweis: >-
+      Aushängen der Ergebnisse („godzina wywieszenia“ = time of posting, „wywieszone“ = posted); passt zu „tablica
+      ogłoszeń“.
+  starting_order:
+    text: kolejność startów
+    stamm: kolejno
+    kurz: kolejność
+    hinweis: >-
+      Reiter und Titel der Zuschauerliste „Kolejność startów“; nicht „lista startowa“, damit Reiter, Zuschauerliste und
+      Sätze dasselbe Wort haben.
+  championship:
+    text: mistrzostwa
+    stamm: mistrzostw
+    hinweis: Nur Mehrzahl (mistrzostwa, mistrzostw); club championship = „mistrzostwa klubu“.
+
+  # -------------------------------------------------------------------------------------------------------------------
+  # Organisation
+  # -------------------------------------------------------------------------------------------------------------------
+  small_final:
+    text: mały finał
+    stamm: mał
+    kurz: mały finał
+    hinweis: >-
+      Der Stamm ist der unterscheidende Teil (małym finale, małego finału); er steckt leider auch in „mało“.
+  dropped_attempt:
+    text: odrzucona próba
+    stamm: odrzuc
+  not_scored:
+    text: nie wliczać do klasyfikacji
+    stamm: wlicz
+    hinweis: >-
+      „Nie wliczaj konkurencji do klasyfikacji“, „niewliczana · {boat}“, „Nie wliczono (decyzja O.O.D.): {list}“.
+      Unsicher gegen „nie klasyfikować“; „wlicz-“ trägt jede Form.
+  did_not_start:
+    text: brak startu
+    stamm: start
+    kurz: brak startu
+    hinweis: >-
+      Ohne Geschlecht, darum für Vermerke und Knöpfe („Brak startu · Dyskw. X“). In Sätzen „nie wystartował“ möglich –
+      der Stamm deckt beides. Nicht „DNS“ (steht nirgends in en).
+  penalty_code:
+    text: kod
+    stamm: kod
+    kurz: kod
+    hinweis: >-
+      „Kody kar“ (Penalty codes), Fehlercode = „kod kary“, nicht „kod błędu“ (klingt nach Programmfehler). Geräte-Code
+      und QR-Code ebenso „kod“ (begriffe.yaml).
+  interleaving:
+    text: przeplot
+    stamm: przepl
+    kurz: przeplot
+    hinweis: >-
+      Unsicher: kein Fachwort im Polnischen; „przeplot“ (Verflechtung, das Verb „przeplatać“) trifft, dass sich die
+      Klassen abwechseln. „interleaved“ = przeplatany. Wörtlich wäre „zazębienie“, verständlicher vielleicht „plan
+      startów“.
+  lane:
+    text: ścieżka
+    stamm: ścież
+    kurz: ścieżka
+    hinweis: >-
+      Reihe der Verzahnung („Ścieżka A“). Nicht „tor“ (das ist course, und so heißt auch die Schwimmbahn).
+  operation:
+    text: obsługa zawodów
+    stamm: obsł
+    kurz: obsługa
+    hinweis: >-
+      Reiter „Obsługa“; „Betrieb → Geräte“ = „Obsługa → Urządzenia“, device operation = „obsługa urządzeń“. Vorläufig
+      wie en; unsicher. Der Stamm ohne „ug“ wegen des Lokativs „w obsłudze“.
+  start_release:
+    text: zezwolenie na start
+    stamm: zezw
+    kurz: zezwolenie na start
+    hinweis: >-
+      Vorläufig wie en. Lektorat 28.11.2026, vorher „zwolnienie startu“: „zwolnienie“ ist ein Lehnbild – polnisch heißt
+      es zuerst Entlassung, Krankschreibung oder Verlangsamen („Zwolnij“ = „fahr langsamer“). „Zezwolenie na start“ ist
+      das gewohnte Wort (so auch die Startfreigabe der Luftfahrt). Knopf „Zezwól na start“ bzw. „Zezwól“, Status
+      „zezwolono na start“, „Release here who starts next“ = „Tu wybiera się, kto startuje następny, i zezwala na
+      start“, „Trotzdem freigeben?“ = „Mimo to zezwolić na start?“. Der Stamm „zezw“ trägt zezwolenie, zezwól, zezwala,
+      zezwolono. 19 Zeichen, genau die Grenze des Reiters (en 13 → 19). Nicht „zgoda na start“: So heißt bei Kindern
+      und Jugendlichen die Einverständniserklärung der Eltern zum Start.
+  display_board:
+    text: tablica informacyjna
+    stamm: informacyj
+    hinweis: >-
+      Der Bildschirm mit laufendem und nächsten Starts. Nicht „tablica wyników“ (zeigt keine Ergebnisse) und nicht
+      „tablica ogłoszeń“ (notice board). Vorläufig; unsicher gegen „ekran informacyjny“.
+  spectator_list:
+    text: lista dla widzów
+    stamm: widz
+  notice_board:
+    text: tablica ogłoszeń
+    stamm: ogłosze
+    kurz: tablica ogłoszeń
+    hinweis: >-
+      Das Brett für den Aushang und die öffentliche Fassung der Wertungsliste (Gegenstück „Wewnętrzna“). Ungekürzt 16
+      Zeichen, passt (en 12 → 18).
+  pontoon_entry:
+    text: wejście na pomost
+    stamm: wejś
+    kurz: wejście na pomost
+    hinweis: >-
+      Der Platz vor dem Steg, an dem die Nächsten warten („do wejścia na pomost za …“); auch die WKR-Position. Unsicher,
+      ob es ein Vereinswort gibt („przedpomoście“ gibt es nicht). Kurzform ungekürzt (Lektorat 28.11.2026, vorher
+      „wejście“): 17 Zeichen passen unter die Grenze 19, und „Wejście“ allein heißt auch Eingang oder Eingabe – als
+      Name einer Position oder Liste wäre es unklar.
+  checklist:
+    text: karta obiegowa
+    stamm: obiegow
+    kurz: karta obiegowa
+    hinweis: >-
+      Der Zettel, der mit den Bögen wandert und auf dem abgehakt wird – genau das ist polnisch eine „karta obiegowa“.
+      Die Knoten-Prüfliste am Gerät heißt dagegen „lista kontrolna“.
+  results_booklet:
+    text: zestawienie wyników
+    stamm: zestawie
+  sheet:
+    text: arkusz
+    stamm: arkusz
+    hinweis: >-
+      Der gedruckte WKR-Bogen („arkusz sędziego“, „arkusze sędziów“); am Gerät „lista sędziego“. Nicht „karta“ (ist der
+      Laufzettel).
+  position:
+    text: stanowisko
+    stamm: stanowisk
+    hinweis: Der Platz eines WKR am Parcours (vgl. „sędzia stanowiskowy“); nicht „pozycja“ (Platz in einer Liste).
+  setup:
+    text: konfiguracja
+    stamm: konfigur
+    hinweis: >-
+      „Własne konfiguracje“, Aufbau-Assistent = „kreator konfiguracji“. Nicht „układ“ – das ist das Layout einer Liste.
+  course_drawing:
+    text: rysunek toru
+    stamm: rysun
+  outward:
+    text: droga tam
+    stamm: tam
+    kurz: tam
+    hinweis: >-
+      Wie „tam i z powrotem“; Knopf „TAM“, „outward run“ = „droga tam“. Der Stamm ist sehr kurz (steckt in „tamten“).
+  return_run:
+    text: droga powrotna
+    stamm: powr
+    kurz: powrót
+    hinweis: >-
+      Knopf „POWRÓT“, „RETURN 2“ = „POWRÓT 2“. Darum heißt das Zurück der Navigation „Wstecz“, nicht „Powrót“.
+  side:
+    text: strona
+    stamm: stron
+    hinweis: >-
+      Wie deutsch „Seite“ heißt auch polnisch dasselbe Wort Seite und Druckseite (page) – ein anderes gibt es nicht
+      natürlich („lewa strona boi“, „strona A/B“). Die Druckseite kürzt „str.“, die Seite der Boje nie. „side by side“
+      = „obok siebie“ (meldet der Bericht als Lücke, ist keine).
+  at_the_table:
+    text: przy stole
+    stamm: stol
+    kurz: przy stole
+    hinweis: Nominativ „stół“ enthält den Stamm nicht; der Begriff steht aber immer als „przy stole“.
+  timing:
+    text: pomiar czasu
+    stamm: pomiar
+    hinweis: Stoppuhr = stoper („Stoper 1“).
+  late_entries:
+    text: późne zgłoszenia
+    stamm: późn
+    kurz: późne zgł.
+    hinweis: >-
+      „Zgłoszenia po terminie“ wäre das Wort der Ausschreibungen, ist mit 22 Zeichen aber zu lang für den Bogen
+      (en 12 → 18). Ungekürzt passt „Późne zgłoszenia“ (16) auch auf den Bogen; „późne zgł.“ nur, wo es enger ist. Der
+      Stamm „późn“ steckt auch in „później“ (später) – dort übersieht der Bericht eine Lücke eher.
+  weighing:
+    text: ważenie
+    stamm: ważeni
+    kurz: ważenie
+    hinweis: >-
+      „waga po zważeniu“ (verified weight) enthält den Stamm; „waga“ wie unter weitere_woerter und in „średnia waga“,
+      nicht „masa“.
+  substitute:
+    text: rezerwowy
+    stamm: rezerw
+    hinweis: „rezerwowy współkierowca“ (Ersatz-Co-Pilot), wie die Ersatzspieler im Mannschaftssport.
+  origin:
+    text: przynależność
+    stamm: przynależ
+    hinweis: >-
+      Wofür jemand fährt (klubowa, regionalna, państwowa). Nie „pochodzenie“ – das wäre Abstammung (begriffe.yaml).
+  club:
+    text: klub
+    stamm: klub
+  country:
+    text: kraj
+    stamm: kraj
+  federal_state:
+    text: kraj związkowy
+    stamm: związkow
+    hinweis: >-
+      So heißen die deutschen Bundesländer polnisch („land“ ginge umgangssprachlich). Der Stamm ist der unterscheidende
+      Teil; „kraj“ allein ist country.
+  abbreviation:
+    text: skrót
+    stamm: skró
+    hinweis: Lokativ „skrócie“ – darum der Stamm ohne „t“.
+  event:
+    text: zawody
+    stamm: zawod
+    kurz: zawody
+    hinweis: >-
+      Nur Mehrzahl (zawody, zawodów, zawodach); „Nazwa zawodów“, Reiter „Zawody“. Der Stamm steckt auch in „zawodnik“.
+  pair:
+    text: para
+    stamm: par
+    hinweis: >-
+      Zwei Starter im Parallelslalom („pary“, „w parze“). Das Koppeln eines Geräts heißt „parowanie“ (Bluetooth-Wort) –
+      ein anderes Wort, aber derselbe Stamm; welches gemeint ist, prüft der Bericht nicht.
+  repeat:
+    text: powtórzenie
+    stamm: powt
+    hinweis: >-
+      Wiederholung nach Ausfall („powtórzenie startu“, „powtórka“ geht auch – derselbe Stamm). Nie „dogrywka“ (re-run).
+  message:
+    text: komunikat
+    stamm: komunika
+    hinweis: Lokativ „komunikacie“ – darum der Stamm ohne „t“.
+  withdraw:
+    text: wycofać
+    stamm: wycof
+    hinweis: >-
+      Einen Starter aus der Veranstaltung nehmen („wycofany“, „wycofanie“); „Take back withdrawal“ = „Anuluj
+      wycofanie“. Nicht für „sign off“ am WKR-Gerät (wylogować się).
+
+  # -------------------------------------------------------------------------------------------------------------------
+  # Bedienung
+  # -------------------------------------------------------------------------------------------------------------------
+  data_entry:
+    text: wprowadzanie danych
+    stamm: wprowad
+    kurz: wprowadzanie
+    hinweis: Reiter „Wprowadzanie“; der Stamm ohne „z“ wegen „wprowadź“.
+  enter:
+    text: wpisać
+    stamm: wpis
+    hinweis: >-
+      Werte schreiben („wpisane wartości“, „Wpisz X ręcznie“). Die Falle „Entering gate 5“ heißt „wjazd do bramki 5“.
+  device:
+    text: urządzenie
+    stamm: urządze
+  operating_computer:
+    text: komputer sterujący
+    stamm: sterując
+  pairing:
+    text: parowanie
+    stamm: par
+    kurz: sparuj
+    hinweis: >-
+      Wie bei Bluetooth: „Sparuj to urządzenie“, „Sparowane urządzenia“, „link do parowania“. Der Stamm „par“ wegen
+      „sparuj“; er gilt auch für pair (para).
+  read_link:
+    text: link do podglądu
+    stamm: podgląd
+    hinweis: >-
+      „Podgląd“ nur hier – die Beispielansicht der Bögen heißt „widok przykładowy“.
+  room:
+    text: kanał
+    stamm: kana
+    hinweis: >-
+      Der verschlüsselte Kanal der Veranstaltung („Zamknij kanał“ – End room, „Kanał zamknięty“ – Room ended, „Opuść
+      kanał“ – Leave room; nicht „Zakończ kanał“, ein Kanal wird geschlossen, nicht beendet). Bewusst nicht „pokój“:
+      Wechsel ó/o (pokój – pokoju), und der kurze Stamm „pok“ steckte in „pokaż“. „needs less room“ = „mniej miejsca“
+      (meldet der Bericht als Lücke, ist keine).
+  form:
+    text: formularz
+    stamm: formularz
+  practice:
+    text: trening
+    stamm: tren
+    kurz: trening
+    hinweis: Band „TRENING“; „practise“ = „trenować“ – darum der Stamm ohne „ing“.
+  trial_run:
+    text: test
+    stamm: test
+    kurz: test
+    hinweis: >-
+      Nicht „próba“ (das ist attempt). „Test – nic nie jest wysyłane“; der Lokativ „w teście“ enthält den Stamm nicht,
+      besser „podczas testu“.
+  undo:
+    text: cofnij
+    stamm: cofn
+    kurz: cofnij
+    hinweis: Wie auf jeder polnischen Plattform. Der Stamm ist „cofn“, nicht „cof“ – das steckte in „wycofać“ (withdraw).
+  backup:
+    text: kopia zapasowa
+    stamm: zapasow
+  template:
+    text: szablon
+    stamm: szablon
+    hinweis: Für alle drei Bedeutungen (Einstellungsdatei, Meldungstext, Grundlage eines Aufbaus).
+  history:
+    text: historia
+    stamm: histori
+  sample_data:
+    text: przykładowe dane
+    stamm: przykład
+    hinweis: „Sample view“ = „widok przykładowy“.
+  print:
+    text: drukuj
+    stamm: druk
+    kurz: drukuj
+  page:
+    text: strona
+    stamm: stron
+    kurz: str.
+    hinweis: „Strona 2“, „str. 2 z 5“. Siehe side – dasselbe Wort, nur die Druckseite wird gekürzt.
+  column:
+    text: kolumna
+    stamm: kolumn
+  settings:
+    text: ustawienia
+    stamm: ustawie
+    kurz: ustawienia
+  lock:
+    text: zablokować
+    stamm: blok
+    hinweis: >-
+      „zablokowany przeplot“, „Odblokuj“ (unlock), „Zdejmij blokadę druku“ (Release print lock). Unsicher gegen
+      „zatwierdzić“ (bestätigen). Der Stamm „blok“ (wegen „blokada“) steckt auch in „blok klas“ (Klassenblock der
+      Verzahnung, en „block“) – in Texten über Blöcke übersieht der Bericht ein fehlendes „zablokować“ eher.

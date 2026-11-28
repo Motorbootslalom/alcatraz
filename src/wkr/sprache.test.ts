@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { reducer } from '../state/reducer'
 import { configFor } from '../config/konfig'
 import { bogenTexte } from '../config/sprache'
-import { RUECKFALL_SPRACHE } from '../i18n/kern'
+import { LOCALES, RUECKFALL_SPRACHE } from '../i18n/kern'
 import { uimParallelStand, wkrBetriebsStand, zeigeNaechsten } from '../testHilfen'
 import type { AppState, Sprache } from '../types'
 import { listenKennung, type Liste } from './liste'
@@ -171,11 +171,15 @@ describe('Sprache der Maske (SG2) und übersetzbare Sprachen (SG6)', () => {
     expect(maskenSprache({ sprache: 'xx+en' as Sprache }, undefined, 'de')).toBe(RUECKFALL_SPRACHE)
   })
 
-  it('DM nur Deutsch, UIM Deutsch und Englisch (heute; mit Phase B alle Sprachen mit Katalog)', () => {
+  it('DM nur Deutsch, UIM jede Sprache mit Katalog (seit Scheibe B1 auch cs und ar)', () => {
     const dm = sichtListe(wkrBetriebsStand(), DM, manoever('steg'), EXTRA)
     expect(uebersetzbareSprachen(dm)).toEqual(['de'])
     const uim = sichtListe(uimManoever(['steg']), UIM, manoever('steg'), EXTRA)
-    expect(uebersetzbareSprachen(uim)).toEqual(['de', 'en'])
+    // Aus dem Regelwerk gerechnet (i18n/CLAUDE.md „Neue Sprache“, Schritt 6): Die UIM bietet jede eingetragene Sprache
+    // an – vorher stand hier ['de', 'en'], jede weitere Sprache hätte die Zeile gebrochen.
+    const uimSprachen: readonly string[] = configFor({ regelwerk: 'uim-2026' }).getRegelwerk().sprachen
+    expect(uebersetzbareSprachen(uim)).toEqual(LOCALES.map((l) => l.id).filter((id) => uimSprachen.includes(id)))
+    expect(uebersetzbareSprachen(uim)).toEqual(expect.arrayContaining(['de', 'en', 'cs', 'ar']))
     expect(uebersetzbareSprachen({ ...uim, rw: 'regelwerk-2099' })).toEqual(['en'])
   })
 

@@ -452,7 +452,8 @@ export function buildConfig(
   /**
    * Menünamen (SP-08, noch zu bestätigen): Eine Sprache übersetzt sie erst, wenn ihre Datei einen Block `menue` hat –
    * dann aus `menue` (Positionen mit eigenem Menünamen) bzw. `texte` (sonst steht der Titel im Menü). Ohne den Block
-   * bleiben sie deutsch wie bisher; Englisch hat ihn noch nicht (i18n/en.yaml).
+   * gilt die Kette wie für jeden Text (A-6): Englisch hat ihn seit Scheibe B1 (28.11.2026, i18n/en.yaml), Deutsch ist
+   * der Wortlaut der YAML.
    */
   const menueName = (pos: RawPosition): string =>
     t({

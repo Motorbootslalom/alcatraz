@@ -6,7 +6,8 @@ bestätigen“):
 
 - `sprachen.ts` – rein, ohne Kataloge: SPRACH_CODES (alle dreizehn: de, en, cs, et, ga, hr, lv, lt, hu, pl, sk, fi, ar –
   in der Folge der Sprachwahl, A-20, Arabisch hinter den lateinischen RTL6), SprachCode, istSprachCode, SPRACHDATEN je
-  Sprache {endonym, staat, dezimal, datum punkt|iso, plural = Folge der Zahlformen, richtung ltr|rtl (Scheibe A9)},
+  Sprache {endonym, staat, dezimal, datum punkt|iso, plural = Folge der Zahlformen, richtung ltr|rtl (Scheibe A9),
+  schrift Latin|Arabic (Scheibe B1, Unicode-Script, für pruefung.ts)},
   sprachDatenVon(id) (unbekannt → Rückfall-Sprache, nie undefined),
   sprachName(sprache) (A-20, Scheibe A3: Eigenname, ein Paar „Čeština + English“ – die EINE Stelle für Sprachnamen),
   dezimalzeichen(sprache) (A-5, die EINE Stelle für Komma/Punkt – hier, damit domain/ es ohne Kataloge nimmt),
@@ -21,7 +22,7 @@ bestätigen“):
   für `dir`), mitRtlTeil, BIDI_ISOLIERT/bidiIsoliert (FSI … PDI), wertImText(sprache, wert) (ein Code/eine Zeit im
   Satz: rtl isoliert, sonst unverändert – RTL9), RICHTUNGS_MARKE/zeileInRichtung(sprache, zeile) (LRM/RLM vor einer
   Zeile, gelesen mit `unicode-bidi: plaintext` – Hinweise der Legende, RTL10), intlZahlKennung (`-u-nu-latn`, RTL3).
-- `kern.ts` – rein (kein Vue, kein Speicher): LOCALES = Sprachen MIT Katalog (heute de, en) → Locale ⊂ SprachCode,
+- `kern.ts` – rein (kein Vue, kein Speicher): LOCALES = Sprachen MIT Katalog (seit Scheibe B1 de, en, cs, ar) → Locale ⊂ SprachCode,
   isLocale, catalogOf(id) (unbekannt → englischer Katalog, wirft nie), RUECKFALL_SPRACHE, tIn/tnIn (Kette Sprache → en →
   de → Schlüssel, SPRACH_ANNAHMEN.rueckfall; nehmen seit Scheibe A5 jeden SprachCode, auch ohne Katalog),
   waehleForm(folge, intlId, n) (Intl.PluralRules, Bruch → letzte Form, ohne Intl oder ohne die Sprache darin –
@@ -34,9 +35,16 @@ bestätigen“):
   spracheDerSeite(sprache) (seit Scheibe A9 die EINE Stelle für `<html lang dir>`, auch für AnzeigeApp/ZuschauerApp/
   GeraetApp); reicht kern.ts und sprachen.ts weiter (`../i18n`).
 - `pruefung.ts` (Scheibe A8, 28.11.2026) – rein, ohne Importe außer Typen (läuft auch unter `node`): die Regeln, nach
-  denen Übersetzungen geprüft werden, an EINER Stelle – pruefeKatalog (Pflicht), kopien/KOPIEN_HOECHSTENS (5 %),
+  denen Übersetzungen geprüft werden, an EINER Stelle – pruefeKatalog (Pflicht; Schrift je Sprache über `schrift`, seit
+  B1 – fremdeZeichen erlaubt die Schrift der Sprache und immer Latein, Ziffern nur 0–9), kopien/KOPIEN_HOECHSTENS (5 %),
   GLEICH_IN_ALLEN_SPRACHEN/EINHEITEN (zählen nicht als Kopie), SCHRIFT_AUSNAHMEN (Σ), für den Bericht zuLang/
-  laengenGrenze/KURZ_SCHLUESSEL, uneinheitlich, glossarLuecken. Leser: i18n.test.ts und scripts/sprachen-bericht.ts.
+  laengenGrenze/KURZ_SCHLUESSEL, uneinheitlich, glossarLuecken (längerer Begriff geht vor, Kurzform gilt wie der
+  Stamm) und glossarBegriffe (Glossar → Suchliste je Sprache). Leser: i18n.test.ts, glossar.test.ts und
+  scripts/sprachen-bericht.ts.
+- `glossar/` (Scheibe B0, 28.11.2026) – KEINE Sprache und nie gebündelt (nur YAML, keine .ts; kein Import, kein Glob –
+  glossar.test.ts wacht): `begriffe.yaml` = die Begriffe der Übersetzungen einmal für alle Sprachen (id, de, en,
+  formen, kurzEn, erklaerung, beleg Rulebook/Organisation/Bedienung, kurz, unuebersetzt; Format im Kopf der Datei),
+  `<id>.yaml` je Sprache `stil` (Stilregeln, frei) und `begriffe.<id>: { text, stamm, kurz, hinweis }`.
 
 Nicht hier: Regelwerk-/Positionstexte (config/*.yaml, config/i18n/<id>.yaml). Die festen Texte der Bögen und der
 Legende dagegen schon (seit Scheibe A5, A-11: Bereich `bogen.*`, zusammengesetzt in config/sprache.ts bogenText/
@@ -107,14 +115,14 @@ bogenTexte – zweisprachig je Teil „Nr. / No.“, Rundennamen über `parallel
 ## Text ergänzen (in JEDEM Katalog)
 
 - Schlüssel `<präfix>.<name>` in `<id>/<datei>.ts` JEDES Sprachordners unter src/i18n/ (Datei laut Tabelle), am besten
-  an derselben Stelle – heute de/ und en/ (= LOCALES), in Phase B auch Ordner, die noch nicht eingetragen sind. Fehlt er
+  an derselben Stelle – eingetragen (= LOCALES) seit B1 de/, en/, cs/, ar/, dazu jeder noch nicht eingetragene Ordner. Fehlt er
   in einem Teil, meldet es vue-tsc (`satisfies Record<keyof typeof de, string>`); jeder neue Text kommt in alle
-  Sprachen (SP-11, A-24), übersetzt nach Glossar und Stilregeln (src/i18n/glossar.yaml, ab B0).
+  Sprachen (SP-11, A-24), übersetzt nach Glossar und Stilregeln (src/i18n/glossar/begriffe.yaml und <id>.yaml).
 - Gleiche Platzhalter `{name}` in jeder Sprache; Zahlform in allen oder in keiner (tn(), `{n}`): so viele Formen,
   getrennt durch ` | `, wie SPRACHDATEN[id].plural Einträge hat, in dieser Folge (de/en/hu/et/fi „Einzahl | Mehrzahl“;
   cs/sk/hr/lt one|few|other, pl one|few|many, lv zero|one|other, ga one|two|few|many|other, ar
-  zero|one|two|few|many|other). Unicode-NFC, nur lateinische Schrift (plus Ziffern, Satzzeichen, Zeichen wie → ✓, Σ) –
-  für ar in Phase B erst die Prüfung je Schrift umstellen (Scheibe A9, offen).
+  zero|one|two|few|many|other). Unicode-NFC, Schrift der Sprache (SPRACHDATEN `schrift`) und Latein (Codes, Namen),
+  Ziffern, Satzzeichen, Zeichen wie → ✓, Σ – Ziffern nur 0–9, auch im Arabischen (RTL3; seit Scheibe B1 geprüft).
 - Englisch nach dem Rulebook (driver, race official, racecourse, attempt, re-run) – es ist die Vorlage jeder weiteren
   Übersetzung; auf Listen texteIn(), nicht t().
   „Display board“, „start release“, „operation“ sind vorläufig (Plan vom 16.11.2026) – das Rulebook hat kein Wort dafür.
@@ -136,7 +144,7 @@ Alle prüfen JEDEN Ordner `<id>/` – über `import.meta.glob` bzw. das Dateisys
 Übersetzung, die noch nicht eingetragen ist (Phase B: Ein Paket ist fertig, wenn es hier grün ist).
 
 - `i18n.test.ts` – je Ordner pruefeKatalog: jeder Schlüssel von de/, keiner zu viel, nicht leer, dieselben Platzhalter,
-  Zahl der Formen = SPRACHDATEN[id].plural, NFC, Schrift; Kopien: höchstens KOPIEN_HOECHSTENS (5 %) der zu
+  Zahl der Formen = SPRACHDATEN[id].plural, NFC, Schrift nach SPRACHDATEN `schrift`, Ziffern 0–9; Kopien: höchstens KOPIEN_HOECHSTENS (5 %) der zu
   übersetzenden Texte wörtlich wie de/ oder en/ (Platzhalter, Einheiten, Codes und GLEICH_IN_ALLEN_SPRACHEN zählen
   nicht; en/ nur gegen de/). Dazu: jede Sprache aus LOCALES ist genau ihr Ordner (`<id>.ts` setzt alle Teile
   zusammen), waehleForm, Intl-Kategorien 0…1000 ⊂ Folge, Rückfall, Datum je Form.
@@ -150,17 +158,21 @@ Alle prüfen JEDEN Ordner `<id>/` – über `import.meta.glob` bzw. das Dateisys
   der Sprache (Vorlage über vue/compiler-sfc) und gezeichnet (Bogen, Tafel, Zuschauerliste, ListenDokument mit „ar“).
 - `../betrieb/meldungen.test.ts` – Meldungsvorlagen jeder Sprache mit Katalog (LOCALES) und jedes Ordners mit einem
   60 Zeichen langen Veranstaltungsnamen ≤ MELDUNG_MAX (fi, hu, et werden hier zuerst knapp).
-- `../doku.test.ts` – README je Sprache mit Katalog (README.md bzw. README.<id>.md), Sprachleisten (die Sprachen mit
-  Katalog und die eigene, Folge der Sprachwahl, die eigene ohne Link), übrige Doku in de und en, jedes verlinkte Bild da
+- `../doku.test.ts` – README je Sprache mit Katalog (README.md bzw. README.<id>.md), Sprachleisten (READMEs seit B1:
+  alle dreizehn Eigennamen in der Folge der Sprachwahl, verlinkt nur die eingetragenen, die eigene ohne Link), übrige Doku in de und en, jedes verlinkte Bild da
   und ≤ 250 KB, jeder relative Verweis führt zu einer Datei, docs/bilder/<id>/ mit denselben Dateinamen (Doku-Sprachen
   alle, jede andere genau die Bilder der README), kein Bild ungenutzt.
 - `scripts/sprachen-bericht.ts` (`npm run sprachen:bericht [-- <id> … --alle]`, warnt nur, Node ohne Bundler) – je
   Ordner außer en/: Pflichtbefunde, alle Kopien zum Nachsehen, Kurztexte über max(1,5 × en, en + 6) (KURZ_SCHLUESSEL:
   nav, Reiter, results.col, individual.col, short, bogen, Knöpfe der WKR-Maske ≤ 16 Zeichen; dazu `texte` aus
   config/i18n/<id>.yaml), Lücken gegen das Glossar, derselbe englische Text verschieden übersetzt.
-- Glossar `glossar.yaml` (B0, noch nicht da; nicht gebündelt): `begriffe: [{ en, beleg, erklaerung, <id>: { wort,
-  stamm } | <wort> }]` – der Bericht meldet Schlüssel, deren englischer Text `en` enthält (ganzes Wort), deren
-  Übersetzung aber nicht `stamm` (ohne stamm: das Wort). Stilregeln je Sprache stehen dort frei für Menschen.
+- Glossar `glossar/` (B0, 28.11.2026; nicht gebündelt, Format im Kopf von begriffe.yaml): Der Bericht meldet Schlüssel
+  (Kataloge und `texte` aus config/i18n/<id>.yaml), deren englischer Text `en` oder eine der `formen` enthält (ganzes
+  Wort; ein längerer Begriff geht vor), deren Übersetzung aber weder `stamm` (ohne: `text`) noch `kurz` aus
+  glossar/<id>.yaml; ein Begriff mit `unuebersetzt` muss wörtlich bleiben. Deutsch prüft er nicht gegen das Glossar.
+- `glossar.test.ts` – Aufbau von begriffe.yaml (Pflichtfelder, id ascii, Beleg, jedes englische Suchwort in genau
+  einem Begriff) und jeder glossar/<id>.yaml (Sprache aus SPRACHDATEN außer de/en, Block `stil`, jeder übersetzte
+  Begriff da, keine unbekannte id, `kurz` wo verlangt, Stamm im Text, NFC); dazu: kein Modul lädt den Ordner.
 
 ## Neue Sprache eintragen (Phase B des Plans, docs/plan-sprachen.md B1/B4)
 
@@ -169,8 +181,8 @@ Alle prüfen JEDEN Ordner `<id>/` – über `import.meta.glob` bzw. das Dateisys
    i18n.test.ts prüft die Folge gegen Intl.Collator – lateinische Schrift – und die Zahlformen gegen Intl.PluralRules,
    die Richtung gegen Intl.Locale) und braucht den Eigennamen ihres Staates in domain/staaten.ts STAAT_NAMEN, ihr „und“
    in domain/flaggen.ts BINDEWOERTER (flaggen.test.ts) – eine andere Schrift dazu in flaggenSchluessel (wie Arabisch,
-   RTL5). Arabisch (ar) in Phase B: pruefung.ts prüft heute „nur lateinische Schrift“ – vorher je Sprache die Schrift
-   erlauben (offen, Scheibe A9).
+   RTL5) und ihre Schrift in SPRACHDATEN `schrift` (Name der Unicode-Eigenschaft Script; pruefung.ts SCHRIFT – heute
+   Latin und Arabic, seit Scheibe B1).
 2. Katalog ohne Eintrag: Ordner `<id>/` mit denselben Dateien wie de/, jeder Teil wie en/ (`import type de from
    '../de/<datei>'` … `satisfies Record<keyof typeof de, string>`), Kommentare mit Belegen aus en/ übernehmen; Zahlformen
    in der Folge SPRACHDATEN[id].plural; Datumsmuster `date.pattern` in der Sprache (z. B. cs `DD.MM.RRRR`).
@@ -181,13 +193,21 @@ Alle prüfen JEDEN Ordner `<id>/` – über `import.meta.glob` bzw. das Dateisys
    `sprachen` und in regelwerke/uim-2026.yaml `sprachen` (nur UIM; die DM bleibt deutsch). validate.test.ts meldet jede
    Lücke als MISSING_TEXT, regelwerke.test.ts nachziehen. Die Paare „<id>+en“ entstehen von selbst (A-9).
 5. README: `README.<id>.md` im Wurzelordner – kurz wie README.en.md, Hinweis „maschinell übersetzt, vorläufig,
-   Korrekturen willkommen“ (SP-12), „Mehr lesen“ auf docs/en/ (SP-03); erste Zeile die Sprachleiste (die Sprachen mit
-   Katalog und die eigene); Bilder bis Phase C aus docs/bilder/en/ (dieselben Dateinamen wie README.md).
-6. Eintragen: `<id>.ts` wie en.ts (Teile zusammensetzen, Typ Catalog) und ein Eintrag in kern.ts LOCALES. Dann die
-   Sprachleiste in JEDER README um die neue Sprache ergänzen (doku.test.ts), SICHT_FASSUNG in betrieb/sicht.ts um eins
-   erhöhen (neue Werte von `sicht.sprache`, Plan §3.3) und Tests, die unter UIM genau de/en erwarten, aus dem Regelwerk
-   rechnen lassen: config/regelwerke.test.ts „Sprachen“ (Schritt 4), views/SettingsView.test.ts „Sprache wie die Listen“,
-   wkr/sprache.test.ts „DM nur Deutsch, UIM …“, doku.test.ts (Sprachleisten). Eine Sprache OHNE Katalog spielen Tests
+   Korrekturen willkommen“ mit Link auf die Issue-Vorlage `.github/ISSUE_TEMPLATE/uebersetzung.yml` (SP-12; eine neue
+   Sprache kommt dort in die Auswahl), „Mehr lesen“ auf docs/en/ (SP-03); erste Zeile die Sprachleiste (alle dreizehn
+   Eigennamen, verlinkt die eingetragenen, die eigene ohne Link); Bilder bis Phase C aus docs/bilder/en/ (dieselben
+   Dateinamen wie README.md). Eine Sprache von rechts nach links (ar): die Sprachleiste bleibt davor, der Text steht in
+   `<div dir="rtl" lang="<id>">` … `</div>` mit Leerzeilen davor und danach (sonst rendert GitHub kein Markdown darin);
+   Code, URLs, Pfade und Links mit Pfad als Text in `<span dir="ltr">…</span>` – ein Schrägstrich am Ende sprang sonst
+   an den Anfang („/docs“). Die Zeile über die Sprachen der Oberfläche in JEDER README nachziehen.
+6. Eintragen: `<id>.ts` wie en.ts (Teile zusammensetzen, Typ Catalog) und ein Eintrag in kern.ts LOCALES (Folge wie
+   SPRACH_CODES). Dann in JEDER README den Link der neuen Sprache in der Sprachleiste setzen (doku.test.ts),
+   SICHT_FASSUNG in betrieb/sicht.ts um eins erhöhen (neue Werte von `sicht.sprache`, Plan §3.3; samt types/betrieb.ts
+   `sv` und der `sv`-Erwartungen in betrieb/sicht.test.ts, betrieb/wiederholung.test.ts, wkr/sicht.test.ts
+   „Fassungen“). Seit B1 rechnen die Tests, die unter UIM einmal genau de/en erwarteten, aus dem Regelwerk bzw. LOCALES
+   (config/regelwerke.test.ts „Sprachen“: UIM = LOCALES, views/SettingsView.test.ts „Sprache wie die Listen“,
+   wkr/sprache.test.ts „DM nur Deutsch, UIM …“, views/Listenoptionen.test.ts „Sprache der Bögen“ – nicht angeboten =
+   erstes Paar aus SPRACH_CODES, das die UIM noch nicht hat) – sie laufen ohne Änderung mit. Eine Sprache OHNE Katalog spielen Tests
    nur mit `'xx'` (bekommt nie einen) bzw. über `SPRACH_CODES.filter((c) => !isLocale(c))` – nie mit einer echten
    Kennung (Prüfbefund 28.11.2026: elf Tests nahmen `'cs'` dafür und wären beim Eintragen gebrochen; umgestellt in
    i18n.test.ts, config/sprache.test.ts, lib/bogen.test.ts, wkr/uebung.test.ts, wkr/sprache.test.ts,
@@ -195,4 +215,13 @@ Alle prüfen JEDEN Ordner `<id>/` – über `import.meta.glob` bzw. das Dateisys
 7. Von selbst kommen dann: Sprachwahl im Kopf und auf Geräten (Eigenname, Flagge), Adressen (englische Wörter, A-7),
    Anleitung (README.<id>.md, A-8), Tafel- und Zuschauersprache unter UIM (SP-06), WKR-Einteilung „<ID>“ und
    „<ID>+EN“, „Mehr → Sprache“ am WKR-Gerät mit übersetzten Codes (A-16).
-8. Zum Schluss `npm run check` und `npm run build:all`; die Bündelgröße gegen Risiko 7.1 des Plans messen (SP-16).
+8. Probebilder (Scheibe B1, 28.11.2026), nicht ins Repo: eigener `npx vite --port <p> --strictPort` und headless
+   Chromium über CDP (`--force-device-scale-factor=1`), Stand über Beispieldaten (UIM, Herkunft Land), dann je Sprache
+   `alcatraz:ui-locale` setzen: Reiter Starter (1280), Übung `#/uebung` am Handy 390 × 844 (Bojen-Liste „Tore 1/3/5“
+   mit Knöpfen, Steg mit Codes), Anzeigetafel `#/anzeige` (Tafel-Sprache, nach „Lauf beginnen“), WKR-Bogen „<id>+en“
+   (Einteilung → Sprache). Gerätebetrieb nie öffnen. Ansehen: Überlauf (scrollWidth, Knöpfe), Trennung mitten im Wort
+   in den Fußknöpfen, Nummern allein in einer Zeile, Richtung (rtl: gespiegelt, was spricht; ltr, was am Parcours
+   hängt), deutsche/englische Reste. Ein Wort zu lang → kürzere Übersetzung; geht es nicht kürzer, CSS – und dann
+   prüfen, dass de/en Zeichen für Zeichen gleich bleiben (Muster styles/bogen.css `text-wrap: balance`). Allgemeine
+   Erkenntnisse in JEDES glossar/<id>.yaml (`stil.probebilder`), eigene der Sprache als `stil.probebilder<Id>`.
+9. Zum Schluss `npm run check` und `npm run build:all`; die Bündelgröße gegen Risiko 7.1 des Plans messen (SP-16).

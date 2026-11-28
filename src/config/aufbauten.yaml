@@ -16,8 +16,9 @@
 # Die Reihenfolge gilt im Menü, der erste Aufbau ist der Standard.
 dateien: [alcatraz, frontal, berlin, bawue, moewe, parallel]
 # Die Dateien unter i18n/ (Kennungen aus src/i18n/sprachen.ts SPRACH_CODES); Phase B des Plans Sprachen
-# trägt hier die neuen ein, zusammen mit `sprachen` des UIM-Regelwerks.
-sprachen: [en]
+# trägt hier die neuen ein, zusammen mit `sprachen` des UIM-Regelwerks. Seit Scheibe B1 (28.11.2026)
+# Tschechisch (Pilotsprache) und Arabisch (WM 2027 in Fujairah).
+sprachen: [en, cs, ar]
 
 # Bei einem Wettkampf wird ein bestimmter AUFBAU (Setup) genutzt - Standard ist
 # "Alcatraz" (WKR sitzt hinten). Jeder Aufbau bündelt die genutzten Positionen

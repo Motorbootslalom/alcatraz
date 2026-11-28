@@ -1,0 +1,756 @@
+# =====================================================================================================================
+# Glossar Kroatisch (hr, Hrvatski) – Plan Sprachen 28.11.2026, docs/plan-sprachen.md §5.3/§5.4, Scheibe B1
+# =====================================================================================================================
+# Die Begriffe stehen in begriffe.yaml (Format im Kopf dort); hier je id die kroatische Entsprechung: `text`
+# (Grundform), `stamm` (was jede gebeugte Form enthält – Kroatisch hat sieben Fälle, dazu bewegliches a und
+# Lautwechsel: sudac → suca, čamac → čamca, zapisnik → zapisnici, predložak → predlošci, traka → u traci), `kurz` (die
+# feste Kurzform auf Knöpfen, Reitern und Spaltenköpfen) und `hinweis` (Unsicherheit, Abgrenzung). Ohne `stamm` gilt
+# der Text. Unübersetzte Begriffe (Dolphin, Formula Future, O.O.D., UIM, IOC, Codes, Bojen-Kürzel, Σ, Dummy, Alcatraz,
+# ntfy) stehen hier nicht – sie bleiben wörtlich.
+#
+# Grundlage: Wörter, wie kroatische Wassersport-, Motorboot- und Kanuslalomverbände sie gebrauchen (sudac, vozač,
+# suvozač, startni broj, staza, vrata, plutača, ponton, pokušaj, polufinale, mali finale, kazna, diskvalifikacija,
+# vaganje, bilten rezultata, oglasna ploča), Seemannssprache für Steg und Knoten (isplovljavanje, pristajanje, čovjek u
+# moru, pojas za spašavanje, pašnjak, ravni čvor, zastavni čvor), sonst die Wörter kroatischer Programmoberflächen
+# (Windows/Office/Android hr: postavke, povijest, sigurnosna kopija, predložak, ispis, poništi, uparivanje, poveznica).
+# Kroatische Standardsprache (ijekavisch), keine serbischen Formen. Maschinell erarbeitet, ohne Muttersprachler –
+# vorläufig wie alle Übersetzungen (SP-12); 28.11.2026, noch zu bestätigen.
+
+stil:
+  anrede: >-
+    Förmlich mit „vi“ (2. Person Mehrzahl), aber möglichst ohne das Pronomen – das Verb trägt die Person: „Odaberite
+    klasu.“, „Unesite naziv.“, „Želite li izbrisati vozača?“. Wo es geht, unpersönlich mit „se“ oder im Passiv:
+    „Vrijednosti se spremaju odmah.“, „Lista je ispisana.“. Muss das Pronomen stehen, klein „vi“/„vaš“ wie in
+    kroatischer Software (groß „Vi“ nur im Brief an eine Person). Nie die Du-Form in Sätzen („Odaberi klasu.“ ist
+    nur Knopf, siehe `knoepfe`).
+  knoepfe: >-
+    Nach der Gewohnheit von Windows, Office, Android und iOS auf Kroatisch: Knöpfe und Befehle im Imperativ 2. Person
+    Einzahl, kurz: „Spremi“, „Ispiši“, „Poništi“, „Zatvori“, „Odustani“, „Upari“, „Zaključaj preplitanje“, „Završi
+    vježbu“; feste kurze Wörter „Dalje“, „Natrag“, „Gotovo“, „U redu“, „Da“, „Ne“. Reiter, Menüpunkte und Titel als
+    Substantiv: „Ispis“, „Postavke“, „Unos podataka“, „Vaganje“. Hinweise und Anleitungen dagegen förmlich im Imperativ
+    Mehrzahl („Odaberite …“, „Pritisnite …“). Kein Infinitiv auf Knöpfen („Spremiti“). Großbuchstaben-Knöpfe der
+    WKR-Maske („OUTWARD“, „RETURN“, „PRACTICE“) auch hier groß: „ODLAZAK“, „POVRATAK“, „VJEŽBA“.
+  anfuehrungszeichen: >-
+    Außen „…” – öffnend U+201E unten, schließend U+201D oben (wie in kroatischen Wörterbüchern und auf hr.wikipedia;
+    nicht das deutsche “ U+201C); innen ‚…’ (U+201A … U+2019): „Odaberite ‚Odobrenje starta’ u izborniku.” »…« kommt
+    im Druck vor, wird hier nicht genutzt. Apostroph ’ (U+2019).
+  datum: >-
+    SPRACHDATEN.hr.datum = punkt: geschrieben wird TT.MM.JJJJ ohne Leerzeichen und ohne Schlusspunkt (28.11.2026), mit
+    Uhrzeit „28.11.2026 14:05“ (24 Stunden, Doppelpunkt, kein Komma). Muster des Eingabefelds (`date.pattern`):
+    „DD.MM.GGGG“ (dan, mjesec, godina), Beispiel „28.11.2026“. Gelesen wird auch die Landesform mit Leerzeichen und
+    Schlusspunkt „28. 11. 2026.“ (so schreibt Intl hr, lib/datum.ts liesDatum) – `date.title` darf sie nennen. Nie
+    MM/TT. Monatsnamen klein („studeni“ = November, kroatische Monatsnamen, nicht „novembar“). Das Geburtsdatum auf
+    UIM-Listen bleibt TT/MM/JJJJ (Regel 960 Pkt. 3.7).
+  dezimal: >-
+    Komma (SPRACHDATEN.hr.dezimal): „12,5 s“, „3,2 kg“. Tausender mit Punkt (Intl hr: 1.234,5) – in der App kaum
+    gebraucht. Uhrzeit mit Doppelpunkt (14:05). Einheiten bleiben (s, min, kg, g), mit Leerzeichen nach der Zahl.
+  zahlformen:
+    folge: [one, few, other]
+    bedeutung: >-
+      SPRACHDATEN.hr.plural = [one, few, other] (Intl.PluralRules('hr'), geprüft 28.11.2026): one = Zahlen auf 1 außer
+      11 (1, 21, 31, 101); few = auf 2–4 außer 12–14 (2, 3, 4, 22, 23, 104); other = alles übrige (0, 5–20, 25–30,
+      111–114). Brüche nach Intl, meist other (1,5; 2,5), aber 0,1 one und 2,3 few – alle drei Kategorien stehen in der
+      Folge, es gilt also nie der Rückfall „letzte Form“. Das Nomen steht bei one im Nominativ Einzahl, bei few im
+      Genitiv Einzahl (Paukal), bei other im Genitiv Mehrzahl. Bei vielen männlichen Nomen sehen few und other gleich
+      aus (vozača = Gen. Einzahl und Gen. Mehrzahl, pokušaja), nicht aber bei einsilbigen mit -ova/-eva (starta |
+      startova, broja | brojeva), mit beweglichem a (suca | sudaca, čamca | čamaca) und bei weiblichen (klase | klasa).
+      Achtung Kongruenz: Verb und Partizip ändern sich mit – bei few Mehrzahl „su“ und Partizip auf -a, bei other
+      Einzahl „je“ und Neutrum auf -o. Darum steht in jeder Form der GANZE Satz.
+    katalog: "'{n} vozač | {n} vozača | {n} vozača'"
+    beispiele:
+      '1': 1 vozač (one)
+      '2': 2 vozača (few)
+      '5': 5 vozača (other)
+      '11': 11 vozača (other)
+      '21': 21 vozač (one)
+    weitere: >-
+      Weiblich: '{n} klasa | {n} klase | {n} klasa' (1 klasa, 2 klase, 5 klasa, 11 klasa, 21 klasa). Mit Verb:
+      '{n} vozač je odjavljen | {n} vozača su odjavljena | {n} vozača je odjavljeno' (21 vozač je odjavljen, 2 vozača
+      su odjavljena, 11 vozača je odjavljeno). Einsilbig mit -ova und Verb: '{n} start čeka | {n} starta čekaju | {n}
+      startova čeka' (1, 2, 5 – en „{n} start is waiting“); mit Adjektiv: '{n} startni broj | {n} startna broja | {n}
+      startnih brojeva'. „vrata“ (Tor) hat nur Mehrzahl – nach einer Ziffer „2 vrata“, „5 vrata“ (gelesen „dvoja“,
+      „petora vrata“) in allen Formen gleich; Beschriftungen „Vrata {n}“ brauchen keine Zahlform.
+  ueberschriften: >-
+    Satzschreibung: nur das erste Wort und Eigennamen groß – nie Title Case („Ukupni rezultati po klasama“, nicht
+    „Ukupni Rezultati“). Klein bleiben Sprach-, Volks-, Monats- und Tagesnamen („hrvatski“, „engleski“, „studeni“,
+    „subota“). Groß bleiben Eigennamen und unübersetzte Wörter: „klasa Dolphin“, „UIM bodovi“, „O.O.D.“, „Start“
+    (Spaltenkopf der Bögen). Ordnungszahlen mit Punkt vor dem Nomen („1. mjesto“, „2. pokušaj“); Beschriftungen mit
+    Nummer dahinter ohne Punkt, wie im Englischen („Vrata 5“, „Pokušaj {n}“, „Poligon 2“, „Stranica 3“).
+  laenge: >-
+    Kurzschlüssel (nav.*, *.reiter.*, results.col.*, individual.col.*, short.*, bogen.*, Knöpfe der WKR-Maske mit
+    englischem Text ≤ 16 Zeichen, Spaltenköpfe aus config/i18n/hr.yaml) höchstens max(⌊1,5 × en⌋, en + 6) Zeichen –
+    „Undo“ (4) ≤ 10, „Re-run“ (6) ≤ 12, „Settings“ (8) ≤ 14, „Parallel slalom“ (15) ≤ 22. Kroatisch wird meist
+    10–25 % länger als Englisch. Wo Platz fehlt, die festen Kurzformen dieses Glossars (`kurz`: Br., Kl., Pl.,
+    Pokuš., Str., Diskv., Ispl., Prist., Kval.), keine neuen erfinden; kroatische Abkürzungen enden mit Punkt (br.,
+    str., npr., itd., tj.; „ca.“ = „oko“ oder „cca“). Abkürzungen, die schon etwas anderes heißen, meiden: „pok.“ =
+    pokojni (verstorben), „sud.“ = sud (Gericht), „disk.“ = Diskus/Scheibe. Wo `kurz` gleich `text` ist, passt das
+    volle Wort in die Grenze: nicht kürzen.
+  sprache: >-
+    Kroatische Standardsprache, ijekavisch (vrijeme, mjerenje, pokušaj, prijevod) – keine serbischen oder
+    ekavischen Formen: računalo (nicht računar/kompjuter), datoteka (nicht fajl), tjedan (nicht sedmica), tisuća
+    (nicht hiljada), točka (nicht tačka), uvjet (nicht uslov), sudac (nicht sudija), poveznica (auch „link“ ist üblich),
+    zaslon (Bildschirm), preuzmi (Herunterladen), izbornik (Menü). „Liste“ der App heißen wie im Sport „lista“
+    (startna lista, lista za gledatelje, kontrolna lista), nicht „popis“ – einheitlich.
+  geschlecht: >-
+    Generisches Maskulinum wie in kroatischen Sportlisten und Ausschreibungen (vozač, sudac, suvozač; Mehrzahl vozači,
+    suci). Partizipien mit Personenbezug ebenso („nije startao“, „odjavljen“); wo es leicht geht, unpersönlich umgehen
+    („bez starta“, „odjava vozača“). Englisch „his/her“ fällt meist weg („svoje pokušaje“). Die Kürzel M/F bleiben
+    (A-13) – kroatisch wäre es M/Ž; wo sie in Oberfläche oder Legende stehen, einmal erklären: „M = muški, F = ženski“.
+  platzhalter: >-
+    Ein Platzhalter ({name}, {klasse}, {round}) steht im Satz im Nominativ, die Endung kann nicht angepasst werden –
+    den Satz so bauen, dass der Nominativ passt („Klasa: {klasse}“, „Runda {round} je zaključana“, „Zaključaj:
+    {round}“) statt „Zaključaj {round}“ mit Akkusativ. Zahlen-Platzhalter {n} immer mit Zahlform (siehe oben).
+  zeichen: >-
+    Buchstaben č ć đ š ž (und Č Ć Đ Š Ž) in Unicode-NFC; dž, lj, nj immer als zwei Buchstaben, nie die
+    Ein-Zeichen-Digraphe ǆ ǉ ǌ (U+01C4…U+01CC) – die Prüfung (Schrift, Suche) fände sie sonst nicht. Dateinamen: đ → d
+    (A-19). Gedankenstrich „–“ mit Leerzeichen, Auslassung „…“.
+  unuebersetzt: >-
+    Bleibt wörtlich (A-22, begriffe.yaml `unuebersetzt`): Dolphin (klasa Dolphin), Formula Future, O.O.D., UIM, IOC
+    und die IOC-Kürzel, Codes und Disq.-Buchstaben (6, 2x6, A, D, J, X), Bojen-Kürzel (H/R, R/L, I/A), Σ, Dummy
+    (Mehrzahl in Sätzen „dummyji“ erlaubt, Kopf „Dummy“), Alcatraz, ntfy, Platzhalter, URLs, Startnummern (E01),
+    Einheiten, Lizenznamen, Geräte- und Dienstnamen (iPhone, iPad, GitHub, YAML), M/F.
+  probebilder: >-
+    Aus den Probebildern der Pilotsprachen cs und ar (Scheibe B1, 28.11.2026: Handy 390 × 844, Anzeigetafel
+    1280 × 720, WKR-Bogen A4) – gilt in jeder Sprache zusätzlich zur Längengrenze: (1) Hauptknöpfe im Fuß der
+    WKR-Maske (wkr.geraet.fehlerfrei, fehlerfrei.ab/.an, inOrdnung) haben am Handy 145 px für den Text bei 24 px fett,
+    rund 10 Zeichen je Zeile. Kein Wort darin länger als 10 Zeichen: Sonst trennt der Browser (hyphens: auto) mitten
+    im Wort („Bez penali-“ + „zace ✓“); dann ein kürzeres, gängiges Wort statt des Glossarbegriffs. Das ✓ darf in die
+    zweite Zeile rutschen – auch Englisch tut es („No penalty ✓“). (2) Zeilenköpfe der Bojen-Maske („Tor 1“ aus
+    config/i18n/<id>.yaml `texte`) sind 4,2em breit, etwa 7 Zeichen; länger rutscht die Nummer in die zweite Zeile
+    („Branka“ / „1“) – erlaubt, nicht dafür kürzen. (3) Spaltenköpfe der Bögen im Paar „X / English“ brechen
+    ausgewogen (styles/bogen.css `text-wrap: balance`); ein Teil bis etwa 10 Zeichen steht über zwei Tor-Spalten in
+    einer Zeile. (4) Ein Platzhalter {klasse} bringt sein eigenes Wort im Nominativ mit („Kategorie Dolphin“, „الفئة
+    Dolphin“): davor keine Fügung, die eine gebeugte oder kleingeschriebene Klasse verlangte, sondern ein Gedankenstrich
+    („Trať – {klasse}“). (5) Was der Code setzt, nicht im Text vorwegnehmen: Silbentrennung, Richtung (Bidi),
+    Dezimalzeichen, Isolierung lateinischer Namen im arabischen Satz.
+
+begriffe:
+  # -------------------------------------------------------------------------------------------------------------------
+  # Rulebook (Regel 960) – englisch fest, hier die kroatische Entsprechung
+  # -------------------------------------------------------------------------------------------------------------------
+  driver:
+    text: vozač
+    hinweis: >-
+      Wie im kroatischen Motorbootsport („vozač glisera“); nicht „pilot“ und nicht „natjecatelj“ (allgemein
+      Wettkämpfer). Mehrzahl „vozači“, Reiter „Vozači“; der Stamm steckt auch in „suvozač“ (co-driver).
+  race_official:
+    text: sudac
+    stamm: sud
+    kurz: Sudac
+    hinweis: >-
+      Feste Entsprechung von WKR/race official, wie im Kanuslalom („sudac na vratima“) und in den Regeln des
+      kroatischen Motorbootverbands (suci staze). Keine Buchstaben-Abkürzung: Kroatisch kürzt „sudac“ nicht ab („sud.“
+      läse sich als „sud“ = Gericht), das Wort ist mit 5 Zeichen kürzer als en „Race official“ – Kurzform ist das Wort
+      selbst. Mehrzahl „suci“, Adjektiv „sudački“ für Zusammensetzungen: „sudački zapisnik“ = WKR-Bogen, „sudačka
+      lista“ = WKR-Liste, „raspored sudaca“/„zaduženja sudaca“ = WKR-Einteilung. Bewegliches a: suca, sucu, sucem, suci,
+      suce, sucima enthalten den Stamm „sud“ nicht – der Bericht meldet sie zu Unrecht, bitte übergehen. Nicht
+      „službena osoba“ (allgemein Offizieller).
+  racecourse:
+    text: staza
+    stamm: staz
+    kurz: Staza
+    hinweis: >-
+      Die abzufahrende Strecke mit Toren und Bojen; im Parallelslalom „Staza A“/„Staza B“ wie im Parallel-Skislalom.
+      Abgrenzung zu course = „poligon“ (eigenes Wort, wie das Englische trennt).
+  course:
+    text: poligon
+    hinweis: >-
+      Einer der aufgebauten Parcours der Verzahnung („Poligon 1“, „Poligon 2“) – im Kroatischen das Wort für eine
+      abgesteckte Übungs- und Geschicklichkeitsstrecke (Fahrschule: „vožnja na poligonu“). Unsicher, Alternative
+      „teren“; nie „staza“ (das ist racecourse).
+  attempt:
+    text: pokušaj
+    kurz: Pokuš.
+    hinweis: >-
+      Auch in der Falle „2nd and 3rd attempt each element“ = „2. i 3. pokušaj na elementu“ – dasselbe Wort wie im
+      Englischen. Nicht „vožnja“ (Fahrt; im Kanu- und Skislalom üblich: „prva vožnja“), damit „ponovljena vožnja“ o. Ä.
+      nie mit re-run oder repeat verwechselt wird. Bogen „Lauf {n}“/„Attempt {n}“ = „Pokušaj {n}“. Kurzform „Pokuš.“
+      („1. pokuš.“), nicht „Pok.“ – „pok.“ ist die feste Abkürzung für „pokojni“ (verstorben), neben Kindernamen
+      unglücklich (Lektorat 28.11.2026).
+  element:
+    text: element
+  manoeuvring:
+    text: manevriranje
+    stamm: manevrir
+  parallel_slalom:
+    text: paralelni slalom
+    stamm: paraleln
+    kurz: Paralelni slalom
+  stage:
+    text: disciplina
+    stamm: disciplin
+    hinweis: >-
+      Unsicher. Eine Stage ist hier genau eine Disziplin (Manövrieren, Parallelslalom) mit eigenen Punkten; das
+      Kroatische hat kein Sportwort für „stage“ in diesem Sinn („etapa“ klingt nach Radrennen, „faza“ nach Ablauf).
+      „disciplina“ steht so auch für en „discipline“ – beides meint dasselbe.
+  heat:
+    text: runda
+    stamm: rund
+    hinweis: >-
+      Stufe des Parallelslaloms (Kvalifikacije, Polufinale, Mali finale, Finale, Razigravanje). Nicht „krug“ (heißt
+      auch Runde einer Strecke) und nicht „pokušaj“. Die Standardsprache kennt auch „kolo“ (Turnierrunde, „drugo kolo“)
+      – gewählt „runda“ (HJP: runda = kolo, krug), weil „kolo“ keinen brauchbaren Stamm hat („kol“ steckt in „kolona“,
+      „škola“).
+  preliminary_heat:
+    text: kvalifikacijska runda
+    stamm: kvalifikacij
+    kurz: Kvalifikacije
+    hinweis: >-
+      Wie im kroatischen Ski- und Kanusport „kvalifikacije“ (alle fahren, die besten vier kommen weiter). Als
+      Rundenname kurz „Kvalifikacije“.
+  semi_final:
+    text: polufinale
+    stamm: polufinal
+    kurz: Polufinale
+  final:
+    text: finale
+    stamm: final
+    hinweis: >-
+      Männlich in der Standardsprache (finale, G finala, m – „veliki finale“, „mali finale“, „u malom finalu“), ebenso
+      „polufinale“; Adjektive danach männlich, auch wenn die Umgangssprache Neutrum kennt.
+  re_run:
+    text: razigravanje
+    stamm: razigravanj
+    kurz: Razigravanje
+    hinweis: >-
+      Unsicher. Die Runde nach Gleichstand an der Grenze zum Weiterkommen – „razigravanje“ ist das kroatische Sportwort
+      für ein Entscheidungsspiel um eine Platzierung. Bewusst ein anderes Wort als repeat („ponavljanje“, Wiederholung
+      nach Ausfall). Alternative „dodatna vožnja“ (passt als Kurzform nicht in 12 Zeichen).
+  qualified:
+    text: kvalificiran
+    stamm: kvalifici
+    kurz: Kval.
+    hinweis: >-
+      Vermerk auf der Wertungsliste; als Spaltenkopf oder Zeichen geschlechtsneutral „Kval.“, im Satz reflexiv wie im
+      Sport üblich: „kvalificirao se za polufinale“ (der Stamm deckt es; „kvalificiran je“ klingt nach Ausbildung).
+  gate:
+    text: vrata
+    stamm: vrat
+    kurz: Vrata
+    hinweis: >-
+      Nur Mehrzahl (pluralia tantum) wie im Kanuslalom; „Vrata 5“, „ulazak u vrata 5“ (Entering gate 5), „na vratima“
+      (darum Stamm „vrat“, nicht „vrata“). Falle: „vrat“ steckt auch in „povratak“ (return) und „vratiti“ – der Bericht
+      merkt dort eine Lücke nicht.
+  buoy:
+    text: plutača
+    stamm: plutač
+    kurz: Plutača
+    hinweis: Standardsprache; nicht das dalmatinische „bova“.
+  pontoon:
+    text: ponton
+    kurz: Ponton
+    hinweis: Schwimmsteg wie in kroatischen Marinas; nicht „gat“ oder „mol“ (feste Mole).
+  leaving:
+    text: isplovljavanje
+    stamm: isplov
+    kurz: Ispl.
+    hinweis: >-
+      Seemannswort für das Ablegen vom Liegeplatz („isplovljavanje s veza“; in der Skipperausbildung das Paar
+      „isplovljavanje i pristajanje“). Nicht „odlazak“ – das ist outward (Hinweg), und nicht „polazak“ (zu nah an
+      start). Länge: Der Reiter am Steg-Gerät (en „Leaving“, Grenze 13) ist mit „Isplovljavanje“ (14) ein Zeichen
+      darüber – der Bericht warnt; dort lieber das volle Wort als „Ispl.“, wenn es auf 390 px passt.
+  mooring:
+    text: pristajanje
+    stamm: prista
+    kurz: Prist.
+    hinweis: Seemannswort für das Anlegen; Verb „pristati“ (der Stamm deckt beides).
+  start:
+    text: start
+    kurz: Start
+    hinweis: >-
+      Kroatisch ebenso „start“ (starta, startovi) – in Sätzen gebeugt, auf den Bögen der Spaltenkopf „Start“ (A-22).
+  finish:
+    text: cilj
+    kurz: Cilj
+    hinweis: „ciljna linija“ (finishing line), „start/cilj“ (Start/Finish).
+  man_over_board:
+    text: čovjek u moru
+    stamm: u moru
+    kurz: MOB
+    hinweis: >-
+      „Čovjek u moru!“ ist der Ruf und Name des Manövers in der kroatischen Seefahrt; der Stamm ist der unveränderliche
+      Teil („čovjeka u moru“). Kurzform „MOB“ wie im Englischen: In Kroatien so auf der Taste des Kartenplotters und in
+      der Skipper- und Segelausbildung („MOB manevar“) eingeführt; das selbst gebildete „ČUM“ kennt niemand
+      (Lektorat 28.11.2026, vorher „ČUM“). Die Legende erklärt „MOB = čovjek u moru“. Unsicher bleibt nur, ob Helfer
+      ohne Bootsschein „MOB“ kennen.
+  safety_belt:
+    text: pojas za spašavanje
+    stamm: pojas
+    hinweis: >-
+      Der Rettungsring (so das kroatische Seerecht: „pojas za spašavanje“ = Rettungsring, „prsluk za spašavanje“ =
+      Rettungsweste); passt zum Wortlaut „safety belt“ und meint doch den Ring.
+  knot:
+    text: čvor
+    kurz: Čvor
+    hinweis: >-
+      Gemeinsprachlich und bei Pfadfindern „čvor“ (čvorovi); die traditionelle Seemannssprache sagt „uzao“ (uzlovi).
+      Gewählt „čvor“ wegen Einheitlichkeit mit den Knotennamen und festem Stamm (uzao → uzla).
+  reef_knot:
+    text: ravni čvor
+    kurz: Ravni čvor
+    hinweis: Seemännisch auch „ravni uzao“.
+  bowline:
+    text: pašnjak
+    kurz: Pašnjak
+    hinweis: Der kroatische Name des Palsteks („kralj čvorova“); seemännisch auch „pašnjak“ allein.
+  clove_hitch:
+    text: prsni čvor
+    kurz: Prsni čvor
+    hinweis: >-
+      Unsicher – seemännisch „prsni uzao“, Alternative „dvostruki polučvor“/„dva poluuzla“ (zwei halbe Schläge);
+      Muttersprachler fragen. Alle Knotennamen stehen nur als Spaltenkopf im Nominativ (config/i18n), darum geht die
+      seemännische Form mit „uzao“ dort ohne Schaden für den Bericht – dann aber alle vier gleich.
+  half_hitch:
+    text: polučvor
+    kurz: Polučvor
+    hinweis: >-
+      Unsicher. Wörtlich „half-hitch“ (halber Schlag), seemännisch auch „poluuzao“. Die Zeichnung zeigt das Belegen an
+      einer Klampe – wer es so benennen will: „vezanje na bitvu“; dann aber überall gleich.
+  sheet_bend:
+    text: zastavni čvor
+    stamm: zastavn
+    kurz: Zastavni čvor
+    hinweis: Seemännisch auch „zastavni uzao“ (nach dem Anschlagen der Flagge).
+  penalty:
+    text: kazna
+    stamm: kazn
+    kurz: Kazna
+    hinweis: >-
+      Strafsekunden: „kaznene sekunde“, Mehrzahl „kazne“; nicht „kazneni bodovi“, wo Sekunden gemeint sind.
+  including_penalties:
+    text: uključujući kazne
+    stamm: kazn
+    kurz: s kaznama
+    hinweis: Spaltenköpfe kurz „Vrijeme s kaznama“ (Time incl. pen.).
+  disqualification:
+    text: diskvalifikacija
+    stamm: diskvalifi
+    kurz: Diskv.
+    hinweis: >-
+      Partizip „diskvalificiran“ (der Stamm deckt beides). Kurzform „Diskv.“ – nicht „Disk.“ (läse sich als „disk“,
+      Scheibe/Diskus).
+  results:
+    text: rezultati
+    stamm: rezultat
+    kurz: Rezultati
+    hinweis: Wertungsliste = „lista rezultata“.
+  overall_results:
+    text: ukupni rezultati
+    stamm: ukupn
+    hinweis: „Manoeuvring overall“ = „Manevriranje ukupno“.
+  ranking:
+    text: plasman
+    stamm: plas
+    kurz: Pl.
+    hinweis: >-
+      Platzierung („po plasmanu“, „bolje plasiran“ – der Stamm deckt beides). „1. mjesto“ für den einzelnen Platz ist
+      frei; Spaltenkopf „Pl.“.
+  uim_points:
+    text: UIM bodovi
+    stamm: bod
+    kurz: UIM bodovi
+    hinweis: Ohne Bindestrich wie „UIM pravila“; Einzahl „1 UIM bod“.
+  dead_heat:
+    text: izjednačeni rezultat
+    stamm: izjednač
+    hinweis: >-
+      Das Sportwort für Gleichstand; „dead-heat rule“ = „pravilo za izjednačeni rezultat“. Nicht wörtlich „mrtva
+      utrka“.
+  team_competition:
+    text: ekipni poredak
+    stamm: ekipn
+    kurz: Ekipni poredak
+    hinweis: >-
+      Listenart und Reiter (en überall „Team competition“, Grenze 24 – das volle Wort passt). „poredak“ statt
+      „natjecanje“, weil „natjecanje“ die Veranstaltung (event) ist. „Ekipno“ allein nur als Zwischenüberschrift neben
+      „Pojedinačno“, wie in kroatischen Sportberichten; „Team ranking“ = „Ekipni plasman“.
+  individual_competition:
+    text: pojedinačni poredak
+    stamm: pojedinačn
+  team:
+    text: ekipa
+    stamm: ekip
+    hinweis: Nicht „momčad“ (Ballsport); die Nationalmannschaft wäre „reprezentacija“, hier aber immer „ekipa“.
+  class:
+    text: klasa
+    stamm: klas
+    kurz: Kl.
+    hinweis: >-
+      Wie die Bootsklassen im kroatischen Motorbootsport („klasa Dolphin“, „klasa 3“); nicht „razred“ (Schulklasse) und
+      nicht „kategorija“ (Altersgruppe allgemein).
+  boat:
+    text: čamac
+    stamm: čam
+    hinweis: Bewegliches a (čamca, čamci, čamaca); das Schlauchboot selbst heißt „gumenjak“, gezählt wird „čamac“.
+  co_driver:
+    text: suvozač
+    hinweis: Wie im Rallyesport.
+  race_number:
+    text: startni broj
+    stamm: startn
+    kurz: Br.
+    hinweis: >-
+      Auch für „start number“ – je Sprache EIN Wort. Spaltenkopf „Br.“ (broj), wie auf kroatischen Ergebnislisten.
+  extra_weight:
+    text: balast
+    kurz: Balast
+    hinweis: >-
+      Das Rulebook sagt „ballast required“; kroatisch „balast“ (Seemannswort, Gen. „balasta“). Liste „Extra weights“ =
+      „Balast“ bzw. „Lista balasta“.
+  average_weight:
+    text: prosječna težina
+    stamm: prosječn
+    kurz: Prosj. težina
+  date_of_birth:
+    text: datum rođenja
+    stamm: rođen
+    kurz: Dat. rođ.
+  sex:
+    text: spol
+    kurz: Spol
+    hinweis: Kürzel M/F bleiben (A-13), kroatisch wäre M/Ž – siehe stil.geschlecht.
+  surname:
+    text: prezime
+    stamm: prezim
+    kurz: Prezime
+    hinweis: „Surname, first name“ = „Prezime, ime“.
+  nationality:
+    text: državljanstvo
+    stamm: držav
+    hinweis: >-
+      Im Sinn der vertretenen Nation (IOC-Kürzel) – wie im kroatischen Reisepass („Državljanstvo / Nationality“) und in
+      den Regeln des IOC. Nicht „nacionalnost“: das heißt im Kroatischen auch Volkszugehörigkeit (narodnost) – heikel
+      auf einer Liste mit Kindern (Lektorat 28.11.2026, vorher „nacionalnost“). Auf Listen als Spaltenkopf „Država“;
+      der Stamm „držav“ deckt beides (und ist derselbe wie bei country).
+  posting:
+    text: objava
+    stamm: objav
+    hinweis: „Time of posting“ = „Vrijeme objave“; „posted“ = „objavljen“ (Stamm deckt beides).
+  starting_order:
+    text: startni redoslijed
+    stamm: redoslijed
+    kurz: Startna lista
+    hinweis: >-
+      Im Satz „startni redoslijed“ (order of starts = „redoslijed startova“), als Reiter und Titel die gewohnte
+      „Startna lista“.
+  championship:
+    text: prvenstvo
+    stamm: prvenstv
+    hinweis: „club championship“ = „klupsko prvenstvo“.
+
+  # -------------------------------------------------------------------------------------------------------------------
+  # Organisation – das Rulebook hat kein Wort dafür
+  # -------------------------------------------------------------------------------------------------------------------
+  small_final:
+    text: mali finale
+    stamm: final
+    kurz: Mali finale
+    hinweis: >-
+      Kroatisches Sportwort für das Spiel um Platz 3. Stamm nur „final“, weil „mali“ sich beugt (malog finala, u malom
+      finalu) – dass „mali“ dasteht, prüft der Mensch.
+  dropped_attempt:
+    text: odbačeni pokušaj
+    stamm: odba
+    hinweis: >-
+      Wie das Streichergebnis beim Segeln („odbačeni rezultat“); Verb „odbaciti“, „odbacuje se“. Stamm „odba“, weil
+      Verb und Präsens c statt č haben (odbac-) – „odbač“ verlöre sie (Lektorat 28.11.2026).
+  not_scored:
+    text: ne bodovati
+    stamm: bod
+    hinweis: „Do not score a discipline“ = „Ne boduj disciplinu“; „not scored“ = „ne boduje se“.
+  did_not_start:
+    text: nije startao
+    stamm: start
+    kurz: Nije startao
+    hinweis: >-
+      Generisches Maskulinum wie auf kroatischen Ergebnislisten (nije startao/startala); wo es passt, unpersönlich „bez
+      starta“. Der Buchstabe X bleibt. Stamm nur „start“ (vorher „nije start“): Mehrzahl „nisu startali“ und das
+      empfohlene „bez starta“ enthalten „nije“ nicht; so meldet der Bericht nur, wo „start“ fehlt („nije nastupio“).
+  penalty_code:
+    text: šifra
+    stamm: šifr
+    kurz: Šifra
+    hinweis: >-
+      Nummer eines Fehlers („šifra kazne“, Legende „Šifre kazni“). Für den Geräte-Code und den QR-Code das gewöhnliche
+      „kôd“ mit Dach, wie Pravopis und Microsoft hr es von der Präposition „kod“ (bei) unterscheiden („QR kôd“, „kôd
+      uređaja“, „Unesite kôd“) – der Bericht meldet dort „šifr“ zu Unrecht, bitte übergehen. Nicht „lozinka“ (Passwort).
+  interleaving:
+    text: preplitanje
+    stamm: prepl
+    kurz: Preplitanje
+    hinweis: >-
+      Unsicher, gebildetes Wort wie en „interleaving“ (kein Verbandswort): das Verweben der Klassen zu einer Startfolge;
+      „isprepleten“/„prepleteno“ (interleaved) enthalten den Stamm.
+  lane:
+    text: linija
+    stamm: linij
+    kurz: Linija
+    hinweis: >-
+      Unsicher. Eine Reihe der Verzahnung („Linija A“). Nicht „staza“ (racecourse) und nicht „traka“ – deren Dativ
+      „traci“ verlöre den Stamm. Falle: „linija“ heißt im Regelwerk auch die Ziellinie („ciljna linija“, „startna
+      linija“) – dort meldet der Bericht für „lane“ nichts; Verzahnung und Regelwerkstexte berühren sich aber kaum.
+      Alternative „kolona“ (eine Reihe, die nacheinander losfährt), nicht „stupac“ (Spalte).
+  operation:
+    text: provedba
+    stamm: provedb
+    kurz: Provedba
+    hinweis: >-
+      Unsicher. Reiter für den Ablauf am Wettkampftag: „provedba natjecanja“ (Durchführung, wie in kroatischen
+      Pravilnici „o provedbi natjecanja“). Englisch vorläufig; Alternative „Dan natjecanja“. „Reset operation“ =
+      „Vrati provedbu na početak“ (Microsoft hr sagt für reset „vrati na početno“/„ponovno postavi“; „resetiraj“ ist
+      Umgangssprache).
+  start_release:
+    text: odobrenje starta
+    stamm: odobr
+    kurz: Odobrenje starta
+    hinweis: Knopf „Odobri start“; der Stamm deckt Verb und Substantiv.
+  display_board:
+    text: semafor
+    hinweis: >-
+      Das kroatische Sportwort für die Anzeigetafel. Folge: Die Parcours-Ampel (betrieb.ampel.*, en „Racecourse“)
+      heißt nie „semafor“, sondern „status staze“. Unsicher, Alternative „info-zaslon“.
+  spectator_list:
+    text: lista za gledatelje
+    stamm: gledatelj
+  notice_board:
+    text: oglasna ploča
+    stamm: oglasn
+    kurz: Oglasna ploča
+    hinweis: Fassung der Wertungsliste „za oglasnu ploču“, Gegenstück „Interna“.
+  pontoon_entry:
+    text: ulaz na ponton
+    stamm: ulaz
+    kurz: Ulaz na ponton
+    hinweis: >-
+      Unsicher. Wörtlich wie en; „to pontoon entry in …“ = „do ulaza na ponton za …“. Liste „Lista ulaza na ponton“.
+  checklist:
+    text: kontrolna lista
+    stamm: kontroln
+    kurz: Kontrolna lista
+    hinweis: >-
+      Laufzettel; Alternative „popratnica“ (Begleitzettel). Die Prüfliste der Knoten am Gerät darf anders heißen:
+      „provjera čvorova“ (nicht „popis“, siehe stil.sprache). Länge: „Kontrolna lista“ (15) liegt genau auf der Grenze
+      von en „Checklist“.
+  results_booklet:
+    text: bilten rezultata
+    stamm: bilten
+    hinweis: Wie das amtliche Ergebnisheft kroatischer Wettkämpfe („službeni bilten“).
+  sheet:
+    text: zapisnik
+    stamm: zapisni
+    hinweis: >-
+      Der gedruckte WKR-Bogen = „sudački zapisnik“ (wie in vielen Sportarten). Mehrzahl „zapisnici“ (k → c, der Stamm
+      deckt es). Nicht „list“ (zu nah an „lista“), nicht „obrazac“ (Formular allgemein).
+  position:
+    text: pozicija
+    stamm: pozicij
+  setup:
+    text: shema
+    stamm: shem
+    hinweis: >-
+      Unsicher. Welche Positionen und Bögen ein Parcours hat („shema pozicija“, „vlastite sheme“). Nicht „postavka“
+      (das sind settings) und nicht „raspored“ (passt besser zur WKR-Einteilung, „raspored sudaca“); Alternative
+      „postava“.
+  course_drawing:
+    text: skica staze
+    stamm: skic
+  outward:
+    text: odlazak
+    stamm: odla
+    kurz: Odlazak
+    hinweis: >-
+      Hinweg; Knopf „ODLAZAK“, „u odlasku“ (outward run), „lijeva strana u odlasku“. Bewegliches a: odlaska, odlasku
+      (Stamm „odla“ deckt es).
+  return_run:
+    text: povratak
+    stamm: povrat
+    kurz: Povratak
+    hinweis: Rückweg; Knopf „POVRATAK“, „u povratku“, „Return reversed“ = „Povratak obrnuto“.
+  side:
+    text: strana
+    stamm: stran
+    hinweis: >-
+      Falle: Der Stamm „stran“ steckt auch in „stranica“ (page) – der Bericht merkt eine Verwechslung nicht; „strana“
+      nur für die Seite einer Boje bzw. Racecourse A/B.
+  at_the_table:
+    text: za stolom
+    stamm: stol
+    kurz: Za stolom
+  timing:
+    text: mjerenje vremena
+    stamm: mjeren
+    hinweis: „Stopwatch“ = „štoperica“.
+  late_entries:
+    text: naknadne prijave
+    stamm: naknadn
+    kurz: Naknadne prijave
+  weighing:
+    text: vaganje
+    stamm: vagan
+    kurz: Vaganje
+    hinweis: „izvagan“/„nije izvagan“ (weighed/not weighed) enthalten den Stamm.
+  substitute:
+    text: zamjena
+    stamm: zamjen
+    hinweis: „substitute co-driver“ = „zamjenski suvozač“.
+  origin:
+    text: pripadnost
+    hinweis: >-
+      Wofür ein Vozač fährt (Verein, Bundesland, Land) – im Sport eingeführt als „klupska pripadnost“, „državna
+      pripadnost“; allein („Pripadnost“ als Spaltenkopf) etwas ungewohnt, aber verständlich. Nicht „podrijetlo“
+      (Abstammung).
+  club:
+    text: klub
+    stamm: klu
+    hinweis: >-
+      Stamm „klu“, damit das Adjektiv „klupski“ (b → p: klupsko prvenstvo, klupska pripadnost) mitzählt – die
+      Clubmeisterschaft kommt in der Oberfläche oft vor (Lektorat 28.11.2026, vorher ohne Stamm = „klub“). „klu“ steckt
+      sonst fast nur in „klupa“ (Bank).
+  country:
+    text: država
+    stamm: držav
+  federal_state:
+    text: savezna zemlja
+    stamm: savezn
+    hinweis: >-
+      Ein deutsches Bundesland, wie die kroatische Bezeichnung der Länder Deutschlands („savezna zemlja“); kurz
+      „Zemlja“ (en „State“). Stamm „savezn“ (vorher „zemlj“): Der Genitiv Mehrzahl „saveznih zemalja“ (bewegliches a)
+      enthält „zemlj“ nicht, das Adjektiv steht in jeder Form.
+  abbreviation:
+    text: kratica
+    stamm: kratic
+  event:
+    text: natjecanje
+    stamm: natjecanj
+    kurz: Natjecanje
+    hinweis: >-
+      Die Veranstaltung (Reiter, „Use for this event“ = „Koristi za ovo natjecanje“). Darum heißen team/individual
+      competition „ekipni/pojedinačni poredak“.
+  pair:
+    text: par
+    hinweis: >-
+      Zwei Starter im Parallelslalom (para, parovi). Der kurze Stamm steckt auch in „paralelni“ und „uparivanje“ – der
+      Bericht prüft hier wenig.
+  repeat:
+    text: ponavljanje
+    stamm: ponavlj
+    hinweis: >-
+      Wiederholung nach Ausfall („ponavljanje nakon kvara“, „Repeat pending“ = „ponavljanje na čekanju“, nicht wörtlich
+      „otvoreno“); Verb unvollendet „ponavlja se“, „Koji čamci ponavljaju?“ (deckt der Stamm), nicht „ponovit će se“.
+      Nie wie re-run („razigravanje“). Knöpfe als Substantiv („Ponavljanje …“, „Ponavljanje za oba“), dann passt der
+      Stamm; ein Imperativ „Ponovi …“ oder das Partizip „ponovljen“ fallen heraus (pon-o-v), der Bericht meldet sie. Der
+      Knopf „Repeat trial run“ = „Ponovi probu“ ist ein anderer Sinn – dort zu Unrecht gemeldet.
+  message:
+    text: poruka
+    stamm: poru
+    hinweis: >-
+      Text auf der Anzeigetafel und Nachricht an Geräte. Stamm „poru“ (vorher „poruk“), weil Dativ/Lokativ „poruci“
+      (k → c, „u poruci“) sonst herausfiele; „poru“ steckt auch in „preporuka“ (Empfehlung) – kaum je im selben Satz.
+  withdraw:
+    text: odjaviti
+    stamm: odjav
+    hinweis: >-
+      Starter abmelden („odjava“, „odjavljen“, „Take back the withdrawal“ = „Poništi odjavu“). Ein WKR-Gerät, das seine
+      Liste abgibt (sign off), heißt anders: „predati listu“.
+
+  # -------------------------------------------------------------------------------------------------------------------
+  # Bedienung – Wörter der Oberfläche
+  # -------------------------------------------------------------------------------------------------------------------
+  data_entry:
+    text: unos podataka
+    stamm: unos
+    kurz: Unos podataka
+  enter:
+    text: unijeti (unesite, uneseno)
+    stamm: unes
+    hinweis: >-
+      Verb „unijeti“, Knopf „Unesi“, Hinweis „Unesite …“, Partizip „uneseno“ – der Stamm „unes“ deckt Imperativ und
+      Partizip; Infinitiv „unijeti“ und Substantiv „unos“ meldet der Bericht zu Unrecht. „Entering gate 5“ im Regelwerk
+      = „ulazak u vrata 5“, nicht dieses Wort.
+  device:
+    text: uređaj
+  operating_computer:
+    text: upravljačko računalo
+    stamm: upravljačk
+    hinweis: >-
+      Auch für „control computer“. „računalo“ (nicht „računar“); „Waiting for the operating computer …“ = „Čeka se
+      upravljačko računalo …“.
+  pairing:
+    text: uparivanje
+    stamm: upar
+    kurz: Upari
+    hinweis: >-
+      Wie Bluetooth auf Kroatisch („upari“, „upareno“, „uparivanje“). „unpair“ = „poništi uparivanje“. Nicht „par“
+      (pair im Parallelslalom).
+  read_link:
+    text: poveznica za pregled
+    stamm: poveznic
+  room:
+    text: kanal
+    hinweis: >-
+      Der verschlüsselte Kanal („Zatvori kanal“, „Napusti kanal“). Nicht „soba“: deren Stamm „sob“ steckt in „osoba“
+      und die Formen (sobi, sobu) verlören „soba“. „needs less room“ = „treba manje mjesta“.
+  form:
+    text: maska
+    stamm: mask
+    hinweis: >-
+      Unsicher. Eingabemaske am WKR-Gerät („maska za unos“; „ekranska maska“ ist altes kroatisches EDV-Wort für den
+      Eingabebildschirm). Nicht „obrazac“ – dessen Formen (obrasca, obrasci) haben keinen festen Stamm. Falle: In
+      Access hr heißt „maska za unos“ das Eingabeformat (input mask) – darum in Sätzen lieber „maska“ allein oder
+      „način unosa“ (Art der Eingabe: gumbi, plutače, slika, tablica).
+  practice:
+    text: vježba
+    stamm: vježb
+    kurz: Vježba
+    hinweis: Band „VJEŽBA“, „Završi vježbu“, „Napusti vježbu“.
+  trial_run:
+    text: proba
+    stamm: prob
+    kurz: Proba
+    hinweis: >-
+      „Trial run – nothing is sent“ = „Proba – ništa se ne šalje“. Der Stamm „prob“ steckt auch in „problem“ – der
+      Bericht prüft hier wenig.
+  undo:
+    text: poništi
+    stamm: poništ
+    kurz: Poništi
+    hinweis: Wie „Poništi“ in Office hr.
+  backup:
+    text: sigurnosna kopija
+    stamm: sigurnosn
+  template:
+    text: predložak
+    stamm: predlo
+    hinweis: Lautwechsel (predloška, predlošci) – der Stamm „predlo“ deckt alle Formen.
+  history:
+    text: povijest
+  sample_data:
+    text: ogledni podaci
+    stamm: ogledn
+    hinweis: Auch „Sample view“ = „ogledni prikaz“, „sample field“ = „ogledno polje vozača“.
+  print:
+    text: ispis
+    stamm: ispi
+    kurz: Ispiši
+    hinweis: Knopf „Ispiši“, Titel „Ispis“, „printed“ = „ispisano“ (der Stamm deckt s/š).
+  page:
+    text: stranica
+    stamm: stranic
+    kurz: Str.
+  column:
+    text: stupac
+    stamm: stup
+    hinweis: >-
+      Bewegliches a (stupca, stupci, stupaca – nur „stup“ steht in jeder Form); „redak“ = Zeile, wie in Excel hr.
+      Falle: „stup“ steckt auch in „pristup“, „postupak“, „dostupan“ – der Bericht prüft hier wenig.
+  settings:
+    text: postavke
+    stamm: postavk
+    kurz: Postavke
+  lock:
+    text: zaključati
+    stamm: zaključ
+    hinweis: >-
+      „Lock interleaving“ = „Zaključaj preplitanje“, „locked“ = „zaključano“, „Release print lock“ = „Otključaj ispis“.
+      Falle: „zaključiti“ (abschließen, folgern) hat denselben Stamm – „Close the list“ (WKR-Gerät) darum „Zatvori
+      listu“ bzw. „Završi listu“, nie „Zaključi listu“, damit „zaključ-“ nur „sperren“ heißt.

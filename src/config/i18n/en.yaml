@@ -11,8 +11,8 @@
 # Die Bojen-Kürzel (H/R, R/L ...) bleiben in allen Sprachen gleich, damit die
 # Listen zur Auswertung passen; die Hinweise erklären sie auf Englisch.
 # Menünamen der Positionen (`menue`) übersetzt eine Sprache erst mit einem Block `menue`
-# (SP-08, 28.11.2026, noch zu bestätigen); diese Datei hat ihn noch nicht – die Menüs
-# bleiben bis dahin deutsch.
+# (SP-08, 28.11.2026, noch zu bestätigen). Englisch hat ihn seit Scheibe B1 (28.11.2026) –
+# sonst stünden englische Listen mit deutschen Menünamen neben tschechischen mit übersetzten.
 #
 # Weitere Sprachen (Plan Sprachen 28.11.2026, A-10): je Sprache eine Datei i18n/<id>.yaml
 # wie diese – `uebersetzungen.<id>` mit texte, hinweise, bezeichnungen (nach deutschem
@@ -117,3 +117,32 @@ uebersetzungen:
       "Schotstek": "Sheet bend"
       "Webleinstek": "Clove-hitch"
       "Klampe": "Half-hitch"
+    # Menünamen der Positionen (SP-08, Scheibe B1, 28.11.2026, noch zu bestätigen): mit `menue` prüft
+    # config/validate.ts jeden (MISSING_TEXT). Wörter wie oben und in den Katalogen (src/i18n/en/):
+    # timing, pontoon (leaving / mooring), pontoon entry, gate, racecourse, man-over-board (Regel 960);
+    # „Fahrweg“ = course (lists.wkr.parcours), „Schikane“ = chicane (wie listopt.*), „frontal“ =
+    # head-on. „Möwe“ ist der Name des Aufbaus (aufbauten/moewe.yaml) und bleibt.
+    menue:
+      "Zeitnahme": "Timing"
+      "Steg (Ablegen / Anlegen)": "Pontoon (leaving / mooring)"
+      "Vorsteg": "Pontoon entry"
+      "Tor 5 (Einfahrt)": "Gate 5 (entry)"
+      "Tor 5 (Einfahrt + Parcoursüberwachung)": "Gate 5 (entry + racecourse monitoring)"
+      "Tor 5 (Einfahrt + Parcoursüberwachung mit Start und Ziel)": "Gate 5 (entry + racecourse monitoring with start and finish)"
+      "Mann-über-Bord / Schikane": "Man-over-board / chicane"
+      "Parcours einfach (nur Fahrweg)": "Racecourse simple (course only)"
+      "Parcours einfach mit Start und Ziel": "Racecourse simple with start and finish"
+      "Knoten": "Knots"
+      "Parallelslalom (nur Fahrweg)": "Parallel slalom (course only)"
+      "Tore 1 / 3 / 5": "Gates 1 / 3 / 5"
+      "Tore 1 / 3 / 5 ohne Start/Ziel": "Gates 1 / 3 / 5 without start/finish"
+      "Tore 2 / 4 / 5": "Gates 2 / 4 / 5"
+      "Tore 2 / 4 / 5 ohne Start/Ziel": "Gates 2 / 4 / 5 without start/finish"
+      "Tore 1 / 3 / 5 (frontal)": "Gates 1 / 3 / 5 (head-on)"
+      "Tore 2 / 4 / 5 (frontal)": "Gates 2 / 4 / 5 (head-on)"
+      "Start/Ziel (Zeitnahme + Start-/Zieltor-Bojen)": "Start/finish (timing + start/finish gate buoys)"
+      "Rechts (Tor 1 / 3 + Mann-über-Bord)": "Right (gates 1 / 3 + man-over-board)"
+      "Links (Tor 2 / 4 / 5 + Speedbojen)": "Left (gates 2 / 4 / 5 + speed buoys)"
+      "Elektronische Zeiterfassung mit Start und Ziel": "Electronic timing with start and finish"
+      "Tore 1 / 3 / 5 mit Fehler Tor 5 (Möwe)": "Gates 1 / 3 / 5 with gate 5 penalty (Möwe)"
+      "Tore 2 / 4 / 5 von links (Möwe)": "Gates 2 / 4 / 5 from the left (Möwe)"

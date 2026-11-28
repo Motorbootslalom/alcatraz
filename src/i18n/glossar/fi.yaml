@@ -1,0 +1,424 @@
+# =====================================================================================================================
+# Glossar Finnisch (fi, Suomi) – Stilregeln und Übersetzung der Begriffe aus begriffe.yaml (Plan Sprachen 28.11.2026,
+# docs/plan-sprachen.md §5.3/§5.4, Scheibe B0)
+# =====================================================================================================================
+# Format im Kopf von begriffe.yaml: `stil` frei für Menschen, `begriffe.<id>` = { text, stamm, kurz, hinweis }.
+# Begriffe mit `unuebersetzt` (Dolphin, Formula Future, O.O.D., UIM, IOC, Codes, Bojen-Kürzel, Σ, Dummy, Alcatraz,
+# ntfy) stehen hier nicht – sie bleiben wörtlich.
+#
+# Grundlage: Vorlage Englisch (Rulebook Regel 960), Fachwörter, wie finnische Sportverbände sie gebrauchen:
+# Ergebnislisten und Wettkampfwörter (alkuerä, välierä, finaali, pikkufinaali, hylätty/„hyl.“, kilpailunumero,
+# ajanotto, jälki-ilmoittautuminen), Bootsfahren (laituri, poiju, kiinnittyminen/irtautuminen, mies yli laidan),
+# Knoten nach Pfadfinder- und Segelgebrauch, Bedienwörter wie in finnischen Betriebssystemen (Tulosta, Kumoa,
+# Asetukset, varmuuskopio, pariliitos). Zahlformen geprüft mit Intl.PluralRules('fi') in Node (1 → one, sonst other,
+# auch 21 und 101).
+#
+# Stamm (`stamm`): Finnisch beugt mit Stufenwechsel (astevaihtelu: rata → radan, lähtö → lähdön, luokka → luokan) –
+# darum steht als Stamm, was JEDE Form enthält. Wo das zu kurz würde, um noch etwas zu prüfen („rata“), steht die
+# Grundform, und `hinweis` nennt die Formen, die der Bericht dann fälschlich als Lücke meldet.
+#
+# Entwurf 28.11.2026 (Claude), noch zu bestätigen; kein Muttersprachler hat ihn gelesen (SP-12). Datenschutz: keine
+# Namen von Personen oder Vereinen.
+# Lektorat 28.11.2026 (zweiter Agent, B0): sheet bend „lippusolmu“ statt „skuuttisolmu“ (Name der Pfadfinder-Knotenreihe
+# merimiessolmu, paalusolmu, siansorkka, lippusolmu, puolivaltikka); siansorkka gesichert; Zahlformen um das Verb im
+# Singular ergänzt; Abgrenzungen discipline/laji, Datum der Veranstaltung, lähtönumero, Jury, „abgelehnt“ ohne hylätä.
+
+stil:
+  anrede: >-
+    Unpersönlich: Anweisungen im Imperativ Singular („Valitse luokka.“, „Tallenna varmuuskopio.“), Hinweise und
+    Meldungen im Passiv („Tiedot tallennetaan vain tähän selaimeen.“), Rückfragen als Passivfrage („Poistetaanko rata
+    ”{name}”?“). Das Pronomen „sinä/sinun“ möglichst nicht ausschreiben, nie siezen („Te“, teitittely) – das wirkt in
+    finnischer Software steif und amtlich (abweichend vom Plan §B0 „fi passiv bzw. Te“: nur Passiv).
+  knoepfe: >-
+    Imperativ 2. Person Singular wie in Windows, macOS, iOS und Android auf Finnisch: „Tulosta“, „Tallenna“, „Peruuta“,
+    „Kumoa“, „Lisää rata“, „Lähetä“. Nie Infinitiv („Tulostaa“), nie Passiv. Zustände und Stempel als Partizip Perfekt
+    Passiv: „Lähetetty“, „Julkaistu“, „Lukittu“. Erstes Wort groß, der Rest klein.
+  anfuehrungszeichen: >-
+    ”…” – dasselbe Zeichen U+201D vorn und hinten (nicht “…” wie im Englischen, nicht „…“), innen ’…’ (U+2019 beide).
+    »…» gibt es, ist aber selten; nicht verwenden.
+  datum:
+    muster: pp.kk.vvvv
+    hinweis: >-
+      `date.pattern` = „pp.kk.vvvv“ (päivä, kuukausi, vuosi) – klein wie auf finnischen Formularen (Kela, Vero); der
+      Plan nennt „PP.KK.VVVV“, beides wird verstanden. SPRACHDATEN fi `datum: punkt`: geschrieben 01.12.2019 (die App
+      schreibt führende Nullen – in Tabellen und Formularen richtig; im Fließtext schreibt man finnisch lieber
+      1.12.2019, Texte der Kataloge darum ohne Nullen), ohne Schlusspunkt und ohne Leerzeichen. Mit Uhrzeit
+      „01.12.2019 14:30“ ohne Komma (A-3). Im Fließtext steht vor einer Uhrzeit „klo“; die Norm schreibt „14.30“, die
+      App schreibt „14:30“ – in digitalen Anzeigen gebräuchlich, nicht umstellen.
+  dezimal: >-
+    Komma (SPRACHDATEN fi `dezimal: ','`): „63,45 s“, „2,5 kg“. Tausender mit (geschütztem) Leerzeichen: „1 000“.
+    Zwischen Zahl und Einheit ein Leerzeichen, auch vor %: „5 %“.
+  zahlformen:
+    folge: [one, other]
+    bedeutung: >-
+      Zwei Formen, getrennt durch „ | “ (SPRACHDATEN fi `plural`): one nur für genau 1, other für alles andere (0, 2,
+      5, 11, 21, 101, Brüche). Nach einer Zahl ab 2 steht das Nomen im Partitiv SINGULAR („2 kuljettajaa“), nie im
+      Plural. Ein Adjektiv davor steht ebenso im Partitiv („{n} avoin lista | {n} avointa listaa“), und ist die Wendung
+      Subjekt, bleibt das Verb im Singular („{n} kuljettaja odottaa | {n} kuljettajaa odottaa“, nie „odottavat“ – die
+      häufigste Falle beim Übersetzen aus „2 drivers are waiting“). Steht die Wendung in einem anderen Fall als
+      Nominativ/Akkusativ, stimmt das Nomen im Singular mit dem Zahlwort überein, und oft sind beide Formen gleich
+      („{n} kuljettajalla | {n} kuljettajalla“) – trotzdem immer beide schreiben.
+    muster: '{n} kuljettaja | {n} kuljettajaa'
+    beispiele:
+      '1': 1 kuljettaja
+      '2': 2 kuljettajaa
+      '5': 5 kuljettajaa
+      '11': 11 kuljettajaa
+      '21': 21 kuljettajaa
+  grossKlein: >-
+    Satzschreibung überall: Überschriften, Reiter, Knöpfe, Spaltenköpfe nur mit großem Anfangsbuchstaben („Lähtölupa“,
+    „Joukkuekilpailun tulokset“), nie jedes Wort groß. Sprachen, Nationalitäten, Monate, Wochentage klein („englanti“,
+    „suomalainen“, „joulukuu“). Klassen: „luokka 3“, „Dolphin-luokka“. Bänder der WKR-Maske, die im Englischen ganz in
+    Großbuchstaben stehen, bleiben es („HARJOITUS“, „MENO“, „PALUU“, „HYL“).
+  laenge: >-
+    Kurzschlüssel (nav.*, *.reiter.*, results.col.*, individual.col.*, short.*, bogen.*, Knöpfe in wkr.geraet.* mit
+    englischem Text bis 16 Zeichen) höchstens max(1,5 × en, en + 6) Zeichen – Bericht `npm run sprachen:bericht -- fi`.
+    Finnisch wird durch Zusammensetzungen und Endungen lang. Dafür: im Spaltenkopf und auf Knöpfen Nominativ statt
+    Genitivkette; die festen Kurzformen unten (`kurz`); übliche Abkürzungen mit Punkt: lk. (luokka), nro (numero),
+    vp (virhepisteet), hyl. (hylätty), sis. (sisältäen), yht. (yhteensä), n. (noin, „ca.“), klo; Wiederholungen weglassen,
+    die der Kopf schon sagt. Meldungsvorlagen ≤ MELDUNG_MAX (meldungen.test.ts) – Finnisch wird dort als eine der
+    ersten Sprachen knapp. Lange Wörter trennt der Browser (A-23, `lang="fi"`), nie mit festem Bindestrich vorbeugen.
+  geschlecht: >-
+    Finnisch kennt kein grammatisches Geschlecht: „his/her“, „er/sie“ entfallen oder heißen „hän/hänen“ („each driver
+    runs his/her attempts“ = „kuljettaja ajaa suorituksensa“ – Possessivsuffix statt Pronomen).
+  platzhalter: >-
+    An Platzhalter nie eine Endung hängen ({name}:n, {klasse}lla) – der Inhalt ist unbekannt und lässt sich nicht
+    beugen. Stattdessen Apposition oder Nominativ: „luokka {klasse}“, „kuljettaja {name}“, „Rata: {name}“,
+    „{nr}. suoritus“ bzw. „Suoritus {n}“. Ein unübersetztes Wort, Kürzel oder Code als erstes Glied mit Bindestrich und
+    das finnische Grundwort beugen: „Dolphin-luokan“, „UIM-pisteet“, „IOC-lyhenne“, „X-merkintä“, „dummy-kuljettaja“.
+    Wo ein Kürzel selbst gebeugt werden muss, mit Doppelpunkt: „UIM:n“, „X:n“; „O.O.D.“ möglichst im Nominativ lassen
+    („Päätöksen tekee O.O.D.“).
+  unuebersetzt: >-
+    Wie begriffe.yaml `unuebersetzt` und A-22: Dolphin, Formula Future, O.O.D., UIM, IOC, Codes und Disq.-Buchstaben
+    (6, 2x6, D, J, X), Bojen-Kürzel (H/R, R/L, I/A), Σ, Dummy, Alcatraz, ntfy, Startnummern, Einheiten, Lizenznamen,
+    Geräte- und Dienstnamen, die Geschlechtskürzel M/F (nicht M/N, A-13). Spaltenkopf „Start“ auf den Bögen bleibt.
+  doppeldeutig: >-
+    Drei finnische Wörter decken zwei Begriffe der App ab – im Satz eindeutig machen: „tulos“ (Ergebnis) und „tulostaa“
+    (drucken; „tulosta“ ist Partitiv von tulos UND Imperativ „drucke“) – Knopf „Tulosta“, Liste „Tulokset“; „sivu“ ist
+    nur die Druckseite, die Seite einer Boje heißt „puoli“; „virhe“ ist Fehlerpunkt am Parcours und Programmfehler –
+    für Programmfehler wo möglich „ongelma“ oder genau sagen, was nicht ging.
+  probebilder: >-
+    Aus den Probebildern der Pilotsprachen cs und ar (Scheibe B1, 28.11.2026: Handy 390 × 844, Anzeigetafel
+    1280 × 720, WKR-Bogen A4) – gilt in jeder Sprache zusätzlich zur Längengrenze: (1) Hauptknöpfe im Fuß der
+    WKR-Maske (wkr.geraet.fehlerfrei, fehlerfrei.ab/.an, inOrdnung) haben am Handy 145 px für den Text bei 24 px fett,
+    rund 10 Zeichen je Zeile. Kein Wort darin länger als 10 Zeichen: Sonst trennt der Browser (hyphens: auto) mitten
+    im Wort („Bez penali-“ + „zace ✓“); dann ein kürzeres, gängiges Wort statt des Glossarbegriffs. Das ✓ darf in die
+    zweite Zeile rutschen – auch Englisch tut es („No penalty ✓“). (2) Zeilenköpfe der Bojen-Maske („Tor 1“ aus
+    config/i18n/<id>.yaml `texte`) sind 4,2em breit, etwa 7 Zeichen; länger rutscht die Nummer in die zweite Zeile
+    („Branka“ / „1“) – erlaubt, nicht dafür kürzen. (3) Spaltenköpfe der Bögen im Paar „X / English“ brechen
+    ausgewogen (styles/bogen.css `text-wrap: balance`); ein Teil bis etwa 10 Zeichen steht über zwei Tor-Spalten in
+    einer Zeile. (4) Ein Platzhalter {klasse} bringt sein eigenes Wort im Nominativ mit („Kategorie Dolphin“, „الفئة
+    Dolphin“): davor keine Fügung, die eine gebeugte oder kleingeschriebene Klasse verlangte, sondern ein Gedankenstrich
+    („Trať – {klasse}“). (5) Was der Code setzt, nicht im Text vorwegnehmen: Silbentrennung, Richtung (Bidi),
+    Dezimalzeichen, Isolierung lateinischer Namen im arabischen Satz.
+
+begriffe:
+  # -------------------------------------------------------------------------------------------------------------------
+  # Rulebook
+  # -------------------------------------------------------------------------------------------------------------------
+  driver: { text: kuljettaja, stamm: kuljettaj }
+  race_official:
+    text: tuomari
+    stamm: tuomar
+    kurz: tuom.
+    hinweis: >-
+      Feste Entsprechung für WKR/race official (wie „porttituomari“ im Kanuslalom): tuomari, Mehrzahl tuomarit;
+      Zusammensetzungen tuomarilomake (WKR-Bogen), tuomarilista (WKR-Liste), tuomarilaite (WKR-Gerät). „Tuomari“ ist
+      selbst kurz genug für Reiter und Spaltenköpfe – die Abkürzung „tuom.“ nur, wo auch das nicht passt; keine
+      Buchstabenkürzel wie „RT“. Nicht „toimitsija“ (jeder Helfer, auch Zeitnahme und Büro). Die Jury des Rulebooks
+      („The jury can decide another starting order“) heißt „jury“, nie „tuomaristo“ – das enthält den Stamm „tuomar“
+      und klänge nach den WKR; der Protest Judge (nicht in der App) wäre „protestituomari“.
+  racecourse:
+    text: kilparata
+    stamm: kilpara
+    kurz: kilparata
+    hinweis: >-
+      Unsicher. Trennt wie das Englische von „course“ (= rata): „Kilparata A“, „Kilparata B“, „ohjailun kilparata“.
+      Natürlicher wäre in beiden Fällen „rata“ (so trennt auch das Deutsche nicht); gewählt, weil begriffe.yaml die
+      Trennung verlangt. Stamm „kilpara“ deckt kilparadan/kilparadalla (Stufenwechsel).
+  course:
+    text: rata
+    stamm: rata
+    hinweis: >-
+      „Rata 1“, „Rata 2“ der Verzahnung. Stufenwechsel: radan, radalla, radalle, radat, radoilla enthalten „rata“ nicht
+      – der Bericht meldet solche Schlüssel als Lücke, das ist kein Fehler (ein gemeinsamer Stamm wäre nur „ra“ und
+      prüfte nichts mehr). Ein von Hand vergebener Name bleibt.
+  attempt:
+    text: suoritus
+    stamm: suoritu
+    kurz: suor.
+    hinweis: >-
+      Eine Fahrt durch den Parcours: „1. suoritus“, Kopf „1. suor.“, „Suoritus {n}“; wie „hylätty suoritus“ auf
+      finnischen Ergebnislisten. Der 2./3. Anlauf an EINEM Element (Fehlertexte „2nd and 3rd attempt each element“)
+      heißt „yritys“ („2. ja 3. yritys samassa elementissä“) – so bleibt der neue Versuch unterscheidbar; dort meldet
+      der Bericht eine Lücke, das ist gewollt. Nicht „ajo“ (zu kurz, steckt in ajoaika und ajoitus).
+  element: { text: elementti, stamm: element, hinweis: 'Ein Element des Parcours (radan elementti); elementin, elementtiä.' }
+  manoeuvring: { text: ohjailu, stamm: ohjail, hinweis: 'Disziplin „Ohjailu“ (Veneen ohjailu); nicht „manööveri“. Manövrier-Parcours: „ohjailun kilparata“.' }
+  parallel_slalom:
+    text: rinnakkaispujottelu
+    stamm: rinnakkaispujottel
+    kurz: rinnakkaispujottelu
+    hinweis: >-
+      Wie im Ski- und Snowboardsport (rinnakkaispujottelu). Keine kürzere übliche Form; 19 Zeichen gegen „Parallel
+      slalom“ (15) liegen unter der Grenze 22. Wo nur „Parallel“ steht: „rinnakkais-“ allein ist kein Wort – dann das
+      ganze Wort.
+  stage:
+    text: osio
+    hinweis: >-
+      Unsicher. Wertungsabschnitt (Ohjailu, Rinnakkaispujottelu) – „osio“ wie „uintiosio“ im Mehrkampf, Mehrzahl osiot.
+      Nicht „vaihe“: das sind die Schritte des Laufzettels; nicht „osakilpailu“ (Lauf einer Serie). Wo das Englische
+      „discipline“ sagt (kein Glossarbegriff, meist in der Einzelwertung und „Do not score a discipline“), heißt es
+      „laji“ („Jätä laji pisteyttämättä“) – laji und osio meinen dasselbe Ding, nur „stage“ wird „osio“.
+  heat: { text: erä, hinweis: 'Runde des Parallelslaloms; erän, erää, erässä, erät. Pluralformen eriä, erien, erissä enthalten „erä“ nicht – Meldung des Berichts dort kein Fehler.' }
+  preliminary_heat: { text: alkuerä, stamm: alkuer, kurz: alkuerä }
+  semi_final: { text: välierä, stamm: välier, kurz: välierä }
+  final: { text: finaali, stamm: finaal, hinweis: 'Im Rennsport „finaali“; „loppuottelu“ gilt für Spiele (Mannschaftssport).' }
+  re_run:
+    text: uusintaerä
+    stamm: uusintaer
+    kurz: uusintaerä
+    hinweis: >-
+      Runde nach Gleichstand an der Grenze zum Weiterkommen. Immer mit „-erä“, nie nur „uusinta“ – die Wiederholung
+      nach Ausfall heißt „uusintalähtö“ (repeat).
+  qualified:
+    text: jatkoon
+    stamm: jatko
+    kurz: jatkoon
+    hinweis: >-
+      Vermerk auf der Liste „Jatkoon“ (wie auf finnischen Ergebnislisten), im Satz „pääsi jatkoon“ bzw. „pääsi
+      välieriin“.
+  gate:
+    text: portti
+    stamm: port
+    kurz: portti
+    hinweis: 'portin, porttia, portit, porteilla – darum Stamm „port“. „Portti 5“; ins Tor einfahren: „porttiin ajaminen“.'
+  buoy: { text: poiju, kurz: poiju }
+  pontoon: { text: laituri, stamm: laitur, kurz: laituri, hinweis: 'Start- und Anlegesteg: „lähtölaituri“, „laituri“; nicht „ponttoni“ (nur die Bauart).' }
+  leaving:
+    text: irtautuminen
+    stamm: irtau
+    kurz: irtaut.
+    hinweis: >-
+      Ablegen (AB) – Paar „irtautuminen / kiinnittyminen“ wie in finnischen Bootsfahranleitungen. Knopf der WKR-Maske
+      „Irtautuminen“ (12 Zeichen, Grenze 13), Spaltenkopf „Irtaut.“. Nicht „lähtö“ (das ist start).
+  mooring:
+    text: kiinnittyminen
+    stamm: kiinnit
+    kurz: kiinn.
+    hinweis: >-
+      Anlegen (AN). „Kiinnittyminen“ hat 14 Zeichen – auf Knöpfen der WKR-Maske (Grenze 13) „Kiinnitys“, im Spaltenkopf
+      „Kiinn.“; der Stamm „kiinnit“ deckt beide.
+  start:
+    text: lähtö
+    stamm: läh
+    kurz: Start
+    hinweis: >-
+      Ein Start der Startfolge und das Start-Tor („Seuraava lähtö“, „Lähtö {nr}“, „Lähtö/maali“). Stufenwechsel lähtö →
+      lähdön, lähdöt: darum Stamm „läh“ (steckt leider auch in lähettää „senden“). Spaltenkopf der Bögen bleibt „Start“
+      (A-22).
+  finish: { text: maali, stamm: maal, kurz: maali, hinweis: 'Ziellinie „maaliviiva“; „Lähtö/maali“.' }
+  man_over_board:
+    text: mies yli laidan
+    stamm: yli laidan
+    kurz: MOB
+    hinweis: >-
+      Feste finnische Wendung; gebeugt wird nur ein angehängtes Grundwort („mies yli laidan -liikkeen aikana“). Kurzform
+      „MOB“ ist in der finnischen Bootsfahrt gebräuchlich (MOB-painike, MOB-harjoitus); ein finnisches Kürzel („MYL“)
+      ist unüblich. Gleicht dem englischen Spaltenkopf – eine Kopie, die der Kopien-Test zählen darf.
+  safety_belt: { text: pelastusrengas, stamm: pelastusren, hinweis: 'pelastusrenkaan, pelastusrengasta – Rettungsring, nie „turvavyö“ (Sicherheitsgurt).' }
+  knot: { text: solmu, kurz: solmu }
+  reef_knot: { text: merimiessolmu, kurz: merimiessolmu }
+  bowline: { text: paalusolmu, kurz: paalusolmu }
+  clove_hitch:
+    text: siansorkka
+    stamm: siansork
+    kurz: siansorkka
+    hinweis: 'Fester Knotenname bei Pfadfindern und in der Seefahrt (Lektorat 28.11.2026: gesichert); siansorkan, siansorkkaa.'
+  half_hitch:
+    text: puolivaltikka
+    stamm: puolivaltik
+    kurz: puolivaltikka
+    hinweis: >-
+      Unsicher nur wegen der Zeichnung. „Puolivaltikka“ = halber Schlag (fester Name, wie in „pyörivä valtikka ja kaksi
+      puolivaltikkaa“), wie begriffe.yaml verlangt. Die Zeichnung des Rulebooks zeigt das Belegen an einer Klampe
+      (deutsch „Klampe“); soll der finnische Text das zeigen, hieße es „knaapikiinnitys“ (knaapiin kiinnitys).
+  sheet_bend:
+    text: lippusolmu
+    stamm: lippusolm
+    kurz: lippusolmu
+    hinweis: >-
+      Gebräuchlicher Name des Schotsteks (Pfadfinder, Segeln; doppelt: „kaksinkertainen lippusolmu“). Lektorat
+      28.11.2026: statt „skuuttisolmu“ (Lehnbildung nach skotstek/Schotstek, selten). Nur DM-Positionstext.
+  penalty:
+    text: virhepiste
+    stamm: virhe
+    kurz: vp
+    hinweis: >-
+      Meist Mehrzahl „virhepisteet“, Kopf „vp“, am Gerät „{n} vp“ – wie im finnischen Springreiten (virhepisteet, vp).
+      Der Fehler selbst „virhe“ („Ei virheitä ✓“, Knopf „VIRHE“, „virhekoodi“), darum Stamm „virhe“. Nicht „sakko“
+      (Kanuslalom, Biathlon) – sonst stünden zwei Wörter nebeneinander.
+  including_penalties: { text: virhepisteineen, stamm: virhepist, kurz: sis. vp, hinweis: '„Aika virhepisteineen“, Kopf „Aika sis. vp“, „Paras aika sis. solmujen vp“.' }
+  disqualification:
+    text: hylkäys
+    stamm: hyl
+    kurz: hyl.
+    hinweis: >-
+      Wie auf finnischen Ergebnislisten: hylätty (disqualifiziert), Kürzel „hyl.“; Knopf der Maske „HYL“, „Hyl. poijulla
+      {boje}“. hylkäyksen, hylätään – darum Stamm „hyl“. Für „ablehnen, zurückweisen“ (Server, Bedienrechner, Stufe am
+      WKR-Gerät „rejected“) nie hylätä – „hylätty“ läse ein WKR als disqualifiziert –, sondern „ei hyväksytty“,
+      „Palvelin ei hyväksynyt viestiä“; der Browser „kieltäytyi“ (declined).
+  results: { text: tulokset, stamm: tulo, kurz: tulokset, hinweis: 'tulos, tuloksen, tulokset; Listenart „Tulosluettelot“. Achtung „tulostaa“ (drucken), siehe stil.doppeldeutig.' }
+  overall_results: { text: kokonaistulokset, stamm: kokonaistulo }
+  ranking: { text: sijoitus, stamm: sijoitu, kurz: sija, hinweis: 'Spaltenkopf „Sija“; „sijoituksen mukaan“.' }
+  uim_points: { text: UIM-pisteet, stamm: UIM-piste, kurz: UIM-pisteet }
+  dead_heat: { text: tasatulos, stamm: tasatulo, hinweis: 'Regel für den Stichentscheid: „tasatulossääntö“; jaettu sija = geteilter Platz.' }
+  team_competition: { text: joukkuekilpailu, kurz: joukkuekilpailu }
+  individual_competition: { text: henkilökohtainen kilpailu, stamm: henkilökohtai }
+  team: { text: joukkue }
+  class: { text: luokka, stamm: luok, kurz: lk., hinweis: 'luokan, luokat; „luokka 3“, „Dolphin-luokka“, Kopf „Lk.“.' }
+  boat: { text: vene }
+  co_driver: { text: apukuljettaja, stamm: apukuljettaj, hinweis: 'Unsicher; neutral statt „perämies“ (Luftfahrt, männlich).' }
+  race_number:
+    text: kilpailunumero
+    kurz: nro
+    hinweis: >-
+      Auch für „start number“ (ein Wort je Sprache); Kopf „Nro“. Nicht „lähtönumero“, obwohl gebräuchlich – es klänge
+      nach dem Platz in der Startfolge, und die Nummer gehört dem Starter.
+  extra_weight: { text: lisäpaino, kurz: lisäpaino, hinweis: 'Wie im Kartsport (lisäpaino); „ballast required“ = „tarvittava lisäpaino“.' }
+  average_weight: { text: keskipaino, kurz: keskipaino }
+  date_of_birth: { text: syntymäaika, stamm: syntymäa, kurz: syntymäaika, hinweis: 'syntymäajan – darum Stamm „syntymäa“.' }
+  sex: { text: sukupuoli, stamm: sukupuol, kurz: sukupuoli, hinweis: 'Kürzel bleiben M/F (A-13), nicht M/N.' }
+  surname: { text: sukunimi, stamm: sukunim, kurz: sukunimi }
+  nationality: { text: kansallisuus, stamm: kansallisuu }
+  posting: { text: julkaisu, stamm: julkai, hinweis: '„Julkaisuaika“ (time of posting), Schritt „Julkaistu“; an der Tafel „ilmoitustaululla“.' }
+  starting_order:
+    text: lähtöjärjestys
+    stamm: lähtöjärjesty
+    kurz: lähtölista
+    hinweis: 'Reiter „Startliste“ und Titel der Zuschauerliste: „Lähtölista“.'
+  championship: { text: mestaruuskilpailu, stamm: mestaruu, hinweis: 'Clubmeisterschaft „seuran mestaruuskilpailu“ bzw. „seuramestaruus“.' }
+
+  # -------------------------------------------------------------------------------------------------------------------
+  # Organisation
+  # -------------------------------------------------------------------------------------------------------------------
+  small_final: { text: pikkufinaali, stamm: pikkufinaal, kurz: pikkufinaali }
+  dropped_attempt:
+    text: poistettava suoritus
+    stamm: poistett
+    hinweis: 'Unsicher. „Poistettavat suoritukset“ (Einstellung), „{n} poistettava suoritus | {n} poistettavaa suoritusta“.'
+  not_scored:
+    text: ei pisteytetä
+    stamm: pisteyt
+    hinweis: '„Jätä laji pisteyttämättä“ (Titel), Dummy „ei pisteytetä“.'
+  did_not_start:
+    text: ei lähtenyt
+    stamm: lähten
+    kurz: ei lähtenyt
+    hinweis: 'Mehrzahl „eivät lähteneet“; „Ei lähtenyt · hyl. X“. Der Buchstabe X bleibt.'
+  penalty_code:
+    text: virhekoodi
+    stamm: koodi
+    kurz: koodi
+    hinweis: 'Gerätecode und QR-Code heißen ebenso „koodi“ (laitekoodi, QR-koodi); die Legende „Virhekoodit“.'
+  interleaving:
+    text: lomitus
+    stamm: lomit
+    kurz: lomitus
+    hinweis: 'Unsicher. Luokkien lomitus, lomitettu (interleaved). Alternative „vuorottelu“ – Stufenwechsel (vuoroteltu) und weniger genau.'
+  lane: { text: kaista, kurz: kaista, hinweis: 'Reihe der Verzahnung („Kaista A“) – keine Bahn auf dem Wasser.' }
+  operation:
+    text: kilpailupäivä
+    stamm: kilpailupäiv
+    kurz: kilpailupäivä
+    hinweis: >-
+      Unsicher (auch Englisch vorläufig). Reiter „Kilpailupäivä“, „Kilpailupäivä → Laitteet“. Gerätebetrieb (device
+      operation): „laitekäyttö“ – dort meldet der Bericht eine Lücke, das ist gewollt. Das Datum der Veranstaltung
+      (Feld unter „Kilpailu“) heißt darum „kilpailun päivämäärä“, nie „kilpailupäivä“; im Satz („the day of racing“)
+      darf „kilpailupäivä“ stehen.
+  start_release: { text: lähtölupa, stamm: lähtölu, kurz: lähtölupa, hinweis: 'lähtöluvan – Stufenwechsel, darum Stamm „lähtölu“.' }
+  display_board: { text: näyttötaulu, hinweis: 'Nicht „ilmoitustaulu“ (notice board) und nicht „tulostaulu“.' }
+  spectator_list: { text: katsojalista, stamm: katsoj }
+  notice_board: { text: ilmoitustaulu, kurz: ilmoitustaulu, hinweis: 'Fassung der Wertungsliste: „Ilmoitustaululle“ gegenüber „Sisäinen“.' }
+  pontoon_entry:
+    text: esilaituri
+    stamm: esilaitur
+    kurz: esilaituri
+    hinweis: >-
+      Unsicher – kein festes finnisches Wort; gebildet wie „Vorsteg“. „Esilaiturille {aika} kuluttua“, Liste
+      „Esilaiturilista“. Alternative „odotuspaikka“.
+  checklist:
+    text: tarkistuslista
+    stamm: tarkistuslist
+    kurz: tarkistuslista
+    hinweis: 'Laufzettel. Die Prüfliste der Knoten am Gerät darf „tarkistus“ heißen.'
+  results_booklet: { text: tuloskooste }
+  sheet: { text: lomake, stamm: lomak, hinweis: 'lomakkeen, lomakkeet; WKR-Bogen „tuomarilomake“. Nicht für die Maske am Gerät (form = syöttönäkymä).' }
+  position: { text: tuomaripaikka, stamm: paik, hinweis: 'Im Satz auch nur „paikka“; paikan, paikat.' }
+  setup: { text: kokoonpano, hinweis: '„Omat kokoonpanot“ (eigene Aufbauten).' }
+  course_drawing: { text: ratapiirros, stamm: ratapiirro }
+  outward: { text: menomatka, stamm: meno, kurz: meno, hinweis: 'Knopf „MENO“, Paar mit „PALUU“.' }
+  return_run: { text: paluumatka, stamm: paluu, kurz: paluu, hinweis: 'Knopf „PALUU“; nie „palauttaa“ (zurückgeben).' }
+  side: { text: puoli, stamm: puol, hinweis: 'Seite der Boje bzw. Racecourse A/B. Druckseite = „sivu“. „puoli“ heißt auch „halb“.' }
+  at_the_table: { text: pöydän ääressä, stamm: pöy, kurz: pöydän ääressä, hinweis: 'pöytä → pöydän: Stamm „pöy“.' }
+  timing: { text: ajanotto, stamm: ajanot, hinweis: 'Stoppuhr „sekuntikello“.' }
+  late_entries:
+    text: jälki-ilmoittautumiset
+    stamm: jälki-ilmoittautu
+    kurz: jälki-ilm.
+    hinweis: '22 Zeichen – auf Bögen (bogen.nachmeldungen, Grenze 18) „Jälki-ilm.“.'
+  weighing: { text: punnitus, stamm: punnit, kurz: punnitus }
+  substitute: { text: varahenkilö, stamm: vara, hinweis: 'Ersatz-Co-Pilot „vara-apukuljettaja“.' }
+  origin:
+    text: edustus
+    stamm: edustu
+    hinweis: >-
+      Unsicher. Wofür jemand fährt (seura, osavaltio, maa): „Edustus“. Nicht „alkuperä“ (Abstammung) und nicht
+      „kotipaikka“.
+  club: { text: seura, stamm: seur, hinweis: 'Stamm steckt auch in „seuraava“ (nächster) – der Bericht übersieht dort eine Lücke.' }
+  country: { text: maa, hinweis: 'maan, maat; „maita, maiden“ enthalten „maa“ nicht. Steckt auch in „maali“ (Ziel).' }
+  federal_state: { text: osavaltio }
+  abbreviation: { text: lyhenne, stamm: lyhen, hinweis: 'lyhenteen, lyhenteet.' }
+  event: { text: kilpailu, kurz: kilpailu, hinweis: 'Reiter „Kilpailu“, „kilpailun nimi“.' }
+  pair: { text: pari, hinweis: 'Paar des Parallelslaloms; Gerät koppeln = „pariliitos“. pareja, pareittain enthalten „pari“ nicht – Meldung des Berichts dort kein Fehler.' }
+  repeat:
+    text: uusintalähtö
+    stamm: uusintaläh
+    hinweis: >-
+      Wiederholung nach Ausfall: „Uusintalähtö odottaa“, „Ei uusintalähtöä sittenkään“. Nie „uusintaerä“ (re-run).
+      Verbformen („veneet uusivat“) meldet der Bericht als Lücke – lieber das Nomen nehmen.
+  message: { text: viesti, stamm: viest }
+  withdraw:
+    text: vetäytyä
+    stamm: vetäyty
+    hinweis: >-
+      Starter abmelden: „vetäytynyt“, „Vetäytyminen peruttu“ (Take back withdrawal). „vetäytyä“ ist intransitiv (der
+      Starter zieht sich zurück) – der Knopf am Bedienrechner darum „Merkitse vetäytyneeksi“, nie „Vetäytä“. Ein
+      WKR-Gerät gibt seine Liste ab (sign off): „kirjaudu ulos“ – zwei verschiedene Wörter.
+
+  # -------------------------------------------------------------------------------------------------------------------
+  # Bedienung
+  # -------------------------------------------------------------------------------------------------------------------
+  data_entry: { text: kirjaus, stamm: kirjau, kurz: kirjaus, hinweis: 'Reiter „Kirjaus“ (Tulosten kirjaus).' }
+  enter: { text: kirjata, stamm: kirja, hinweis: '„Entering gate 5“ = „porttiin 5 ajaminen“, nicht kirjata. „kirja“ steckt auch in „kirjain“ (Buchstabe).' }
+  device: { text: laite, stamm: lait, hinweis: 'laitteen, laitteet – Stamm „lait“ steckt auch in „laituri“ (Steg).' }
+  operating_computer: { text: ohjaustietokone, hinweis: 'Nicht „pääkone“ (heißt am Boot Hauptmotor).' }
+  pairing:
+    text: pariliitos
+    stamm: pariliit
+    kurz: pariliitos
+    hinweis: 'Wie bei Bluetooth: „Muodosta pariliitos“, „pariliitetty“, „Pura pariliitos“ (unpair); Knopf „Pariliitos“.'
+  read_link: { text: katselulinkki, stamm: katselulink, hinweis: 'Link nur zum Ansehen; katselulinkin.' }
+  room: { text: huone, hinweis: 'Nur der Raum des Gerätebetriebs; Platz („needs less room“) = „tila“.' }
+  form: { text: syöttönäkymä, stamm: syöttönäkym, kurz: syöttö, hinweis: 'Maske am Gerät; Knopf „Syöttö“ (wkr.geraet.maske, Grenze 10).' }
+  practice: { text: harjoitus, stamm: harjoit, kurz: harjoitus, hinweis: 'Band „HARJOITUS“, „Harjoittele ilman yhteyttä“.' }
+  trial_run: { text: kokeilu, kurz: kokeilu, hinweis: 'Nicht „koeajo“ (klingt nach einer Fahrt im Boot).' }
+  undo: { text: kumoa, stamm: kumo, kurz: kumoa }
+  backup: { text: varmuuskopio }
+  template: { text: pohja, hinweis: 'Für alle drei: Veranstaltungsvorlage, Meldungsvorlage („viestipohja“), Grundlage eines Aufbaus.' }
+  history: { text: historia }
+  sample_data: { text: esimerkkitiedot, stamm: esimerk, hinweis: 'esimerkin – Stufenwechsel; Beispielansicht „esimerkkinäkymä“.' }
+  print: { text: tulostaa, stamm: tulost, kurz: tulosta, hinweis: 'Knopf „Tulosta“; siehe stil.doppeldeutig (tulos/tulosta).' }
+  page: { text: sivu, kurz: sivu }
+  column: { text: sarake, stamm: sarak }
+  settings: { text: asetukset, stamm: asetu, kurz: asetukset }
+  lock: { text: lukita, stamm: lukit, hinweis: 'lukittu, lukitus; „Release print lock“ = „Vapauta tulostuslukitus“.' }

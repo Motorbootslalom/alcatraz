@@ -1,0 +1,704 @@
+# =====================================================================================================================
+# Glossar Estnisch (et): die Begriffe aus begriffe.yaml und die Stilregeln (Plan Sprachen 28.11.2026, Scheibe B0)
+# =====================================================================================================================
+# Format im Kopf von begriffe.yaml. Entwurf vom 28.11.2026, maschinell und ohne Muttersprachler – noch zu bestätigen
+# (SP-12). Wo die estnische Fachsprache unsicher ist, sagt es der `hinweis`; ein Review (Plan §5.4, B3) prüft zuerst
+# diese Stellen.
+#
+# Warum manche Stämme so kurz sind: Estnisch hat vierzehn Fälle und Stufenwechsel im Stamm. „värav“ → „värava“ geht
+# glatt, aber „start“ → „stardi“, „ajavõtt“ → „ajavõtu“, „lehekülg“ → „lehekülje“, „riik“ → „riigi“, „pooltõmme“ →
+# „pooltõmbe“. `stamm` ist, was JEDE Form enthält (pruefung.ts glossarLuecken sucht ihn als Teilstück, Groß/klein
+# egal) – darum oft ohne den letzten Konsonanten. Wo selbst das nicht reicht („sugu“ → „soo“, „teade“ → „teate“),
+# meldet der Bericht auch richtige Formen oder prüft nur schwach; der `hinweis` sagt es.
+#
+# Wortwahl nach dem Gebrauch im estnischen Sport und auf See: Ski alpin („slaalomitrass“, „väravad“,
+# „paralleelslaalom“), Reitsport („parkuur“ = der abzureitende Parcours), Motorsport („kaassõitja“, „lisakaal“,
+# „stardinumber“), Wettkampf allgemein („katse“, „voor“, „eelvoor“, „poolfinaal“, „võistkonnaarvestus“),
+# Seemannssprache („mees üle parda“, „päästerõngas“, „sildumine“, „meresõlm“); Bedienwörter wie auf estnischen
+# Oberflächen von Windows und Android („Prindi“, „Sätted“ wie Windows, „Seo“, „Võta tagasi“, „Varukoopia“,
+# „Ajalugu“). Ein Verband mit eigener Fachsprache für Formula Future ist nicht bekannt – darum verständlich und
+# überall gleich.
+#
+# Lektorat 28.11.2026 (zweiter, unabhängiger Durchgang, ebenfalls maschinell): reef knot „meresõlm“ (statt
+# „rifisõlm“), MOB-Kurzform „MOB“ (statt des selbst gebildeten „MÜP“), nationality „kodakondsus“ (statt „rahvus“ =
+# Volkszugehörigkeit), WKR-Bogen als Zusammensetzung „kohtunikuprotokoll“, „sign off“ nur „logib välja“ (nie
+# „lahkub“ – das ist das Ablegen), Stämme von substitute („asend“) und enter („sisest“) erweitert, Hinweise ergänzt.
+
+stil:
+  anrede: >-
+    Förmlich und möglichst unpersönlich. Sätze bevorzugt unpersönlich bzw. im Passiv („Andmed salvestatakse
+    seadmesse.“, „Valitakse klass.“); wo der Nutzer angesprochen wird, die Höflichkeitsform Plural „te/teie“ – in der
+    Oberfläche klein geschrieben, nicht „Teie“ wie im Brief – mit Imperativ auf -ge/-ke („Valige klass.“, „Sisestage
+    nimi.“) und Fragen „Kas soovite …?“. Nie die Du-Form in Sätzen.
+  knoepfe: >-
+    Knöpfe im kurzen Imperativ Singular, wie Windows und Android auf Estnisch: „Salvesta“, „Prindi“, „Lisa“,
+    „Kustuta“, „Eemalda“, „Seo“ (Gerät koppeln), „Vali“, „Võta tagasi“ (Undo). Abbrechen/Cancel = „Tühista“, NIE
+    „Loobu“ – „loobuma“ ist hier das Abmelden eines Starters (withdraw). Zurück/Back = „Tagasi“; der Rückweg im
+    Parcours heißt darum immer ganz „Tagasisõit“, nie nur „Tagasi“. Ein Knopf oder Reiter, der einen Bereich
+    öffnet, darf ein Substantiv sein („Sätted“, „Ajalugu“, „Harjutus“). Kein Ausrufezeichen auf Knöpfen.
+  anfuehrungszeichen: >-
+    „…“ (U+201E unten, U+201C oben) wie im Deutschen: „Salvesta“. Innerhalb davon ‚…‘ – selten nötig, lieber
+    umformulieren. Nie "…" oder «…» in der Oberfläche.
+  datum: >-
+    SPRACHDATEN.et.datum = punkt: geschrieben TT.MM.JJJJ (z. B. 01.12.2019; Estnisch auch 1.12.2019, kein Punkt nach
+    dem Jahr). Muster für das Eingabefeld (`date.pattern`): „pp.kk.aaaa“ (päev, kuu, aasta) – klein, wie auf
+    estnischen Formularen. Monate und Wochentage klein („1. detsember“, „esmaspäev“). Uhrzeit wie die App sie
+    schreibt (14:30); im Satz „kell 14:30“, kurz „kl 14:30“. Das Geburtsdatum auf UIM-Listen bleibt TT/MM/JJJJ (A-3).
+  dezimal: >-
+    SPRACHDATEN.et.dezimal = Komma: „26,5 kg“, „65,30 s“. Tausender mit (geschütztem) Leerzeichen: „12 345,6“ (so
+    schreibt Intl et). Zahl und Einheit mit Leerzeichen („5 s“, „26 kg“), Einheiten unübersetzt. Ordnungszahlen mit
+    Punkt („1. katse“, „3. koht“, „2. voor“).
+  zahlformen:
+    folge: [one, other]
+    bedeutung: >-
+      SPRACHDATEN.et.plural = EINS_SONST (wie de/en/hu/fi): `one` nur für genau 1 (ganze Zahl), `other` für alles
+      andere – 0, 2 … 21, 101 und jeder Bruch (Intl.PluralRules et, geprüft 28.11.2026). Im Katalog also zwei Formen
+      „Einzahl | Mehrzahl“. Falle: Nach einer Zahl ab 2 steht im Estnischen der PARTITIV SINGULAR, nicht der Plural
+      („2 sõitjat“, nicht „2 sõitjad“); der Nominativ Plural („sõitjad“) nur ohne Zahl. Das Verb danach meist im
+      Singular („5 sõitjat on kaalutud“). In anderen Fällen stimmen Zahl und Wort überein („kahe sõitjaga“) – dort
+      lieber den Satz so bauen, dass {n} im Nominativ steht.
+    katalog: "{n} sõitja | {n} sõitjat"
+    beispiele:
+      "1": "1 sõitja"
+      "2": "2 sõitjat"
+      "5": "5 sõitjat"
+      "11": "11 sõitjat"
+      "21": "21 sõitjat"
+  ueberschriften: >-
+    Satzschreibung: nur das erste Wort und Eigennamen groß („Kohtunike jaotus“, „Võistkonnaarvestus klassi kaupa“),
+    nie jedes Wort. Sprach-, Volks- und Monatsnamen klein („eesti keel“, „saksa“, „jaanuar“). Spaltenköpfe und
+    Knöpfe beginnen groß, Kürzel wie im Glossar („Nr“, „Lk“); „kl“ ist die Uhrzeit („kl 14:30“), darum die Klasse
+    immer ausgeschrieben („Klass“).
+  laenge: >-
+    Kurzschlüssel (nav.*, *.reiter.*, results.col.*, individual.col.*, short.*, bogen.*, Knöpfe der WKR-Maske mit
+    englischem Text ≤ 16 Zeichen) höchstens max(1,5 × en, en + 6) Zeichen (pruefung.ts laengenGrenze), z. B. „Gate“
+    4 → 10 („Värav“ 5), „Pen.“ 4 → 10 („Trahv“), „Cl.“ 3 → 9 („Klass“), „Leav.“ 5 → 11 („Lahk.“), „Operation“ 9 →
+    15 („Võistluspäev“ 12), „Starting order“ 14 → 21 („Stardijärjekord“ 15). Estnisch wird durch Fälle und
+    Zusammensetzungen lang: Zusammensetzungen statt Genitivketten („kohtunikuprotokoll“), auf Knöpfen Imperativ
+    statt Substantiv auf -mine („Prindi“ statt „Printimine“), feste Kürzel „nr“, „lk“, „kesk.“, „k.a“, „diskv.“.
+    Eine Ausnahme ist bekannt: „Undo“ (4 → 10) wird „Võta tagasi“ (11) – auf dem Knopf so lassen. Meldungsvorlagen
+    (meldung.vorlage.*) knapp halten: mit einem 60 Zeichen langen Veranstaltungsnamen höchstens MELDUNG_MAX (200).
+  beugung: >-
+    Was unübersetzt bleibt (begriffe.yaml `unuebersetzt`, A-22), bekommt die estnische Endung mit Bindestrich, wo es
+    ein Kürzel ist: „UIM-i“, „O.O.D.-i“, „IOC-i“, „QR-kood“, „PDF-fail“; Namen ohne: „Dolphini klass“, „ntfy
+    server“. Lieber so bauen, dass das Wort im Nominativ steht („klass Dolphin“). „Dummy“ in Sätzen als
+    „Dummy-sõitja“ (Mehrzahl „Dummy-sõitjad“), auf Bögen allein „Dummy“. O.O.D. bleibt; einmal erklärt als
+    „O.O.D. (võistluse juht)“. Codes und Disq.-Buchstaben (6, 2x6, J, X) und die Bojen-Kürzel H/R, R/L, I/A
+    bleiben genau so.
+  verwechslungen: >-
+    Wörter, die im Estnischen zusammenfallen und hier getrennt bleiben: Einstellungen = „sätted“, Gerät = „seade“
+    (Plural „seadmed“) – nie „seaded“ für Einstellungen; Rang = „koht“, aber „kohta“ ist auch „über/je“; Aufbau =
+    „paigutus“, die Anordnung einer Liste („layout“) = „küljendus“; Wiederholung nach Gleichstand = „lisasõit“,
+    nach Ausfall = „kordussõit“; Prüfliste der Knoten am Gerät („checklist“) = „kontroll-loend“, der Laufzettel =
+    „saateleht“; ein Tor einfahren („entering gate 5“) = „väravasse sisenema“, Werte eintragen = „sisestama“;
+    ein WKR-Gerät meldet sich ab („sign off“) = „logib välja“ (Knopf „Logi välja“, „välja logitud“), nie
+    „lahkub“ – „lahkumine“ ist das Ablegen am Pontoon und steht am Steg-Gerät daneben; ein Starter wird
+    abgemeldet = „loobunud“. Disziplin („discipline“, kein Glossarbegriff) = „ala“, Stage = „osavõistlus“.
+  unuebersetzt: >-
+    Wie A-22: Platzhalter {name}, URLs, Startnummern („E01“), Zeiten, Einheiten, Lizenznamen, Geräte- und Dienstnamen
+    (iPad, GitHub, YAML, ntfy), die Geschlechtskürzel M/F (A-13), Dolphin, Formula Future, UIM, IOC, O.O.D., Σ.
+  probebilder: >-
+    Aus den Probebildern der Pilotsprachen cs und ar (Scheibe B1, 28.11.2026: Handy 390 × 844, Anzeigetafel
+    1280 × 720, WKR-Bogen A4) – gilt in jeder Sprache zusätzlich zur Längengrenze: (1) Hauptknöpfe im Fuß der
+    WKR-Maske (wkr.geraet.fehlerfrei, fehlerfrei.ab/.an, inOrdnung) haben am Handy 145 px für den Text bei 24 px fett,
+    rund 10 Zeichen je Zeile. Kein Wort darin länger als 10 Zeichen: Sonst trennt der Browser (hyphens: auto) mitten
+    im Wort („Bez penali-“ + „zace ✓“); dann ein kürzeres, gängiges Wort statt des Glossarbegriffs. Das ✓ darf in die
+    zweite Zeile rutschen – auch Englisch tut es („No penalty ✓“). (2) Zeilenköpfe der Bojen-Maske („Tor 1“ aus
+    config/i18n/<id>.yaml `texte`) sind 4,2em breit, etwa 7 Zeichen; länger rutscht die Nummer in die zweite Zeile
+    („Branka“ / „1“) – erlaubt, nicht dafür kürzen. (3) Spaltenköpfe der Bögen im Paar „X / English“ brechen
+    ausgewogen (styles/bogen.css `text-wrap: balance`); ein Teil bis etwa 10 Zeichen steht über zwei Tor-Spalten in
+    einer Zeile. (4) Ein Platzhalter {klasse} bringt sein eigenes Wort im Nominativ mit („Kategorie Dolphin“, „الفئة
+    Dolphin“): davor keine Fügung, die eine gebeugte oder kleingeschriebene Klasse verlangte, sondern ein Gedankenstrich
+    („Trať – {klasse}“). (5) Was der Code setzt, nicht im Text vorwegnehmen: Silbentrennung, Richtung (Bidi),
+    Dezimalzeichen, Isolierung lateinischer Namen im arabischen Satz.
+
+begriffe:
+  # -------------------------------------------------------------------------------------------------------------------
+  # Rulebook (Regel 960)
+  # -------------------------------------------------------------------------------------------------------------------
+  driver:
+    text: sõitja
+    hinweis: >-
+      Wie im Motorsport („sõitja“, Mehrzahl „sõitjad“, nach Zahlen „5 sõitjat“). Nicht „võistleja“ (Teilnehmer
+      allgemein) und nicht „piloot“.
+  race_official:
+    text: kohtunik
+    kurz: kohtunik
+    hinweis: >-
+      Feste Entsprechung für WKR: „kohtunik“ – kürzer als „race official“ (8 statt 13 Zeichen), darum ohne Abkürzung:
+      WKR-Liste/-Bogen = „kohtunikuprotokoll“ (zusammen, wie ein Fachwort; Mehrzahl „kohtunikuprotokollid“),
+      WKR-Einteilung = „kohtunike jaotus“, WKR-Gerät = „kohtuniku seade“, „WKR: {name}“ = „Kohtunik: {name}“,
+      Reiter „Kohtunikud“. Eine estnische Abkürzung ist nicht üblich; nur wo höchstens drei Zeichen Platz sind (im
+      englischen Katalog nirgends), „KT“. Nicht „rajakohtunik“ – es gibt auch kohtunikud am Steg und am Tisch.
+  racecourse:
+    text: trass
+    kurz: trass
+    hinweis: >-
+      Wie im Ski alpin („slaalomitrass“, „trassil“ = auf dem Parcours): Racecourse A/B = „trass A/B“, „racecourse
+      officials“ = „trassi kohtunikud“. Abgegrenzt von „course“ = „parkuur“. „rada“ wäre auch üblich, hat aber den
+      Stufenwechsel rada/raja (kein Stamm) und heißt im Schwimmen „Bahn“ – darum hier nicht.
+  course:
+    text: parkuur
+    hinweis: >-
+      Lehnwort wie das deutsche „Parcours“ (estnisch aus dem Reitsport: der abzureitende Parcours): „Parkuur 1“,
+      „Lisa parkuur“, „Parkuuride põimimine“. Ein von Hand vergebener Name bleibt. „parkuur“ heißt heute auch die
+      Trendsportart Parkour – neben „Parkuur 1“ und Klassen eindeutig. Unsicher, ob Bootsleute „rada“ sagten – dann
+      bräuchte „racecourse“ ein anderes Wort.
+  attempt:
+    text: katse
+    kurz: katse
+    hinweis: >-
+      Wie in der Leichtathletik („1. katse“, „kaks katset“). Auch der 2. und 3. Anlauf an einem Element: „elemendi
+      2. ja 3. katse“. Die DM-Oberfläche „Lauf“ ebenfalls „katse“. Ohne Abkürzung (5 Zeichen).
+  element:
+    text: element
+    stamm: elemen
+    hinweis: Genitiv „elemendi“ (t → d), darum Stamm ohne „t“.
+  manoeuvring:
+    text: manööverdamine
+    stamm: manööverd
+    hinweis: >-
+      Name der Disziplin (Knoten und Fahrt). Das estnische „osavussõit“ (Geschicklichkeitsfahren, z. B. Fahrrad- oder
+      Mopedprüfung) wäre idiomatischer, meint aber nur die Fahrt – darum „manööverdamine“. Das Substantiv
+      „manööver“ („MOB-manööver“) enthält den Stamm nicht.
+  parallel_slalom:
+    text: paralleelslaalom
+    kurz: paralleelslaalom
+  stage:
+    text: osavõistlus
+    hinweis: >-
+      Gewerteter Teil mit eigenen Punkten (Manövrieren, Parallelslalom). Nicht „etapp“ – das ist im Estnischen eine
+      eigene Veranstaltung einer Serie („MK-etapp“). Auch „osavõistlus“ heißt oft so („karikasarja 3. osavõistlus“),
+      passt hier aber: Pkt. 5.1 wertet beide Stages wie eigene Meisterschaften. Die Disziplin („discipline“, im
+      englischen Katalog viel häufiger) ist „ala“ – nicht mischen.
+  heat:
+    text: voor
+    hinweis: „Kustuta voor“, „vooru esimene start“. Nicht „sõit“ und nicht „katse“ (= attempt).
+  preliminary_heat:
+    text: eelvoor
+    kurz: eelvoor
+  semi_final:
+    text: poolfinaal
+    kurz: poolfinaal
+    hinweis: Zusammengeschrieben; „poolfinaali“, „poolfinaalis“.
+  final:
+    text: finaal
+  re_run:
+    text: lisasõit
+    stamm: lisasõi
+    kurz: lisasõit
+    hinweis: >-
+      Zusatzlauf nach Gleichstand (Genitiv „lisasõidu“, t → d). Nie „kordussõit“ – das ist die Wiederholung nach
+      Ausfall (repeat). Unsicher: ein festes estnisches Wort für den Re-run gibt es nicht; „ümbersõit“ hieße auch
+      „Umleitung“.
+  qualified:
+    text: kvalifitseerunud
+    stamm: kvalifitseeru
+    kurz: kval.
+    hinweis: >-
+      In der Spalte „UIM points“ passt auch ausgeschrieben „Kvalifitseerus“ (14 ≤ 15 Zeichen); „kval.“ nur, wo es eng
+      ist. Gleichbedeutend „pääses edasi“ – aber nicht gemischt.
+  gate:
+    text: värav
+    kurz: värav
+    hinweis: Wie im Kanu- und Skislalom. „Värav 5“, „väravasse 5 sisenemine“ (entering gate 5).
+  buoy:
+    text: poi
+    kurz: poi
+    hinweis: Mehrzahl „poid“, Genitiv Plural „poide“. Knopf und Spaltenkopf „Poi 1“.
+  pontoon:
+    text: pontoon
+    kurz: pontoon
+    hinweis: >-
+      Unsicher: im Alltag sagt man zum Bootssteg „sild“ bzw. „ujuvsild“ (Stufenwechsel sild/silla); „pontoon“
+      (Genitiv „pontooni“, wie „pontoonsild“) folgt dem Rulebook und ist eindeutig.
+  leaving:
+    text: lahkumine
+    stamm: lahku
+    kurz: lahk.
+    hinweis: >-
+      Ablegen = vom Pontoon lahkuma („pontoonilt lahkumine“); Stamm deckt auch das Verb („lahkub“). Spalte „Lahk.“
+      wie „Leav.“, ausgeschrieben passt „Lahkumine“ (9 ≤ 11) ebenso.
+  mooring:
+    text: sildumine
+    stamm: sildu
+    kurz: sild.
+    hinweis: >-
+      Seemännisch „silduma“ = am Steg festmachen. Spalte „Sild.“ wie „Moor.“; ausgeschrieben „Sildumine“ (9 ≤ 11).
+      „Sild.“ ließe sich als „sild“ (Steg, Brücke) lesen – mit Punkt und neben „Lahk.“ eindeutig genug; der Steg
+      selbst heißt hier „pontoon“, nie „sild“.
+  start:
+    text: start
+    stamm: star
+    kurz: start
+    hinweis: >-
+      Genitiv „stardi“ (t → d), darum Stamm „star“. Spaltenkopf der Bögen bleibt „Start“ (A-22). Start/Finish =
+      „Start/finiš“; nächster Start = „järgmine start“.
+  finish:
+    text: finiš
+    kurz: finiš
+    hinweis: Sportwort („finišijoon“ = Ziellinie). Nicht „lõpp“ (Ende).
+  man_over_board:
+    text: mees üle parda
+    stamm: üle parda
+    kurz: MOB
+    hinweis: >-
+      Seemannsruf „Mees üle parda!“; im Satz ohne Bindestriche („mees üle parda“), sonst fehlt der Stamm. Kurzform
+      „MOB“: so heißt die Taste auf Kartenplottern und GPS, estnische Segler und Bootsführer kennen sie
+      („MOB-manööver“); ein selbst gebildetes „MÜP“ wäre unbekannt. Die Legende erklärt „MOB“ einmal als „mees üle
+      parda“. Der Spaltenkopf `results.col.mueb` gleicht damit dem englischen – eine Kopie, die unter
+      KOPIEN_HOECHSTENS zählt.
+  safety_belt:
+    text: päästerõngas
+    stamm: päästerõnga
+    hinweis: Der Rettungsring, kein Gurt („turvavöö“ wäre falsch).
+  knot:
+    text: sõlm
+    kurz: sõlm
+  reef_knot:
+    text: meresõlm
+    kurz: meresõlm
+    hinweis: >-
+      Der allgemein bekannte Name (Schule, Pfadfinder; vgl. finnisch „merimiessolmu“). Unter Seglern auch „rifisõlm“
+      (vom Reffen) – derselbe Knoten, aber weniger bekannt; nicht mischen. Unsicher bleibt nur, ob die Knotentafel der
+      Veranstalter „rifisõlm“ druckt.
+  bowline:
+    text: paelsõlm
+    kurz: paelsõlm
+  clove_hitch:
+    text: topeltpooltõmme
+    stamm: topeltpooltõm
+    kurz: topeltpooltõmme
+    hinweis: >-
+      Unsicher: kein sicher belegter estnischer Name gefunden; beschreibend „doppelter halber Schlag“ (wie schwedisch
+      „dubbelt halvslag“). Genitiv „topeltpooltõmbe“ (mm → mb). Ein Muttersprachler soll das Wort der Pfadfinder bzw.
+      Segelschulen nennen.
+  half_hitch:
+    text: pooltõmme
+    stamm: pooltõm
+    kurz: pooltõmme
+    hinweis: >-
+      Halber Schlag (Genitiv „pooltõmbe“). Die deutsche Spalte heißt „Klampe“ (Zeichnung an einer Klampe); estnisch
+      nach begriffe.yaml der halbe Schlag. Unsicher, wie geläufig das Wort ist.
+  sheet_bend:
+    text: šoodisõlm
+    kurz: šoodisõlm
+    hinweis: >-
+      Unsicher: Lehnbildung nach „šoot“ (Schot, Segelleine) wie „Schotstek“; nur DM, nur als Positionstext.
+  penalty:
+    text: trahv
+    kurz: trahv
+    hinweis: >-
+      Sportwort für Strafsekunden („trahvisekundid“, „trahvipunktid“ für die deutsche „F-Pkt.“-Spalte). Nicht
+      „karistus“ (Strafe im Rechtssinn).
+  including_penalties:
+    text: koos trahvidega
+    stamm: koos trahv
+    kurz: k.a trahv
+    hinweis: >-
+      „Time incl. pen.“ = „Aeg k.a trahv“ (k.a = kaasa arvatud, ohne Schlusspunkt); im Satz „aeg koos trahvidega“.
+  disqualification:
+    text: diskvalifikatsioon
+    stamm: diskvalifi
+    kurz: diskv.
+    hinweis: >-
+      Stamm deckt auch „diskvalifitseeritud“ (disqualified). Kurz „diskv.“ auf Bögen und Knöpfen („Diskv. X“), nie
+      „DSQ“ – die Buchstaben bleiben.
+  results:
+    text: tulemused
+    stamm: tulemus
+    kurz: tulemused
+    hinweis: >-
+      Listenart „Tulemused“. Nicht „protokoll“ – auf Estnisch heißt eine Ergebnisliste manchmal so, hier ist
+      „protokoll“ aber der WKR-Bogen (sheet).
+  overall_results:
+    text: koondtulemused
+    stamm: koondtulemus
+  ranking:
+    text: paremusjärjestus
+    kurz: koht
+    hinweis: >-
+      „Results sorted by ranking“ = „Tulemused paremusjärjestuses“; Spalte „Rank.“ = „Koht“, „3. koht“. Der Stamm von
+      „koht“ allein wäre „koh“ (koha, kohta) – darum der lange Text als Stamm, „koht“ nur als Kurzform. Prüfung
+      schwach: „koht“ steckt auch in „kohtunik“, und „3. kohal“ (ranked 3rd) enthält „koht“ nicht.
+  uim_points:
+    text: UIM-punktid
+    stamm: UIM-punkt
+    kurz: UIM-punktid
+    hinweis: >-
+      Mit Bindestrich (Kürzel + Wort, wie „PDF-fail“). „UIM combined points“ (Spalte individual.col.combined) =
+      „UIM-punktid kokku“ (17 ≤ 28) – „kokku“ wie die Summenspalte estnischer Ergebnislisten; enthält den Stamm, der
+      Bericht meldet nichts. Nicht „UIM-i koondpunktid“ (fiele aus dem Stamm).
+  dead_heat:
+    text: võrdne tulemus
+    stamm: võrd
+    hinweis: >-
+      „Dead-heat rule“ = „võrdse tulemuse reegel“. Nicht „viik“ (Remis, Stufenwechsel viik/viigi) und nicht wörtlich.
+  team_competition:
+    text: võistkonnaarvestus
+    kurz: võistkonnaarvestus
+  individual_competition:
+    text: individuaalarvestus
+  team:
+    text: võistkond
+    stamm: võistkon
+    hinweis: Genitiv „võistkonna“ (nd → nn).
+  class:
+    text: klass
+    kurz: klass
+    hinweis: >-
+      „Cl.“ wird ausgeschrieben „Klass“ (5 ≤ 9 Zeichen) – „kl“ ist im Estnischen die Abkürzung für „kell“ (Uhrzeit).
+      „Klass 3“, „klass Dolphin“.
+  boat:
+    text: paat
+    stamm: paa
+    hinweis: >-
+      Genitiv „paadi“ (t → d), darum nur „paa“ – das steckt auch in „paar“ (Paar), die Prüfung ist schwach. „väike/suur
+      paat“, „paat puudub“.
+  co_driver:
+    text: kaassõitja
+    hinweis: Wie der Beifahrer im Rallye-Sport.
+  race_number:
+    text: stardinumber
+    stamm: stardinumb
+    kurz: nr
+    hinweis: Genitiv „stardinumbri“. Spaltenkopf „Nr“ (ohne Punkt, estnische Schreibung).
+  extra_weight:
+    text: lisakaal
+    kurz: lisakaal
+    hinweis: Wie im Motorsport („lisakaal“ = Ballast); auch für „ballast required“.
+  average_weight:
+    text: keskmine kaal
+    stamm: keskmi
+    kurz: kesk. kaal
+    hinweis: >-
+      Genitiv „keskmise kaalu“ – darum Stamm „keskmi“. Spaltenkopf ausgeschrieben „Keskmine kaal“ (13), wo es eng
+      ist „Kesk. kaal“.
+  date_of_birth:
+    text: sünniaeg
+    stamm: sünnia
+    kurz: sünniaeg
+    hinweis: Wie auf estnischen Formularen; Genitiv „sünniaja“ (g → j).
+  sex:
+    text: sugu
+    kurz: sugu
+    hinweis: >-
+      Genitiv „soo“ („soo järgi“) enthält den Stamm nicht – der Bericht meldet es dann; gewollt. Kürzel M/F bleiben.
+  surname:
+    text: perekonnanimi
+    stamm: perekonnanim
+    kurz: perenimi
+    hinweis: >-
+      Formular-Wort; auf engen Spaltenköpfen das ebenso übliche „perenimi“. Vorname = „eesnimi“, „Surname, first
+      name“ = „Perekonnanimi, eesnimi“.
+  nationality:
+    text: kodakondsus
+    hinweis: >-
+      Wie im estnischen Pass („Kodakondsus / Nationality“): gemeint ist der Staat (IOC-Kürzel). Nicht „rahvus“ – das
+      heißt Volkszugehörigkeit (wie in der Volkszählung) und wäre auf einer Liste mit Kindern heikel; vgl. cs „státní
+      příslušnost“, lt „pilietybė“. Wo nur das Land als Herkunft gemeint ist, „riik“ (country). Kommt im englischen
+      Katalog heute nicht vor.
+  posting:
+    text: avaldamine
+    stamm: avalda
+    hinweis: >-
+      Aushängen = veröffentlichen: „avaldamise aeg“ (time of posting), „tulemused avaldatud“ (posted) – der Stamm
+      deckt Substantiv und Partizip.
+  starting_order:
+    text: stardijärjekord
+    stamm: järjekor
+    kurz: stardijärjekord
+    hinweis: >-
+      Stamm „järjekor“ deckt „stardijärjekorra“ (rd → rr) und „order of starts“ = „startide järjekord“. Reiter
+      „Stardijärjekord“ (15 ≤ 21).
+  championship:
+    text: meistrivõistlused
+    stamm: meistrivõistlus
+    hinweis: Im Estnischen Plural („Eesti meistrivõistlused“); Clubmeisterschaft = „klubi meistrivõistlused“.
+
+  # -------------------------------------------------------------------------------------------------------------------
+  # Organisation
+  # -------------------------------------------------------------------------------------------------------------------
+  small_final:
+    text: väikefinaal
+    kurz: väikefinaal
+    hinweis: Zusammengeschrieben wie in der Sportpresse („väikefinaalis“), nicht „väike finaal“ (fiele aus dem Stamm).
+  dropped_attempt:
+    text: mittearvestatud katse
+    stamm: mittearvestat
+  not_scored:
+    text: arvestusest välja jätta
+    stamm: arvestusest välja
+    hinweis: >-
+      „Do not score“ = „jäta arvestusest välja“, „not scored“ = „arvestusest välja jäetud“. Nicht dasselbe wie der
+      Streichlauf („mittearvestatud katse“).
+  did_not_start:
+    text: ei startinud
+    stamm: ei star
+    kurz: ei startinud
+    hinweis: >-
+      „Nicht gestartet · Disq. X“ = „Ei startinud · diskv. X“. Kein „DNS“ – der Buchstabe X bleibt.
+  penalty_code:
+    text: kood
+    kurz: kood
+    hinweis: Fehlercode = „trahvikood“; Geräte-Code = „seadme kood“, QR-Code = „QR-kood“ – dasselbe Wort.
+  interleaving:
+    text: põimimine
+    stamm: põimi
+    kurz: põimimine
+    hinweis: >-
+      Ineinanderweben der Klassen; Stamm deckt „põimitud“ (interleaved). Unsicher – im Sport gibt es kein Wort dafür;
+      verständlich ist es.
+  lane:
+    text: rivi
+    stamm: riv
+    kurz: rivi
+    hinweis: >-
+      Reihe der Verzahnung („Rivi A“, „Rivi B“, „Kaks rivi vaheldumisi: A, B, A, B …“); nicht „rada“ (Schwimmbahn,
+      Parcours). Unsicher – „rivi“ klingt nach Aufstellung (Schule, Militär); „jada“ (Folge, stabiler Stamm) ginge
+      auch, „liin“ heißt am Boot aber auch „Leine“.
+  operation:
+    text: võistluspäev
+    kurz: võistluspäev
+    hinweis: >-
+      Reiter „Võistluspäev“ (Betrieb am Wettkampftag), „Reset operation“ = „Lähtesta võistluspäev“. Gerätebetrieb
+      („device operation“) = „seadmerežiim“ – dort ohne „võistluspäev“; der Bericht meldet es, gewollt.
+  start_release:
+    text: stardiluba
+    stamm: stardil
+    kurz: stardiluba
+    hinweis: >-
+      Freigabe = Erlaubnis zum Start; Genitiv „stardiloa“ (Stufenwechsel luba/loa), darum Stamm „stardil“ – das ist
+      auch „am Start“ (Adessiv von start), die Prüfung ist schwach. Knopf „Anna stardiluba“ bzw. „Luba start“.
+  display_board:
+    text: tabloo
+    hinweis: Anzeige wie im Stadion („tulemustabloo“). Nicht „teadetetahvel“ (Aushang).
+  spectator_list:
+    text: pealtvaatajate nimekiri
+    stamm: pealtvaataja
+  notice_board:
+    text: teadetetahvel
+    stamm: teadetetahv
+    kurz: teadetetahvel
+    hinweis: >-
+      Genitiv „teadetetahvli“. Fassung der Wertungsliste „Teadetetahvel“, Gegenstück „Sisemine“ (Internal).
+  pontoon_entry:
+    text: eelpontoon
+    kurz: eelpontoon
+    hinweis: >-
+      Wie das deutsche „Vorsteg“ gebildet: der Platz vor dem Pontoon („eelpontoonile …“). Unsicher; verständlicher
+      wäre „ooteala“ (Wartebereich), verlöre aber den Bezug zum Pontoon.
+  checklist:
+    text: saateleht
+    stamm: saatele
+    kurz: saateleht
+    hinweis: >-
+      Der Laufzettel wandert mit den Bögen („saatelehe“, ht → he). Die Prüfliste der Knoten am Gerät heißt anders:
+      „kontroll-loend“.
+  results_booklet:
+    text: tulemuste kogumik
+    stamm: kogumik
+  sheet:
+    text: protokoll
+    hinweis: >-
+      Der Bogen des WKR wie das Protokoll eines Kampfrichters: „kohtunikuprotokoll“, Mehrzahl „protokollid“; am Gerät
+      ebenso, die Vorsteg-Liste „eelpontooni protokoll“. Nicht „leht“ (Stamm „leh“ steckte auch in „lehekülg“ =
+      Seite). Falle: Estnisch heißt auch die Ergebnisliste oft „protokoll“ („võistluse protokoll“) – hier immer
+      „tulemused“ (results), „protokoll“ nur für den Bogen.
+  position:
+    text: positsioon
+    hinweis: Auch „kohtuniku positsioon“; nicht „koht“ (= Platz/Rang).
+  setup:
+    text: paigutus
+    hinweis: >-
+      Welche Positionen ein Parcours hat und wer was sieht („Omad paigutused“, „Kui kohtunikud paiknevad teisiti kui
+      etteantud paigutustes …“). Nicht „kohtunike paigutus“ – das klänge nach der Einteilung der Namen (= „kohtunike
+      jaotus“). Unsicher; „ülesehitus“ (wörtlich „Aufbau“) ginge auch. Die Anordnung einer Liste („layout“) heißt
+      anders: „küljendus“.
+  course_drawing:
+    text: parkuuri joonis
+    stamm: joonis
+    hinweis: Auch zusammengeschrieben „parkuurijoonis“ – beides enthält den Stamm; einheitlich getrennt schreiben.
+  outward:
+    text: sinnasõit
+    stamm: sinnasõi
+    kurz: sinnasõit
+    hinweis: >-
+      Knopf „SINNASÕIT“ (9 ≤ 13). Nicht „edasi“ – das ist auf Knöpfen „weiter“.
+  return_run:
+    text: tagasisõit
+    stamm: tagasisõi
+    kurz: tagasisõit
+    hinweis: >-
+      Knopf „TAGASISÕIT“ (10 ≤ 12), nie nur „TAGASI“ (= zurück). „RETURN 2 · speed lap“ = „TAGASISÕIT 2 · kiirusring“.
+  side:
+    text: pool
+    hinweis: >-
+      Seite einer Boje bzw. Racecourse A/B („vasak pool“, „teisel poolel“). Die Druckseite ist „lehekülg“. „pool“ ist
+      auch „halb“ (poolfinaal) – die Prüfung ist schwach.
+  at_the_table:
+    text: laua juures
+    stamm: laua
+    kurz: laua juures
+  timing:
+    text: ajavõtt
+    stamm: ajavõt
+    hinweis: Genitiv „ajavõtu“. Elektronische Zeitnahme = „elektrooniline ajavõtt“, Stoppuhr = „stopper“.
+  late_entries:
+    text: järelregistreerimine
+    stamm: järelregistree
+    kurz: järelreg.
+    hinweis: >-
+      Stamm deckt auch „järelregistreerunud“ (die Nachgemeldeten). Ausgeschrieben zu lang für den Bogen
+      (bogen.nachmeldungen: 20 > 18), darum dort „Järelreg.“.
+  weighing:
+    text: kaalumine
+    stamm: kaalum
+    kurz: kaalumine
+  substitute:
+    text: asendaja
+    stamm: asend
+    hinweis: >-
+      Ersatz-Co-Pilot = „asenduskaassõitja“, kurz „asendaja“ – der Stamm „asend“ deckt beide (mit „asendaja“ allein
+      fiele „asenduskaassõitja“ durch). Schwach: „asend“ heißt auch Lage/Haltung.
+  origin:
+    text: kuuluvus
+    hinweis: >-
+      Wofür ein Starter fährt (wie „klubikuuluvus“): „Kuuluvus: klubi / liidumaa / riik“. Unsicher; „päritolu“ wäre
+      wörtlich, heißt aber Abstammung – das schließt begriffe.yaml aus.
+  club:
+    text: klubi
+  country:
+    text: riik
+    stamm: rii
+    hinweis: Genitiv „riigi“ (k → g), darum nur „rii“. Landseite der Bojen („Land 1“) = „kallas“ (Ufer), nicht „riik“.
+  federal_state:
+    text: liidumaa
+  abbreviation:
+    text: lühend
+  event:
+    text: võistlus
+    kurz: võistlus
+    hinweis: >-
+      Reiter „Võistlus“. Der Stamm steckt auch in vielen Zusammensetzungen (meistrivõistlused, võistluspäev) – die
+      Prüfung ist schwach.
+  pair:
+    text: paar
+    hinweis: Das Paar im Parallelslalom; Gerät koppeln ist „siduma“ (pairing).
+  repeat:
+    text: kordussõit
+    stamm: kordus
+    hinweis: >-
+      Wiederholung nach Ausfall („Kordussõit ootel“ = repeat pending, Knopf „Tühista kordussõit“ = No repeat after
+      all). Lieber das Substantiv als das Verb „korrata“ (Stamm „korr…“). Nie „lisasõit“ (= re-run).
+  message:
+    text: teade
+    stamm: tea
+    hinweis: >-
+      Meldung der Anzeigetafel („Teated“, Vorlagen „teadete mallid“). Stufenwechsel teade/teate – Stamm nur „tea“,
+      die Prüfung ist schwach (auch in „teave“, „teadetetahvel“).
+  withdraw:
+    text: loobumine
+    stamm: loobu
+    hinweis: >-
+      Starter abmelden = als „loobunud“ markieren, „Take back withdrawal“ = „Tühista loobumine“. Darum ist
+      „Abbrechen“ überall „Tühista“, nie „Loobu“ (stil.knoepfe). Ein WKR-Gerät meldet sich ab („sign off“) =
+      „logib välja“ (nie „lahkub“, stil.verwechslungen).
+
+  # -------------------------------------------------------------------------------------------------------------------
+  # Bedienung
+  # -------------------------------------------------------------------------------------------------------------------
+  data_entry:
+    text: andmesisestus
+    stamm: sisestus
+    kurz: sisestus
+    hinweis: Reiter „Sisestus“.
+  enter:
+    text: sisestama
+    stamm: sisest
+    hinweis: >-
+      Werte eintragen („sisestatud“ = entered, „sisestage“, „sisestus“). Stamm „sisest“, nicht „sisesta“ – sonst fiele
+      das Substantiv „sisestus“ durch. Ein Tor einfahren ist „sisenema“ – enthält den Stamm nicht, richtig so (der
+      Bericht meldet „Entering gate 5“, gewollt).
+  device:
+    text: seade
+    stamm: sead
+    hinweis: Genitiv „seadme“, Mehrzahl „seadmed“. Nie „seaded“ – das hieße Einstellungen (dafür „sätted“).
+  operating_computer:
+    text: juhtarvuti
+  pairing:
+    text: sidumine
+    stamm: sidu
+    kurz: seo
+    hinweis: >-
+      Wie Bluetooth auf Estnisch: Knopf „Seo“, „seotud“ (paired), „tühista sidumine“ (unpair). Stamm „sidu“ und
+      Kurzform „seo“ decken zusammen alle Formen. Nicht „paar“ (Paar im Parallelslalom).
+  read_link:
+    text: vaatamislink
+    stamm: vaatamislin
+    hinweis: Genitiv „vaatamislingi“. Nur ansehen – wie „vaatamisõigus“ beim Teilen von Dokumenten.
+  room:
+    text: ruum
+    hinweis: >-
+      „End room“ = „Lõpeta ruum“, „Leave room“ = „Lahku ruumist“. „Needs less room“ heißt estnisch ebenso „vähem
+      ruumi“ – dasselbe Wort, kein Fehler.
+  form:
+    text: vorm
+    hinweis: Am Gerät auch „sisestusvorm“; die Kurzform einer Position („short form“) = „lühivorm“.
+  practice:
+    text: harjutus
+    stamm: harjut
+    kurz: harjutus
+    hinweis: Band „HARJUTUS“; Stamm deckt das Verb („harjutage“).
+  trial_run:
+    text: proov
+    kurz: proov
+    hinweis: >-
+      „Trial run – nothing is sent“ = „Proov – midagi ei saadeta“. Nicht „harjutus“ (= practice). Der Stamm steckt
+      auch im Verb „proovima“ (versuchen) – die Prüfung ist schwach.
+  undo:
+    text: võta tagasi
+    stamm: tagasi
+    kurz: võta tagasi
+    hinweis: >-
+      Wie Windows/Android. 11 Zeichen, eins über der Grenze für „Undo“ (10) – so lassen, „Tagasi“ allein hieße
+      „zurück“.
+  backup:
+    text: varukoopia
+  template:
+    text: mall
+    hinweis: Ein Wort für alle drei Bedeutungen (Datei, Meldungstext, Grundlage eines Aufbaus).
+  history:
+    text: ajalugu
+    stamm: ajal
+    hinweis: >-
+      Genitiv „ajaloo“ (g → o), darum nur „ajal“ – das ist auch „zur Zeit“ (Adessiv von aeg), die Prüfung ist schwach.
+  sample_data:
+    text: näidisandmed
+    stamm: näidis
+    hinweis: Stamm deckt „näidisvaade“ (sample view).
+  print:
+    text: printima
+    stamm: prin
+    kurz: prindi
+    hinweis: Knopf „Prindi“, „prinditud“ (printed), „printimine“; Druckschutz = „printimislukk“.
+  page:
+    text: lehekülg
+    stamm: lehekül
+    kurz: lk
+    hinweis: Genitiv „lehekülje“. „Page 2“ = „Lk 2“ (estnische Abkürzung, ohne Punkt) bzw. „Lehekülg 2“.
+  column:
+    text: veerg
+    stamm: veer
+    hinweis: Genitiv „veeru“ (rg → r).
+  settings:
+    text: sätted
+    stamm: sät
+    kurz: sätted
+    hinweis: Wie Windows auf Estnisch; nicht „seaded“ (fiele mit „seade“ = Gerät zusammen).
+  lock:
+    text: lukustama
+    stamm: luk
+    hinweis: >-
+      Stamm deckt Verb und Substantiv („lukustatud“, „lukk“, „printimislukk“). „Release print lock“ = „Vabasta
+      printimislukk“.

@@ -314,6 +314,16 @@
   overflow-wrap: anywhere;
 }
 
+/*
+ * Spaltenköpfe ausgewogen umbrechen (Scheibe B1, Probebild 28.11.2026): Ein Paar „Branka 1 / Gate 1“ brach sonst als
+ * „Branka 1 / Gate“ + „1“ – die Nummer allein in der zweiten Zeile. `balance` ändert nie die Zahl der Zeilen, also
+ * weder Kopfhöhe noch Zeilen je Seite; Deutsch, Englisch und „de+en“ blieben in allen Listen Zeichen für Zeichen gleich
+ * (geprüft je Liste: Umbruch und Höhe jeder Kopfzelle mit und ohne). Nicht im Titelkasten (`bt-kopfzelle`, erbt sonst).
+ */
+.bogen-tabelle > thead > tr > th:not(.bt-kopfzelle) {
+  text-wrap: balance;
+}
+
 .bogen-tabelle .bt-nr,
 .bogen-tabelle .bt-klasse {
   font-weight: 600;

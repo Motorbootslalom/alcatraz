@@ -18,12 +18,15 @@
 id: uim-2026
 name: UIM
 version: 2026
-# Listen und Fehlertexte wahlweise deutsch, englisch oder zweisprachig.
-sprachen: [de, en]
+# Listen und Fehlertexte wahlweise deutsch, englisch oder zweisprachig; seit Scheibe B1 des Plans
+# Sprachen (28.11.2026) auch tschechisch und arabisch, je mit Englisch als Paar „X + English“ (A-9,
+# Nutzer 28.11.2026: „Jeweils immer Landessprache/Englisch“). Texte der weiteren Sprachen nach Code
+# in i18n/<id>.yaml (A-10). Die DM bleibt deutsch.
+sprachen: [de, en, cs, ar]
 # Die UIM schreibt englisch aus: Alle Listen außer den Wettkampfrichter-Bögen (Starter-,
 # Gewichts-, Vorsteg- und Wertungslisten, Laufzettel, Aushang der Codes) stehen englisch,
 # gleich in welcher Sprache die Oberfläche bedient wird. Für die Bögen ist es die Vorgabe;
-# dort lässt sich je Liste deutsch, englisch oder zweisprachig wählen.
+# dort lässt sich je Liste jede Sprache aus `sprachen` wählen, auch als Paar mit Englisch.
 listenSprache: en
 # Länder auf den Listen mit dem Kürzel des IOC (GER, SUI, NED, LAT), nicht nach ISO (DEU, CHE …):
 # Regel 209 „POSTING OF THE RESULTS“ – „The nationality of all drivers – either by using a three

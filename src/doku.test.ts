@@ -9,7 +9,8 @@ import { istSprachCode, SPRACH_ANNAHMEN, SPRACH_CODES, SPRACHDATEN, type SprachC
 // „Doku und Bilder“). Geprüft wird per Dateisystem, was beim Eintragen einer Sprache (Phase B) und beim Aufnehmen der
 // Bilder (Phase C) leicht vergessen wird:
 // - jede Sprache mit Katalog hat ihre README (A-8, SP-03), jede README gehört zu einer Sprache;
-// - die Sprachleisten in der ersten Zeile nennen überall dieselben Sprachen, die eigene ohne Link;
+// - die Sprachleisten in der ersten Zeile nennen überall dieselben Sprachen, die eigene ohne Link (READMEs: alle
+//   dreizehn, verlinkt nur die eingetragenen – Scheibe B1);
 // - die übrige Doku gibt es in jeder Doku-Sprache (heute de in docs/ und en in docs/en/, SP-03: sie bleibt de+en);
 // - jedes verlinkte Bild existiert und ist höchstens 250 KB groß, jeder relative Verweis führt zu einer Datei;
 // - die Ordner docs/bilder/<id>/ haben dieselben Dateinamen (SP-03/C2: die Doku-Sprachen alle, die übrigen genau die
@@ -54,11 +55,12 @@ const dokuOrdner = (id: SprachCode) => (id === DOKU_GRUND ? DOCS : join(DOCS, id
 
 /**
  * Sprachleiste, wie sie in der ersten Zeile stehen muss: die Sprachen in der Folge der Sprachwahl (A-20) mit ihrem
- * Eigennamen, die eigene ohne Link, jede andere als Link auf ihre Datei (relativ zur Datei mit der Leiste).
+ * Eigennamen, die eigene ohne Link, jede andere als Link auf ihre Datei (relativ zur Datei mit der Leiste) – außer
+ * `verlinkt` sagt nein (README einer Sprache, die es noch nicht gibt: Name ohne Link, Scheibe B1).
  */
-function leiste(eigene: SprachCode, sprachen: readonly SprachCode[], dateiVon: (id: SprachCode) => string, von: string): string {
+function leiste(eigene: SprachCode, sprachen: readonly SprachCode[], dateiVon: (id: SprachCode) => string, von: string, verlinkt: (id: SprachCode) => boolean = () => true): string {
   return sprachen
-    .map((id) => (id === eigene ? SPRACHDATEN[id].endonym : `[${SPRACHDATEN[id].endonym}](${relative(dirname(von), dateiVon(id)).split('\\').join('/')})`))
+    .map((id) => (id === eigene || !verlinkt(id) ? SPRACHDATEN[id].endonym : `[${SPRACHDATEN[id].endonym}](${relative(dirname(von), dateiVon(id)).split('\\').join('/')})`))
     .join(' · ')
 }
 
@@ -102,12 +104,14 @@ describe('READMEs (A-8, SP-03)', () => {
     }
   })
 
-  // Eine README einer noch nicht eingetragenen Sprache (Phase B, Paket P6) nennt sich selbst mit; die übrigen nennen
-  // sie erst, wenn die Sprache eingetragen ist (B4: „die Sprachleisten“) – so schreibt das Paket nur seine eigene Datei.
-  it('Sprachleiste: die Sprachen mit Katalog und die eigene, in der Folge der Sprachwahl; die eigene ohne Link', () => {
+  // Scheibe B1 (28.11.2026, Plan C3 „Sprachleiste mit allen Eigennamen in jeder README“): Jede README nennt alle
+  // dreizehn Sprachen in der Folge der Sprachwahl. Verlinkt sind nur die eingetragenen (LOCALES) – ihre README gibt es
+  // (Test oben), ein Link ins Leere wäre auf GitHub ein 404. Eine README einer noch nicht eingetragenen Sprache (Phase
+  // B, Paket P6) passt so ohne Änderung an den übrigen: Sie verlinkt die eingetragenen, die übrigen verlinken sie erst
+  // beim Eintragen (B4) – das Paket schreibt nur seine eigene Datei.
+  it('Sprachleiste: alle Sprachen in der Folge der Sprachwahl; verlinkt die eingetragenen, die eigene ohne Link', () => {
     for (const [datei, id] of readmes()) {
-      const sprachen = SPRACH_CODES.filter((s) => isLocale(s) || s === id)
-      expect(ersteZeile(join(WURZEL, datei)), datei).toBe(leiste(id!, sprachen, (s) => join(WURZEL, readmeVon(s)), join(WURZEL, datei)))
+      expect(ersteZeile(join(WURZEL, datei)), datei).toBe(leiste(id!, SPRACH_CODES, (s) => join(WURZEL, readmeVon(s)), join(WURZEL, datei), isLocale))
     }
   })
 

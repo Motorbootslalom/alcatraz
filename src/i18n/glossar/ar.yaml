@@ -1,0 +1,745 @@
+# =====================================================================================================================
+# Glossar Arabisch (ar, العربية) – Stil und Begriffe (Plan Sprachen 28.11.2026, NACHTRAG 2, docs/plan-sprachen.md §5.3/§5.4,
+# Scheibe B0)
+# =====================================================================================================================
+# Format im Kopf von glossar/begriffe.yaml. Hocharabisch (MSA, الفصحى), wie in den VAE in Sport und Verwaltung üblich
+# (WM 2027 in Fujairah). Entwurf eines Agenten vom 28.11.2026 ohne Muttersprachler, am selben Tag von einem zweiten
+# Agenten lektoriert (ebenfalls ohne Muttersprachler; Zahlformen, Längen und Schrift-Eigenschaften mit node nachgerechnet)
+# – noch zu bestätigen wie alle Auslegungen des Plans; unsichere Begriffe tragen einen `hinweis`.
+#
+# Was der Bericht hier anders liest als in lateinischen Sprachen:
+#   - `stamm` steht immer OHNE Artikel „ال“: Nach „ل“ fällt sein Alif weg („للمسار“), nach „و“, „ب“, „ف“ hängt er an –
+#     der Stamm ohne Artikel steckt in jeder dieser Formen. Ein Tā’ marbūṭa („ة“) am Wortende fällt im Stamm weg, weil
+#     es vor Endungen zu „ت“ wird („محاولة“ → „محاولتان“, „محاولات“).
+#   - Gebrochene Mehrzahlen („قارب“ → „قوارب“, „حكم“ → „حكام“) haben keinen gemeinsamen Stamm mit der Einzahl. Der Stamm
+#     deckt dann die Einzahl, der `hinweis` nennt die Mehrzahl – der Bericht meldet sie, der Review hakt sie von Hand ab.
+#   - Groß/klein gibt es nicht; toLocaleLowerCase('ar') ändert nur die lateinischen Teile („Start“, „MOB“, „UIM“).
+
+stil:
+  sprache: >-
+    Hocharabisch (MSA), sachlich und knapp wie die Oberflächen von Behörden und Sportverbänden der VAE; keine
+    Mundart (kein „فريج“, kein „وايد“). Rechtschreibung nach MSA: Hamza richtig gesetzt (إدخال, أداة, مسؤول, تأهل),
+    „ة“ und „ه“ nicht verwechselt, „ى“ nur am Wortende wo es hingehört (على, إلى). Vokalzeichen (Taschkil) nur, wo ein
+    Wort sonst falsch gelesen wird (Dual „متسابقَين“) und beim Tanwin Fath der Zahlform `many` – sonst ohne, und nie
+    mitten in einem Glossarwort: Der Bericht sucht den Stamm als Zeichenfolge, „استُبعد“ oder „كتيّب“ enthalten „ستبع“
+    bzw. „كتيب“ nicht (Passiv lieber umschreiben: „تم استبعاده“). Am Wortende nach dem Stamm stören sie nicht
+    („متسابقَين“, „محاولةً“, „رسوّ“). Nie Tatweel („ـ“) zum Strecken. Nur arabische Buchstaben des Arabischen: „ي“ U+064A und „ك“ U+0643, nie das persische
+    „ی“ U+06CC oder „ک“ U+06A9 (sehen gleich aus, suchen und sortieren sich anders).
+  anrede: >-
+    Unpersönlich bzw. passiv, wie es arabische Oberflächen tun: Bitten mit „يُرجى“ + Verbalnomen („يُرجى إدخال
+    التاريخ“), Meldungen im Passiv („تم حفظ النسخة الاحتياطية“, „تمت طباعة الجولة“), Fragen ohne Anrede („حذف
+    المضمار «1»؟“). Wo eine direkte Anrede nicht zu vermeiden ist: 2. Person Singular maskulin als neutrale Form der
+    Plattformen (أنت, „جهازك“) – nie „حضرتك“, nie Doppelformen „ـك/ـكِ“. Personen allgemein im generischen Maskulinum
+    („المتسابق“ meint Mädchen und Jungen), wie in Ausschreibungen der VAE üblich.
+  knoepfe: >-
+    Verbalnomen (Masdar), wie Windows, macOS, iOS und Android auf Arabisch: „حفظ“, „إلغاء“, „إضافة“, „حذف“, „طباعة“,
+    „تراجع“, „إقران“, „إرسال“, „متابعة“ – nie der Imperativ („احفظ“, „اطبع“). Bestätigen „موافق“, Schließen „إغلاق“.
+    Zwei Wörter höchstens, wo der englische Knopf eins hat.
+  anfuehrungszeichen: >-
+    Außen «…», innen ‹…› – logisch geschrieben wie im Französischen: „«“ U+00AB vorn, „»“ U+00BB hinten, innen „‹“
+    U+2039 vorn, „›“ U+203A hinten. Alle vier sind Bidi_Mirrored (mit node geprüft): In der Zeile von rechts nach links
+    spiegelt Unicode sie selbst, sichtbar steht dann «النص» mit nach außen zeigenden Spitzen, wie arabische Texte es
+    zeigen (RTL7) – nie von Hand vertauschen. Keine “…” (U+201C/U+201D): Sie sind nicht Bidi_Mirrored und stünden in
+    arabischen Zeilen verkehrt herum.
+  satzzeichen: >-
+    Arabisches Komma „،“ (U+060C), Semikolon „؛“ (U+061B), Fragezeichen „؟“ (U+061F); Punkt, Doppelpunkt,
+    Ausrufezeichen, Klammern und Auslassung „…“ wie gewohnt (Klammern logisch „(…)“, Unicode spiegelt). Kein Leerzeichen
+    vor Satzzeichen. „و“ (und) hängt ohne Leerzeichen am nächsten Wort („المتسابقين والفئات“). Gedankenstrich „–“ mit
+    Leerzeichen wie im Englischen.
+  pfeile: >-
+    Pfeile in Katalogtexten schreibt die Übersetzung in ihrer Leserichtung, Unicode spiegelt sie nicht (Scheibe A9):
+    „Betrieb → Geräte“ wird „التشغيل ← الأجهزة“, „← Back“ wird „→ رجوع“ (der Pfeil steht vorn, also rechts, und zeigt
+    nach rechts), „▶“ für „weiter“ wird „◀“.
+  datum:
+    muster: YYYY-MM-DD
+    sprachdaten: "iso (SPRACHDATEN.ar.datum) – Anzeige JJJJ-MM-TT, z. B. 2026-11-28"
+    begruendung: >-
+      `date.pattern` lateinisch „YYYY-MM-DD“ (Großbuchstaben wie „DD/MM/YYYY“ auf Formularen der VAE).
+      Arabische Wörter („سنة-شهر-يوم“) liefen in der Zeile von rechts nach links – „سنة“ stünde rechts, die Ziffern
+      „2026-11-28“ stehen aber immer mit dem Jahr links (Ziffern und „-“ bilden einen Lauf von links nach rechts). Muster
+      und Eingabe sähen dann gegenläufig aus. Lateinische Buchstaben mit „-“ bilden wie die Ziffern einen Lauf von links
+      nach rechts, auch im gespiegelten Feld. In Sätzen: „التاريخ بصيغة {pattern}، مثل 2026-11-28“. In den VAE liest
+      man sonst TT/MM/JJJJ – das bleibt beim Lesen erlaubt (Schrägstrich = Tag zuerst, A-4). Nie ein Datum aus
+      Intl.DateTimeFormat('ar-AE') in einen Katalogtext übernehmen: Es schreibt „28/11/2026“ mit unsichtbaren RLM
+      (U+200F) zwischen den Teilen (mit node geprüft).
+  dezimal: >-
+    Punkt „.“ (SPRACHDATEN.ar.dezimal) – „12.5 kg“, „1:23.45“; nie das arabische Dezimalzeichen „٫“ (U+066B) und kein
+    Tausendertrenner „٬“. Gespeichert wird weiter mit Komma bzw. als Zahl (A-5).
+  ziffern: >-
+    Immer 0–9 (wie in den VAE und unter ar-AE üblich, RTL3) – nie die arabisch-indischen „٠–٩“ (U+0660–U+0669) oder die
+    persischen „۰–۹“ (U+06F0–U+06F9). Achtung für die Schrift-Prüfung von Phase B (mit node geprüft, 28.11.2026): Eine
+    Prüfung „Arabic + Common + Inherited“ ließe durch, was hier verboten ist – zur Schrift Arabic gehören beide
+    Ziffernreihen, „ی“ U+06CC, „ک“ U+06A9, das arabische Dezimalzeichen „٫“ U+066B, der Tausendertrenner „٬“ U+066C,
+    das Prozentzeichen „٪“ U+066A und die Marke ALM U+061C; zu Common gehören Tatweel „ـ“ U+0640, LRM/RLM
+    U+200E/U+200F und die Isolierungen U+2066–U+2069 (LRI, RLI, FSI, PDI). Jedes davon muss eigens verboten werden.
+  zahlformen:
+    folge: [zero, one, two, few, many, other]
+    bedeutung: >-
+      Sechs Formen (SPRACHDATEN.ar.plural, Intl.PluralRules 'ar'): zero = 0; one = 1; two = 2; few = 3–10 und
+      103–110, 203–210 …; many = 11–99 und 111–199 …; other = 100–102, 200–202, 1000 … Nach Zahlen immer Ziffern
+      {n}, nie Zahlwörter (ثلاثة/ثلاث) – so entfällt die Geschlechts-Umkehr der Zahlwörter 3–10. Regeln: one =
+      Nomen + „واحد/واحدة“ ohne Ziffer; two = Dual ohne Ziffer (Nominativ „ـان“; als Objekt oder nach Präposition
+      „ـَين“ mit Fatha, sonst läse man die Mehrzahl); few = {n} + Mehrzahl (Genitiv); many = {n} + Einzahl mit Tanwin
+      Fath („ـًا“ vor dem Alif, nie „اً“; bei „ة“ und bei „ـاء“ ohne Alif: „محاولةً“, „جزاءً“; ein Diptoton – ممنوع
+      من الصرف – nie mit Tanwin); other = {n} + Einzahl (Genitiv). zero: {n} + Einzahl wie other, damit die Zahl
+      sichtbar bleibt (Zähler, Tabellen); nur wo es ein Satz verlangt, verneint („لا يوجد متسابقون“) – dann ohne {n},
+      die übrigen Formen tragen den Platzhalter (pruefung.ts vergleicht die Platzhalter über alle Formen zusammen, eine
+      Form ohne {n} ist erlaubt). Bruch (1.5) → other (A-2, Intl ebenso). Die Formen gehorchen der Grammatik der
+      zusammengesetzten Zahl: 103 = „مئة وثلاثة“ → few, 111 = „مئة وأحد عشر“ → many – Intl rechnet genauso.
+    katalog: "{n} Starter → „{n} متسابق | متسابق واحد | متسابقان | {n} متسابقين | {n} متسابقًا | {n} متسابق“"
+    beispiele:
+      # Kategorie nach Intl.PluralRules('ar'), mit node nachgerechnet 28.11.2026
+      "0": 0 متسابق               # zero
+      "1": متسابق واحد            # one
+      "2": متسابقان               # two
+      "3": 3 متسابقين             # few
+      "5": 5 متسابقين             # few
+      "11": 11 متسابقًا           # many
+      "21": 21 متسابقًا           # many
+      "100": 100 متسابق           # other
+      "103": 103 متسابقين         # few
+      "111": 111 متسابقًا         # many
+      "1000": 1000 متسابق         # other
+    weiblich: "{n} Versuche → „{n} محاولة | محاولة واحدة | محاولتان | {n} محاولات | {n} محاولةً | {n} محاولة“ (103 wieder few: „103 محاولات“, 111 many: „111 محاولةً“)"
+    sekunden: >-
+      {n} Sekunden (Strafsekunden, Wartezeiten) → „{n} ثانية | ثانية واحدة | ثانيتان | {n} ثوانٍ | {n} ثانيةً | {n}
+      ثانية“ – die Mehrzahl „ثوانٍ“ (Tanwin Kasra, ohne „ي“) nur in few; in der Genitivverbindung mit „ي“: „ثواني الجزاء“.
+      Wo die Einheit allein steht, bleibt „s“ (A-22).
+  ordnungszahlen: >-
+    Mit Ziffer hinter dem Nomen: „المحاولة {n}“, „البوابة 5“, „الجولة 2“ – nie „2nd“, nie „الـ2“ (Tatweel). Ausgeschrieben
+    nur im Satz und mit dem Geschlecht des Nomens: „المحاولة الأولى/الثانية“, „الجولة الأولى“, „المركز الأول“. Achtung:
+    „الثانية“ heißt auch „die Sekunde“ – wo Zeiten nahe stehen, die Ziffer nehmen.
+  grossKlein: >-
+    Arabisch kennt keine Groß-/Kleinschreibung. Überschriften, Reiter, Knöpfe und englische Bänder in Großbuchstaben
+    („PRACTICE“, „OUTWARD“) stehen wie Fließtext; hervorheben nur über CSS (fett), nicht kursiv (arabische Schriften
+    haben selten Kursive). Lateinische Teile behalten ihre Schreibung (UIM, Dolphin, O.O.D., Start, MOB, Codes).
+    Überschriften ohne Schlusspunkt.
+  grundform: >-
+    `text` = Einzahl ohne Artikel, wo das Wort allein steht (مسار السباق, بوابة, عوامة); Reiter, Listenarten und
+    Runden mit Artikel, so wie sie als Überschrift stehen (الإعدادات, النتائج, النهائي, الجولة التمهيدية).
+  laenge: >-
+    Kurzschlüssel (nav.*, Reiter, results.col.*, individual.col.*, short.*, bogen.*, Knöpfe der WKR-Maske, Spaltenköpfe
+    in config/i18n/ar.yaml) höchstens max(1,5 × en, en + 6) Zeichen, gezählt in Codepunkten – Vokalzeichen (Tanwin,
+    Fatha, Schadda) zählen mit, pruefung.ts laenge zählt jeden Codepunkt („متسابقًا“ = 8, nicht 7).
+    Arabisch kürzt selten mit Punkt („Pen.“, „Disq.“): Die Kurzform ist ein kurzes ganzes Wort (جزاء, استبعاد, فئة,
+    رقم), nur wo es keines gibt eine internationale Abkürzung (MOB). Arabische Buchstaben sind ungefähr so breit wie
+    lateinische – die Grenze gilt unverändert.
+  lateinischBleibt: >-
+    Lateinisch und unverändert stehen (A-22): Codes und Disq.-Buchstaben (6, 2x6, 20, J, X), Bojen-Kürzel (H/R, R/L,
+    I/A), Startnummern (E01, 1-07), Zeiten (1:23.45), Einheiten (kg, g, s, min), Platzhalter {name}, Formula Future,
+    UIM, Dolphin („فئة Dolphin“), O.O.D., IOC-Kürzel (GER, UAE), Dummy, Σ, M/F (A-13, nie ذ/أ), der Spaltenkopf
+    „Start“ der Bögen, Geräte- und Dienstnamen (iPhone, iPad, ntfy, GitHub, YAML), Alcatraz, URLs und Lizenzen.
+    Keine unsichtbaren Richtungszeichen (LRM, RLM, FSI, PDI) in Katalogtexten – die setzt der Code (wertImText,
+    config/sprache.ts paar, RTL4/RTL9).
+  wkr: >-
+    WKR / race official = „حكم السباق“, feste Kurzform „حكم“ (Mehrzahl „حكام“); WKR-Bogen „استمارة الحكم“,
+    WKR-Liste „قائمة الحكم“, WKR-Gerät „جهاز الحكم“, WKR-Einteilung „تعيين الحكام“ (nicht „توزيع“). Nie „قاضٍ“
+    (Richter) – der Protest Judge ist eine andere Rolle.
+  herkunft: >-
+    Herkunft „الانتماء“ mit den Arten Verein „النادي“, Bundesland „الولاية“ (deutsche Länder: „ولاية بافاريا“), Land
+    „الدولة“. Staatennamen auf Tafel und Zuschauerliste übersetzt (SP-07): „ألمانيا“, „الإمارات العربية المتحدة“.
+  probebilder: >-
+    Aus den Probebildern der Pilotsprachen cs und ar (Scheibe B1, 28.11.2026: Handy 390 × 844, Anzeigetafel
+    1280 × 720, WKR-Bogen A4) – gilt in jeder Sprache zusätzlich zur Längengrenze: (1) Hauptknöpfe im Fuß der
+    WKR-Maske (wkr.geraet.fehlerfrei, fehlerfrei.ab/.an, inOrdnung) haben am Handy 145 px für den Text bei 24 px fett,
+    rund 10 Zeichen je Zeile. Kein Wort darin länger als 10 Zeichen: Sonst trennt der Browser (hyphens: auto) mitten
+    im Wort („Bez penali-“ + „zace ✓“); dann ein kürzeres, gängiges Wort statt des Glossarbegriffs. Das ✓ darf in die
+    zweite Zeile rutschen – auch Englisch tut es („No penalty ✓“). (2) Zeilenköpfe der Bojen-Maske („Tor 1“ aus
+    config/i18n/<id>.yaml `texte`) sind 4,2em breit, etwa 7 Zeichen; länger rutscht die Nummer in die zweite Zeile
+    („Branka“ / „1“) – erlaubt, nicht dafür kürzen. (3) Spaltenköpfe der Bögen im Paar „X / English“ brechen
+    ausgewogen (styles/bogen.css `text-wrap: balance`); ein Teil bis etwa 10 Zeichen steht über zwei Tor-Spalten in
+    einer Zeile. (4) Ein Platzhalter {klasse} bringt sein eigenes Wort im Nominativ mit („Kategorie Dolphin“, „الفئة
+    Dolphin“): davor keine Fügung, die eine gebeugte oder kleingeschriebene Klasse verlangte, sondern ein Gedankenstrich
+    („Trať – {klasse}“). (5) Was der Code setzt, nicht im Text vorwegnehmen: Silbentrennung, Richtung (Bidi),
+    Dezimalzeichen, Isolierung lateinischer Namen im arabischen Satz.
+  probebilderAr: >-
+    Probebilder B1 (28.11.2026): Oberfläche, Tafel, Bogen „العربية + English“ und Übung stehen richtig von rechts nach
+    links; was am Parcours hängt (Bojen-Zeilen, Hin/Rück-Umschalter, Tabelle des Bogens), bleibt von links nach rechts
+    (RTL2). Ein lateinischer Veranstaltungsname zog in der Kopfzeile Jahr und Starterzahl in seinen Lauf („40“ stand am
+    anderen Ende als „متسابقًا“) – behoben im Code (App.vue `<bdi>`), nicht im Text. Bildunterschrift der Zeichnung
+    „مسار السباق – {klasse}“ (ohne Strich zwei Bestimmte nebeneinander). Offen (Rückfrage): „Start“ bleibt nach A-22
+    lateinisch und steht in der Bojen-Maske und auf den Bögen neben „النهاية“ – im arabischen Bild fremd.
+
+begriffe:
+  # -------------------------------------------------------------------------------------------------------------------
+  # Rulebook (Regel 960)
+  # -------------------------------------------------------------------------------------------------------------------
+  driver:
+    text: متسابق
+    hinweis: >-
+      Unsicher: „سائق“ wäre wörtlich „driver“ (so heißen in der Presse der VAE die F1H2O-Piloten). Für Kinder und
+      Jugendliche und neben dem Co-Piloten trennt „المتسابق“ (Teilnehmer am Rennen; weiblich متسابقة, Mehrzahl
+      متسابقون/متسابقين – alle mit dem Stamm) klarer. Nie „طيار“ (Pilot).
+  race_official:
+    text: حكم السباق
+    stamm: حكم
+    kurz: حكم
+    hinweis: >-
+      Mehrzahl „حكام“ (gebrochen) enthält den Stamm nicht – vom Bericht gemeldet, von Hand prüfen. Bogen
+      „استمارة الحكم“, Liste „قائمة الحكم“. Nicht „مسؤول السباق“ (zu lang, klingt nach Rennleiter).
+  racecourse:
+    text: مسار السباق
+    stamm: مسار
+    kurz: مسار
+    hinweis: >-
+      „المسار A/B“ im Parallelslalom, „مسار المناورة“ (manoeuvring racecourse). Getrennt von course (مضمار).
+  course:
+    text: مضمار
+    hinweis: >-
+      Unsicher. Parcours der Verzahnung („المضمار 1“, „إضافة مضمار“, Dual „مضماران“); Mehrzahl „مضامير“ gebrochen –
+      vom Bericht gemeldet. Wo der englische Katalog „course“ im Sinn der Strecke mit Toren sagt („course drawing“,
+      „course supervision“), steht „مسار“ – der Bericht meldet auch diese, bitte von Hand abhaken.
+  attempt:
+    text: محاولة
+    stamm: محاول
+    kurz: محاولة
+    hinweis: "„المحاولة الأولى“, Dual „محاولتان“. Im Fehlertext „2nd and 3rd attempt each element“ heißt es „المحاولة الثانية والثالثة لكل عنصر“ – derselbe Begriff."
+  element:
+    text: عنصر
+    hinweis: Mehrzahl „عناصر“ gebrochen – vom Bericht gemeldet.
+  manoeuvring:
+    text: المناورة
+    stamm: مناور
+  parallel_slalom:
+    text: السلالوم المتوازي
+    stamm: سلالوم
+    kurz: السلالوم المتوازي
+    hinweis: Keine Abkürzung nötig (17 Zeichen, Grenze 22). „سلالوم“ ist die übliche arabische Umschrift.
+  stage:
+    text: مرحلة
+    stamm: مرحل
+    hinweis: Mehrzahl „مراحل“ gebrochen – vom Bericht gemeldet. Nicht „جولة“ (das ist heat).
+  heat:
+    text: جولة
+    stamm: جول
+    hinweis: Runde des Parallelslaloms; nie „محاولة“ (attempt).
+  preliminary_heat:
+    text: الجولة التمهيدية
+    stamm: تمهيدي
+    kurz: الجولة التمهيدية
+  semi_final:
+    text: نصف النهائي
+    stamm: نصف النهائي
+    kurz: نصف النهائي
+    hinweis: Steht im Arabischen immer mit Artikel („الدور نصف النهائي“, „إلى نصف النهائي“).
+  final:
+    text: النهائي
+    stamm: نهائي
+    hinweis: >-
+      „نهائي“ heißt auch „endgültig“ (النتائج النهائية) – passt zufällig zum englischen Adjektiv „final“. Nicht mit
+      „نهاية“ (Ziel, Ende) verwechseln.
+  re_run:
+    text: جولة فاصلة
+    stamm: فاصل
+    kurz: جولة فاصلة
+    hinweis: >-
+      „Entscheidungsrunde“ nach Gleichstand, das Sportwort wie „مباراة فاصلة“. Nie „إعادة“ (das ist repeat, Wiederholung
+      nach Ausfall). Nie „فاصلة“ allein – das heißt auch „Komma“.
+  qualified:
+    text: متأهل
+    stamm: تأهل
+    kurz: متأهل
+    hinweis: Weiblich „متأهلة“, Verbalnomen „التأهل“ – alle mit dem Stamm.
+  gate:
+    text: بوابة
+    stamm: بواب
+    kurz: بوابة
+    hinweis: "„البوابة 5“; Mehrzahl „بوابات“. In das Tor einfahren: „الدخول في البوابة 5“."
+  buoy:
+    text: عوامة
+    stamm: عوام
+    kurz: عوامة
+    hinweis: Nicht die Umgangssprache „بويه“ oder „شمندورة“.
+  pontoon:
+    text: رصيف
+    kurz: رصيف
+    hinweis: >-
+      Schwimmsteg = „الرصيف العائم“, kurz „الرصيف“ („رصيف الانطلاق“). Mehrzahl „أرصفة“ gebrochen (selten). Unsicher
+      gegen „المرسى“ (Anlegeplatz) – das klänge nach Hafen.
+  leaving:
+    text: مغادرة
+    stamm: مغادر
+    kurz: مغادرة
+    hinweis: „مغادرة الرصيف“; nicht „انطلاق“ (das ist start).
+  mooring:
+    text: رسو
+    kurz: رسو
+    hinweis: „الرسو على الرصيف“; mit Schadda „رسوّ“ enthält den Stamm.
+  start:
+    text: انطلاق
+    kurz: Start
+    hinweis: >-
+      Kurzform „Start“ bleibt lateinisch (A-22, Spaltenkopf der Bögen in jeder Sprache). In Sätzen: ein einzelner Start
+      „انطلاقة“ („الانطلاقة التالية“, „الانطلاقة 12“), Start-Tor/„Start/Finish“ „الانطلاق/النهاية“, Startlinie „خط
+      الانطلاق“.
+  finish:
+    text: خط النهاية
+    stamm: نهاي
+    kurz: نهاية
+    hinweis: Ziellinie wie im Motorsport der VAE („عبور خط النهاية“); nicht „الوصول“.
+  man_over_board:
+    text: رجل في البحر
+    kurz: MOB
+    hinweis: >-
+      Unsicher: „رجل في البحر“ ist der Seenotruf; eine arabische Abkürzung gibt es nicht, und das Wort (12 Zeichen) passt
+      nicht in die Grenze 9. Kurzform darum das internationale „MOB“ (so heißt die Taste auf Navigationsgeräten auch
+      unter arabischer Oberfläche). Manöver: „مناورة رجل في البحر“.
+  safety_belt:
+    text: طوق النجاة
+    stamm: طوق
+    hinweis: Rettungsring, kein Gurt. Mehrzahl „أطواق النجاة“ gebrochen (selten).
+  knot:
+    text: عقدة
+    stamm: عقد
+    kurz: عقدة
+    hinweis: Mehrzahl „عُقَد“ (geschrieben „عقد“) enthält den Stamm. Spaltenkopf „Knots pen.“ = „جزاء العقد“.
+  reef_knot:
+    text: عقدة مربعة
+    stamm: مربع
+    kurz: عقدة مربعة
+    hinweis: „العقدة المربعة“ – Name aus der arabischen Pfadfinder- und Seemannssprache.
+  bowline:
+    text: عقدة البولين
+    stamm: بولين
+    kurz: عقدة البولين
+    hinweis: >-
+      Unsicher: Umschrift des englischen Namens, auch „الباولين“ geschrieben. „عقدة الكرسي“ (Stuhlknoten) nennen manche
+      Pfadfinderbücher den Palstek, andere den doppelten Rettungsknoten (Feuerwehrstuhl) – darum hier nicht; die
+      Umschrift ist eindeutig, und die Zeichnung auf Bogen und Gerät zeigt den Knoten. Kurzform 12 Zeichen bei Grenze 13
+      – knapp.
+  clove_hitch:
+    text: عقدة الوتد
+    stamm: وتد
+    kurz: عقدة الوتد
+    hinweis: Unsicher – Name aus der Pfadfindersprache („Pflockknoten“).
+  half_hitch:
+    text: نصف عقدة
+    stamm: نصف عقد
+    kurz: نصف عقدة
+    hinweis: Der halbe Schlag; die Zeichnung zeigt ihn an der Klampe („المربط“) – das Wort bleibt „نصف عقدة“.
+  sheet_bend:
+    text: عقدة النساج
+    stamm: نساج
+    kurz: عقدة النساج
+    hinweis: >-
+      Lektorat 28.11.2026: „عقدة النساج“ (Weberknoten – englisch heißt der Schotstek auch „weaver's knot“) ist der
+      Name in arabischen Pfadfinder- und Knotenbüchern. Das frühere „عقدة الشراع“ übersetzte „sheet“ als Segel – gemeint
+      ist aber die Schot, die Leine am Segel. Nur DM (Positionstext), 11 Zeichen bei Grenze 16. Noch zu bestätigen.
+  penalty:
+    text: جزاء
+    stamm: جزا
+    kurz: جزاء
+    hinweis: >-
+      Strafe in Sekunden: „ثواني الجزاء“, „نقاط الجزاء“, Mehrzahl „جزاءات“, Adjektiv „جزائي“ – Stamm „جزا“ deckt alle
+      (Hamza wechselt den Träger). Nicht „غرامة“ (Geldstrafe). Unsicher gegen „عقوبة“: Die arabische Motorsport-Presse
+      sagt für Strafsekunden meist „عقوبة زمنية“ („عقوبة 5 ثوانٍ“); „جزاء“ ist kürzer, aus dem Fußball vertraut („ركلة
+      جزاء“) und für Kinder milder – bitte von Muttersprachlern bestätigen. „جزا“ steckt auch in „أجزاء“ (Teile) – dort
+      übersieht der Bericht eine Lücke.
+  including_penalties:
+    text: مع الجزاءات
+    stamm: مع الجزاء
+    kurz: مع الجزاء
+    hinweis: "„الزمن مع الجزاء“ (Time incl. pen.), „أفضل زمن مع جزاء العقد“."
+  disqualification:
+    text: استبعاد
+    stamm: ستبع
+    kurz: استبعاد
+    hinweis: >-
+      Wie in der arabischen Formel-1-Presse („استُبعد السائق“). Stamm „ستبع“ deckt „استبعاد“, „مستبعد“ (disqualifiziert)
+      und „استبعد“ – aber nicht „استُبعد“ mit Damma (das Vokalzeichen steht mitten im Stamm); das Passiv darum „تم
+      استبعاده/استبعادها“. „Disq. X“ = „استبعاد X“, der Buchstabe bleibt.
+  results:
+    text: النتائج
+    stamm: نتائج
+    kurz: النتائج
+    hinweis: Einzahl „نتيجة“ (formen „result“) enthält den Stamm nicht – vom Bericht gemeldet. Wertungsliste „قائمة النتائج“.
+  overall_results:
+    text: النتائج الإجمالية
+    stamm: إجمالي
+  ranking:
+    text: المركز
+    stamm: مركز
+    kurz: المركز
+    hinweis: >-
+      Platz („المركز الأول“, „مرتبة حسب المركز“) – der Spaltenkopf arabischer Ergebnislisten. Nicht „ترتيب“, das ist hier
+      der Startfolge vorbehalten. Mehrzahl „مراكز“ gebrochen (selten).
+  uim_points:
+    text: نقاط UIM
+    kurz: نقاط UIM
+    hinweis: „UIM“ bleibt lateinisch hinter dem Wort („مجموع نقاط UIM“).
+  dead_heat:
+    text: تعادل
+    hinweis: Gleichstand; Regel für den Stichentscheid „قاعدة كسر التعادل“.
+  team_competition:
+    text: مسابقة الفرق
+    kurz: مسابقة الفرق
+    hinweis: Als Paar mit individual competition („مسابقة الأفراد“); unsicher gegen „ترتيب الفرق“ (Tabelle).
+  individual_competition:
+    text: مسابقة الأفراد
+  team:
+    text: فريق
+    hinweis: Mehrzahl „فرق“ gebrochen – vom Bericht gemeldet. Nationalmannschaft im Satz auch „منتخب“, als Begriff bleibt „فريق“.
+  class:
+    text: فئة
+    stamm: فئ
+    kurz: فئة
+    hinweis: >-
+      Altersklasse wie im Sport der VAE („الفئة العمرية“); „الفئة 1“, „فئة Dolphin“, Mehrzahl „فئات“. Nie „صف“
+      (Schulklasse), nie „صنف“.
+  boat:
+    text: قارب
+    hinweis: >-
+      Mehrzahl „قوارب“ gebrochen – vom Bericht gemeldet. Schlauchboot „قارب مطاطي“. Die Presse der VAE sagt für
+      Rennboote auch „زورق/زوارق“ – hier einheitlich „قارب“.
+  co_driver:
+    text: مرافق
+    hinweis: >-
+      Unsicher. Lektorat 28.11.2026: Grundform „مرافق“ (Begleiter; der begleitende Erwachsene im Boot) statt „سائق
+      مرافق“ – neben driver „متسابق“ läse ein zweites „سائق“ sich wie ein zweiter Fahrer, und das Kind fährt selbst.
+      Kurz und gut in Zusammensetzungen: „وزن المرافق“, „مرافق بديل“, „المرافق في القارب“. „سائق مرافق“ bleibt
+      möglich, wo das Englische „co-driver“ wörtlich verlangt; der Stamm „مرافق“ deckt beides. Achtung: „المرافق“ heißt
+      auch „die Einrichtungen“ (مَرافِق) – im Zusammenhang Boot/Person eindeutig. Nicht „الملاح“ (Beifahrer im
+      Rallyesport – Navigator, auf dem Boot „Seemann“).
+  race_number:
+    text: رقم المتسابق
+    stamm: رقم
+    kurz: رقم
+    hinweis: >-
+      Persönliche Startnummer wie auf der Weste. „race number“ und „start number“ einheitlich so. Mehrzahl „أرقام“
+      gebrochen – vom Bericht gemeldet. Die Nummer selbst bleibt lateinisch.
+  extra_weight:
+    text: وزن إضافي
+    stamm: إضافي
+    kurz: وزن إضافي
+    hinweis: Auch „ballast“ so (nicht „صابورة“). Mit Artikel „الوزن الإضافي“.
+  average_weight:
+    text: متوسط الوزن
+    stamm: متوسط
+    kurz: متوسط الوزن
+  date_of_birth:
+    text: تاريخ الميلاد
+    stamm: ميلاد
+    kurz: تاريخ الميلاد
+  sex:
+    text: الجنس
+    stamm: جنس
+    kurz: الجنس
+    hinweis: Kürzel bleiben M/F (A-13). Achtung, „جنس“ steckt auch in „الجنسية“ (Nationalität) – der Bericht trennt die beiden nicht.
+  surname:
+    text: اسم العائلة
+    stamm: عائل
+    kurz: اسم العائلة
+    hinweis: Vorname „الاسم الأول“; die deutsche Oberfläche sagt nur „Name“ und meint den Nachnamen.
+  nationality:
+    text: الجنسية
+    stamm: جنسي
+  posting:
+    text: إعلان النتائج
+    stamm: إعلان
+    hinweis: >-
+      Aushängen = Bekanntgeben: „وقت إعلان النتائج“ (time of posting). Für „posted“ „تم إعلانها“ schreiben – „أُعلنت“
+      enthält den Stamm nicht. Nicht „تعليق“ (heißt auch Kommentar).
+  starting_order:
+    text: ترتيب الانطلاق
+    kurz: ترتيب الانطلاق
+    hinweis: Auch Reiter „Startliste“ und Titel der Zuschauerliste. „order of starts“ ebenso.
+  championship:
+    text: بطولة
+    stamm: بطول
+    hinweis: Clubmeisterschaft „بطولة النادي“.
+
+  # -------------------------------------------------------------------------------------------------------------------
+  # Organisation
+  # -------------------------------------------------------------------------------------------------------------------
+  small_final:
+    text: النهائي الصغير
+    stamm: نهائي الصغير
+    kurz: النهائي الصغير
+    hinweis: >-
+      Unsicher: Der Fußball sagt „مباراة تحديد المركز الثالث“ – zu lang (Grenze 17). „النهائي الصغير“ kennt man aus
+      Rudern und Kanu. Daneben gibt es „نهائي الترضية“ (Trostfinale, 13 Zeichen) – klingt nach Trostpreis, darum nicht.
+  dropped_attempt:
+    text: محاولة غير محتسبة
+    stamm: محتسب
+    hinweis: Der Versuch, der nicht zählt. Nicht „مستبعدة“ – das ist die Disqualifikation.
+  not_scored:
+    text: عدم الاحتساب
+    stamm: حتس
+    hinweis: >-
+      „لا تُحتسب الفئة في هذه المرحلة“. Stamm „حتس“ deckt „الاحتساب“, „تُحتسب“, „محتسبة“ – dieselbe Wurzel wie dropped
+      attempt, mit Absicht.
+  did_not_start:
+    text: عدم الانطلاق
+    kurz: عدم الانطلاق
+    hinweis: >-
+      Als Verbalnomen, damit es ohne Geschlecht auskommt: „عدم الانطلاق · استبعاد X“. Das Verb „لم ينطلق/لم تنطلق“ nur
+      im Satz – der Bericht meldet es dann.
+  penalty_code:
+    text: رمز
+    kurz: رمز
+    hinweis: >-
+      „رمز الخطأ“, Mehrzahl „رموز“ gebrochen – vom Bericht gemeldet. Ebenso Geräte-Code „رمز الجهاز“ und „رمز QR“ –
+      nicht „كود“ (Umgangssprache).
+  interleaving:
+    text: التناوب
+    stamm: تناوب
+    kurz: التناوب
+    hinweis: >-
+      Unsicher: Kein arabisches Fachwort. „التناوب“ (Abwechslung) sagt, was die Verzahnung bewirkt – nach jedem Start
+      wechselt das Boot; „interleaved“ = „متناوب“. Nicht „التداخل“ (Überschneidung, klingt nach Fehler), nicht
+      „التعشيق“ (Getriebe).
+  lane:
+    text: حارة
+    stamm: حار
+    kurz: حارة
+    hinweis: >-
+      Unsicher: Reihe der Verzahnung („الحارة A“), Sportwort wie bei Schwimmen und Leichtathletik. Nicht „مسار“ (das ist
+      racecourse; im Straßenverkehr der VAE heißt die Fahrspur zwar „مسار“, hier ist es vergeben).
+  operation:
+    text: التشغيل
+    stamm: تشغيل
+    kurz: التشغيل
+    hinweis: >-
+      Unsicher (auch englisch vorläufig): Reiter des Wettkampftags; Gerätebetrieb „تشغيل الأجهزة“, Bedienrechner
+      „حاسوب التشغيل“. Alternative für den Reiter wäre „يوم السباق“. Nicht „إدارة السباق“ – das ist im Motorsport die
+      Rennleitung (Race Control), also Personen.
+  start_release:
+    text: إذن الانطلاق
+    kurz: إذن الانطلاق
+    hinweis: Freigabe wie eine Startfreigabe im Luftverkehr („إذن الإقلاع“). Vorläufig wie englisch.
+  display_board:
+    text: لوحة العرض
+    stamm: عرض
+    hinweis: >-
+      Der Bildschirm mit den laufenden Starts. Getrennt von notice board („لوحة الإعلانات“, enthält „عرض“ nicht – eine
+      Verwechslung meldet der Bericht). Stamm „عرض“ (Lektorat 28.11.2026, vorher der ganze Text): So zählen auch die
+      Mehrzahl „لوحات العرض“, die unbestimmte Form „لوحة عرض“ und „شاشة العرض“ (Bildschirm), wo ein Satz den
+      Bildschirm meint.
+  spectator_list:
+    text: قائمة المتفرجين
+    stamm: متفرج
+  notice_board:
+    text: لوحة الإعلانات
+    stamm: لوحة الإعلان
+    kurz: لوحة الإعلانات
+    hinweis: Auch die Fassung der Wertungsliste „نسخة لوحة الإعلانات“ (Gegenstück „داخلية“).
+  pontoon_entry:
+    text: مدخل الرصيف
+    kurz: مدخل الرصيف
+    hinweis: „إلى مدخل الرصيف خلال …“; auch Position und Liste.
+  checklist:
+    text: ورقة المتابعة
+    stamm: متابع
+    kurz: ورقة المتابعة
+    hinweis: >-
+      Unsicher: Laufzettel, der mit den Bögen wandert. Die Prüfliste der Knoten am Gerät darf „قائمة التحقق“ heißen
+      (Falle in begriffe.yaml) – der Bericht meldet sie, bitte abhaken. „متابعة“ ist auch der Knopf „Weiter“ – nur dort,
+      wo es eindeutig ist.
+  results_booklet:
+    text: كتيب النتائج
+    stamm: كتيب
+    hinweis: Ohne Schadda schreiben – „كتيّب“ enthält den Stamm „كتيب“ nicht.
+  sheet:
+    text: استمارة
+    stamm: استمار
+    hinweis: >-
+      Unsicher: gedrucktes Formular eines WKR („استمارة الحكم“), das Verwaltungswort der VAE für Papierformulare.
+      Nicht „ورقة“ (zu allgemein, und Laufzettel = „ورقة المتابعة“), nicht „صفحة“ (page). Für Muttersprachler zu
+      prüfen: Am Golf heißt eine Liste mit Namen und Spalten zum Ausfüllen auch „كشف“ („كشف الأسماء“) – „كشف الحكم“
+      wäre die Alternative.
+  position:
+    text: موقع
+    hinweis: >-
+      „موقع الحكم“. Mehrzahl „مواقع“ gebrochen – vom Bericht gemeldet. Nicht „مركز“ (das ist ranking).
+  setup:
+    text: تشكيلة
+    stamm: تشكيل
+    hinweis: >-
+      Unsicher: „تشكيلة المواقع“, eigener Aufbau „تشكيلة خاصة“, Assistent „معالج التشكيلة“. Nicht „إعداد“ (Einstellungen
+      = „الإعدادات“) und nicht „توزيع“ (WKR-Einteilung).
+  course_drawing:
+    text: مخطط المسار
+    stamm: مخطط
+  outward:
+    text: ذهاب
+    kurz: ذهاب
+    hinweis: Paar „ذهاب/إياب“ wie im Sport („ذهاب وإياب“); Bojen-Kürzel H/R bleiben.
+  return_run:
+    text: إياب
+    kurz: إياب
+  side:
+    text: جانب
+    hinweis: >-
+      „الجانب الأيسر/الأيمن“ der Boje; Racecourse A/B als Seite „الجانب A“. Mehrzahl „جوانب“ gebrochen, Dual
+      „الجانبين“ mit Stamm. Druckseite ist „صفحة“.
+  at_the_table:
+    text: على الطاولة
+    stamm: طاول
+    kurz: على الطاولة
+  timing:
+    text: التوقيت
+    stamm: توقيت
+    hinweis: Stoppuhr „ساعة الإيقاف“ („ساعة الإيقاف 1“).
+  late_entries:
+    text: التسجيلات المتأخرة
+    stamm: متأخر
+    kurz: تسجيل متأخر
+    hinweis: >-
+      Ausgeschrieben 18 Zeichen, genau an der Grenze 18 (mit node gezählt) – auf Knöpfen und Köpfen darum die Kurzform
+      „تسجيل متأخر“ (11).
+  weighing:
+    text: التوزين
+    stamm: توزين
+    kurz: التوزين
+    hinweis: >-
+      Unsicher: Verbalnomen des Wiegens, wie „التوزين الرسمي“ im Kampfsport der VAE; „الوزن“ allein hieße auch Gewicht
+      (extra/average weight). Alternative „الوزن الرسمي“.
+  substitute:
+    text: بديل
+    hinweis: Ersatz-Co-Pilot „مرافق بديل“. Mehrzahl „بدلاء“ gebrochen (selten).
+  origin:
+    text: الانتماء
+    stamm: انتماء
+    hinweis: >-
+      Unsicher: „wofür ein Starter fährt“ (Verein, Bundesland, Land). Nicht „الأصل“ (Abstammung), nicht „مكان الميلاد“.
+      Ergebnislisten am Golf sagen dafür oft „الجهة“ (die vertretene Stelle) – hier nicht, weil „جهة“ auch Richtung und
+      Seite heißt („جهة اليابسة“, Landseite des Parcours).
+  club:
+    text: النادي
+    stamm: ناد
+    hinweis: Mehrzahl „أندية“ gebrochen – vom Bericht gemeldet.
+  country:
+    text: دولة
+    stamm: دول
+    hinweis: Stamm „دول“ deckt auch die Mehrzahl „دول“ (gebrochen, aber gleiche Buchstaben). Uferseite des Parcours („Land 1“) ist „جهة اليابسة“.
+  federal_state:
+    text: ولاية اتحادية
+    stamm: ولاي
+    hinweis: >-
+      Deutsches Bundesland („ولاية بافاريا“), in der Oberfläche kurz „الولاية“. Nicht „إمارة“ (Emirat) – das wäre die
+      Entsprechung in den VAE, ist hier aber nicht gemeint.
+  abbreviation:
+    text: اختصار
+  event:
+    text: الفعالية
+    stamm: فعالي
+    kurz: الفعالية
+    hinweis: >-
+      Das übliche Wort der VAE für eine Veranstaltung. Nicht „المسابقة“ – das steckt in team/individual competition.
+  pair:
+    text: ثنائي
+    hinweis: >-
+      Zwei Starter im Parallelslalom („الثنائي“). Nicht „إقران“ (pairing, ein Gerät koppeln). „ثنائي“ klingt auch nach
+      einem Team aus zwei; im K.-o.-System sagt der Sport für zwei Gegner „مواجهة“ (Begegnung) – für Muttersprachler zu
+      prüfen, ob das besser passt.
+  repeat:
+    text: إعادة
+    stamm: إعاد
+    hinweis: >-
+      Wiederholung nach Ausfall: „إعادة الانطلاقة“, „إعادة بعد عطل“, „إلغاء الإعادة“ (Doch keine Wiederholung). Nie
+      „جولة فاصلة“ (re-run). „إعادة“ steckt auch in „إعادة تحميل“ (neu laden) – Zusammenhang beachten.
+  message:
+    text: رسالة
+    stamm: رسا
+    hinweis: >-
+      Stamm „رسا“ deckt Einzahl und Mehrzahl „رسائل“, steckt aber auch in „إرسال“ (senden). Nicht „إعلان“ (das ist
+      posting/notice board).
+  withdraw:
+    text: سحب
+    hinweis: >-
+      Starter abmelden „سحب المتسابق“, „withdrawn“ „منسحب“, „Take back withdrawal“ „إلغاء السحب“. „الانسحاب“ enthält
+      den Stamm nicht (Alif zwischen „ح“ und „ب“) – für withdrawal darum „السحب“, nicht „الانسحاب“; es passt auch
+      besser, weil die Leitung den Starter abmeldet, nicht er sich selbst. Ein WKR-Gerät meldet sich ab: „تسجيل
+      الخروج“ – ein anderes Wort.
+
+  # -------------------------------------------------------------------------------------------------------------------
+  # Bedienung
+  # -------------------------------------------------------------------------------------------------------------------
+  data_entry:
+    text: إدخال البيانات
+    stamm: إدخال
+    kurz: إدخال البيانات
+  enter:
+    text: إدخال
+    hinweis: >-
+      „يُرجى إدخال …“, „تم إدخال …“ – so steht der Stamm da. „أُدخل“/„مُدخلة“ enthalten ihn nicht (Alif fehlt) – vom
+      Bericht gemeldet. In das Tor einfahren: „الدخول“, nicht „إدخال“.
+  device:
+    text: جهاز
+    hinweis: Mehrzahl „أجهزة“ gebrochen – vom Bericht oft gemeldet („Betrieb → Geräte“ = „التشغيل ← الأجهزة“).
+  operating_computer:
+    text: حاسوب التشغيل
+    stamm: حاسوب
+    hinweis: „control computer“ ebenso. „الحاسوب“ (MSA), nicht „الكمبيوتر“.
+  pairing:
+    text: إقران
+    kurz: إقران
+    hinweis: >-
+      Wie Bluetooth unter arabischem Android („إقران الجهاز“, „إلغاء الإقران“). Für „paired“ „تم إقرانه“ schreiben –
+      „مقترن“ enthält den Stamm nicht.
+  read_link:
+    text: رابط المشاهدة
+    stamm: مشاهد
+    hinweis: Mehrzahl „روابط المشاهدة“ mit Stamm. Nicht „متفرج“ (spectator).
+  room:
+    text: غرفة
+    stamm: غرف
+    hinweis: >-
+      Der verschlüsselte Kanal („إنهاء الغرفة“, „مغادرة الغرفة“), wie ein Chat-Raum. „room“ im Sinn von Platz: „مساحة“.
+  form:
+    text: واجهة الإدخال
+    stamm: واجه
+    hinweis: >-
+      Maske am WKR-Gerät: „واجهة الأزرار“, „واجهة العوامات“, „واجهة الصورة“, „واجهة الجدول“. Nicht „نموذج“ (heißt
+      auch Vorlage/Modell).
+  practice:
+    text: تدريب
+    stamm: تدر
+    kurz: تدريب
+    hinweis: Band „PRACTICE“ = „تدريب“, Modus „وضع التدريب“; Stamm „تدر“ deckt auch das Verb „تدرّب“.
+  trial_run:
+    text: تجربة
+    stamm: تجرب
+    kurz: تجربة
+    hinweis: Getrennt von practice („تدريب“) und sample data („تجريبية“).
+  undo:
+    text: تراجع
+    kurz: تراجع
+  backup:
+    text: نسخة احتياطية
+    stamm: احتياط
+  template:
+    text: قالب
+    hinweis: >-
+      Für alle drei Bedeutungen (Datei, Meldungsvorlage, Grundlage eines Aufbaus). Mehrzahl „قوالب“ gebrochen – vom
+      Bericht gemeldet. Nicht „نموذج“.
+  history:
+    text: السجل
+    stamm: سجل
+    hinweis: >-
+      Wie „السجل“ im Browser. „سجل“ steckt auch in „تسجيل“ (Anmeldung, „التسجيلات المتأخرة“) – dort übersieht der
+      Bericht eine Lücke.
+  sample_data:
+    text: بيانات تجريبية
+    stamm: تجريبي
+    hinweis: Auch „Sample view“ = „عرض تجريبي“.
+  print:
+    text: طباعة
+    stamm: طباع
+    kurz: طباعة
+    hinweis: Für „printed“ „تمت طباعته/طباعتها“ schreiben – „مطبوع“ enthält den Stamm nicht.
+  page:
+    text: صفحة
+    stamm: صفح
+    kurz: صفحة
+    hinweis: „صفحة 2 من 5“. Nicht „جانب“ (side).
+  column:
+    text: عمود
+    hinweis: Mehrzahl „أعمدة“ gebrochen – vom Bericht gemeldet.
+  settings:
+    text: الإعدادات
+    stamm: إعداد
+    kurz: الإعدادات
+  lock:
+    text: قفل
+    hinweis: „قفل التناوب“, „مقفل“, „فك قفل الطباعة“ (Release print lock).

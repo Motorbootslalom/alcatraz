@@ -62,7 +62,7 @@ src/planung/          Verzahnung, Boote, laufende Nummern, Parallelslalom: Paaru
 src/import/           Excel/TSV-Import und -Export der Starter, Zusammenführen, Klassenprüfung
 src/i18n/        *    sprachen.ts (SPRACHDATEN aller dreizehn Sprachen samt Schreibrichtung, SPRACH_ANNAHMEN), kern.ts (LOCALES = mit Katalog, tIn/tnIn,
                       Datum), index.ts (t(), reaktiv), pruefung.ts (Prüfregeln der Übersetzungen); de.ts (Quelle aller Schlüssel),
-                      en.ts: setzen <id>/ nach Bereichen zusammen; t()/tIn()/texteIn()
+                      en.ts: setzen <id>/ nach Bereichen zusammen; t()/tIn()/texteIn(); glossar/ (Begriffe, nie gebündelt)
 src/data/             Beispieldaten: erfundene Namen; Clubs teils an reale angelehnt (in Bildern nie Herkunft „Verein“)
 src/flaggen/          Flaggenbilder: Staaten aus country-flag-icons, Bundesländer als SVG (LIESMICH.md)
 src/assets/parcours/  Parcours-SVGs (Klassen + Parallel.svg), nur per `npm run parcours:sync` (QUELLE.json, CC BY-NC-SA 4.0; Vertrag lib/parcoursVertrag.ts)
@@ -93,10 +93,10 @@ Laden: persistenz/storage.ts bzw. backup.ts → state/migrate.ts migrate() → L
 | Neue Einstellung (AppState) | types/zustand.ts → state/reducer/<bereich>.ts Action + case (emptyState: reducer/veranstaltung.ts), case-Zeile in reducer.ts → migrate.ts `stand` → SettingsView.vue |
 | … Fortsetzung | i18n <id>/listenoptionen.ts (listopt.*); backup.ts nur bei Veranstaltungs-/Personendaten; lib/verlauf.ts ARTEN optional |
 | … Sonderfälle | nur UIM: SettingsView `v-if="parallel"`, Muster parallelZebra; Wertung: lib/listenStand.ts WERTUNG |
-| Bedientext | i18n/<id>/<bereich>.ts in JEDEM Sprachordner (heute de/, en/; Präfix → Datei: i18n/CLAUDE.md „Text ergänzen“); auf Listen useListenSprache()/texteIn(), nicht t() |
+| Bedientext | i18n/<id>/<bereich>.ts in JEDEM Sprachordner (eingetragen seit B1 de/, en/, cs/, ar/; Präfix → Datei: i18n/CLAUDE.md „Text ergänzen“); auf Listen useListenSprache()/texteIn(), nicht t() |
 | Schreibrichtung (rtl, Arabisch; Scheibe A9, 28.11.2026): `dir`, nie gespiegelte Stellen, Bidi in Paaren, Ziffern 0–9 | i18n/sprachen.ts SPRACHDATEN `richtung`, richtungVon/mitRtlTeil/bidiIsoliert/zeileInRichtung/intlZahlKennung, SPRACH_ANNAHMEN RTL1–RTL10; i18n/index.ts spracheDerSeite (AnzeigeApp/ZuschauerApp/GeraetApp); `:dir` an AnzeigeTafel, ZuschauerListe, WkrGeraet (+ `.wkr-spalte`), ListenDokument, BogenSeite/BogenRueckseite, LaufzettelBlatt, CodesAushang; fest `dir="ltr"` laut components/CLAUDE.md „Fallen“; CSS logisch (margin-inline-*, inset-inline-*, text-align: start/end), was keine logische Form hat mit `:dir(rtl)`, Pfeile der Vorlagen `.pfeil-richtung` (styles/app.css, RTL7; nie um ‹ › « » – Unicode spiegelt sie selbst); Hand der WKR-Maske physisch (RTL8); Werte im Satz i18n wertImText, hinter einem Bogen-Paar config/sprache.ts wertAnhaengen (RTL9); Hinweise der Legende je Zeile in der Richtung ihrer Quelle (config/build.ts + styles/bogen.css `unicode-bidi: plaintext`, RTL10); config/sprache.ts paar + lib/parcoursNachweis.ts (FSI … PDI); domain/flaggen.ts flaggenSchluessel (arabische Namen); Tests components/richtung.test.ts (auch Wächter: Raster nach Blick, Pfeile), i18n/richtung.test.ts, config/sprache.test.ts „Bidi-Isolierung“, „Arabisch (RTL10)“ |
-| Neue Sprache eintragen (Phase B, docs/plan-sprachen.md) | Schritt für Schritt: i18n/CLAUDE.md „Neue Sprache eintragen“ (SPRACHDATEN steht schon; Ordner <id>/ → Tests ohne Eintrag → config/i18n/<id>.yaml → README.<id>.md → <id>.ts + kern.ts LOCALES → Sprachleisten, `sv`) |
-| Übersetzung prüfen | i18n/pruefung.ts (Regeln an EINER Stelle) → i18n.test.ts je Ordner (Pflicht, Kopien ≤ KOPIEN_HOECHSTENS), scripts/sprachen-bericht.ts (Länge der Kurzschlüssel, Glossar src/i18n/glossar.yaml ab B0, Uneinheitliches); Meldungsvorlagen ≤ MELDUNG_MAX betrieb/meldungen.test.ts je Ordner |
+| Neue Sprache eintragen (Phase B, docs/plan-sprachen.md) | Schritt für Schritt: i18n/CLAUDE.md „Neue Sprache eintragen“ (SPRACHDATEN steht schon; Ordner <id>/ → Tests ohne Eintrag → config/i18n/<id>.yaml → README.<id>.md → <id>.ts + kern.ts LOCALES → Sprachleisten, `sv` → Probebilder, Erkenntnisse ins Glossar; Pilot B1 28.11.2026: cs, ar) |
+| Übersetzung prüfen | i18n/pruefung.ts (Regeln an EINER Stelle) → i18n.test.ts je Ordner (Pflicht, Kopien ≤ KOPIEN_HOECHSTENS), scripts/sprachen-bericht.ts (Länge der Kurzschlüssel, Glossar src/i18n/glossar/ – begriffe.yaml + <id>.yaml, Test glossar.test.ts –, Uneinheitliches); Meldungsvorlagen ≤ MELDUNG_MAX betrieb/meldungen.test.ts je Ordner |
 | Zahlform, Datum, Dezimalzeichen je Sprache | i18n/sprachen.ts SPRACHDATEN (`plural` = Folge der Formen im Katalog, `datum` punkt\|iso, `dezimal`) → kern.ts waehleForm/tnIn, formatDateIn/formatDateTimeIn, sprachen.ts dezimalzeichen (Nutzer: i18n/CLAUDE.md „Je Sprache“); Auslegungen SPRACH_ANNAHMEN (A-2 … A-5); Datum lesen lib/datum.ts liesDatum (A-4) |
 | Sprachwahl, Sprachname, Flagge, Adressen, Anleitung | sprachen.ts sprachName/SPRACHDATEN.endonym/.staat (A-20), components/LocaleSelect.vue (`geraet` auf Geräten, SP-10), LocaleFlag.vue; lib/adressen.ts adressTabelle (A-7), lib/build.ts anleitungUrl (A-8) |
 | Unterscheidung „de oder en“ gefunden (Wächter) | nie `=== 'de'`/`['de', 'en']`: Wert in SPRACHDATEN oder SPRACH_ANNAHMEN, Listen aus SPRACH_CODES/LOCALES; sonst begründet in i18n/zweisprachig.test.ts AUSNAHMEN (genaue Zeilenzahl) |
@@ -220,7 +220,7 @@ Laden: persistenz/storage.ts bzw. backup.ts → state/migrate.ts migrate() → L
   Sprache nicht an, gilt seine (A-17). Zweisprachig nur Paare „X + English“, X zuerst (wie de+en), nie zwei
   Landessprachen (Nutzer 28.11.2026, A-9).
 - Alle sichtbaren Texte über i18n: Schlüssel in JEDEM Katalog `<id>/<bereich>.ts` – alle Sprachordner unter src/i18n/
-  (heute de/, en/ = LOCALES; ein noch nicht eingetragener Ordner zählt mit) –, gleiche Platzhalter, Zahlformen in der
+  (LOCALES seit Scheibe B1 de, en, cs, ar; ein noch nicht eingetragener Ordner zählt mit) –, gleiche Platzhalter, Zahlformen in der
   Folge SPRACHDATEN[id].plural (de/en „Einzahl | Mehrzahl“, cs drei, ga fünf). Regelwerks- und Positionstexte in YAML
   (`en` inline, weitere Sprachen config/i18n/<id>.yaml), feste Bogentexte im Katalog (`bogen.*`).
 - Nie zwischen genau Deutsch und Englisch entscheiden (`=== 'de'`, `['de', 'en']`, `'de' | 'en'`): Was je Sprache
@@ -291,7 +291,7 @@ Laden: persistenz/storage.ts bzw. backup.ts → state/migrate.ts migrate() → L
   zum Code nichts still ändern: datierten Code-Kommentar und docs/funktionen.md bzw. parallelslalom.md vergleichen,
   es gilt die jüngere Entscheidung; im Zweifel den Nutzer fragen und danach die Liste nachziehen.
 - Gezielt testen; volle Suite (`npm run test:leise`) nur am Ende. Nach Typ- oder i18n-Änderungen `npx vue-tsc -b`.
-- Neuer Text: in jeder Sprache mit Katalog (SP-11, nach Glossar und Stilregeln, src/i18n/glossar.yaml ab B0), danach
+- Neuer Text: in jeder Sprache mit Katalog (SP-11, nach Glossar und Stilregeln, src/i18n/glossar/), danach
   `npx vitest run src/i18n` und `npm run sprachen:bericht`.
 - Bildschirmfotos klein halten (Ausschnitt, geringe Auflösung). Die READMEs bleiben kurz; Neues gehört
   nach docs/ (deutsch) und docs/en/ (englisch). Bilder für docs/bilder/de/ (DM „Hafenpokal“, Bundesland),

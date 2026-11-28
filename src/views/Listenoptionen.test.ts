@@ -10,7 +10,9 @@ import { laufSchluessel } from '../lib/eingaben'
 import { vergissAlles } from '../lib/merken'
 import { setLocale } from '../i18n'
 import { angeboteneSprachen } from '../lib/listensprache'
-import type { AppState, ClassId, Starter } from '../types'
+import { SPRACH_CODES } from '../i18n/sprachen'
+import { isSprache } from '../config/sprache'
+import type { AppState, ClassId, Sprache, Starter } from '../types'
 
 // Listenoptionen aus dem Fehlerpunkte-Prototyp: Seitenaufteilung, Bezeichnung der
 // Bojen-Seiten, Sprache der Listen, Aushang der Codes, beide Wertungslisten in einem Druck.
@@ -410,14 +412,23 @@ describe('Einstellungen: Listenoptionen', () => {
   it('Sprache der Bögen: eine gemerkte Wahl, die das Regelwerk nicht anbietet, zeigt die Zelle als Vorgabe und bleibt im Stand', async () => {
     lade(store)
     store.dispatch({ type: 'SET_REGELWERK', regelwerk: 'uim-2026' })
-    // Tschechisch bietet UIM in Phase A noch nicht an (Plan Sprachen); eine Sicherung kann es trotzdem tragen.
+    // Seit Scheibe B1 bietet die UIM Tschechisch an (vorher stand hier genau dieser Fall für 'cs'). Nicht angeboten ist
+    // bis B4 z. B. „sk+en“ – aus SPRACH_CODES gesucht, nicht fest, damit der Test das Eintragen weiterer Sprachen
+    // übersteht. Eine Sicherung kann jede Kennung tragen.
+    const angeboten = (id: string) => angeboteneSprachen('uim-2026').some((s) => s.id === id)
+    expect(angeboten('cs')).toBe(true)
+    const nicht = SPRACH_CODES.map((c) => `${c}+en`).find((id) => isSprache(id) && !angeboten(id)) as Sprache | undefined
     store.dispatch({ type: 'SET_WKR_SPRACHE', zellen: [{ parcoursId: 'par_1', typeId: 'steg' }], sprache: 'cs' })
+    if (nicht) store.dispatch({ type: 'SET_WKR_SPRACHE', zellen: [{ parcoursId: 'par_1', typeId: 'zeit' }], sprache: nicht })
     const wrapper = veranstaltung(store)
-    const wahl = wrapper.find('#wkr-einteilung select[data-feld="wkr-sprache|par_1|steg"]')
-    const angeboten = angeboteneSprachen('uim-2026').some((s) => s.id === 'cs')
-    expect((wahl.element as HTMLSelectElement).value).toBe(angeboten ? 'cs' : 'en')
-    expect(wahl.classes().includes('wkr-sprache-eigen')).toBe(angeboten)
-    expect(store.state.value.wkrSprachen).toEqual({ par_1: { steg: 'cs' } })
+    const wahl = (liste: string) => wrapper.find(`#wkr-einteilung select[data-feld="wkr-sprache|par_1|${liste}"]`)
+    expect((wahl('steg').element as HTMLSelectElement).value).toBe('cs')
+    expect(wahl('steg').classes()).toContain('wkr-sprache-eigen')
+    if (nicht) {
+      expect((wahl('zeit').element as HTMLSelectElement).value).toBe('en')
+      expect(wahl('zeit').classes()).not.toContain('wkr-sprache-eigen')
+    }
+    expect(store.state.value.wkrSprachen).toEqual({ par_1: { steg: 'cs', ...(nicht ? { zeit: nicht } : {}) } })
     wrapper.unmount()
   })
 

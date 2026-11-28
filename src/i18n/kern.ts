@@ -1,5 +1,7 @@
 import de from './de'
 import en from './en'
+import cs from './cs'
+import ar from './ar'
 import { sprachDatenVon, SPRACH_ANNAHMEN, SPRACHDATEN, type PluralKategorie, type SprachCode } from './sprachen'
 
 /**
@@ -22,6 +24,10 @@ export type Catalog = Record<MessageKey, string>
 export const LOCALES = [
   { id: 'de', catalog: de },
   { id: 'en', catalog: en },
+  // Scheibe B1 (28.11.2026): die Pilotsprache Tschechisch und Arabisch (WM 2027 in Fujairah, von rechts nach links).
+  // Folge wie SPRACH_CODES (A-20).
+  { id: 'cs', catalog: cs },
+  { id: 'ar', catalog: ar },
 ] as const satisfies readonly { id: SprachCode; catalog: Catalog }[]
 
 export type Locale = (typeof LOCALES)[number]['id']

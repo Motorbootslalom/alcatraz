@@ -1,0 +1,141 @@
+import type de from '../de/parallel'
+
+/** Tschechisch zu de/parallel.ts – genau dieselben Schlüssel. */
+export default {
+  'parallel.title': 'Paralelní slalom',
+  'parallel.hint':
+    'Dvě paralelní tratě (A a B). V každém startu jedou proti sobě na čas dva jezdci ze stejné kategorie (pravidlo 960, bod 4.4). Jede se do kategorie 5. Dvojice se tvoří v každé kategorii podle startovního pořadí; má-li kategorie lichý počet jezdců, jede s posledním Dummy (nehodnocený) – nebo, bez přísného oddělení kategorií, první jezdec další kategorie ve stejném typu člunu (tento případ pravidla neřeší). Každá dvojice jede dvakrát: dřívější start je 1. jízda, ve 2. jízdě se tratě a čluny vymění. Typy člunů se střídají – blok tvoří čtyři jezdci.',
+  'parallel.strict': 'Přísné oddělení kategorií (jen dvojice ze stejné kategorie)',
+  'parallel.strictTitle':
+    'Zapnuto (výchozí, pravidlo 960 bod 4.4): dvojice jen v rámci jedné kategorie, jeden Dummy pro každou kategorii s lichým počtem jezdců. Vypnuto: zbývající jezdec takové kategorie jede proti prvnímu jezdci další kategorie ve stejném typu člunu; Dummy je jen tehdy, má-li typ člunu lichý počet jezdců.',
+  'parallel.orderByStartNr': 'Kategorie v pořadí podle nejnižšího startovního čísla',
+  'parallel.orderByStartNrTitle':
+    'Seřadí kategorie jednoho typu člunu podle jejich nejnižšího startovního čísla místo pevného pořadí – např. když manévrování začíná kategorií 3. Kategorie zůstávají pohromadě. Určeno pro klasická startovní čísla (1, 2, 3 …): u čísel podle kategorií (E01, 101 …) se číslice řadí před písmena, Dolphin by pak jel až za kategoriemi 1 až 3.',
+  // Rundennamen stehen auch auf den WKR-Bögen (config/sprache.ts bogenTexte, A-11). Re-run = „rozjezd“, Vorlauf =
+  // „rozjížďka“ (Glossar cs); „opravná jízda“ ist die Wiederholung nach Ausfall (repeat), nicht dieser Re-run.
+  'parallel.round.pre': 'Rozjížďka',
+  'parallel.round.semi': 'Semifinále',
+  'parallel.round.small': 'Malé finále',
+  'parallel.round.final': 'Finále',
+  'parallel.round.rerun': 'Rozjezd',
+  'parallel.round.rerunOf': '{round} – rozjezd',
+  'parallel.round.rerunOfN': '{round} – {n}. rozjezd',
+  'parallel.startlist.title': 'Startovní pořadí',
+  'parallel.startlist.start': 'Start',
+  'parallel.startlist.cancelled': 'odpadá',
+  'parallel.rounds.title': 'Semifinále, malé finále, finále a rozjezd',
+  'parallel.rounds.hint':
+    'Pro každou kategorii (pravidlo 960, bod 4.4): čtyři nejlepší jezdci rozjížďky jedou semifinále, dvojice podle startovního čísla; všichni čtyři se seřadí společně do pořadí podle součtu časů obou jízd. 1. a 2. v pořadí jedou finále, 3. a 4. malé finále (3. a 4. místo) – dvě samostatná kola, každé s vlastním startovním pořadím, archy, průvodkami a výsledky; malé finále se jede jako první. Zůstane-li rovnost tam, kde je pro sestavení dalšího kola nutné rozhodnutí, dotčení jezdci jedou obě jízdy znovu v rozjezdu (bod 5.2.6). Každé kolo se pro každou kategorii uzamyká ručně, jakmile je předchozí kolo úplně zapsáno – pak vzniknou jeho archy, průvodky a zápis. Po semifinále jsou na řadě malé finále i finále zároveň, každé s vlastním tlačítkem.',
+  'parallel.rounds.assumptions':
+    'Předpoklady, které pravidlo 960 neupravuje (organizace): při 3 hodnocených jezdcích v rozjížďce se semifinále jede s Dummy a třetí jezdec pak drží 3. místo, malé finále pro kategorii odpadá; při 2 hodnocených jezdcích se jede rovnou finále; při 1 hodnoceném jezdci platí 1. místo z rozjížďky. Jezdec diskvalifikovaný v semifinále, malém finále nebo finále se v pořadí kola zařadí na poslední místo (semifinále: 4. místo, malé finále: 4. místo, finále: 2. místo) a ponechá si body tohoto místa; dva diskvalifikovaní jezdci se o místo dělí. Totéž platí v rozjezdu (pro rozjížďku podle rozhodnutí uživatele): rozhoduje jen o pořadí jezdců se stejným výsledkem, jezdec v něm diskvalifikovaný se zařadí na zadní místo skupiny. Nižší startovní číslo začíná na trati A; malé finále se jede před finále.',
+  // Nur, solange PARALLEL_ANNAHMEN.finalsZusammen gilt (21.11.2026): sonst stimmte der Satz nicht.
+  'parallel.rounds.assumptionFinals': '„Všechny kategorie dál“ po semifinále uzamkne malé finále a finále společně (obě vycházejí ze stejného semifinále).',
+  'parallel.rounds.none': 'Kola po rozjížďce existují, až když je uzamčeno startovní pořadí rozjížďky („Uzamknout prokládání“).',
+  'parallel.rounds.state.leer': 'uzamčeno, zatím nic nezapsáno',
+  'parallel.rounds.state.laeuft': 'zapisuje se',
+  'parallel.rounds.state.fertig': 'kompletní',
+  'parallel.rounds.staleShort': 'už neodpovídá předchozím výsledkům',
+  // In den Hinweisen der Listen und der Druckdatei: Solange der Plan nicht passt, gibt es kein Gesamtergebnis.
+  'parallel.rounds.staleHint': 'startovní pořadí už neodpovídá předchozím výsledkům: smazat a znovu uzamknout',
+  'parallel.rounds.stale':
+    'Uzamčené startovní pořadí této kategorie už neodpovídá výsledkům předchozího kola (například po protestu nebo opraveném zápisu). Zůstává tak, jak bylo vytisknuto, a automaticky se nemění. Má-li se sestavit znovu: kolo smažte a znovu uzamkněte – pak archy kola vytiskněte znovu. Do té doby nemá kategorie žádný celkový výsledek paralelního slalomu ani soutěž jednotlivců.',
+  'parallel.rounds.rerun':
+    'Rovnost mezi {numbers} tam, kde je pro sestavení dalšího kola nutné rozhodnutí – nerozhodne ani lepší jednotlivá jízda. Tito jezdci musí obě jízdy jet znovu v rozjezdu; poté se počítá jen čas rozjezdu (pravidlo 960, bod 5.2.6). Do té doby není ve výsledcích kola nikdo označen jako postupující („Qualified“), v semifinále nikdo pro finále; v rozjížďce už mají místa za jezdci se stejným výsledkem své body UIM – jezdec diskvalifikovaný v rozjezdu se v pořadí zařadí na zadní místo skupiny.',
+  'parallel.rounds.next': 'Další: {round} – {pairs}',
+  'parallel.rounds.fix': 'Uzamknout kolo {round}',
+  // „Alle Klassen weiter“ (Wunsch des Nutzers vom 19.11.2026): die nächste Runde aller Klassen in einem Schritt.
+  'parallel.rounds.all': 'Všechny kategorie dál: uzamknout {rounds}',
+  'parallel.rounds.allHint': 'Uzamkne další kolo v jednom kroku pro tyto kategorie: {classes}. Kolo se jede prokládaně jako rozjížďka: malé a velké čluny se střídají.',
+  // Zusatz zu allHint, nur wenn „Alle Klassen weiter“ gerade beide Finals einer Klasse festschreibt (21.11.2026).
+  'parallel.rounds.allFinals': 'Po semifinále malé finále a finále společně.',
+  'parallel.rounds.allStay': 'Zatím zůstávají, kde jsou: {classes}',
+  'parallel.rounds.stay.laeuft': '{class} ({round}: ještě není kompletní)',
+  'parallel.rounds.stay.rerun': '{class} (nejdřív {round}, uzamyká se po kategoriích)',
+  'parallel.rounds.stay.veraltet': '{class} ({round}: už neodpovídá předchozím výsledkům)',
+  'parallel.rounds.release': 'Smazat kolo {round} …',
+  'parallel.rounds.waiting': '{round}: pokračuje se, až každý jezdec odjede obě jízdy nebo bude diskvalifikován. Zapisuje se na kartě',
+  'parallel.rounds.done': 'Všechna kola odjeta – celkový výsledek paralelního slalomu je stanoven:',
+  'parallel.rounds.heat': 'Kategorie',
+  'parallel.rounds.head': 'Startovní pořadí · startů: {n} (dvojice jsou odděleny čarou)',
+  'parallel.rounds.planHint': 'Uzamčeno a prokládáno jako rozjížďka: malé a velké čluny se střídají, kategorie v pořadí z rozjížďky – tak jsou starty uvedeny na arších rozhodčích. Každá dvojice jede své dvě jízdy ve stejném bloku, ve 2. jízdě s vyměněnými tratěmi a čluny. Jakmile jsou archy kola vytisknuty, je v kole něco zapsáno nebo kolo v provozu začalo, přidá se později uzamčená kategorie už jen na konec.',
+  'parallel.rounds.printed': '{round}: archy vytisknuty {time} – pořadí kola zůstává; později uzamčená kategorie se přidá jen na konec.',
+  'parallel.rounds.printedShort': 'archy vytisknuty',
+  'parallel.rounds.unprint': 'Uvolnit uzamčení tisku …',
+  'parallel.rounds.unprint.heading': 'Uvolnit uzamčení tisku pro kolo {round}?',
+  'parallel.rounds.unprint.text': 'Archy kola {round} pak už nebudou považovány za vytisknuté. Pokud se poté nějaká kategorie uzamkne nebo smaže, kolo se znovu seřadí (malé a velké čluny střídavě) a jeho archy a průvodky se musí vytisknout znovu. Jakmile jsou v kole zapsány hodnoty nebo kolo v provozu začalo, jeho pořadí zůstává pevné tak jako tak.',
+  'parallel.rounds.unprint.confirm': 'Uvolnit uzamčení tisku',
+  'parallel.rounds.reorder.heading': 'Znovu seřadit: {rounds}?',
+  'parallel.rounds.reorder.text': 'Toto kolo už obsahuje starty jiných kategorií. S novou kategorií se kolo prokládá znovu (malé a velké čluny střídavě) – starty ostatních kategorií se posunou. Již vytisknuté archy a průvodky tohoto kola pak už nesouhlasí a musí se vytisknout znovu.',
+  'parallel.rounds.reorder.confirm': 'Uzamknout a znovu seřadit',
+  'parallel.rounds.release.heading': 'Smazat kolo {round} ({class})?',
+  'parallel.rounds.release.text': 'Starty kategorie se odstraní ze startovního pořadí tohoto kola; starty ostatních kategorií zůstanou, na arších se ale posunou (dokud v kole není nic zapsáno, prokládá se znovu). Již vytisknuté archy a průvodky kola pak už nebudou souhlasit.',
+  'parallel.rounds.release.values':
+    'Přitom se ztratí {n} zapsaná hodnota (časy, chyby, diskvalifikace a zaškrtnutí „zapsáno“; dotčení jezdci kategorie v tomto kole: {starter}). Obnovit ji lze jen přes historii. | Přitom se ztratí {n} zapsané hodnoty (časy, chyby, diskvalifikace a zaškrtnutí „zapsáno“; dotčení jezdci kategorie v tomto kole: {starter}). Obnovit je lze jen přes historii. | Přitom se ztratí {n} zapsaných hodnot (časy, chyby, diskvalifikace a zaškrtnutí „zapsáno“; dotčení jezdci kategorie v tomto kole: {starter}). Obnovit je lze jen přes historii.',
+  'parallel.rounds.release.confirm': 'Smazat kolo',
+  'parallel.rounds.release.confirmValues': 'Smazat kolo a {n} hodnotu | Smazat kolo a {n} hodnoty | Smazat kolo a {n} hodnot',
+  'parallel.stage.title': 'Celkové výsledky',
+  'parallel.stage.open': 'Zatím bez celkového výsledku paralelního slalomu: {classes}. Vznikne, jakmile kategorie odjede všechna svá kola; kola se uzamykají na kartě',
+  'parallel.stage.done': 'Celkový výsledek paralelního slalomu je stanoven: {classes}. Místa 1 a 2 z finále, 3 a 4 z malého finále, od 5. místa z rozjížďky.',
+  'parallel.results.toFinal': 'Finále 1–2',
+  'parallel.results.toFinal34': 'Malé finále',
+  'parallel.results.rerunNote': 'Pořadí rozhodnuto rozjezdem (bod 5.2.6): rovnost trvala tam, kde bylo nutné rozhodnutí – po rozjezdu se počítá jen jeho čas.',
+  'parallel.results.deadHeatSemi': '{class}, semifinále: rovnost mezi {numbers} na hranici mezi finále a malým finále (3. a 4. místo) – nerozhodne ani lepší jednotlivá jízda. O 1. a 2. místo jedou jen {n}, proto musí jezdci se stejným výsledkem obě jízdy jet znovu v rozjezdu a počítá se jen čas rozjezdu (pravidlo 960, bod 5.2.6); zůstávají přitom na místech, o která se dělili. Dokud rozjezd neproběhne, seznam u ŽÁDNÉHO jezdce kategorie neuvádí, které finále jede. Rozjezd se uzamyká na kartě',
+  'parallel.fixed': 'Uzamčeno – tento plán se už nepřepočítává.',
+  'parallel.live': 'Ještě otevřeno – plán sleduje pole jezdců, dokud není prokládání uzamčeno.',
+  'parallel.warn.unplaced': 'Není v uzamčeném plánu: {names}. Chcete-li je zahrnout, zrušte uzamčení prokládání a znovu ho uzamkněte.',
+  'parallel.warn.missing': 'Jezdci z uzamčeného plánu, kteří už neexistují: {n} – jejich místo zaujme Dummy; chybějí-li oba jezdci dvojice, start odpadá. Ostatní pozice zůstávají.',
+  'parallel.warn.boat': 'Kategorie změněna po uzamčení: {names}. Dvojice a typ člunu už nesouhlasí; zrušte uzamčení prokládání a znovu ho uzamkněte.',
+  'parallel.attempt': 'Jízda',
+  'parallel.smallBoats': 'Malé čluny:',
+  'parallel.largeBoats': 'Velké čluny:',
+  // „dummy“ bleibt auch in der Mehrzahl unverändert (Glossar cs, unübersetzt wie „Dolphin“).
+  'parallel.plusDummy': '{starters} + {n} dummy | {starters} + {n} dummy | {starters} + {n} dummy',
+  'parallel.stats': 'Starty: {starts} · dvojice: {pairs} · bloky: {blocks}',
+  'parallel.empty': 'Žádní jezdci pro paralelní slalom – jede se jen do kategorie 5.',
+  'parallel.head': 'Startovní pořadí · startů: {n} (bloky po čtyřech jezdcích jsou odděleny čarou)',
+  'parallel.boat': 'Člun',
+  'parallel.parcoursA': 'Trať A',
+  'parallel.parcoursB': 'Trať B',
+  'parallel.cancelled': 'odpadá – oba jezdci tohoto startu už neexistují',
+  'parallel.swapTitle': '2. jízda – tratě a čluny vyměněny',
+  'parallel.dummy': 'Dummy',
+  'parallel.dummyNote': 'nehodnoceno · {boat}',
+  // Die drei Listen je Racecourse: Zeit, Steg, Fahrweg – der Fahrweg heißt hier „parkur“ (course), die Bahn „trať“.
+  'parallel.lists.hint':
+    'Šest archů na každé kolo: pro každou z tratí A a B čas, molo a parkur. Řádky jsou starty uzamčeného startovního pořadí, napříč všemi kategoriemi; řádek n je na všech šesti arších týž start. Dummy se zobrazí jako šrafovaný řádek bez zápisu, stejně jako start, který odpadá.',
+  'parallel.lists.needPlan': 'Archy paralelního slalomu existují, až když je jeho startovní pořadí uzamčeno („Uzamknout prokládání“) – jinak by na papíře stálo jiné pořadí, než jaké se později pojede:',
+  'parallel.lists.round': 'Kolo',
+  'parallel.lists.racecourse': 'Trať',
+  'parallel.lists.pages': 'Každý arch se dělí sám, na co nejméně stránek, a starty se na ně rozdělí rovnoměrně (žádná téměř prázdná poslední stránka): arch času pojme na stránku víc startů než arch mola nebo parkuru téže trati. Stránka končí jen na konci bloku. Které řádky k sobě patří, říká sloupec „Start“. Prázdné řádky nejsou – dodatečná přihláška se dostane dovnitř novým startovním pořadím.',
+  'parallel.runsheet.hint': 'Na každé kolo dvě průvodky, jedna pro každou trať, s políčkem pro každou vytisknutou stránku jejích tří archů – slouží k tomu, aby se sebraly správné stránky a držely pohromadě. Její QR kód otevře v zápisu jen archy této trati. Kroky vyhodnocení jsou jen na průvodce trati A. Stohy archů jdou po kole k vyhodnocení.',
+  'parallel.attempt.1': '1. jízda',
+  'parallel.attempt.2': '2. jízda',
+  'parallel.results.hint':
+    'Pro každé kolo a kategorii seznam jízd (dvě tabulky, s penalizací v trestných sekundách na každém místě parkuru) a výsledky kola, průběžně počítané ze zápisů – a celkové výsledky paralelního slalomu, jakmile kategorie odjede všechna kola. Vytiskne se, co ukazuje výběr.',
+  'parallel.results.needPlan': 'Výsledky paralelního slalomu existují, až když je jeho startovní pořadí uzamčeno („Uzamknout prokládání“) – jen ze startovního pořadí je patrné, kdo jede v které jízdě na které trati:',
+  'parallel.results.empty':
+    'Zatím žádné zápisy k paralelnímu slalomu. Zapisuje se na kartě',
+  'parallel.results.attempts': 'Jízdy',
+  'parallel.results.result': 'Výsledky',
+  'parallel.results.combined': 'Součet časů',
+  'parallel.results.qualified': 'Postupuje',
+  'parallel.results.continued': '{title} (pokračování)',
+  'parallel.results.view': 'Zobrazení jízd',
+  'parallel.results.view.attempt': 'podle jízdy',
+  'parallel.results.view.racecourse': 'podle trati',
+  'parallel.results.viewNote':
+    'Zobrazení rozdělí seznam jízd na „1. jízda“ a „2. jízda“ (se sloupcem trať) nebo na „Trať A“ a „Trať B“ (se sloupcem jízda). Hodnoty, pořadí a časové razítko seznamu jsou v obou stejné.',
+  'parallel.results.scope.alles': 'jízdy a výsledky',
+  'parallel.results.scope.attempts': 'jen jízdy',
+  'parallel.results.scope.result': 'jen výsledky',
+  'parallel.results.order': 'Pořadí',
+  // „Qualified“ steht in Anführung, wo die Oberfläche auf die (unter UIM englische) Wertungsliste zeigt (SP-01).
+  'parallel.results.rules':
+    'Hodnocení každého kola: sčítají se časy obou jízd včetně penalizace v trestných sekundách; nic se neškrtá. Jezdec, který ještě nejel některou jízdu, je uveden na 1. místě bez výsledku. Rozjížďka: diskvalifikovaná jízda (i X „nestartoval“) diskvalifikuje jezdce z celého paralelního slalomu – společné poslední místo bez bodů; jakmile je kategorie kompletní, jezdci na místech 1–{n} postupují („Qualified“) a u všech za nimi se uvedou body UIM podle jejich pořadí. Semifinále, malé finále a finále: diskvalifikovaný jezdec se v pořadí kola zařadí na poslední místo a ponechá si body tohoto místa. Body za 1. a 2. místo jsou uvedeny ve výsledcích finále, za 3. a 4. místo ve výsledcích malého finále, všechny v celkových výsledcích.',
+  'parallel.results.tie': 'Při stejném součtu časů obou jízd (včetně penalizace) je v pořadí výš jezdec s lepším časem jednotlivé jízdy (včetně penalizace).',
+  'parallel.results.deadHeat': '{class}, rozjížďka: rovnost na hranici postupu mezi {numbers} – nerozhodne ani lepší jednotlivá jízda. Do semifinále a finále postupují jen jezdci na místech 1–{n}, proto musí jezdci se stejným výsledkem obě jízdy jet znovu v rozjezdu a počítá se jen čas rozjezdu (pravidlo 960, bod 5.2.6); zůstávají přitom na místech, o která se dělili. Jezdec diskvalifikovaný v rozjezdu se v pořadí zařadí na zadní místo skupiny. Dokud rozjezd neproběhne, není v CELÉ kategorii nikdo označen jako postupující („Qualified“) a místa před skupinou zatím nemají body UIM (místa za ní se už nezmění a své body už mají); postup této kategorie je zablokován, rozjezd se uzamyká na kartě',
+  'parallel.results.open': 'Ještě není kompletní: {classes}. Označení „Qualified“ (postupuje) a body se objeví, až když v kategorii každý jezdec odjede obě jízdy nebo je diskvalifikován.',
+  'parallel.results.decided': 'Kompletní, postupující jezdci jsou stanoveni: {classes}.',
+  'parallel.results.team': 'Jakmile je k paralelnímu slalomu něco zapsáno, počítá soutěž družstev podle bodů UIM s body z manévrování a paralelního slalomu. Soutěž jednotlivců pro každou kategorii je v části „Soutěž jednotlivců“ (výběr nahoře), jakmile kategorie dokončí své disciplíny.',
+  'parallel.plan.kept': 'K tomuto plánu jsou zapsány hodnoty. Proto zůstává uzamčen, i když je uzamčení prokládání zrušeno, a přepínače nahoře nelze měnit – jinak by papír, zápis a plán už nesouhlasily. Zanikne až příkazem „Smazat všechny zapsané hodnoty“ (Závod → Ukázková data), ne už vyprázdněním posledního jednotlivého pole.',
+} satisfies Record<keyof typeof de, string>

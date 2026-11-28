@@ -5,7 +5,7 @@
 // Rein und ohne Importe außer Typen: Der Bericht läuft mit `node` ohne Bundler. Node streicht `import type`; einen
 // gewöhnlichen Import ohne Endung `.ts` fände es nicht. Kataloge kommen als Parameter herein.
 
-import type { PluralKategorie } from './sprachen'
+import type { PluralKategorie, Schrift } from './sprachen'
 
 /** Ein Katalog oder ein Teil davon: Schlüssel → Text. */
 export type Texte = Readonly<Record<string, string>>
@@ -35,24 +35,33 @@ export function istNfc(text: string): boolean {
 export const SCHRIFT_AUSNAHMEN: readonly string[] = ['Σ']
 
 /**
- * Alle zwölf Sprachen schreiben lateinisch (Nachtrag des Plans vom 28.11.2026). Erlaubt sind darum Latein mit allen
- * Erweiterungen, die Zeichen jeder Schrift (Ziffern, Satzzeichen, Pfeile, ✓ …) und verbindende Zeichen. Ein
- * kyrillisches „с“ statt „c“ fiele sonst nicht auf – es sieht gleich aus, sortiert und sucht sich aber anders. Eine
- * Sprache in anderer Schrift (Arabisch, SP-13) bekäme ihre Schrift über SPRACHDATEN.
+ * Erlaubt sind die Schrift der Sprache (SPRACHDATEN `schrift`), dazu immer Latein mit allen Erweiterungen (Codes,
+ * „Dolphin“, „O.O.D.“, Eigennamen bleiben überall lateinisch, A-22), die Zeichen jeder Schrift (Ziffern, Satzzeichen,
+ * Pfeile, ✓, Bidi-Marken …) und verbindende Zeichen. Ein kyrillisches „с“ statt „c“ fiele sonst nicht auf – es sieht
+ * gleich aus, sortiert und sucht sich aber anders. Zwölf Sprachen schreiben lateinisch, Arabisch arabisch (Scheibe B1,
+ * 28.11.2026; vorher prüfte die Regel „nur lateinisch“ für alle).
  */
-const IN_DER_SCHRIFT = /[\p{Script=Latin}\p{Script=Common}\p{Script=Inherited}]/u
+const IMMER = /[\p{Script=Latin}\p{Script=Common}\p{Script=Inherited}]/u
+const SCHRIFT: Readonly<Record<Schrift, RegExp>> = { Latin: IMMER, Arabic: /\p{Script=Arabic}/u }
 
-/** Zeichen eines Textes außerhalb der Schrift (siehe oben), jedes einmal. */
-export function fremdeZeichen(text: string): string[] {
-  return [...new Set([...text].filter((z) => !IN_DER_SCHRIFT.test(z) && !SCHRIFT_AUSNAHMEN.includes(z)))]
+/**
+ * Ziffern nur 0–9, in jeder Sprache (RTL3): Arabisch-indische Ziffern (٠١٢…, Schrift Arabisch) und andere Ziffern
+ * gehören nicht in einen Katalog – Startnummern, Zeiten und Codes stehen überall gleich.
+ */
+const FREMDE_ZIFFER = /(?![0-9])\p{Nd}/u
+
+/** Zeichen eines Textes außerhalb der Schrift der Sprache (siehe oben), jedes einmal; Vorgabe Latein. */
+export function fremdeZeichen(text: string, schrift: Schrift = 'Latin'): string[] {
+  const erlaubt = (z: string) => !FREMDE_ZIFFER.test(z) && (IMMER.test(z) || SCHRIFT[schrift].test(z))
+  return [...new Set([...text].filter((z) => !erlaubt(z) && !SCHRIFT_AUSNAHMEN.includes(z)))]
 }
 
 /**
  * Was in jeder Sprache gleich bleibt (Plan §5.3 „Unübersetzt“, §5.4 Ausnahmen der Kopien): Begriffe des Rulebooks ohne
  * Übersetzung („Start“ der Startliste, „Dummy“, die Klasse „Dolphin“, „O.O.D.“), Eigennamen von Geräten und Diensten
  * und das Dateiformat. Ein Text, der außer ihnen, Platzhaltern, Einheiten und Codes nichts enthält, zählt bei den
- * Kopien nicht mit. Das Glossar (B0, src/i18n/glossar.yaml) darf die Liste ergänzen – sie bleibt hier, weil der Test
- * sie ohne Glossar braucht. 28.11.2026, noch zu bestätigen.
+ * Kopien nicht mit. Das Glossar (B0, src/i18n/glossar/begriffe.yaml `unuebersetzt`) darf die Liste ergänzen – sie
+ * bleibt hier, weil der Test sie ohne Glossar braucht. 28.11.2026, noch zu bestätigen.
  */
 export const GLEICH_IN_ALLEN_SPRACHEN: readonly string[] = ['Start', 'Dummy', 'Dolphin', 'O.O.D.', 'iPhone', 'iPad', 'Mac', 'ntfy', 'YAML', 'GitHub', 'Alcatraz']
 
@@ -115,9 +124,9 @@ export interface Befund {
 /**
  * Pflichtprüfung eines Katalogs gegen die Quelle der Schlüssel (de): jeder Schlüssel da und nicht leer, keiner zu viel,
  * dieselben Platzhalter, so viele Formen wie die Folge der Sprache (`plural`, A-2; ohne Zahlform genau eine), NFC und
- * nur Zeichen der Schrift. Leer heißt: alles in Ordnung.
+ * nur Zeichen der Schrift der Sprache (`schrift`, Vorgabe Latein). Leer heißt: alles in Ordnung.
  */
-export function pruefeKatalog(texte: Texte, quelle: Texte, plural: readonly PluralKategorie[]): Befund[] {
+export function pruefeKatalog(texte: Texte, quelle: Texte, plural: readonly PluralKategorie[], schrift: Schrift = 'Latin'): Befund[] {
   const befunde: Befund[] = []
   for (const [key, vorlage] of Object.entries(quelle)) {
     const text = texte[key]
@@ -133,7 +142,7 @@ export function pruefeKatalog(texte: Texte, quelle: Texte, plural: readonly Plur
     const da = formenVon(text).length
     if (da !== formen) befunde.push({ key, art: 'formen', detail: `${da} Formen statt ${formen} (${plural.join(' | ')})` })
     if (!istNfc(text)) befunde.push({ key, art: 'nfc', detail: 'nicht in Unicode-NFC' })
-    const fremd = fremdeZeichen(text)
+    const fremd = fremdeZeichen(text, schrift)
     if (fremd.length > 0) befunde.push({ key, art: 'zeichen', detail: `Zeichen außerhalb der Schrift: ${fremd.map((z) => `${z} U+${z.codePointAt(0)!.toString(16).toUpperCase().padStart(4, '0')}`).join(', ')}` })
   }
   for (const key of Object.keys(texte)) if (!(key in quelle)) befunde.push({ key, art: 'fremd', detail: 'Schlüssel gibt es in der Quelle nicht' })
@@ -210,10 +219,14 @@ export function uneinheitlich(texte: Texte, vorlage: Texte): Uneinheitlich[] {
   return [...nachVorlage].filter(([, f]) => f.size > 1).map(([v, fassungen]) => ({ vorlage: v, fassungen }))
 }
 
-/** Ein Begriff des Glossars für eine Sprache: englisches Wort und der Stamm, den jede Form der Übersetzung enthält. */
+/**
+ * Ein Begriff des Glossars für eine Sprache: englisches Wort und der Stamm, den jede Form der Übersetzung enthält; dazu
+ * die feste Kurzform, die auf Knöpfen und Spaltenköpfen statt des Wortes steht (gilt ebenso).
+ */
 export interface GlossarBegriff {
   en: string
   stamm: string
+  kurz?: string
 }
 
 export interface GlossarLuecke {
@@ -222,19 +235,67 @@ export interface GlossarLuecke {
   text: string
 }
 
+const ganzesWort = (wort: string, flags: string) => new RegExp(`${WORT_GRENZE}${ohneSonderzeichen(wort)}${WORT_ENDE}`, flags)
+
 /**
  * Schlüssel, deren englischer Text einen Begriff des Glossars enthält (ganzes Wort, Groß/klein egal), deren
- * Übersetzung aber nicht den Stamm des Glossars (Groß/klein egal, wegen der Fälle nur der Stamm, Plan §5.4).
+ * Übersetzung aber weder den Stamm des Glossars noch seine Kurzform (Groß/klein egal, wegen der Fälle nur der Stamm,
+ * Plan §5.4). Ein längerer Begriff geht vor (Glossar B0, 28.11.2026): In „Small final“ zählt „small final“, nicht auch
+ * „final“, in „Pair a device“ „pair a device“, nicht auch „pair“ – sonst verlangte der Bericht den Stamm beider Wörter,
+ * obwohl die Sprache die Zusammensetzung anders bildet (fi „välierä“ ohne „finaali“).
  */
 export function glossarLuecken(texte: Texte, vorlage: Texte, begriffe: readonly GlossarBegriff[], sprache: string): GlossarLuecke[] {
   const luecken: GlossarLuecke[] = []
   for (const begriff of begriffe) {
-    const wort = new RegExp(`${WORT_GRENZE}${ohneSonderzeichen(begriff.en)}${WORT_ENDE}`, 'iu')
-    const stamm = begriff.stamm.toLocaleLowerCase(sprache)
+    const wort = ganzesWort(begriff.en, 'iu')
+    const laengere = begriffe.filter((b) => b.en.length > begriff.en.length && wort.test(b.en)).map((b) => ganzesWort(b.en, 'giu'))
+    const erlaubt = [begriff.stamm, ...(begriff.kurz ? [begriff.kurz] : [])].map((s) => s.toLocaleLowerCase(sprache))
     for (const [key, v] of Object.entries(vorlage)) {
       const text = texte[key]
-      if (text !== undefined && wort.test(v) && !text.toLocaleLowerCase(sprache).includes(stamm)) luecken.push({ key, begriff, text })
+      if (text === undefined) continue
+      const ohneLaengere = laengere.reduce((rest, l) => rest.replace(l, ' '), v)
+      const klein = text.toLocaleLowerCase(sprache)
+      if (wort.test(ohneLaengere) && !erlaubt.some((s) => klein.includes(s))) luecken.push({ key, begriff, text })
     }
   }
   return luecken
+}
+
+/** Ein Eintrag aus src/i18n/glossar/begriffe.yaml (Format im Kopf der Datei, Scheibe B0). */
+export interface GlossarEintrag {
+  id: string
+  de: string
+  en: string
+  formen?: readonly string[]
+  kurzEn?: string
+  erklaerung: string
+  beleg: string
+  kurz: boolean
+  unuebersetzt: boolean
+}
+
+/** Ein Begriff in src/i18n/glossar/<id>.yaml: die Übersetzung allein oder mit Stamm, Kurzform und Hinweis. */
+export type GlossarUebersetzung = string | { text: string; stamm?: string; kurz?: string; hinweis?: string }
+
+/**
+ * Die Begriffe des Glossars für eine Sprache, wie glossarLuecken sie sucht – je englischer Form (`en` und `formen`)
+ * einer. Ein unübersetzter Begriff („Dolphin“, „O.O.D.“) muss wörtlich bleiben: Stamm = `en`, auch für seine Formen
+ * („dummies“ → „dummy“). Ein übersetzter zählt erst, wenn glossar/<id>.yaml ihn hat; ohne `stamm` gilt der Text.
+ */
+export function glossarBegriffe(eintraege: readonly GlossarEintrag[], uebersetzungen: Readonly<Record<string, GlossarUebersetzung>> = {}): GlossarBegriff[] {
+  const begriffe: GlossarBegriff[] = []
+  for (const e of eintraege) {
+    const formen = [e.en, ...(e.formen ?? [])]
+    if (e.unuebersetzt) {
+      begriffe.push(...formen.map((en) => ({ en, stamm: e.en })))
+      continue
+    }
+    const u = uebersetzungen[e.id]
+    if (u === undefined) continue
+    const { text, stamm, kurz } = typeof u === 'string' ? { text: u, stamm: undefined, kurz: undefined } : u
+    const s = (stamm ?? text).trim()
+    if (s === '') continue
+    begriffe.push(...formen.map((en) => ({ en, stamm: s, ...(kurz?.trim() ? { kurz: kurz.trim() } : {}) })))
+  }
+  return begriffe
 }

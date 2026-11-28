@@ -1,0 +1,714 @@
+# =====================================================================================================================
+# Glossar Lettisch (lv, Latviešu) – Stilregeln und Begriffe (Plan Sprachen 28.11.2026, §5.3/§5.4, Scheibe B0)
+# =====================================================================================================================
+# Format im Kopf von glossar/begriffe.yaml. Entwurf vom 28.11.2026, maschinell und ohne Muttersprachler (SP-12) – noch
+# zu bestätigen. Grundlage: die englischen Begriffe aus begriffe.yaml (Vorlage, Rulebook Regel 960), Sprachgebrauch
+# lettischer Sportverbände (Motorsport, Wassermotorsport, Segeln) und lettischer Oberflächen (Windows, Android).
+# Was unsicher ist, steht im `hinweis` des Begriffs. Datenschutz: keine echten Namen – das Repo ist öffentlich.
+# Lektorat 28.11.2026 (zweiter Agent, ebenfalls ohne Muttersprachler; Änderungen im `hinweis` mit „Lektorat“): course
+# „maršruts“ statt „parkūrs“, re-run „papildbrauciens“ statt „pārbrauciens“, qualified „kvalificējās“, MOB statt CAB,
+# Kurzform des Parallelslaloms ausgeschrieben; Stil: Rückfragen mit „vai“, Anführungszeichen gegen CLDR geprüft,
+# Brüche und Tausender nach Intl nachgerechnet.
+#
+# Stamm (`stamm`): Lettisch beugt in sieben Fällen, dazu wechseln manche Konsonanten im Genitiv Plural
+# (klase → klašu, trase → trašu, veidne → veidņu, ierīce → ierīču, postenis → posteņu). Der Stamm ist darum das
+# Stück, das jede gebeugte Form enthält; wo ein Wechsel ihn zu kurz machte, nennt der Hinweis die Ausnahme.
+
+stil:
+  anrede: >-
+    Unpersönlich, wo es geht: Passiv mit „tiek“ („Saraksts tiek drukāts“), Debitiv mit „jā-“ („Jāievada starta
+    numurs“) oder ein Satz ohne Person. Wo eine Anrede nötig ist, die förmliche 2. Person Plural „jūs“ – in der
+    Oberfläche klein geschrieben (großes „Jūs“ nur in Briefen): „Ievadiet …“, „Izvēlieties …“, „Pārbaudiet …“. Nie „tu“.
+  knoepfe: >-
+    Knöpfe, Menüeinträge und Links im Infinitiv, wie in lettischen Fassungen von Windows, Android und iOS:
+    „Saglabāt“, „Drukāt“, „Atcelt“, „Atsaukt“ (Undo), „Dzēst“, „Savienot“, „Aizvērt“; OK = „Labi“. Rückfragen mit
+    der Fragepartikel „vai“ und dem Infinitiv („Vai atiestatīt norisi?“, „Vai dzēst sarakstu?“) – wie die Rückfragen
+    lettischer Oberflächen; ohne „vai“ liest sich die Frage geschrieben unfertig (Lektorat 28.11.2026). Anweisungen im
+    Fließtext dagegen im Imperativ der 2. Person Plural („Ievadiet laiku“) oder unpersönlich.
+  anfuehrungszeichen: >-
+    “…” (U+201C … U+201D) für Zitate und Namen von Knöpfen und Listen, Beispiel: Spiediet “Drukāt”. Innen ‘…’
+    (U+2018 … U+2019) nur für ein Zitat im Zitat. Geprüft gegen CLDR 48 (ICU 78, ulocdata_getDelimiter „lv“: “ ” ‘ ’,
+    Lektorat 28.11.2026). Ältere Drucke kennen auch „…“ und «…» – hier nicht.
+  datum: >-
+    date.pattern = „DD.MM.GGGG“ (diena, mēnesis, gads) – passend zu SPRACHDATEN.lv.datum `punkt`; geschrieben
+    „01.12.2019“ ohne Punkt am Ende (A-3). Lettisch schreibt oft „01.12.2019.“ mit Schlusspunkt; die App liest ihn
+    (A-4), schreibt ihn aber nicht. Uhrzeit 24 Stunden mit Doppelpunkt: „14:05“. Monatsnamen klein („decembris“).
+  dezimalzeichen: >-
+    Komma (SPRACHDATEN.lv.dezimal): „65,4 s“, „26,5 kg“. Tausender erst ab fünf Stellen, mit geschütztem Leerzeichen
+    („12 500“, aber „1250“ – so schreibt es Intl.NumberFormat('lv') nach CLDR), nie mit Punkt oder Komma. Zwischen Zahl
+    und Einheit ein Leerzeichen; Einheiten (kg, s, min) bleiben unübersetzt.
+  zahlformen:
+    folge: '[zero, one, other] – SPRACHDATEN.lv.plural; im Katalog drei Formen, getrennt durch „ | “, in dieser Folge'
+    zero: >-
+      0, 10–20, 30, 40 … 100, 110–120 … (ganze Zahl endet auf 0 oder auf 11–19): Genitiv Plural – „{n} braucēju“
+    one: '1, 21, 31 … 101 (ganze Zahl endet auf 1, aber nicht auf 11): Nominativ Singular – „{n} braucējs“'
+    other: '2–9, 22–29, 32 … (ganze Zahl endet auf 2–9, nicht 12–19): Nominativ Plural – „{n} braucēji“'
+    brueche: >-
+      Brüche wählt Intl selbst aus allen drei Formen (nachgerechnet mit Intl.PluralRules('lv'), Node 26, Lektorat
+      28.11.2026): 0,1 / 1,1 / 2,1 / 11,1 → one, 0,5 / 1,5 / 26,5 → other, 0,15 / 1,11 → zero. Die Regel „Bruch → letzte
+      Form“ (A-2) greift im Lettischen also nie – jede Kategorie steht in der Folge. Darum Brüche nur vor Einheiten
+      („1,5 s“), nie vor einem Nomen mit Zahlform.
+    katalog: "'{n} braucēju | {n} braucējs | {n} braucēji' (weiblich: '{n} laivu | {n} laiva | {n} laivas', mit Wechsel: '{n} klašu | {n} klase | {n} klases')"
+    beispiele:
+      '1': 1 braucējs (one)
+      '2': 2 braucēji (other)
+      '5': 5 braucēji (other)
+      '11': 11 braucēju (zero)
+      '21': 21 braucējs (one)
+    satzbau: >-
+      Das Verb der 3. Person ist in Einzahl und Mehrzahl gleich („ir“, „startē“) – nur Partizipien und Adjektive
+      richten sich nach der Zahl, und neben der zero-Form (Genitiv) klingen sie oft schief. Darum Zahl und Nomen ans
+      Satzende oder hinter einen Doppelpunkt stellen: „Pieteikti braucēji: {n}“ statt „{n} braucēji ir pieteikti“.
+  ordnungszahlen: >-
+    Mit Punkt hinter der Ziffer und Nomen im passenden Fall: „1. mēģinājums“, „2. vieta“, „5. vārtos“ („in Tor 5“).
+    Als Spaltenkopf mit Nummer dahinter im Nominativ: „Vārti 5“, „Boja 3“, „Trase A“.
+  gross_klein: >-
+    Überschriften, Reiter, Spaltenköpfe und Knöpfe im Satzbau: nur das erste Wort und Eigennamen groß („Komandu
+    vērtējums“, „Starta secība“). Nomen sonst klein, auch Sprachen und Nationalitäten („latviešu“). GROSSBUCHSTABEN nur,
+    wo das Englische sie hat (Knöpfe der WKR-Maske: „TURP“, „ATPAKAĻ“, Band „TRENIŅŠ“).
+  abkuerzungen: >-
+    Lettische Abkürzungen enden auf Punkt: „Nr.“, „Kl.“, „lpp.“, „mēģ.“, „tiesn.“, „Diskv.“. Feste Kurzformen nur aus
+    den `kurz` unten – nie für denselben Begriff zwei verschiedene.
+  laenge: >-
+    Kurzschlüssel (nav.*, *.reiter.*, results.col.*, individual.col.*, short.*, bogen.*, Knöpfe der WKR-Maske bis 16
+    Zeichen englisch) höchstens max(1,5 × englisch, englisch + 6) Zeichen, abgerundet: „Lane“ 4 → 10, „Settings“ 8 → 14,
+    „Data entry“ 10 → 16, „Interleaving“ 12 → 18. Lettische Wörter sind lang (Endungen, Zusammensetzungen) – dann die
+    Kurzform unten nehmen oder eine Abkürzung mit Punkt; nie ein Wort mitten in der Silbe ohne Punkt abschneiden.
+  unuebersetzt: >-
+    Wörtlich wie Englisch (A-22): Codes und Disq.-Buchstaben (A, D, E, F, J, Q, X; „2x6“), Bojen-Kürzel (H/R, R/L, I/A),
+    „Dolphin“, „Formula Future“, „O.O.D.“, „UIM“, „IOC“ und die IOC-Kürzel (LAT, GER), „Σ“, „Dummy“, „Alcatraz“,
+    „ntfy“, „Start“ als Spaltenkopf der Bögen, Platzhalter {name}, URLs, Startnummern, Zeiten, Einheiten, Lizenz-,
+    Geräte- und Dienstnamen, Geschlechtskürzel M/F (A-13). Fremdwörter, die bleiben, werden nicht gebeugt: „klase
+    Dolphin“ (nicht „Dolphina“), „ar Dummy“, „O.O.D. lēmums“. „O.O.D.“ einmal erklären: „O.O.D. (sacensību dienas
+    vadītājs, Officer of the Day)“.
+  namen: >-
+    Personen-, Vereins- und Ortsnamen stehen wie eingetragen. Lettisch hängt fremden Namen sonst Endungen an
+    („Millers“) – in der App nie; einen Namen im Satz über eine Apposition einbinden („braucējs {name}“, „klubs {name}“).
+  zeichen: >-
+    Lange Vokale und Weichzeichen immer schreiben (ā ē ī ū č ģ ķ ļ ņ š ž), vorkomponiert (NFC); nie „a“ für „ā“ oder
+    „s“ für „š“ – sonst ändert sich das Wort („pāris“ Paar, „paris“ gibt es nicht; „sods“ Strafe, „šods“ nicht).
+  probebilder: >-
+    Aus den Probebildern der Pilotsprachen cs und ar (Scheibe B1, 28.11.2026: Handy 390 × 844, Anzeigetafel
+    1280 × 720, WKR-Bogen A4) – gilt in jeder Sprache zusätzlich zur Längengrenze: (1) Hauptknöpfe im Fuß der
+    WKR-Maske (wkr.geraet.fehlerfrei, fehlerfrei.ab/.an, inOrdnung) haben am Handy 145 px für den Text bei 24 px fett,
+    rund 10 Zeichen je Zeile. Kein Wort darin länger als 10 Zeichen: Sonst trennt der Browser (hyphens: auto) mitten
+    im Wort („Bez penali-“ + „zace ✓“); dann ein kürzeres, gängiges Wort statt des Glossarbegriffs. Das ✓ darf in die
+    zweite Zeile rutschen – auch Englisch tut es („No penalty ✓“). (2) Zeilenköpfe der Bojen-Maske („Tor 1“ aus
+    config/i18n/<id>.yaml `texte`) sind 4,2em breit, etwa 7 Zeichen; länger rutscht die Nummer in die zweite Zeile
+    („Branka“ / „1“) – erlaubt, nicht dafür kürzen. (3) Spaltenköpfe der Bögen im Paar „X / English“ brechen
+    ausgewogen (styles/bogen.css `text-wrap: balance`); ein Teil bis etwa 10 Zeichen steht über zwei Tor-Spalten in
+    einer Zeile. (4) Ein Platzhalter {klasse} bringt sein eigenes Wort im Nominativ mit („Kategorie Dolphin“, „الفئة
+    Dolphin“): davor keine Fügung, die eine gebeugte oder kleingeschriebene Klasse verlangte, sondern ein Gedankenstrich
+    („Trať – {klasse}“). (5) Was der Code setzt, nicht im Text vorwegnehmen: Silbentrennung, Richtung (Bidi),
+    Dezimalzeichen, Isolierung lateinischer Namen im arabischen Satz.
+
+begriffe:
+  # -------------------------------------------------------------------------------------------------------------------
+  # Rulebook (Regel 960)
+  # -------------------------------------------------------------------------------------------------------------------
+  driver:
+    text: braucējs
+    stamm: braucēj
+    hinweis: >-
+      Das Wort des lettischen Motorsports für den Fahrer (braucējs, braucēja, braucēji, braucēju). Nicht „startētājs“
+      (Beispiel in Plan §1.2): Das ist der Starter, der das Startzeichen gibt. „dalībnieks“ (Teilnehmer) nur, wo
+      allgemein alle Beteiligten gemeint sind.
+  race_official:
+    text: tiesnesis
+    stamm: tiesne
+    kurz: tiesn.
+    hinweis: >-
+      Voll „sacensību tiesnesis“; im Satz genügt „tiesnesis“ (tiesneša, tiesneši, tiesnešu – Stamm darum nur „tiesne“).
+      Feste Abkürzung „tiesn.“ (wie „galv. tiesn.“ in lettischen Protokollen) für das deutsche „WKR“; Bogen =
+      „tiesneša protokols“, Reiter „Tiesneši“. Ein Akronym wie „ST“ ist im Lettischen nicht üblich.
+  racecourse:
+    text: trase
+    stamm: tras
+    kurz: Trase
+    hinweis: >-
+      Das gewöhnliche Wort für die Rennstrecke („manevrēšanas trase“, „Trase A“, „Trase B“). Genitiv Plural „trašu“
+      enthält den Stamm nicht (selten: „abu trašu“).
+  course:
+    text: maršruts
+    stamm: maršrut
+    hinweis: >-
+      UNSICHER. Lektorat 28.11.2026: statt „parkūrs“ – das liest man lettisch als die Sportart Parkour („parkūra
+      treniņi“), nicht als Hindernisparcours. „maršruts“ ist im Springreiten der abzureitende Parcours („konkūra
+      maršruts“) und trennt wie das Englische von „trase“ (racecourse): „Maršruts 1“, „Pievienot maršrutu“, „Šajā
+      maršrutā vēl nav braucēju“, „maršrutu mijkārtojums“. Ohne Lautwechsel (maršruta, maršrutā, maršrutu, maršrutiem).
+      Im Sprachgebrauch hieße beides „trase“; wenn Prüfer das vorziehen: „trase“ mit Nummer („1. trase“) und „Trase
+      A/B“ nur im Parallelslalom. Zweiter Ersatz wie im Kanuslalom (und wie lt „distancija“): „distance“ („Distance
+      1“, „distancē“ = auf dem Parcours) – liest sich aber leicht als Länge, Genitiv Plural „distanču“ (Stamm dann
+      „distan“).
+  attempt:
+    text: mēģinājums
+    stamm: mēģinājum
+    kurz: mēģ.
+    hinweis: >-
+      „1. mēģinājums“, „2. mēģinājums“. Auch der 2. und 3. Anlauf an einem Element („2. un 3. mēģinājums katrā
+      elementā“) – dasselbe Wort wie im Rulebook. Nicht „brauciens“ (Fahrt) für attempt.
+  element:
+    text: elements
+    stamm: element
+  manoeuvring:
+    text: manevrēšana
+    stamm: manevr
+  parallel_slalom:
+    text: paralēlais slaloms
+    stamm: paralēl
+    kurz: Paralēlais slaloms
+    hinweis: >-
+      Kurzform ausgeschrieben (Lektorat 28.11.2026, vorher „Paral. slaloms“): 18 Zeichen, Grenze zu „Parallel slalom“
+      22 – eine Abkürzung braucht es nirgends. Gebeugt „paralēlā slaloma“, „paralēlajā slalomā“.
+  stage:
+    text: posms
+    stamm: posm
+    hinweis: Wie der „posms“ einer Meisterschaftsserie; nicht „skatuve“ (Bühne), nicht „etaps“.
+  heat:
+    text: kārta
+    stamm: kārt
+    hinweis: >-
+      Runde des Parallelslaloms („nākamā kārta“). Der Stamm „kārt“ steckt auch in „kārtot“ (sortieren), „kārtējais“
+      (laufend) und „mijkārtojums“ (interleaving) – der Bericht sieht dort keine Lücke, Prüfer achten darauf.
+  preliminary_heat:
+    text: priekšsacīkstes
+    stamm: priekšsacīk
+    kurz: Priekšsac.
+    hinweis: >-
+      Nur Plural („priekšsacīkstēs“, Genitiv „priekšsacīkšu“ – darum Stamm ohne „st“). Nicht „kvalifikācija“: Der
+      Vorlauf wertet auch die Plätze ab 5.
+  semi_final:
+    text: pusfināls
+    stamm: pusfināl
+    kurz: Pusfināls
+  final:
+    text: fināls
+    stamm: fināl
+  re_run:
+    text: papildbrauciens
+    stamm: papildbrauc
+    kurz: Papildbrauc.
+    hinweis: >-
+      UNSICHER. Lektorat 28.11.2026: statt „pārbrauciens“ – das Wort ist lettisch schon belegt als Überfahrt/Überführung
+      („pārbrauciens ar prāmi“) und im Rallye als Verbindungsetappe zwischen den Wertungsprüfungen; Motorsportleser
+      verstünden es falsch. „papildbrauciens“ (zusätzliche Fahrt) ist gebildet wie „papildlaiks“ (Verlängerung nach
+      Gleichstand) und ohne Lautwechsel: „papildbrauciena“, „papildbraucienā“, „jāveic papildbrauciens“ (must re-run).
+      15 Zeichen, darum Kurzform „Papildbrauc.“ (12, genau die Grenze zu „Re-run“; geschnitten vor dem Vokal). Nie
+      „atkārtots brauciens“ – „atkārt-“ ist die Wiederholung nach Ausfall (repeat). Ersatz, falls Prüfer das Muster der
+      Stechen vorziehen („pārlēkšana“ Springreiten, „pāršaušana“ Schießen): „pārbraukšana“ (12 Zeichen, ohne Kurzform).
+  qualified:
+    text: kvalificējās
+    stamm: kvalificēj
+    kurz: Kvalif.
+    hinweis: >-
+      Lektorat 28.11.2026: als Vermerk auf der Liste die Verbform „Kvalificējās“ (er/sie qualifizierte sich) – wie
+      „Nestartēja“ für beide Geschlechter gleich; vorher „kvalificējies“, das nur männlich ist (weiblich
+      „kvalificējusies“). Partizipien im Satz haben denselben Stamm. Nicht „kvalificēts“ – das heißt „fachlich
+      ausgebildet“.
+  gate:
+    text: vārti
+    stamm: vārt
+    kurz: Vārti
+    hinweis: >-
+      Nur Plural (vārti, vārtu, vārtiem, vārtos), wie im Slalom üblich: „Vārti 5“, „iebraukšana 5. vārtos“ (Entering
+      gate 5).
+  buoy:
+    text: boja
+    stamm: boj
+    kurz: Boja
+  pontoon:
+    text: pontons
+    stamm: ponton
+    kurz: Pontons
+    hinweis: Schwimmsteg; „starta pontons“, „piestāšanas pontons“. Nicht „laipa“ (Holzsteg) und nicht „piestātne“ (Anlegeplatz allgemein).
+  leaving:
+    text: atiešana
+    stamm: atieš
+    kurz: Atieš.
+    hinweis: Seemännisch „atiet no pontona“ (vom Steg ablegen); Spaltenkopf „Atieš.“ statt „AB“/„Leav.“.
+  mooring:
+    text: piestāšana
+    stamm: piestāš
+    kurz: Piest.
+    hinweis: Seemännisch „piestāt pie pontona“ (anlegen, zum Stillstand kommen); Spaltenkopf „Piest.“ statt „AN“/„Moor.“.
+  start:
+    text: starts
+    stamm: start
+    kurz: Start
+    hinweis: >-
+      Im Satz gebeugt („starts“, „starta“, „startā“, „nākamais starts“); als Spaltenkopf der Bögen bleibt „Start“
+      (A-22).
+  finish:
+    text: finišs
+    stamm: finiš
+    kurz: Finišs
+    hinweis: >-
+      Ziellinie „finiša līnija“, „Starts/finišs“. Kurzform ausgeschrieben, weil „Fin.“ lettisch wie „fināls“ gelesen
+      würde (6 Zeichen, Grenze zu „Fin.“ ist 10).
+  man_over_board:
+    text: cilvēks aiz borta
+    stamm: aiz borta
+    kurz: MOB
+    hinweis: >-
+      Der seemännische Ruf „Cilvēks aiz borta!“; „cilvēk-“ wird gebeugt, darum Stamm „aiz borta“; als Name des Manövers
+      lettisch: manevrs “Cilvēks aiz borta”. Kurzform (Lektorat 28.11.2026) „MOB“ statt „CAB“: „CAB“ war nur nach dem
+      deutschen „MüB“ gebildet und ist lettisch nirgends eingeführt, „MOB“ kennen Segler und Bootsführer (MOB-Taste,
+      „MOB manevrs“); die Legende erklärt es. Wie fi und hu. Der Bericht ist hier nachsichtig: „mob“ steckt auch in
+      „mobilais“.
+  safety_belt:
+    text: glābšanas riņķis
+    stamm: glābšanas riņķ
+    hinweis: Der Rettungsring; nie „drošības josta“ (Sicherheitsgurt).
+  knot:
+    text: mezgls
+    stamm: mezgl
+    kurz: Mezgls
+  reef_knot:
+    text: taisnais mezgls
+    stamm: taisn
+    kurz: Taisnais mezgls
+  bowline:
+    text: buliņš
+    stamm: buliņ
+    kurz: Buliņš
+    hinweis: Auch „buliņa mezgls“; leicht unsicher.
+  clove_hitch:
+    text: vantu mezgls
+    stamm: vantu mezgl
+    kurz: Vantu mezgls
+    hinweis: >-
+      UNSICHER. Nach dem Webeleinenstek/выбленочный узел gebildet (vantis = Wanten); im Segeln Lettlands ist ein
+      anderer Name möglich – Seglern oder Pfadfindern vorlegen.
+  half_hitch:
+    text: pusmezgls
+    stamm: pusmezgl
+    kurz: Pusmezgls
+    hinweis: >-
+      UNSICHER. Wörtlich „halber Knoten“ (halber Schlag). Die Zeichnung im Anhang zeigt das Belegen an der Klampe
+      (lettisch „knaģis“) – darum wäre auch „knaģa mezgls“ denkbar.
+  sheet_bend:
+    text: škota mezgls
+    stamm: škot
+    kurz: Škota mezgls
+    hinweis: >-
+      UNSICHER. Nach „škots“ (Schot im lettischen Segeln, wie russisch шкотовый узел). Nur DM, nur Positionstext.
+  penalty:
+    text: sods
+    stamm: sod
+    kurz: Sods
+    hinweis: >-
+      Strafe allgemein (sods, soda, sodi, sodiem); die Einheit heißt „soda sekundes“, „soda punkti“ nur, wo das Englische
+      „points“ sagt. Spaltenkopf „Sods“ statt „Pen.“; „Mezglu sods“ (Knots pen.).
+  including_penalties:
+    text: ar sodiem
+    stamm: sod
+    kurz: ar sodiem
+    hinweis: >-
+      „Laiks ar sodiem“ (Time incl. pen.), „Labākais laiks ar mezglu sodiem“. Im Fließtext darf es „ieskaitot sodus“
+      heißen; der Stamm deckt beides.
+  disqualification:
+    text: diskvalifikācija
+    stamm: diskvalifi
+    kurz: Diskv.
+    hinweis: >-
+      Stamm „diskvalifi“ deckt Nomen („diskvalifikācija“) und Partizip („diskvalificēts“, disqualified). Kurzform
+      „Diskv.“ (nicht „Disk.“ – das liest man als Diskus/Platte).
+  results:
+    text: rezultāti
+    stamm: rezultāt
+    kurz: Rezultāti
+    hinweis: Listenart „Rezultāti“; eine einzelne Wertungsliste „rezultātu saraksts“.
+  overall_results:
+    text: kopvērtējums
+    stamm: kopvērtējum
+  ranking:
+    text: vieta
+    stamm: viet
+    kurz: Vieta
+    hinweis: Platz („2. vieta“), Spaltenkopf „Vieta“ statt „Rank.“; „sakārtots pēc vietām“ (sorted by ranking).
+  uim_points:
+    text: UIM punkti
+    stamm: UIM punkt
+    kurz: UIM punkti
+  dead_heat:
+    text: neizšķirts
+    stamm: neizšķirt
+    hinweis: Gleichstand („neizšķirts rezultāts“, „neizšķirta rezultāta noteikums“ = dead-heat rule).
+  team_competition:
+    text: komandu vērtējums
+    stamm: komandu vērtējum
+    kurz: Komandu vērtējums
+  individual_competition:
+    text: individuālais vērtējums
+    stamm: individuāl
+  team:
+    text: komanda
+    stamm: komand
+  class:
+    text: klase
+    stamm: kla
+    kurz: Kl.
+    hinweis: >-
+      Genitiv Plural „klašu“ (s → š) – darum nur „kla“ als Stamm („klase“, „klases“, „klasē“, „klašu“). „klase
+      Dolphin“, „1. klase“.
+  boat:
+    text: laiva
+    stamm: laiv
+  co_driver:
+    text: līdzbraucējs
+    stamm: līdzbraucēj
+    hinweis: >-
+      Die Begleitperson im Boot (wörtlich „Mitfahrer“). Nicht „stūrmanis“ – das ist im Rallye der Beifahrer, auf dem
+      Wasser aber der Steuermann. Enthält „braucēj“ (driver) – „co-driver“ geht im Bericht als längerer Begriff vor.
+  race_number:
+    text: starta numurs
+    stamm: starta numur
+    kurz: Nr.
+    hinweis: Auch für „start number“ – EIN Wort; die Nummer selbst bleibt („E01“).
+  extra_weight:
+    text: papildsvars
+    stamm: papildsvar
+    kurz: Papildsv.
+    hinweis: >-
+      Wie englisch „extra weight“; das Rulebook-Wort „ballast“ ebenso übersetzen (nicht „balasts“), damit es EIN Begriff
+      bleibt.
+  average_weight:
+    text: vidējais svars
+    stamm: vidēj
+    kurz: Vid. svars
+  date_of_birth:
+    text: dzimšanas datums
+    stamm: dzimšanas dat
+    kurz: Dzim. dat.
+  sex:
+    text: dzimums
+    stamm: dzimum
+    kurz: Dzimums
+  surname:
+    text: uzvārds
+    stamm: uzvārd
+    kurz: Uzvārds
+  nationality:
+    text: valstiskā piederība
+    stamm: valstisk
+    hinweis: >-
+      Wofür ein Starter auf UIM-Listen steht (IOC-Kürzel). Nicht „tautība“ (Volkszugehörigkeit); „pilsonība“ wäre die
+      Staatsbürgerschaft. Leicht unsicher.
+  posting:
+    text: izlikšana
+    stamm: izlik
+    hinweis: „rezultātu izlikšana“, „izlikšanas laiks“ (time of posting), „izlikts“ (posted).
+  starting_order:
+    text: starta secība
+    stamm: starta secīb
+    kurz: Starta secība
+    hinweis: Reiter „Startliste“ und Titel der Zuschauerliste ebenso „Starta secība“.
+  championship:
+    text: čempionāts
+    stamm: čempionāt
+    hinweis: Clubmeisterschaft „kluba čempionāts“.
+
+  # -------------------------------------------------------------------------------------------------------------------
+  # Organisation
+  # -------------------------------------------------------------------------------------------------------------------
+  small_final:
+    text: mazais fināls
+    stamm: fināl
+    kurz: Mazais fināls
+    hinweis: >-
+      Im Sport gebräuchlich („mazajā finālā“). „maz-“ wird mitgebeugt (mazais, mazā, mazajā, mazo) – darum Stamm nur
+      „fināl“; Prüfer achten darauf, dass „maz…“ davorsteht.
+  dropped_attempt:
+    text: atmestais mēģinājums
+    stamm: atmest
+    hinweis: Wie das „atmetamais rezultāts“ im Segeln; das Nomen „atmešana“ enthält den Stamm nicht.
+  not_scored:
+    text: nevērtēt
+    stamm: vērtē
+    hinweis: >-
+      „nevērtēt“, „netiek vērtēts“, „nav vērtēta“. Der Stamm „vērtē“ steckt auch in „vērtējums“ (Wertung) – der
+      Bericht ist hier nachsichtig.
+  did_not_start:
+    text: nestartēja
+    stamm: nestartē
+    kurz: Nestartēja
+    hinweis: So in lettischen Protokollen („Nestartēja“, DNS); geschlechtsneutral.
+  penalty_code:
+    text: kods
+    stamm: kod
+    kurz: Kods
+    hinweis: Fehlercode „soda kods“; Geräte-Code und QR-Code heißen ebenso „kods“.
+  interleaving:
+    text: mijkārtojums
+    stamm: mijkārto
+    kurz: Mijkārtojums
+    hinweis: >-
+      UNSICHER, neu gebildet („mij-“ wechselseitig wie in „mijiedarbība“ + „kārtojums“ Anordnung): verständlich, aber kein
+      eingeführtes Wort. Verb „mijkārtot“, Partizip „mijkārtots“ (interleaved). Ersatz: „sazobe“ (wörtlich Verzahnung,
+      Technik) oder „starta plānojums“.
+  lane:
+    text: josla
+    stamm: josl
+    kurz: Josla
+    hinweis: Eine Reihe der Verzahnung („Josla A“); nicht „celiņš“ (Bahn auf dem Wasser, Schwimmbahn).
+  operation:
+    text: norise
+    stamm: noris
+    kurz: Norise
+    hinweis: >-
+      Wie „sacensību norise“ (Ablauf der Veranstaltung) – Reiter „Norise“. Für „device operation“ (Gerätebetrieb) passt
+      es nicht: dort „darbs ar ierīcēm“ – der Bericht meldet diese Schlüssel, gewollt.
+  start_release:
+    text: starta atļauja
+    stamm: atļau
+    kurz: Starta atļauja
+    hinweis: >-
+      Verb „atļaut startu“ (freigeben); Stamm „atļau“ deckt Nomen und Verb. Leicht unsicher: „starta atļauja“ heißt auch
+      die Startberechtigung eines Starters (Lizenz, Arzt) – im Reiter und an der Bedienung eindeutig genug.
+  display_board:
+    text: tablo
+    stamm: tablo
+    hinweis: Im lettischen Sport üblich („rezultātu tablo“), undeklinierbar. Nicht „ziņojumu dēlis“ (Aushang).
+  spectator_list:
+    text: skatītāju saraksts
+    stamm: skatītāj
+  notice_board:
+    text: informācijas stends
+    stamm: stend
+    kurz: Stends
+    hinweis: >-
+      Das Brett für den Aushang; Fassung der Wertungsliste „Stendam“ (Gegenstück „Iekšējā“). Ersatz: „ziņojumu dēlis“
+      (Genitiv „dēļa“ – unhandlicher Stamm).
+  pontoon_entry:
+    text: pontona ieeja
+    stamm: pontona ieej
+    kurz: Pontona ieeja
+    hinweis: >-
+      Wie englisch „pontoon entry“ (Zugang zum Steg); „uz pontona ieeju pēc …“. Leicht unsicher – eine Lehnbildung
+      „priekšpontons“ nach „Vorsteg“ wäre kürzer, aber ungewohnt.
+  checklist:
+    text: pavadlapa
+    stamm: pavadlap
+    kurz: Pavadlapa
+    hinweis: >-
+      Wörtlich „Begleitblatt“ – der Zettel wandert mit den Bögen. Die Prüfliste der Knoten am Gerät heißt anders:
+      „pārbaudes saraksts“.
+  results_booklet:
+    text: rezultātu krājums
+    stamm: rezultātu krājum
+  sheet:
+    text: protokols
+    stamm: protokol
+    hinweis: >-
+      Das Formular des Wettkampfrichters („tiesneša protokols“), am Gerät dieselbe Liste („tiesneša saraksts“). Nicht
+      „lapa“ – das Wort steckt schon in „lappuse“ (page), „pavadlapa“ und „veidlapa“.
+  position:
+    text: postenis
+    stamm: poste
+    hinweis: >-
+      Wie der „tiesnešu postenis“ im Motorsport. Genitiv „posteņa“, Plural „posteņi“ (n → ņ) – darum Stamm „poste“.
+      Englisch „position“ im Sinn von Lage (Position of the drawing) heißt „novietojums“; der Bericht meldet es, gewollt.
+  setup:
+    text: izvietojums
+    stamm: izvietojum
+    hinweis: „posteņu izvietojums“ – welche Posten und Protokolle es gibt; ein eigener heißt „savs izvietojums“.
+  course_drawing:
+    text: trases shēma
+    stamm: shēm
+    hinweis: Der übliche Ausdruck für eine Streckenskizze; Stamm nur „shēm“, damit „maršruta shēma“ ebenso gilt.
+  outward:
+    text: turp
+    stamm: turp
+    kurz: TURP
+    hinweis: Knopf „TURP“, „brauciens turp“ (outward run), „turpceļš“.
+  return_run:
+    text: atpakaļ
+    stamm: atpakaļ
+    kurz: ATPAKAĻ
+    hinweis: Knopf „ATPAKAĻ“ (7 Zeichen, Grenze 12), „brauciens atpakaļ“, „atpakaļceļš“.
+  side:
+    text: puse
+    stamm: pus
+    hinweis: >-
+      „kreisā/labā puse“, „Trases A puse“. Genitiv Plural „pušu“ – Stamm darum „pus“, der auch in „pus-“ (halb:
+      pusfināls, pusmezgls) steckt. Druckseite ist „lappuse“ (page), nie „puse“.
+  at_the_table:
+    text: pie galda
+    stamm: pie galda
+    kurz: Pie galda
+  timing:
+    text: hronometrāža
+    stamm: hronometr
+    hinweis: Zeitnahme im lettischen Sport; Stoppuhr „hronometrs“ bzw. „hronometrs 1“ (Stopwatch 1).
+  late_entries:
+    text: papildpieteikumi
+    stamm: papildpieteik
+    kurz: Papildpieteikumi
+    hinweis: >-
+      „Zusätzliche Meldungen“ – trifft die leeren Zeilen besser als „novēlotie pieteikumi“ (zu lang für den Bogen); 16
+      Zeichen, Grenze 18.
+  weighing:
+    text: svēršana
+    stamm: svērš
+    kurz: Svēršana
+  substitute:
+    text: aizvietotājs
+    stamm: aizvietotāj
+    hinweis: Ersatz-Co-Pilot „līdzbraucēja aizvietotājs“.
+  origin:
+    text: piederība
+    stamm: piederīb
+    hinweis: >-
+      Zugehörigkeit (Verein, Bundesland, Land); nicht „izcelsme“ (Abstammung). „valstiskā piederība“ (nationality)
+      enthält denselben Stamm – gewollt, die Nation ist eine Art der Herkunft.
+  club:
+    text: klubs
+    stamm: klub
+  country:
+    text: valsts
+    stamm: valst
+    hinweis: >-
+      Die Nation. Landseite der Bojen („Land 1“) ist „krasts“ (Ufer), nie „valsts“.
+  federal_state:
+    text: federālā zeme
+    stamm: federāl
+    hinweis: Deutsches Bundesland („Bavārijas federālā zeme“); kurz in der Oberfläche „zeme“.
+  abbreviation:
+    text: saīsinājums
+    stamm: saīsinājum
+  event:
+    text: sacensības
+    stamm: sacensīb
+    kurz: Sacensības
+    hinweis: Nur Plural (sacensības, sacensību, sacensībās); 10 Zeichen, Grenze zu „Event“ 11.
+  pair:
+    text: pāris
+    stamm: pār
+    hinweis: >-
+      Paar im Parallelslalom (pāris, pāra, pārī, pāri, pāru). Stamm nur „pār“, der auch in jedem „pār-“ steckt
+      („pārbaude“, „pāri“ = hinüber) – der Bericht ist hier nachsichtig; das Koppeln eines Geräts heißt „savienošana
+      pārī“ (pairing).
+  repeat:
+    text: atkārtojums
+    stamm: atkārto
+    hinweis: >-
+      Wiederholung nach Ausfall („atkārtots starts“, „gaida atkārtojumu“ = Repeat pending). Nie „papildbrauciens“
+      (re-run).
+  message:
+    text: ziņojums
+    stamm: ziņojum
+  withdraw:
+    text: izstāties
+    stamm: izstā
+    hinweis: >-
+      Ausscheiden eines Starters („izstājies“ withdrawn, „izstāšanās“ withdrawal, „atcelt izstāšanos“ take back
+      withdrawal). „izstāties“ ist intransitiv (der Starter tritt zurück): Der Knopf, mit dem der Bedienrechner einen
+      Starter abmeldet, heißt darum nicht „Izstāties“ (klänge, als träte der Nutzer zurück), sondern „Atzīmēt
+      izstāšanos“ bzw. „atzīmēts kā izstājies“ (Lektorat 28.11.2026). Nicht „atsaukt“ – das ist Undo. Ein WKR-Gerät
+      meldet sich ab mit „atteikties“ (sign off); eine entzogene Aufgabe am Gerät („Withdrawn – this device …“) heißt
+      „atņemts“ – der Bericht meldet es, gewollt.
+
+  # -------------------------------------------------------------------------------------------------------------------
+  # Bedienung
+  # -------------------------------------------------------------------------------------------------------------------
+  data_entry:
+    text: datu ievade
+    stamm: ievad
+    kurz: Datu ievade
+    hinweis: Reiter „Datu ievade“; Stamm „ievad“ teilt es mit „ievadīt“ (enter).
+  enter:
+    text: ievadīt
+    stamm: ievad
+    hinweis: >-
+      Werte eintragen („ievadīts“ entered). „Entering gate 5“ im Regelwerk heißt „iebraukšana 5. vārtos“ – nicht dieses
+      Wort.
+  device:
+    text: ierīce
+    stamm: ierī
+    hinweis: >-
+      Genitiv Plural „ierīču“ (c → č, häufig: „ierīču saraksts“) – darum Stamm „ierī“. Gerätebetrieb „darbs ar
+      ierīcēm“.
+  operating_computer:
+    text: vadības dators
+    stamm: vadības dator
+  pairing:
+    text: savienošana pārī
+    stamm: pārī
+    kurz: Savienot
+    hinweis: >-
+      Wie Bluetooth in lettischen Oberflächen („Savienot pārī“, „savienots pārī“ paired). Knopf „Pair“ hat nur 10
+      Zeichen Platz – darum Kurzform „Savienot“; ausgeschrieben, wo Platz ist. Allein heißt „Savienot“ auch „Verbinden“
+      (connect): „Reconnect“ am WKR-Gerät darum „Atjaunot savienojumu“, nicht „Savienot vēlreiz“ (läse sich wie „Pair
+      again“); auf dem Handy-Knopf („Pair“, im Bericht kein Kurzschlüssel) lieber „Savienot pārī“ (Lektorat
+      28.11.2026). Entkoppeln „atvienot“ (enthält den Stamm nicht) – leicht mit „Verbindung getrennt“ zu verwechseln,
+      darum „atvienot ierīci“ mit Objekt.
+  read_link:
+    text: skatīšanās saite
+    stamm: skatīšanās sait
+    hinweis: Link nur zum Ansehen; „saite“ ist das gewöhnliche Wort für Link.
+  room:
+    text: telpa
+    stamm: telp
+    hinweis: >-
+      Der Kanal im Gerätebetrieb („beigt telpu“ End room, „pamest telpu“ Leave room). „room“ im Sinn von Platz heißt
+      „vieta“ – nicht dieses Wort.
+  form:
+    text: veidlapa
+    stamm: veidlap
+    hinweis: Eingabemaske am Gerät; ihre Arten „pogas“, „bojas“, „attēls“, „tabula“, „pārbaudes saraksts“.
+  practice:
+    text: treniņš
+    stamm: tren
+    kurz: Treniņš
+    hinweis: Band „TRENIŅŠ“; Verb „trenēties“ (practise) – Stamm darum nur „tren“.
+  trial_run:
+    text: izmēģinājums
+    stamm: izmēģ
+    kurz: Izmēģinājums
+    hinweis: >-
+      Probe am gekoppelten Gerät. Enthält „mēģinājum“ (attempt) – der Bericht kann dort Lücken übersehen; für Leser
+      sind „izmēģinājums“ (Probe) und „1. mēģinājums“ (Versuch) klar verschieden. Ersatz, falls verwechselt: „tests“.
+  undo:
+    text: atsaukt
+    stamm: atsauk
+    kurz: Atsaukt
+    hinweis: Wie „Atsaukt“ in lettischen Oberflächen (Undo); „Atcelt“ ist Cancel.
+  backup:
+    text: rezerves kopija
+    stamm: rezerves kopij
+  template:
+    text: veidne
+    stamm: veidn
+    hinweis: >-
+      Wie in lettischen Oberflächen (template) – für alle drei Bedeutungen (Datei, Meldungsvorlage, Grundlage eines
+      Aufbaus). Genitiv Plural „veidņu“ enthält den Stamm nicht.
+  history:
+    text: vēsture
+    stamm: vēstur
+  sample_data:
+    text: parauga dati
+    stamm: paraug
+    hinweis: „parauga skats“ (Sample view), „parauga vērtības“ (sample values).
+  print:
+    text: drukāt
+    stamm: druk
+    kurz: Drukāt
+    hinweis: „drukāts“ (printed), „druka“, „izdruka“.
+  page:
+    text: lappuse
+    stamm: lappu
+    kurz: lpp.
+    hinweis: Genitiv Plural „lappušu“ – Stamm „lappu“. „2. lpp. no 5“ bzw. „Lappuse 2/5“.
+  column:
+    text: kolonna
+    stamm: kolonn
+  settings:
+    text: iestatījumi
+    stamm: iestatījum
+    kurz: Iestatījumi
+  lock:
+    text: fiksēt
+    stamm: fiks
+    hinweis: >-
+      Festschreiben („fiksēts“ locked, „fiksēt mijkārtojumu“, „atbrīvot drukas fiksāciju“ = Release print lock). Nicht
+      „bloķēt“ (sperren gegen Zugriff).

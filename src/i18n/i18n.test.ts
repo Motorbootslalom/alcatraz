@@ -31,8 +31,9 @@ describe('Jeder Sprachordner src/i18n/<id>/ – auch ein noch nicht eingetragene
 
   for (const [id, texte] of ORDNER) {
     const plural = istSprachCode(id) ? SPRACHDATEN[id].plural : []
-    it(`${id}/: jeder Schlüssel von de, nicht leer, dieselben Platzhalter, ${plural.length} Zahlformen (${plural.join(' | ')}), NFC, lateinische Schrift`, () => {
-      expect(pruefeKatalog(texte, de, plural).map((b) => `${b.key}: ${b.detail}`)).toEqual([])
+    const schrift = istSprachCode(id) ? SPRACHDATEN[id].schrift : 'Latin'
+    it(`${id}/: jeder Schlüssel von de, nicht leer, dieselben Platzhalter, ${plural.length} Zahlformen (${plural.join(' | ')}), NFC, Schrift ${schrift} (+ Latein), Ziffern 0–9`, () => {
+      expect(pruefeKatalog(texte, de, plural, schrift).map((b) => `${b.key}: ${b.detail}`)).toEqual([])
     })
 
     // Gegen Deutsch und Englisch, außer gegen sich selbst: en/ ist die Übersetzung von de/ und hält die Grenze auch.

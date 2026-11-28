@@ -1,0 +1,748 @@
+# =====================================================================================================================
+# Glossar Irisch (ga, Gaeilge) – Plan Sprachen 28.11.2026, docs/plan-sprachen.md §5.3/§5.4, Scheibe B1
+# =====================================================================================================================
+# Format im Kopf von glossar/begriffe.yaml: `stil` frei für Menschen, `begriffe.<id>: { text, stamm, kurz, hinweis }`.
+# Grundlage: An Caighdeán Oifigiúil (2017); wo es für ein Sport- oder Bedienwort kein gebräuchliches irisches Wort gibt,
+# die Form, die Foras na Gaeilge (téarma.ie) bzw. die irischen Fassungen der großen Plattformen führen. Vorlage ist das
+# Englische (Rulebook Regel 960), Quelle der Schlüssel Deutsch. Maschinell erstellt (28.11.2026), noch zu bestätigen –
+# es gibt keine Muttersprachler im Projekt (SP-12).
+#
+# `stamm` und die Anfangsmutationen: Irisch verändert den Anlaut je nach Wort davor – Lenition (b → bh, c → ch, t → th
+# …: „an chéim“, „dhá bhád“), Eklipse (b → mb, c → gc, t → dt, Vokal → n-: „ar an mbád“, „seacht n-iarracht“), h- und t-
+# vor Vokal („na hiarrachtaí“, „an t-ainliú“), t vor s („an tsnaidhm“). Dazu wechselt oft der Auslaut (bád → báid,
+# pionós → pionóis). Darum beginnt der Stamm meist NACH dem ersten Konsonanten und endet vor dem wechselnden Auslaut
+# („eata“ für geata/gheata/ngeata/geataí). Wo nichts Längeres in jeder Form steht, ist der Stamm kurz und der Bericht
+# übersieht eher eine Lücke, als dass er eine richtige Form anmahnt; was er dann doch übersieht, steht unter `hinweis`.
+# Grammatik im Hinweis: m/f = Geschlecht, Ziffer = Deklination, Gen. = Genitiv, Pl. = Mehrzahl.
+# Auch der Anlaut eines Genitivs HINTER dem Nomen kann lenieren, wenn das Nomen davor auf schlanken Konsonanten endet
+# („fear poist“ → „fir phoist“): „cláir thaispeána“, „comórtais fhoirne“ – darum auch dort der Stamm ohne Anlaut.
+# Lektorat 28.11.2026 (zweiter Agent, ebenfalls kein Muttersprachler): Kürzel „OR“ ersetzt, Stämme gegen diese
+# Lenition und den Genitiv auf -ála geprüft, Mehrdeutigkeiten (Rang/Aicme, Tríú háit, Cealaigh, céim) vermerkt.
+
+stil:
+  rechtschreibung: >-
+    An Caighdeán Oifigiúil (2017), Wörterbuch focloir.ie, Fachwörter téarma.ie. Fadas (á, é, í, ó, ú) gehören zum Wort
+    und fehlen nie, auch nicht in Großbuchstaben (DÍCH, CLEACHTADH).
+  anrede: >-
+    Unpersönlich, wo es geht: das autonome Verb (saorbhriathar) – „Taispeántar …“, „Sábháladh an cúltaca“, „Ní féidir
+    an bhileog a phriontáil“. Wo eine Anrede nötig ist, die 2. Person Einzahl (tú, do …): Irisch hat keine
+    Höflichkeitsform, und die irischen Fassungen von Microsoft, Google und Mozilla sprechen so. „sibh“ (Mehrzahl) nur,
+    wenn wirklich eine Gruppe gemeint ist.
+  knoepfe: >-
+    Imperativ 2. Person Einzahl wie auf allen Plattformen: „Sábháil“, „Priontáil“, „Cealaigh“, „Seol“, „Oscail“,
+    „Dún“, „Scrios“, „Péireáil“, „Lean ar aghaidh“. Die Plattformen nehmen „Cealaigh“ für Cancel UND Undo – wo
+    beide auf einem Schirm stehen (WKR-Gerät), nie zweimal „Cealaigh“ (siehe Glossar undo). Zustände als Partizip oder
+    Adjektiv: „Seolta“ (gesendet),
+    „Glactha“ (übernommen), „Diúltaithe“ (abgelehnt), „Faoi ghlas“ (festgeschrieben). Kurz halten; Ja/Nein-Fragen nicht
+    mit „Tá/Níl“ beantworten lassen, sondern den Knopf nach der Handlung benennen („Socraigh X“ statt „Tá“).
+  anfuehrungszeichen: >-
+    “…” außen, ‘…’ innen, wie der englische Katalog der App (der Caighdeán regelt die Zeichen nicht; irische Verlage
+    nehmen teils ‘…’ außen – hier bewusst wie en). Apostroph typografisch ’ wie im englischen Katalog, auch bei der
+    Elision: d’ainm, d’iarracht, m’uimhir.
+  datum: >-
+    `date.pattern` = BBBB-MM-LL (bliain – mí – lá), passend zu SPRACHDATEN.ga.datum = iso (A-3/SP-04, wie Englisch).
+    Großbuchstaben, weil „ll“ klein wie „11“ aussieht. Mit Schrägstrich steht wie in Irland immer der Tag vorn
+    (LL/MM/BBBB). Monatsnamen werden großgeschrieben (Eanáir, Feabhra …), kommen in der App aber nicht vor.
+  uhrzeit: 24 Stunden, Doppelpunkt – 14:05 (wie die übrigen Sprachen der App).
+  dezimalzeichen: >-
+    Punkt wie im Englischen (SPRACHDATEN.ga.dezimal = „.“): 3.5 kg, 61.37 s. Kein Tausendertrennzeichen. Komma oder
+    Punkt nie selbst setzen – dezimalzeichen() in src/i18n/sprachen.ts.
+  zahlformen:
+    folge: one | two | few | many | other (SPRACHDATEN.ga.plural, fünf Formen, getrennt durch „ | “, genau in dieser Folge)
+    bedeutung: >-
+      one = 1; two = 2; few = 3–6; many = 7–10; other = 0 und ab 11 (11–19, 20, 21, 100 …) – nach Intl.PluralRules.
+      Nach einer Zahl steht im Irischen die EINZAHL des Nomens (Caighdeán), verändert wird nur der Anlaut: one = nach
+      „aon“ Lenition, aber nicht bei d, t, s; two und few = Lenition; many = Eklipse (vor Vokal „n-“); other = ohne
+      Mutation. Streng genommen lenieren 11–16 und eklipsieren 17–19 („aon bhád déag“, „seacht mbád déag“); CLDR fasst
+      aber alles ab 11 in `other` zusammen – wie Mozilla und Microsoft dort die unveränderte Form, richtig für 0, 20,
+      21 …, für 11–19 hinnehmbar.
+    beispiele:
+      '1': 1 tiománaí  (one – „aon tiománaí“, t nach aon nicht leniert)
+      '2': 2 thiománaí  (two – Lenition)
+      '5': 5 thiománaí  (few – Lenition)
+      '11': 11 tiománaí  (other – ohne Mutation)
+      '21': 21 tiománaí  (other – ohne Mutation)
+      zusaetzlich: 7 dtiománaí (many – Eklipse); 0 tiománaí (other)
+    katalog: "'{n} tiománaí | {n} thiománaí | {n} thiománaí | {n} dtiománaí | {n} tiománaí'"
+    andere_anlaute: >-
+      bád: 1 bhád | 2 bhád | 5 bhád | 7 mbád | 11 bád; iarracht (Vokal): 1 iarracht | 2 iarracht | 5 iarracht |
+      7 n-iarracht | 11 iarracht; snaidhm (s): 1 snaidhm | 2 shnaidhm | 5 shnaidhm | 7 snaidhm | 11 snaidhm (s wird
+      nie eklipsiert); leathanach (l, n, r: keine geschriebene Mutation): in allen fünf Formen gleich.
+    personen: >-
+      Für Personen kennt Irisch eigene Zahlwörter (beirt, triúr … + Genitiv Plural: „triúr tiománaithe“). Mit Ziffern
+      im Platzhalter geht das nicht – dort die Grundzahl wie oben („3 thiománaí“), auch für Co-Piloten und Oifigigh rása.
+    ohne_zahl: >-
+      Wo eine Zahl nicht vor dem Nomen steht („Tiománaithe: {n}“), braucht es keine fünf Formen – dann besser so
+      bauen; tn() nur, wo die Zahl wirklich vor dem Nomen steht.
+  mutationen_und_platzhalter: >-
+    Ein Platzhalter ({name}, {klasse}, {ort}, {nr}) wird nie mutiert. Ihn darum nur dorthin stellen, wo keine Mutation
+    fiele: als Nominativ, in Apposition hinter einem Nomen („an tiománaí {name}“, „torthaí na haicme {klasse}“, „ar an
+    ráschúrsa {kennung}“) oder hinter einem Doppelpunkt – nie direkt hinter „i“, „ar an“, „do“, „a“ (sein) oder im
+    Genitiv. Großgeschriebene Wörter nach einem Präfix: Präfix klein und ohne Bindestrich („na hÉireann“, „i nGaillimh“,
+    „an tAcht“), vor kleinem Vokal mit Bindestrich bei n- und t- („seacht n-iarracht“, „an t-ainliú“), h ohne („na
+    hiarrachtaí“).
+  gross_klein: >-
+    Überschriften, Reiter, Knöpfe und Spaltenköpfe im Satzstil: nur das erste Wort, Eigennamen und Abkürzungen groß
+    („Torthaí an réamhbhabhta“, „Socruithe na bileoige“, „Aicme Dolphin“, „Pointí UIM“). Sprachnamen und Länder groß
+    (Gaeilge, Béarla, Éire). Wo der englische Text ganz groß steht (Band „PRACTICE“, Knöpfe „DISQ“, „PENALTY“),
+    ebenso: „CLEACHTADH“, „DÍCH“, „PIONÓS“, „AMACH“, „AR AIS“ – dort keine mutierten Anlaute an den Anfang stellen
+    (Großschrift per CSS machte aus „n-iarracht“ „N-IARRACHT“).
+  laenge: >-
+    Kurzschlüssel (nav, Reiter, results.col, individual.col, short, bogen, Knöpfe der WKR-Maske) höchstens
+    max(1,5 × en, en + 6 Zeichen), Knöpfe der WKR-Maske höchstens 16 Zeichen. Irisch ist meist 20–35 % länger als
+    Englisch (Genitivfügungen) – auf Spaltenköpfen und Knöpfen die Kurzformen dieses Glossars nehmen: Uimh. (Startnummer),
+    Lch. (Seite), Áit (Platz), Iarr., Pion., Dích., Fág., Feist., C. scríbe, FTB, oifigeach (WKR). Abkürzungen eines
+    Wortes mit Punkt („Uimh.“), Initialwörter ohne („FTB“, „UIM“) – aber kein Initialwort, das wie ein englisches Wort
+    aussieht (darum nicht „OR“ für den WKR).
+  ordnungszahlen: „1ú, 2ú, 3ú …“ (aus „chéad, dara, tríú“); Platz „1ú háit“, auf Spalten nur die Zahl.
+  unuebersetzt: >-
+    Wie in jeder Sprache (A-22): Dolphin, Formula Future, O.O.D., UIM, IOC und die IOC-Kürzel, Codes und
+    Disq.-Buchstaben (6, 2x6, J, X), Bojen-Kürzel (H/R, R/L, I/A), Σ, Alcatraz, ntfy, M/F, Einheiten, Startnummern.
+    „Dummy“ bleibt auch in der Mehrzahl unverändert („dhá Dummy“, „na Dummy“), da Irisch für das Lehnwort keine
+    feste Mehrzahl hat. Eigennamen (Veranstaltung, Verein) werden nie mutiert oder gebeugt.
+  probebilder: >-
+    Aus den Probebildern der Pilotsprachen cs und ar (Scheibe B1, 28.11.2026: Handy 390 × 844, Anzeigetafel
+    1280 × 720, WKR-Bogen A4) – gilt in jeder Sprache zusätzlich zur Längengrenze: (1) Hauptknöpfe im Fuß der
+    WKR-Maske (wkr.geraet.fehlerfrei, fehlerfrei.ab/.an, inOrdnung) haben am Handy 145 px für den Text bei 24 px fett,
+    rund 10 Zeichen je Zeile. Kein Wort darin länger als 10 Zeichen: Sonst trennt der Browser (hyphens: auto) mitten
+    im Wort („Bez penali-“ + „zace ✓“); dann ein kürzeres, gängiges Wort statt des Glossarbegriffs. Das ✓ darf in die
+    zweite Zeile rutschen – auch Englisch tut es („No penalty ✓“). (2) Zeilenköpfe der Bojen-Maske („Tor 1“ aus
+    config/i18n/<id>.yaml `texte`) sind 4,2em breit, etwa 7 Zeichen; länger rutscht die Nummer in die zweite Zeile
+    („Branka“ / „1“) – erlaubt, nicht dafür kürzen. (3) Spaltenköpfe der Bögen im Paar „X / English“ brechen
+    ausgewogen (styles/bogen.css `text-wrap: balance`); ein Teil bis etwa 10 Zeichen steht über zwei Tor-Spalten in
+    einer Zeile. (4) Ein Platzhalter {klasse} bringt sein eigenes Wort im Nominativ mit („Kategorie Dolphin“, „الفئة
+    Dolphin“): davor keine Fügung, die eine gebeugte oder kleingeschriebene Klasse verlangte, sondern ein Gedankenstrich
+    („Trať – {klasse}“). (5) Was der Code setzt, nicht im Text vorwegnehmen: Silbentrennung, Richtung (Bidi),
+    Dezimalzeichen, Isolierung lateinischer Namen im arabischen Satz.
+
+begriffe:
+  # --- Rulebook ------------------------------------------------------------------------------------------------------
+  driver:
+    text: tiománaí
+    stamm: iomána
+    hinweis: >-
+      m4, Pl. tiománaithe; Rulebook „driver“, im Motorsport „tiománaí (rásaíochta)“. Unsicher, ob ein irischer
+      Bootsverband eher „stiúradóir“ (Steuermann) sagte – bewusst wie das Rulebook „driver“, nicht „píolóta“.
+  race_official:
+    text: oifigeach rása
+    stamm: oifig
+    kurz: oifigeach
+    hinweis: >-
+      m1, Gen./Pl. oifigigh rása. Für deutsch „WKR“ ausschreiben: „Oifigeach rása“ (14 Zeichen) passt schon in die
+      Grenze von „Race official“ (19), Reiter „Oifigigh rása“, „liosta oifigigh rása“ (WKR-Liste), „bileog oifigigh
+      rása“ (WKR-Bogen); wo es noch enger wird, nur „oifigeach“. Lektorat 28.11.2026: das Kürzel „OR“ des Entwurfs
+      gestrichen – zweisprachige Leser läsen es als englisch „or“, eine irische Abkürzung dafür gibt es nicht, und der
+      Bericht nähme jede Übersetzung mit den Buchstaben „or“ (torthaí, foireann, ord, bord …) als Treffer, wäre für den
+      WKR also blind. So auch die anderen Glossare (fi „tuom.“, pl „sędz.“, hr „Sudac“, hu „bíró“: Wort oder Abkürzung
+      mit Punkt, kein Initialwort). Nicht „moltóir“ (Schieds-/Preisrichter) und nicht „réiteoir“ (Schiedsrichter).
+  racecourse:
+    text: ráschúrsa
+    stamm: ráschúrsa
+    kurz: ráschúrsa
+    hinweis: m4, Pl. ráschúrsaí; „Ráschúrsa A/B“. Immer getrennt von „cúrsa“ (course der Verzahnung).
+  course:
+    text: cúrsa
+    stamm: úrsa
+    hinweis: m4, Pl. cúrsaí; „Cúrsa 1“, „Cúrsa 2“. Ein von Hand vergebener Name bleibt.
+  attempt:
+    text: iarracht
+    stamm: iarracht
+    kurz: Iarr.
+    hinweis: >-
+      f3, Pl. iarrachtaí; „An chéad iarracht“, „Iarracht 2“. Auch der 2./3. Anlauf an einem Element („2nd and 3rd
+      attempt each element“) heißt iarracht – dasselbe Wort, wie im Rulebook.
+  element:
+    text: eilimint
+    stamm: eilimint
+    hinweis: >-
+      f2, Pl. eilimintí; wörtlich nach dem Rulebook. Unsicher: im Alltag eher „gné“ (Teil) oder „constaic“
+      (Hindernis); hier „eilimint“, damit die Fehlertexte dem Rulebook folgen.
+  manoeuvring:
+    text: ainliú
+    stamm: ainli
+    hinweis: m (Verbalnomen), Gen. ainlithe; téarma.ie „manoeuvre“ = ainliú. „Ráschúrsa ainlithe“, „céim an ainlithe“.
+  parallel_slalom:
+    text: slalom comhthreomhar
+    stamm: threomh
+    kurz: slalom comhthreomhar
+    hinweis: >-
+      Wie im Skisport (téarma.ie „parallel slalom“). Stamm aus „comhthreomhar“, weil „slalom“ im Genitiv („slalóim“)
+      und nach Lenition („shlalom“) wechselt. Kurzform = Text (20 Zeichen, Grenze 22).
+  stage:
+    text: céim
+    stamm: éim
+    hinweis: >-
+      f2, Pl. céimeanna; wie die Etappe eines Radrennens („an chéad chéim“). Gemeint ist der gewertete Abschnitt
+      (Manövrieren, Parallelslalom). Stamm kurz wegen „chéim“/„gcéim“. Achtung: „céim“ heißt auch Schritt – die
+      Schritte des Laufzettels („steps“: gedruckt, erfasst, ausgehängt) darum nicht „céimeanna“, sondern „míreanna“
+      (mír f2, Punkt einer Liste), sonst stünden Stage und Schritt gleich da.
+  heat:
+    text: babhta
+    stamm: abhta
+    hinweis: m4, Pl. babhtaí; Runde des Parallelslaloms. Nie „iarracht“ (das ist ein Versuch).
+  preliminary_heat:
+    text: réamhbhabhta
+    stamm: réamhbhabhta
+    kurz: réamhbhabhta
+    hinweis: m4, Pl. réamhbhabhtaí; téarma.ie für den Vorlauf im Sport.
+  semi_final:
+    text: babhta leathcheannais
+    stamm: leathcheann
+    kurz: Leathcheannais
+    hinweis: >-
+      Nach „cluiche leathcheannais“ (GAA); als Rundenname kurz „Leathcheannais“ (14 Zeichen, Grenze 16).
+  final:
+    text: babhta ceannais
+    stamm: ceannais
+    hinweis: Nach „cluiche ceannais“ (GAA). Rundenfolge Réamhbhabhta – Leathcheannais – Tríú háit – Babhta ceannais.
+  re_run:
+    text: athrás
+    stamm: athrás
+    kurz: athrás
+    hinweis: >-
+      m3, Gen. athrása, Pl. athrásaí; „noch einmal fahren“ nach Gleichstand. Unsicher (Bildung aus ath- + rás, kein
+      téarma.ie-Eintrag gefunden). Nie „athdhéanamh“ – das ist die Wiederholung nach Ausfall (repeat).
+  qualified:
+    text: cáilithe
+    stamm: áili
+    kurz: cáilithe
+    hinweis: >-
+      Partizip zu „cáiligh“. Der Stamm steckt auch in „dícháilithe“ (disqualifiziert): Stünde versehentlich
+      „dícháilithe“ für „qualified“, sähe der Bericht es nicht – die Vermerke der Vorlauf-Liste von Hand prüfen.
+  gate:
+    text: geata
+    stamm: eata
+    kurz: geata
+    hinweis: m4, Pl. geataí; „Geata 5“. „Entering gate 5“ = „dul isteach i ngeata 5“.
+  buoy:
+    text: baoi
+    stamm: aoi
+    kurz: baoi
+    hinweis: >-
+      m4, Pl. baoithe („an bhaoi“, „ar an mbaoi“). Stamm nur „aoi“ – kommt auch in anderen Wörtern vor, der Bericht ist
+      hier schwach.
+  pontoon:
+    text: pontún
+    stamm: ontú
+    kurz: pontún
+    hinweis: m1, Gen./Pl. pontúin („an phontúin“, „ar an bpontún“).
+  leaving:
+    text: fágáil
+    stamm: ágá
+    kurz: Fág.
+    hinweis: f3 (Verbalnomen), Gen. fágála; „fágáil an phontúin“. Knopf „Fágáil“.
+  mooring:
+    text: feistiú
+    stamm: eisti
+    kurz: Feist.
+    hinweis: m (Verbalnomen), Gen. feistithe; téarma.ie „mooring“. Knopf „Feistiú“.
+  start:
+    text: tosú
+    stamm: tos
+    kurz: Start
+    hinweis: >-
+      m (Verbalnomen), Gen. tosaithe, Pl. tosuithe; „An chéad tosú eile“, „Tosú 12“; Knopf „Tosaigh“. Spaltenkopf
+      „Start“ bleibt (A-22). Der Stamm übersieht das lenierte „thosú“ (nach „a“, „dhá“).
+  finish:
+    text: ceann scríbe
+    stamm: scríbe
+    kurz: C. scríbe
+    hinweis: >-
+      m1, Gen. cinn scríbe; im Rennsport üblich („ag an gceann scríbe“). Die Linie: „líne an chinn scríbe“. Unsicher:
+      Kurzform „C. scríbe“ ist eine Festlegung dieses Glossars (Alternative „Críoch“).
+  man_over_board:
+    text: fear thar bord
+    stamm: thar bord
+    kurz: FTB
+    hinweis: Seemännisch üblich („Fear thar bord!“); Kurzform FTB wie englisch MOB (nicht im Rulebook).
+  safety_belt:
+    text: fáinne tarrthála
+    stamm: tarrthála
+    hinweis: >-
+      m4, Pl. fáinní tarrthála (Rettungsring); bewusst nicht „baoi tarrthála“, weil „baoi“ die Bojen des Parcours sind.
+  knot:
+    text: snaidhm
+    stamm: naidhm
+    kurz: snaidhm
+    hinweis: f2, Gen. snaidhme, Pl. snaidhmeanna („an tsnaidhm“, „dhá shnaidhm“).
+  reef_knot:
+    text: snaidhm chearnach
+    stamm: earna
+    kurz: Sn. chearnach
+    hinweis: Kreuzknoten („square knot“); Gen. snaidhme cearnaí.
+  bowline:
+    text: bóilín
+    stamm: óilín
+    kurz: bóilín
+    hinweis: m4; Palstek (de Bhaldraithe „bowline“ = bóilín, auch „snaidhm bhóilín“). Mittel sicher.
+  clove_hitch:
+    text: lúb dhúbailte
+    stamm: úbailte
+    kurz: lúb dhúbailte
+    hinweis: >-
+      Webleinstek („doppelter Schlag“). Unsicher – kein fester Seefahrtsausdruck gefunden; ein irischer Segelverein
+      sollte das gegenlesen.
+  half_hitch:
+    text: leathlúb
+    stamm: leathlú
+    kurz: leathlúb
+    hinweis: f2, Gen. leathlúibe („halber Schlag“). Deutsch „Klampe“, gezeichnet an einer Klampe. Mittel sicher.
+  sheet_bend:
+    text: snaidhm scóid
+    stamm: scóid
+    kurz: snaidhm scóid
+    hinweis: Schotstek (scód = Schot, Gen. scóid); nur DM. Unsicher.
+  penalty:
+    text: pionós
+    stamm: ionó
+    kurz: Pion.
+    hinweis: m1, Gen./Pl. pionóis; Strafsekunden. Knopf „PIONÓS“, Spalte „Pion.“, „{n} pion.“.
+  including_penalties:
+    text: le pionóis
+    stamm: pionó
+    kurz: le pion.
+    hinweis: >-
+      „Am le pionóis“ (Zeit mit Strafen), Spalte „Am le pion.“. In Sätzen nicht „pionóis san áireamh“: „san áireamh“
+      (eingerechnet) liegt zu nah an „as an áireamh“ (nicht gezählt) des Streichlaufs (dropped_attempt) – in einem Satz
+      zur Wertung verläse man sich leicht.
+  disqualification:
+    text: dícháiliú
+    stamm: ícháil
+    kurz: Dích.
+    hinweis: >-
+      m (Verbalnomen), Gen. dícháilithe; Verb „dícháiligh“, Partizip „dícháilithe“. Knopf „DÍCH“, Spalte und Bogen
+      „Dích.“ („Dích. X“). Die Buchstaben bleiben.
+  results:
+    text: torthaí
+    stamm: tor
+    kurz: torthaí
+    hinweis: >-
+      Pl. von toradh m1; Listenart „Torthaí“, „liostaí torthaí“ (Wertungslisten). Der Stamm übersieht das lenierte
+      „thoradh/thorthaí“ (selten).
+  overall_results:
+    text: torthaí foriomlána
+    stamm: iomlán
+    hinweis: foriomlán = gesamt, übergreifend (téarma.ie „overall“); „Ainliú foriomlán“.
+  ranking:
+    text: rangú
+    stamm: rang
+    kurz: Áit
+    hinweis: >-
+      m (Verbalnomen), Gen. rangaithe; „de réir rangaithe“, „rangaítear níos airde é“. Platz als Zahl „1ú háit“, die
+      Spalte („Rank.“) heißt „Áit“ (f2, Platz) wie in irischen Ergebnislisten. Lektorat 28.11.2026: nicht „Rang“ als
+      Spaltenkopf – „rang“ ist zuerst die (Schul-)Klasse und stünde auf der Liste neben „Aicme“ (class).
+  uim_points:
+    text: pointí UIM
+    stamm: oint
+    kurz: Pointí UIM
+    hinweis: Pl. von pointe m4 („na bpointí UIM“). „UIM“ bleibt.
+  dead_heat:
+    text: comhscór
+    stamm: omhscó
+    hinweis: >-
+      m1, Gen./Pl. comhscóir; im irischen Sport für Gleichstand üblich (GAA). Unsicher für gleiche ZEIT – Alternative
+      „comhionannas (ama)“. „Dead-heat situations“ = „cásanna comhscóir“.
+  team_competition:
+    text: comórtas foirne
+    stamm: oirne
+    kurz: comórtas foirne
+    hinweis: >-
+      comórtas m1, Gen./Pl. comórtais. Stamm ohne Anlaut: nach dem schlanken Auslaut leniert der Genitiv dahinter („an
+      chomórtais fhoirne“, Pl. „comórtais fhoirne“, wie „fir phoist“).
+  individual_competition:
+    text: comórtas aonair
+    stamm: aonair
+  team:
+    text: foireann
+    stamm: oir
+    hinweis: >-
+      f2, Gen./Pl. foirne („an fhoireann“, „na foirne“). Stamm nur „oir“ wegen „fhoireann“ – der Bericht ist hier
+      schwach.
+  class:
+    text: aicme
+    stamm: aicm
+    kurz: aicme
+    hinweis: >-
+      f4, Pl. aicmí („na haicme“, „Aicme Dolphin“, „Aicme 3“). Nicht „rang“ (Schulklasse, und Rang der Wertung).
+  boat:
+    text: bád
+    stamm: bá
+    hinweis: >-
+      m1, Gen./Pl. báid. Stamm nur „bá“: deckt bád, báid, mbád, übersieht das lenierte „bhád/bháid“ („dhá bhád“, „an
+      bháid“).
+  co_driver:
+    text: comhthiománaí
+    stamm: omhthiomána
+    hinweis: m4, Pl. comhthiománaithe; nach Rulebook „co-driver“, nicht „comhphíolóta“.
+  race_number:
+    text: uimhir rása
+    stamm: uimh
+    kurz: Uimh.
+    hinweis: >-
+      f5, Gen. uimhreach, Pl. uimhreacha rása. Auch für „start number“ – nur dieses Wort. Kurz „Uimh.“ ist die übliche
+      Abkürzung für uimhir.
+  extra_weight:
+    text: meáchan breise
+    stamm: reise
+    kurz: meáchan breise
+    hinweis: >-
+      m1, Gen. meáchain bhreise; auch für „ballast“. Stamm aus „breise“, weil „meáchan“ auch im Durchschnittsgewicht
+      steht.
+  average_weight:
+    text: meánmheáchan
+    stamm: eánmheách
+    kurz: meánmheáchan
+    hinweis: m1, Gen. meánmheáchain.
+  date_of_birth:
+    text: dáta breithe
+    stamm: breithe
+    kurz: dáta breithe
+  sex:
+    text: gnéas
+    stamm: néas
+    kurz: gnéas
+    hinweis: >-
+      m1, Gen. gnéis; wie im irischen Pass („Gnéas“). Kürzel M/F bleiben (A-13). Der Stamm übersieht den Genitiv
+      („de réir gnéis“) – selten, von Hand prüfen.
+  surname:
+    text: sloinne
+    stamm: loinn
+    kurz: sloinne
+    hinweis: m4, Pl. sloinnte; Vorname = „céadainm“, voller Name = „ainm“.
+  nationality:
+    text: náisiúntacht
+    stamm: náisiúntacht
+    hinweis: f3.
+  posting:
+    text: foilsiú
+    stamm: oilsi
+    hinweis: >-
+      m (Verbalnomen), Gen. foilsithe; „am foilsithe“ (time of posting), „foilsithe ar an gclár fógraí“. Unsicher:
+      wörtlich „Veröffentlichung“; Aushängen am Brett ginge auch „crochadh“.
+  starting_order:
+    text: ord tosaithe
+    stamm: tosaith
+    kurz: ord tosaithe
+    hinweis: m1, Gen. oird tosaithe.
+  championship:
+    text: craobh
+    stamm: rao
+    hinweis: >-
+      f2, Gen. craoibhe, Pl. craobhacha („Craobh an Domhain“, „an chraobh“); Clubmeisterschaft „craobh chlub“.
+      Stamm nur „rao“ wegen chraobh/craoibhe.
+  # --- Organisation --------------------------------------------------------------------------------------------------
+  small_final:
+    text: babhta don tríú háit
+    stamm: tríú háit
+    kurz: Don tríú háit
+    hinweis: >-
+      Nach dem irischen „cluiche don tríú háit“ (Spiel um Platz 3), statt wörtlich „babhta ceannais beag“. Kurzform
+      „Don tríú háit“ (13 Zeichen, Grenze 17), nicht „Tríú háit“ allein (Entwurf): Das läse sich als erreichter Platz –
+      in der Spalte der Halbfinal-Liste (parallel.results.toFinal34 „Small final“) hieße es dann „Dritter“, obwohl dort
+      steht, wer um Platz 3 und 4 fährt. Unsicher, ob ein Muttersprachler „Babhta 3/4“ vorzöge.
+  dropped_attempt:
+    text: iarracht as an áireamh
+    stamm: áireamh
+    hinweis: >-
+      „nicht mitgezählter Versuch“ (as an áireamh = nicht berücksichtigt). Unsicher – kein Fachwort gefunden; nicht
+      „scriosta“ (gelöscht). Alternative „iarracht a fágadh ar lár“. Der Stamm „áireamh“ steckt auch in „san áireamh“
+      (eingerechnet) – darum dort „le pionóis“ (including_penalties).
+  not_scored:
+    text: gan scóráil
+    stamm: scórá
+    hinweis: >-
+      Knopf „Ná scóráil“; „sc“ wird nie mutiert. Stamm „scórá“ statt „scóráil“: der Genitiv heißt „scórála“, das
+      autonome Präteritum „scóráladh“, das Partizip „scóráilte“ – alle mit „scórá“.
+  did_not_start:
+    text: níor thosaigh
+    stamm: thosaigh
+    kurz: níor thosaigh
+    hinweis: „Níor thosaigh · Dích. X“; als Relativsatz „nár thosaigh“. X bleibt.
+  penalty_code:
+    text: cód
+    stamm: có
+    kurz: cód
+    hinweis: >-
+      m1, Gen./Pl. cóid; auch Geräte-Code („cód gléis“) und QR-Code („cód QR“). Stamm nur „có“ wegen der Mehrzahl
+      „cóid“; übersieht „chód“.
+  interleaving:
+    text: idirfhí
+    stamm: idirfh
+    kurz: idirfhí
+    hinweis: >-
+      „Ineinanderweben“ (fí/figh = weben; Partizip „idirfhite“). Unsicher – eigene Bildung; téarma.ie führt für das
+      Interleaving der IT „idirdhuilleogú“, das hier nicht passt.
+  lane:
+    text: lána
+    stamm: lána
+    kurz: lána
+    hinweis: m4, Pl. lánaí; „Lána A“, „Lána B“ (Reihe der Verzahnung, nicht auf dem Wasser).
+  operation:
+    text: reáchtáil
+    stamm: reáchtá
+    kurz: reáchtáil
+    hinweis: >-
+      f3, Gen. reáchtála; „das Durchführen“ einer Veranstaltung am Wettkampftag. Unsicher wie das englische Wort
+      (vorläufig); Alternative „lá an chomórtais“.
+  start_release:
+    text: cead tosaithe
+    stamm: ead tosaith
+    kurz: cead tosaithe
+    hinweis: >-
+      „Startfreigabe“ (cead = Erlaubnis, m3); Stamm ohne Anlaut wegen „chead“/„gcead“. Eigene Festlegung, wie das
+      Englische vorläufig. Der Stamm übersieht den Genitiv „an cheada tosaithe“ – in Sätzen lieber „sa chead tosaithe“
+      bzw. „ar an gcead tosaithe“ bauen.
+  display_board:
+    text: clár taispeána
+    stamm: aispeána
+    hinweis: >-
+      m1 (téarma.ie), Gen. an chláir thaispeána, Pl. cláir thaispeána – nach dem schlanken Auslaut von „cláir“ leniert
+      der Genitiv dahinter (wie „fir phoist“), darum der Stamm ohne Anlaut. Nicht „clár fógraí“ (Aushangbrett).
+  spectator_list:
+    text: liosta don lucht féachana
+    stamm: féachana
+    hinweis: >-
+      lucht féachana = Zuschauer; „Liosta don lucht féachana“ (Liste FÜR die Zuschauer). Lektorat 28.11.2026: nicht
+      „liosta an lucht féachana“ (Entwurf) – der Genitiv liest sich wie „liosta na dtiománaithe“ als Liste, in der die
+      Zuschauer stehen.
+  notice_board:
+    text: clár fógraí
+    stamm: ógraí
+    kurz: clár fógraí
+    hinweis: >-
+      m1; Gegenstück „Inmheánach“ (Internal). Stamm ohne Anlaut wie bei clár taispeána („an chláir fhógraí“, Pl.
+      „cláir fhógraí“).
+  pontoon_entry:
+    text: réamhphontún
+    stamm: réamhphont
+    kurz: réamhphontún
+    hinweis: >-
+      m1, Gen. réamhphontúin („Vorsteg“, nach réamh- wie in réamhbhabhta); „chuig an réamhphontún i gceann …“.
+      Unsicher – eigene Bildung.
+  checklist:
+    text: seicliosta
+    stamm: eicliost
+    kurz: seicliosta
+    hinweis: >-
+      m4, Pl. seicliostaí (téarma.ie); der Laufzettel. Die Prüfliste der Knoten am Gerät darf „liosta seiceála“
+      heißen.
+  results_booklet:
+    text: leabhrán torthaí
+    stamm: leabhrá
+    hinweis: m1, Gen./Pl. leabhráin.
+  sheet:
+    text: bileog
+    stamm: ileo
+    hinweis: >-
+      f2, Gen. bileoige, Pl. bileoga; „bileog oifigigh rása“ (WKR-Bogen), am Gerät „liosta oifigigh rása“. Stamm
+      „ileo“ statt „ileog“, damit der Genitiv zählt („Socruithe na bileoige“).
+  position:
+    text: ionad
+    stamm: iona
+    hinweis: m1, Gen./Pl. ionaid („Ionad Geata 1 / 3 / 5“). Stamm kurz, steckt auch in „ionadaí“.
+  setup:
+    text: leagan amach
+    stamm: leaga
+    hinweis: >-
+      m1, Pl. leaganacha amach. Nicht „socrú“ (das sind die Einstellungen, socruithe). Achtung: „leagan“ allein heißt
+      Fassung/Version.
+  course_drawing:
+    text: léaráid an chúrsa
+    stamm: léaráid
+    hinweis: f2, Pl. léaráidí.
+  outward:
+    text: amach
+    stamm: amach
+    kurz: amach
+    hinweis: Knopf „AMACH“; „an turas amach“ (Hinweg). Stamm ist ein häufiges Wort – der Bericht ist hier schwach.
+  return_run:
+    text: ar ais
+    stamm: ar ais
+    kurz: ar ais
+    hinweis: Knopf „AR AIS“; „an turas ar ais“ (Rückweg).
+  side:
+    text: taobh
+    stamm: aobh
+    hinweis: >-
+      m1, Gen. taoibh, Pl. taobhanna; nie „leathanach“ (Druckseite). Der Stamm übersieht den Genitiv („lár an
+      taoibh“) – selten.
+  at_the_table:
+    text: ag an mbord
+    stamm: bord
+    kurz: ag an mbord
+    hinweis: bord m1 (Eklipse nach „ag an“).
+  timing:
+    text: coimeád ama
+    stamm: oimeád
+    hinweis: >-
+      Zeitnahme; Zeitnehmer „coimeádaí ama“, Stoppuhr „stopuaireadóir“. Stamm ohne Anlaut wegen „choimeád“.
+  late_entries:
+    text: iontrálacha déanacha
+    stamm: éanach
+    kurz: Iontr. déanacha
+    hinweis: Einzahl „iontráil dhéanach“ (f3); Stamm aus „déanach“ wegen der Lenition.
+  weighing:
+    text: meá
+    stamm: meá
+    kurz: meá
+    hinweis: >-
+      f4 (Wiegen, auch Waage); Reiter „Meá“, „an tiománaí a mheá“. Übersieht das lenierte „mheá“; „meá“ steckt auch in
+      meáchan.
+  substitute:
+    text: ionadaí
+    stamm: ionada
+    hinweis: m4, Pl. ionadaithe; wie der Auswechselspieler der GAA.
+  origin:
+    text: bunús
+    stamm: unú
+    hinweis: >-
+      m1, Gen. bunúis; wofür ein Tiománaí fährt (Club, Stát cónaidhme, Tír). Unsicher – „bunús“ heißt auch Grundlage;
+      Alternative „ionadaíocht“ (Vertretung).
+  club:
+    text: club
+    stamm: lub
+    hinweis: m4, Pl. clubanna („an chlub“, „ón gclub“).
+  country:
+    text: tír
+    stamm: tí
+    hinweis: >-
+      f2, Gen. tíre, Pl. tíortha. Stamm nur „tí“, damit „tíortha“ zählt; übersieht das lenierte „thír“. Landseite des
+      Parcours dagegen „talamh“/„cladach“.
+  federal_state:
+    text: stát cónaidhme
+    stamm: ónaidhm
+    hinweis: m1, Pl. stáit chónaidhme; kurz in der Oberfläche „Stát“.
+  abbreviation:
+    text: giorrúchán
+    stamm: iorrúch
+    hinweis: m1, Pl. giorrúcháin.
+  event:
+    text: imeacht
+    stamm: imeacht
+    kurz: imeacht
+    hinweis: >-
+      f3 (mehrsilbig auf -acht, wie iarracht; Entwurf: m3), Gen. imeachta, Pl. imeachtaí („na himeachta“); Reiter
+      „Imeacht“. Nicht „comórtas“ (Wettbewerb einer Wertung).
+  pair:
+    text: péire
+    stamm: péir
+    hinweis: m4, Pl. péirí; Paar des Parallelslaloms. Übersieht das lenierte „phéire“. Nicht „péireáil“ (koppeln).
+  repeat:
+    text: athdhéanamh
+    stamm: athdhéan
+    hinweis: >-
+      m1 (Verbalnomen), Gen. athdhéanta; Verb „athdhéan“. Wiederholung nach Ausfall („athdhéanamh ar feitheamh“). Nie
+      „athrás“ (re-run).
+  message:
+    text: teachtaireacht
+    stamm: eachtaireacht
+    hinweis: f3, Pl. teachtaireachtaí.
+  withdraw:
+    text: aistarraing
+    stamm: aistarraing
+    hinweis: >-
+      Verbalnomen aistarraingt (Abmeldung), Partizip aistarraingthe; „Cuir an aistarraingt ar ceal“. Das Abmelden
+      eines Geräts (sign off) anders: „logáil amach“.
+  # --- Bedienung -----------------------------------------------------------------------------------------------------
+  data_entry:
+    text: iontráil sonraí
+    stamm: iontrá
+    kurz: iontráil
+    hinweis: f3, Gen. iontrála; Reiter „Iontráil“.
+  enter:
+    text: iontráil
+    stamm: iontrá
+    hinweis: >-
+      Verb und Verbalnomen, Partizip iontráilte. „Entering gate 5“ im Regelwerk = „dul isteach i ngeata 5“, nicht
+      iontráil.
+  device:
+    text: gléas
+    stamm: glé
+    hinweis: >-
+      m1, Gen. gléis, Pl. gléasanna (wie Windows: „Bainisteoir Gléasanna“); „cód gléis“. Übersieht das lenierte „an
+      ghléis“. Nicht „feiste“ – zu nah an „feistiú“ (Anlegen).
+  operating_computer:
+    text: ríomhaire rialaithe
+    stamm: rialaithe
+    hinweis: m4, Pl. ríomhairí rialaithe.
+  pairing:
+    text: péireáil
+    stamm: éireá
+    kurz: péireáil
+    hinweis: >-
+      f3, Gen. péireála; wie Bluetooth auf Irisch: „Péireáil gléas“, „péireáilte“, „díphéireáil“ (unpair). Stamm
+      „éireá“ statt „éireáil“, damit der Genitiv zählt („cód péireála“, „nasc péireála“ – im Gerätebetrieb häufig).
+  read_link:
+    text: nasc léimh
+    stamm: léimh
+    hinweis: m1, Pl. naisc léimh („Link zum Lesen“). Unsicher – eigene Festlegung.
+  room:
+    text: seomra
+    stamm: eomra
+    hinweis: m4, Pl. seomraí („Fág an seomra“, „Cuir deireadh leis an seomra“). Platz (needs less room) = „spás“.
+  form:
+    text: foirm
+    stamm: oirm
+    hinweis: f2, Pl. foirmeacha.
+  practice:
+    text: cleachtadh
+    stamm: leacht
+    kurz: cleachtadh
+    hinweis: m1; Band „CLEACHTADH“.
+  trial_run:
+    text: triail
+    stamm: tria
+    kurz: triail
+    hinweis: f5, Gen. trialach, Pl. trialacha. Übersieht das lenierte „thriail“.
+  undo:
+    text: cealaigh
+    stamm: ceal
+    kurz: cealaigh
+    hinweis: >-
+      Wie Microsoft Office auf Irisch („Cealaigh“); Verbalnomen cealú. Achtung: Die Plattformen nehmen „Cealaigh“ auch
+      für „Cancel“. Am WKR-Gerät stehen beide (wkr.geraet.rueckgaengig/zurueck „Undo“, wkr.geraet.abbrechen und
+      bild.disqAbbrechen „Cancel“) – dort Undo „Cealaigh“, Cancel „Cuir ar ceal“ (12 Zeichen, Grenze 12) bzw. im
+      Dialog „Dún“, nie beide gleich. Unsicher, welche Lösung ein Muttersprachler wählte.
+  backup:
+    text: cúltaca
+    stamm: últaca
+    hinweis: m4, Pl. cúltacaí (Plattform-Wort).
+  template:
+    text: teimpléad
+    stamm: eimplé
+    hinweis: m1, Pl. teimpléid; für alle drei Bedeutungen (Datei, Meldung, Aufbau).
+  history:
+    text: stair
+    stamm: stair
+    hinweis: f2, Gen. staire (wie der Verlauf im Browser).
+  sample_data:
+    text: sonraí samplacha
+    stamm: ampla
+    hinweis: sampla m4, Pl. samplaí; „amharc samplach“ (Beispielansicht).
+  print:
+    text: priontáil
+    stamm: riont
+    kurz: priontáil
+    hinweis: Verb und Verbalnomen, Gen. priontála, Partizip priontáilte.
+  page:
+    text: leathanach
+    stamm: leathana
+    kurz: Lch.
+    hinweis: m1, Pl. leathanaigh; „Lch. 2“ (übliche Abkürzung).
+  column:
+    text: colún
+    stamm: olú
+    hinweis: m1, Pl. colúin.
+  settings:
+    text: socruithe
+    stamm: ocr
+    kurz: socruithe
+    hinweis: >-
+      Pl. von socrú; Plattform-Wort. Stamm ohne Anlaut wegen „do shocruithe“ (deine Einstellungen), „shocraigh“; „ocr“
+      steht sonst fast nur in ocras (Hunger).
+  lock:
+    text: glasáil
+    stamm: las
+    hinweis: >-
+      Verb und Verbalnomen, Partizip glasáilte; Zustand „faoi ghlas“, lösen „díghlasáil“, „Scaoil glas an
+      phriontála“. Stamm „las“ deckt glas/ghlas/glasáil, übersieht nur den Genitiv „glais“.

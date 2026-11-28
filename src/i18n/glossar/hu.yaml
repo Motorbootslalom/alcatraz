@@ -1,0 +1,646 @@
+# =====================================================================================================================
+# Glossar Ungarisch (hu, Magyar) – Plan Sprachen 28.11.2026, docs/plan-sprachen.md §5.3/§5.4, Scheibe B1
+# =====================================================================================================================
+# Die Begriffe stehen in begriffe.yaml (Format im Kopf dort); hier je id die ungarische Entsprechung: `text`
+# (Grundform), `stamm` (was jede gebeugte Form enthält – Ungarisch hängt Fälle, Mehrzahl und Besitz hinten an und
+# verändert dabei den Auslaut: bója → bóját, pótsúly → pótsúllyal, vezetéknév → vezetéknevet), `kurz` (die feste
+# Kurzform auf Knöpfen, Reitern und Spaltenköpfen) und `hinweis` (Unsicherheit, Abgrenzung). Ohne `stamm` gilt der
+# Text. Unübersetzte Begriffe (Dolphin, O.O.D., UIM, IOC, Codes, Bojen-Kürzel, Σ, Dummy, Alcatraz, ntfy) stehen hier
+# nicht – sie bleiben wörtlich.
+#
+# Grundlage: Fachwörter, wie ungarische Wassersport- und Motorbootverbände sie gebrauchen (versenybíró, rajtszám,
+# előfutam, elődöntő, döntő, kisdöntő, holtverseny, mérlegelés, pótnevezés, kifüggesztés), Seemannssprache für Knoten
+# und Steg (stég, kikötés, bakó, laposcsomó, bika = Klampe), sonst die Wörter ungarischer Programmoberflächen
+# (beállítások, előzmények, biztonsági mentés, sablon, párosítás, visszavonás). Maschinell erarbeitet, ohne
+# Muttersprachler – vorläufig wie alle Übersetzungen (SP-12); 28.11.2026, noch zu bestätigen.
+
+stil:
+  anrede: >-
+    Förmlich (magázás) und möglichst unpersönlich. Aufforderungen in der höflichen 3. Person Einzahl ohne das Pronomen
+    „Ön“: „Válassza ki a kategóriát.“, „Adja meg a rajtszámot.“, „Kattintson a … gombra“ – nie die Du-Form („Válaszd
+    ki“). Wo es geht, ganz ohne Anrede: „A lista nyomtatható.“, „Nincs kiválasztott kategória.“ Ungarisch kennt kein
+    grammatisches Geschlecht: „his/her“, „er/sie“ fallen weg („die Versuche des Starters“ = „a versenyző kísérletei“).
+  knoepfe: >-
+    Nach der Gewohnheit von Windows, Android und iOS auf Ungarisch: Handlungsnomen auf -ás/-és („Mentés“,
+    „Nyomtatás“, „Törlés“, „Párosítás“, „Visszavonás“), mit Gegenstand als Besitzform („Gyakorlás indítása“,
+    „Lista lezárása“, „Szoba bezárása“); dazu die kurzen festen Wörter „Tovább“, „Vissza“, „Kész“, „Mégse“, „Igen“,
+    „Nem“, „OK“. Kein Infinitiv („Menteni“) und kein Imperativ („Mentse“) auf Knöpfen. Großbuchstaben-Knöpfe der
+    WKR-Maske („OUTWARD“, „PRACTICE“) auch hier groß: „ODAÚT“, „VISSZAÚT“, „GYAKORLÁS“.
+  anfuehrungszeichen: >-
+    Außen „…” – öffnend U+201E unten, schließend U+201D oben (nicht das deutsche “ U+201C); innen »…« (öffnend U+00BB,
+    schließend U+00AB): „Válassza ki a »Rajtengedély« fület.” Apostroph ’ (U+2019).
+  datum: >-
+    SPRACHDATEN.hu.datum = iso: geschrieben wird JJJJ-MM-TT (2026-11-28), mit Uhrzeit „2026-11-28 14:05“ (24 Stunden,
+    Doppelpunkt). Muster des Eingabefelds (`date.pattern`): „ÉÉÉÉ-HH-NN“ (év, hónap, nap). Gelesen wird auch die
+    Landesform mit Punkten „2026. 11. 28.“ (lib/datum.ts liesDatum, Jahr zuerst ist nie mehrdeutig) – `date.title`
+    nennt sie als Beispiel. Nie MM/TT. Das Geburtsdatum auf UIM-Listen bleibt TT/MM/JJJJ (Regel 960 Pkt. 3.7).
+  dezimal: >-
+    Komma (SPRACHDATEN.hu.dezimal): „12,5 s“, „3,2 kg“. Tausender mit geschütztem Leerzeichen (12 345, wie
+    Intl.NumberFormat('hu') mit U+00A0), nie mit Punkt oder Komma. Uhrzeit mit Doppelpunkt (14:05).
+  zahlformen:
+    folge: [one, other]
+    bedeutung: >-
+      SPRACHDATEN.hu.plural = [one, other]: Form 1 (one) gilt nur für 1, Form 2 (other) für 0, 2, 3 … und Brüche
+      (Intl.PluralRules('hu'), geprüft 28.11.2026). Nach einer Zahl steht das Nomen im Ungarischen immer in der
+      Einzahl, auch das Verb („5 versenyző rajtol“) – beide Formen sind darum meist gleich und der Katalog schreibt
+      zweimal dasselbe. Verschieden werden sie nur, wo keine Zahl vor dem Nomen steht oder ein Wort darauf
+      zurückverweist: „Törli a versenyzőt? | Törli a versenyzőket?“ (Delete driver? | Delete drivers?), „… ő | … ők“.
+    katalog: "'{n} versenyző | {n} versenyző'"
+    beispiele:
+      '0': 0 versenyző (other)
+      '1': 1 versenyző (one)
+      '2': 2 versenyző (other)
+      '5': 5 versenyző (other)
+      '11': 11 versenyző (other)
+      '21': 21 versenyző (other)
+  ueberschriften: >-
+    Satzanfang groß, sonst klein – nie Title Case („Összesített eredmények kategóriánként“, nicht „Összesített
+    Eredmények“). Klein bleiben auch Sprach-, Volks- und Monatsnamen („magyar“, „angol“, „november“). Groß bleiben
+    Eigennamen und unübersetzte Wörter: „Dolphin kategória“, „UIM-pont“, „O.O.D.“, „Start“ (Spaltenkopf der Bögen).
+  laenge: >-
+    Kurzschlüssel (nav.*, *.reiter.*, results.col.*, individual.col.*, short.*, bogen.*, Knöpfe der WKR-Maske mit
+    englischem Text ≤ 16 Zeichen, Spaltenköpfe aus config/i18n/hu.yaml) höchstens max(⌊1,5 × en⌋, en + 6) Zeichen –
+    „Undo“ (4) also ≤ 10, „Settings“ (8) ≤ 14, „Parallel slalom“ (15) ≤ 22. Ungarische Zusammensetzungen sind lang:
+    wo der Platz fehlt, die festen Kurzformen dieses Glossars (`kurz`: kat., bünt., kiz., rsz., hely., szül. idő),
+    nie neue Abkürzungen erfinden. „Attempt“ hat keine Kurzform: „{n}. kísérlet“ passt überall, und „kís.“ läse sich
+    wie „kis“ (klein, kisdöntő). Ungarische Abkürzungen enden mit Punkt; Endungen daran mit Bindestrich
+    („kat.-ban“) – besser vermeiden. Wo `kurz` gleich `text` ist, passt das volle Wort in die Grenze: nicht kürzen.
+  platzhalter: >-
+    Ungarisch hängt Fälle an (Vokalharmonie, Angleichung: -ban/-ben, -val/-vel, -nak/-nek). An einen Platzhalter
+    ({name}, {klasse}, {n}) nie eine Endung hängen – den Satz so bauen, dass der Platzhalter im Nominativ steht
+    („Kategória: {klasse}“, „{klasse} kategória“, „{name} nevű lista“). Ebenso der Artikel: „a“ vor Konsonant, „az“ vor
+    Vokal und vor Zahlen, die mit Vokal gesprochen werden (az 1., az 5., az 50.) – vor einem Platzhalter umformulieren,
+    nur notfalls „a(z) {name}“ (in ungarischer Software üblich).
+  ordnungszahlen: >-
+    Ordnungszahl mit Punkt VOR dem Nomen: „Gate 5“ = „5. kapu“, „Attempt {n}“ = „{n}. kísérlet“, „Course 2“ = „2.
+    pálya“, „Page 3“ = „3. oldal“, „Start 12“ = „12. rajt“. Klassen mit Ziffer sind Namen, keine Ordnungszahlen:
+    „Class 1“ = „1-es kategória“ (Endung nach der Aussprache: 1-es, 2-es, 3-as, 4-es, 5-ös) bzw. mit Platzhalter
+    „{klasse} kategória“. Buchstaben-Kennungen mit Bindestrich wie „A-vitamin“: „A-versenypálya“, „B-sáv“ (sonst liest
+    sich „A versenypálya“ als „die Rennbahn“); mit Platzhalter ebenso „{kennung}-versenypálya“ – der Bindestrich
+    gehört zur Zusammensetzung, er ist keine Endung am Platzhalter.
+  abkuerzungen: >-
+    Feste allgemeine Kürzel: kb. (ca.), pl. (z. B.), stb. (usw.). Einheitenzeichen hinter Zahlen bleiben wie in der
+    Vorlage (kg, g, s, min, h – SI, auf Ungarisch ebenso gültig; Kopf von begriffe.yaml, pruefung.ts EINHEITEN):
+    „12,5 s“, „kb. 5 min múlva“. Nicht „mp“ statt „s“ (sonst zwei Schreibweisen derselben Einheit in Listen und
+    Tafel); ausgeschrieben („másodperc“, „perc“) nur, wo auch die Vorlage das Wort schreibt („penalty seconds“ =
+    „büntetőmásodperc“). „Did not start“-Buchstabe X, Disq.-Buchstaben und Codes (2x6) bleiben (A-22).
+  geschlecht: >-
+    Die Kürzel M/F bleiben (A-13) – Achtung, auf Ungarisch liest sich „F“ als férfi (Mann) oder fiú (Junge), also das
+    Gegenteil von englisch „female“ (Mädchen wäre „L“ lány, Frau „N“ nő). Wo sie in der Oberfläche oder Legende
+    stehen, einmal erklären: „M = fiú, F = lány“ (Starter sind Kinder und Jugendliche; für Erwachsene
+    „férfi“/„nő“).
+  namen: >-
+    Ungarisch nennt den Familiennamen zuerst („Kovács Anna“ – erfundenes Beispiel). Die App setzt Namen selbst
+    zusammen; eine Vorlage mit {vorname} und {name} behält die Folge der Quelle, Spaltenköpfe „Vezetéknév“ (surname),
+    „Utónév“ (first name).
+  silbentrennung: >-
+    Lange Zusammensetzungen trennt der Browser mit `hyphens: auto` und lang="hu" (A-23). Zusammensetzungen aus mehr
+    als zwei Gliedern mit mehr als sechs Silben schreibt die Rechtschreibung mit Bindestrich (6-3-Regel:
+    „csapatverseny-eredmények“); Zusammensetzungen mit Abkürzung oder Ziffer immer mit Bindestrich („UIM-pont“,
+    „QR-kód“, „E01-es“).
+  probebilder: >-
+    Aus den Probebildern der Pilotsprachen cs und ar (Scheibe B1, 28.11.2026: Handy 390 × 844, Anzeigetafel
+    1280 × 720, WKR-Bogen A4) – gilt in jeder Sprache zusätzlich zur Längengrenze: (1) Hauptknöpfe im Fuß der
+    WKR-Maske (wkr.geraet.fehlerfrei, fehlerfrei.ab/.an, inOrdnung) haben am Handy 145 px für den Text bei 24 px fett,
+    rund 10 Zeichen je Zeile. Kein Wort darin länger als 10 Zeichen: Sonst trennt der Browser (hyphens: auto) mitten
+    im Wort („Bez penali-“ + „zace ✓“); dann ein kürzeres, gängiges Wort statt des Glossarbegriffs. Das ✓ darf in die
+    zweite Zeile rutschen – auch Englisch tut es („No penalty ✓“). (2) Zeilenköpfe der Bojen-Maske („Tor 1“ aus
+    config/i18n/<id>.yaml `texte`) sind 4,2em breit, etwa 7 Zeichen; länger rutscht die Nummer in die zweite Zeile
+    („Branka“ / „1“) – erlaubt, nicht dafür kürzen. (3) Spaltenköpfe der Bögen im Paar „X / English“ brechen
+    ausgewogen (styles/bogen.css `text-wrap: balance`); ein Teil bis etwa 10 Zeichen steht über zwei Tor-Spalten in
+    einer Zeile. (4) Ein Platzhalter {klasse} bringt sein eigenes Wort im Nominativ mit („Kategorie Dolphin“, „الفئة
+    Dolphin“): davor keine Fügung, die eine gebeugte oder kleingeschriebene Klasse verlangte, sondern ein Gedankenstrich
+    („Trať – {klasse}“). (5) Was der Code setzt, nicht im Text vorwegnehmen: Silbentrennung, Richtung (Bidi),
+    Dezimalzeichen, Isolierung lateinischer Namen im arabischen Satz.
+
+begriffe:
+  # -------------------------------------------------------------------------------------------------------------------
+  # Rulebook (Regel 960) – englisch fest, hier die ungarische Entsprechung
+  # -------------------------------------------------------------------------------------------------------------------
+  driver:
+    text: versenyző
+    hinweis: >-
+      Nicht „pilóta“ (das Wort trägt schon der Co-Pilot) und nicht „vezető“ (heißt auch Leiter, „csapatvezető“ =
+      Mannschaftsführer). Mehrzahl „versenyzők“, Reiter „Versenyzők“.
+  race_official:
+    text: versenybíró
+    kurz: bíró
+    hinweis: >-
+      Feste Entsprechung von WKR/race official; Mehrzahl „versenybírók“, Adjektiv „versenybírói“ („versenybírói lap“ =
+      WKR-Bogen, „versenybírói lista“ = WKR-Liste). Kurzform „bíró“ statt einer Buchstaben-Abkürzung: „VB“/„vb.“ heißt
+      auf Ungarisch világbajnokság (Weltmeisterschaft) – gerade bei der WM missverständlich. Nicht „játékvezető“
+      (Schiedsrichter im Ballsport); den Protest Judge (óvási bíró) gibt es in der App nicht.
+  racecourse:
+    text: versenypálya
+    stamm: versenypály
+    kurz: versenypálya
+    hinweis: >-
+      Immer „versenypálya“, damit racecourse und course (pálya) getrennt bleiben – auch in Spaltenköpfen: jeder
+      englische Kurztext mit „racecourse“ lässt Platz dafür („Racecourse“ ≤ 16, „Racecourse {rc}“ ≤ 22, „Gate 5 +
+      racecourse“ ≤ 28 Zeichen: „Versenypálya“, „{rc}-versenypálya“, „5. kapu + versenypálya“). Darum Kurzform =
+      Text: Mit „pálya“ als Kurzform nähme der Bericht jedes „pálya“ für racecourse hin. Stamm ohne Auslaut-a wegen
+      „versenypályán“, „versenypályát“. Mündlich sagen Ungarn eher „A pálya“ – unsicher, ob Verbände „versenypálya“
+      für die beiden Bahnen des Parallelslaloms nehmen.
+  course:
+    text: pálya
+    stamm: pály
+    hinweis: >-
+      „1. pálya“, „2. pálya“ (Parcours der Verzahnung); Stamm wegen „pályán“, „pályák“. Ein von Hand vergebener Name
+      bleibt.
+  attempt:
+    text: kísérlet
+    kurz: kísérlet
+    hinweis: >-
+      „kísérlet“ (wie im Weitsprung) statt „futam“ (Lauf im Ski- und Kanuslalom): Es trägt auch die Falle „2nd and 3rd
+      attempt each element“ („elemenként a 2. és 3. kísérlet“), und „futam“ steckt in „előfutam“ (preliminary heat).
+      Kurzform = Text: „att.“ steht in keinem englischen Katalog, „Attempt {n}“ (≤ 17) = „{n}. kísérlet“ passt; eine
+      Abkürzung „kís.“ läse sich wie „kis“ (klein, vgl. kisdöntő). Unsicher, ob ungarische Motorbootfahrer „futam“
+      vorziehen.
+  element:
+    text: elem
+    hinweis: „pályaelem“ im Satz möglich, „elemenként“ = je Element.
+  manoeuvring:
+    text: manőverezés
+    stamm: manőverez
+    hinweis: Mit ő (U+0151), nicht õ oder ô. Alternative wäre „ügyességi verseny“ – hier nach dem Rulebook.
+  parallel_slalom:
+    text: párhuzamos szlalom
+    kurz: párhuzamos szlalom
+    hinweis: >-
+      Zwei Wörter (Adjektiv + Nomen); „szlalom“ wie im Kanu- und Skisport. Ungekürzt: 18 Zeichen passen in die Grenze
+      von „Parallel slalom“ (22), „Parallel slalom overall“ (34) = „Párhuzamos szlalom összesítve“; „párh.“ wäre eine
+      erfundene Abkürzung.
+  stage:
+    text: versenyszám
+    hinweis: >-
+      Dasselbe Wort für „discipline“ (Disziplin) – Manövrieren und Parallelslalom sind zwei versenyszámok. Nicht
+      „szakasz“ (läse sich als Streckenabschnitt) und nicht „etap“.
+  heat:
+    text: forduló
+    hinweis: Auch für englisch „round“ (Runde des Parallelslaloms); nicht „futam“.
+  preliminary_heat:
+    text: előfutam
+    kurz: előfutam
+  semi_final:
+    text: elődöntő
+    kurz: elődöntő
+  final:
+    text: döntő
+    hinweis: Steckt auch in „elődöntő“ und „kisdöntő“ – dort gilt der längere Begriff.
+  re_run:
+    text: újrafutás
+    stamm: újrafut
+    kurz: újrafutás
+    hinweis: >-
+      Stamm „újrafut“ deckt auch „újrafuttatás“ (vom Veranstalter angeordnet) und „újrafutott“.
+      Nur die Wiederholung nach Gleichstand im Parallelslalom; die Wiederholung nach Ausfall heißt „ismétlés“ (repeat) –
+      nie vertauschen. Ein gebildetes, aber durchsichtiges Wort; Alternative „szétfutás“ (wie „szétugrás“ im
+      Hochsprung) – unsicher, welches Verbände nehmen.
+  qualified:
+    text: továbbjutott
+    stamm: továbbjut
+    kurz: továbbjutott
+    hinweis: Nie „Q“ als Kürzel – Q ist ein Disq.-Buchstabe.
+  gate:
+    text: kapu
+    kurz: kapu
+  buoy:
+    text: bója
+    stamm: bój
+    kurz: bója
+  pontoon:
+    text: stég
+    kurz: stég
+    hinweis: Schwimmsteg; „úszóstég“ nur, wo die Bauart gemeint ist.
+  leaving:
+    text: indulás
+    stamm: indul
+    kurz: indulás
+    hinweis: >-
+      Ablegen vom Steg („indulás a stégről“); passt mit 7 Zeichen in die Grenze von „Leav.“ (11), darum nicht
+      abgekürzt. Nicht „rajt“ (start). Der Stamm „indul“ steckt auch in „induló“ (Teilnehmer) – für driver gilt
+      „versenyző“, darum stört das nicht.
+  mooring:
+    text: kikötés
+    stamm: kiköt
+    kurz: kikötés
+    hinweis: >-
+      Wie „Leaving“ ungekürzt (7 Zeichen ≤ 11). „kikötés“ heißt auch Bedingung („azzal a kikötéssel“) – der
+      Zusammenhang (Steg) trennt.
+  start:
+    text: rajt
+    kurz: Start
+    hinweis: >-
+      Im Satz „rajt“ („következő rajt“, „12. rajt“, „Rajt/Cél“, Verb „rajtol“); der Spaltenkopf der Bögen bleibt
+      „Start“ (A-22), im Ungarischen ohnehin verständlich.
+  finish:
+    text: cél
+    kurz: cél
+    hinweis: „célvonal“ = finishing line.
+  man_over_board:
+    text: ember a vízben
+    stamm: ember a víz
+    kurz: MOB
+    hinweis: >-
+      So heißt das Manöver im ungarischen Segelsport („ember a vízben manőver“); als Kürzel nennen ungarische
+      Segelschulen „MOB“ – darum keine eigene Buchstabenfolge (zählt als eine Kopie des Englischen).
+  safety_belt:
+    text: mentőöv
+    hinweis: Der Rettungsring, kein Sicherheitsgurt (biztonsági öv).
+  knot:
+    text: csomó
+    kurz: csomó
+  reef_knot:
+    text: laposcsomó
+    kurz: laposcsomó
+  bowline:
+    text: bakó
+    kurz: bakó
+    hinweis: Im Satz auch „bakócsomó“.
+  clove_hitch:
+    text: szorítókötés
+    kurz: szorítókötés
+    hinweis: >-
+      Unsicher – ungarische Seglerbücher nennen auch „árbockötés“ (árboc = Mast, mit kurzem o); vor Phase B3
+      nachsehen.
+  half_hitch:
+    text: bikára kötés
+    stamm: bikára köt
+    kurz: bikára kötés
+    hinweis: >-
+      „bika“ ist die Klampe im ungarischen Segeln – passt zur Zeichnung (deutsch „Klampe“). Wörtlich wäre der halbe
+      Schlag „félkötés“. Unsicher.
+  sheet_bend:
+    text: takácscsomó
+    kurz: takácscsomó
+    hinweis: >-
+      Weberknoten, gebräuchlicher Name des Schotsteks; Pfadfinder schreiben auch „takácsbog“ (bog = alter Name für
+      Knoten). Unsicher (nur DM).
+  penalty:
+    text: büntetés
+    stamm: büntet
+    kurz: bünt.
+    hinweis: „büntetőpont“ (Fehlerpunkte), „büntetőmásodperc“ (Strafsekunde) – alle mit Stamm „büntet“.
+  including_penalties:
+    text: büntetésekkel együtt
+    stamm: büntetés
+    kurz: büntetéssel
+    hinweis: „Time incl. pen.“ = „Idő büntetéssel“, „Best time incl. knots pen.“ = „Legjobb idő csomóbüntetéssel“.
+  disqualification:
+    text: kizárás
+    stamm: kizár
+    kurz: kiz.
+    hinweis: >-
+      „kizárva“ (disqualified), „kiz. D“ (Disq. D). Der Buchstabe bleibt. Auf Ergebnislisten ist auch „DSQ“ üblich –
+      bleibt dort, wo das Englische „DSQ“ schreibt. Der Stamm „kizár“ steckt auch in „kizárólag“ (ausschließlich) –
+      der Bericht ist dort nachsichtig.
+  results:
+    text: eredmények
+    stamm: eredmén
+    kurz: eredmények
+    hinweis: >-
+      „eredménylista“ = Wertungsliste. Stamm ohne „y“: -ny + -val/-vel gleicht sich an („azonos eredménnyel“ = mit
+      gleichem Ergebnis).
+  overall_results:
+    text: összesített eredmény
+    stamm: összesít
+  ranking:
+    text: helyezés
+    stamm: helyez
+    kurz: hely.
+    hinweis: „Rank.“ = „Hely.“; „Platz 3“ = „3. hely“ (enthält den Stamm nicht – der Bericht meldet es, gewollt).
+  uim_points:
+    text: UIM-pont
+    kurz: UIM-pont
+    hinweis: Mit Bindestrich (Abkürzung + Nomen); Mehrzahl „UIM-pontok“.
+  dead_heat:
+    text: holtverseny
+    stamm: holtversen
+    hinweis: >-
+      „holtversenyszabály“ = dead-heat rule. Stamm ohne „y“ wegen „holtversennyel“ („holtversennyel végződött“ =
+      endete mit Gleichstand).
+  team_competition:
+    text: csapatverseny
+    stamm: csapatversen
+    kurz: csapatverseny
+    hinweis: Stamm ohne „y“ wegen „csapatversennyel“.
+  individual_competition:
+    text: egyéni verseny
+    stamm: egyéni
+  team:
+    text: csapat
+  class:
+    text: kategória
+    stamm: kategóri
+    kurz: kat.
+    hinweis: >-
+      Nicht „osztály“ (auch Schulklasse); „korosztály“ nur, wo ausdrücklich die Altersgruppe gemeint ist. „Dolphin
+      kategória“, „1-es kategória“ (Stil `ordnungszahlen`).
+  boat:
+    text: csónak
+    hinweis: Schlauchboot mit Motor; nicht „hajó“ (Schiff).
+  co_driver:
+    text: másodpilóta
+    stamm: másodpilót
+    hinweis: Unsicher – auch „társpilóta“ ist verständlich. Nicht „kísérő“ (steckt in „kísérőlap“).
+  race_number:
+    text: rajtszám
+    kurz: rsz.
+    hinweis: >-
+      Auf ungarischen Ergebnislisten „Rsz.“; englisch auch „start number“ – dasselbe Wort. Die Nummer selbst bleibt
+      („E01“).
+  extra_weight:
+    text: pótsúly
+    stamm: pótsúl
+    kurz: pótsúly
+    hinweis: Stamm ohne y wegen „pótsúllyal“; Rulebook „ballast“ ebenso „pótsúly“.
+  average_weight:
+    text: átlagsúly
+    stamm: átlagsúl
+    kurz: átlagsúly
+  date_of_birth:
+    text: születési idő
+    stamm: születési
+    kurz: szül. idő
+    hinweis: Wie auf ungarischen Formularen („Születési idő“); „születési dátum“ hat denselben Stamm.
+  sex:
+    text: nem
+    kurz: nem
+    hinweis: >-
+      „nem“ heißt auch „nicht/nein“ – als Spaltenkopf trotzdem üblich (auf Formularen auch „Neme“). Die Kürzel M/F
+      bleiben (A-13, Stil `geschlecht`).
+  surname:
+    text: vezetéknév
+    stamm: vezetékn
+    kurz: vezetéknév
+    hinweis: Stamm wegen „vezetéknevet“; „first name“ = „utónév“.
+  nationality:
+    text: nemzet
+    hinweis: >-
+      Wie auf ungarischen Sportlisten („Nemzet“, Spaltenkopf auch „Nemz.“): Regel 209 meint die Nation, für die der
+      Starter fährt (IOC-Kürzel). Nicht „nemzetiség“ – das heißt in Ungarn Volkszugehörigkeit bzw. nationale
+      Minderheit („magyar nemzetiségű“); „állampolgárság“ nur, wo die Staatsangehörigkeit im Pass gemeint ist. Der
+      Stamm „nemzet“ steckt auch in „nemzetközi“ (international) – der Bericht ist dort nachsichtig. Unsicher.
+  posting:
+    text: kifüggesztés
+    stamm: kifüggeszt
+    hinweis: „kifüggesztés időpontja“ = time of posting.
+  starting_order:
+    text: rajtsorrend
+    kurz: rajtsorrend
+    hinweis: Deutsch „Startliste“ als Liste auch „rajtlista“ – für den englischen Wortlaut „rajtsorrend“.
+  championship:
+    text: bajnokság
+    hinweis: „egyesületi bajnokság“ = club championship.
+
+  # -------------------------------------------------------------------------------------------------------------------
+  # Organisation – das Rulebook hat kein Wort dafür
+  # -------------------------------------------------------------------------------------------------------------------
+  small_final:
+    text: kisdöntő
+    kurz: kisdöntő
+  dropped_attempt:
+    text: nem számító kísérlet
+    stamm: nem számít
+    hinweis: >-
+      Unsicher. Nicht „kieső“ (kiesés = Ausscheiden im K.-o.-System, verwechselbar im Parallelslalom) und nicht
+      „törölt“ (klingt nach gelöschten Daten).
+  not_scored:
+    text: nem értékelt
+    stamm: értékel
+    hinweis: Knopf „Do not score“ etwa „Kihagyás az értékelésből“ – darum der Stamm ohne „nem“.
+  did_not_start:
+    text: nem rajtolt
+    stamm: rajtol
+    kurz: nem rajtolt
+    hinweis: >-
+      Auf ungarischen Ergebnislisten steht für DNS meist „nem indult“; hier „nem rajtolt“, weil „indul“ schon Ablegen
+      (leaving, „indulás“) trägt. Beides verständlich – unsicher, was Verbände vorziehen.
+  penalty_code:
+    text: kód
+    kurz: kód
+    hinweis: >-
+      In der Legende „büntetőkód“ bzw. „hibakód“ (Penalty codes = „Büntetőkódok“); Geräte-Code und QR-Code
+      („eszközkód“, „QR-kód“) haben denselben Stamm – gewollt.
+  interleaving:
+    text: összefésülés
+    stamm: összefésül
+    kurz: összefésülés
+    hinweis: Gebildet für die Verzahnung („zusammenkämmen“, in der Informatik für Interleaving/Merge gebraucht).
+  lane:
+    text: sáv
+    kurz: sáv
+    hinweis: „A-sáv“, „B-sáv“ (Lane A/B); keine Bahn auf dem Wasser.
+  operation:
+    text: lebonyolítás
+    stamm: lebonyolít
+    kurz: lebonyolítás
+    hinweis: Durchführung einer Veranstaltung („a verseny lebonyolítása“) – Reiter des Wettkampftags.
+  start_release:
+    text: rajtengedély
+    stamm: rajtengedél
+    kurz: rajtengedély
+    hinweis: Stamm ohne „y“ wegen „rajtengedéllyel“ (-ly + -val/-vel gleicht sich an wie bei pótsúly).
+  display_board:
+    text: kijelzőtábla
+    stamm: kijelző
+    hinweis: Nicht „hirdetőtábla“ (notice board) und nicht „eredményjelző“ (zeigt keine Ergebnisse).
+  spectator_list:
+    text: nézői lista
+    stamm: néző
+  notice_board:
+    text: hirdetőtábla
+    stamm: hirdetőtábl
+    kurz: hirdetőtábla
+    hinweis: Gegenstück „Internal“ = „Belső“.
+  pontoon_entry:
+    text: stégbejáró
+    stamm: stégbejár
+    kurz: stégbejáró
+    hinweis: >-
+      Gebildet nach dem Englischen; „a stégbejáróhoz kb. 5 min múlva“ (Einheit wie die Vorlage, Stil `abkuerzungen`).
+      Unsicher; beschreibend wäre „várakozóhely a stég előtt“.
+  checklist:
+    text: kísérőlap
+    kurz: kísérőlap
+    hinweis: >-
+      Der Zettel, der mit den Bögen wandert. Die Prüfliste der Knoten am Gerät (englisch auch „checklist“) heißt
+      „ellenőrző lista“ – der Bericht meldet sie, das ist gewollt.
+  results_booklet:
+    text: eredményfüzet
+  sheet:
+    text: lap
+    hinweis: >-
+      „versenybírói lap“ = WKR-Bogen. Nicht „oldal“ (das ist page). Der Stamm ist kurz und steckt in „kísérőlap“ und
+      „laposcsomó“ – der Bericht ist hier nachsichtig.
+  position:
+    text: pozíció
+  setup:
+    text: összeállítás
+    stamm: összeállít
+    hinweis: >-
+      Nicht „elrendezés“ – das ist die Anordnung der WKR-Maske auf dem Pad (Anordnung, PD1–PD3). „Saját
+      összeállítások“, „Összeállítás-varázsló“.
+  course_drawing:
+    text: pályarajz
+  outward:
+    text: odaút
+    kurz: odaút
+    hinweis: >-
+      Knopf „ODAÚT“. Ohne Stamm: „út“ kürzt sich beim Beugen („odautat“, „odautak“), ein Stamm „oda“ wäre zu weit (oda
+      = dorthin). Formen mit langem ú nehmen („odaúton“, „odaútra“) – sonst meldet der Bericht, gewollt.
+  return_run:
+    text: visszaút
+    kurz: visszaút
+    hinweis: >-
+      Knopf „VISSZAÚT“, „RETURN 2 · speed lap“ = „VISSZAÚT 2 · gyorskör“. Nie „vissza“ allein (Zurück-Knopf). Wie
+      odaút ohne Stamm („visszautat“ kürzt das ú).
+  side:
+    text: oldal
+    hinweis: >-
+      Ungarisch hat für Seite (Boje) und Seite (Druck) dasselbe Wort „oldal“ – der Zusammenhang trennt („bal oldal“,
+      „3. oldal“). Racecourse A/B nicht als „oldal“, sondern „A-versenypálya“.
+  at_the_table:
+    text: az asztalnál
+    stamm: asztal
+    kurz: asztalnál
+  timing:
+    text: időmérés
+    stamm: időmér
+    hinweis: „Stopwatch 1“ = „1. stopper“.
+  late_entries:
+    text: pótnevezések
+    stamm: pótnevez
+    kurz: pótnevezések
+  weighing:
+    text: mérlegelés
+    stamm: mérlegel
+    kurz: mérlegelés
+  substitute:
+    text: tartalék
+    hinweis: „tartalék másodpilóta“.
+  origin:
+    text: hovatartozás
+    stamm: hovatartoz
+    hinweis: Wofür ein Starter fährt; nie „származás“ (Abstammung).
+  club:
+    text: egyesület
+  country:
+    text: ország
+    hinweis: Die Landseite des Parcours („Land 1“) heißt „part“ (Ufer), nicht „ország“.
+  federal_state:
+    text: szövetségi tartomány
+    stamm: tartomán
+    hinweis: In der Oberfläche kurz „Tartomány“ (State). Stamm ohne „y“ wegen „tartománnyal“.
+  abbreviation:
+    text: rövidítés
+    stamm: rövidít
+  event:
+    text: rendezvény
+    stamm: rendezvén
+    kurz: rendezvény
+    hinweis: >-
+      Nicht „verseny“ – das steckt in versenyző, versenybíró, versenypálya, versenyszám. Stamm ohne „y“ wegen
+      „rendezvénnyel“.
+  pair:
+    text: pár
+    hinweis: >-
+      Zwei Starter im Parallelslalom („versenyzőpár“). Der Stamm steckt auch in „párhuzamos“ und „párosítás“ – der
+      Bericht ist hier nachsichtig. Das Bilden der Paare heißt „párok beosztása“, nicht „párosítás“ (das ist das
+      Koppeln eines Geräts, pairing).
+  repeat:
+    text: ismétlés
+    stamm: ismét
+    hinweis: Wiederholung nach Ausfall; nie „újrafutás“ (re-run).
+  message:
+    text: üzenet
+    hinweis: Auf der Anzeigetafel und an Geräte; „közlemény“ (Durchsage) nur, wo ausdrücklich eine Ansage gemeint ist.
+  withdraw:
+    text: visszalépés
+    stamm: visszalép
+    hinweis: >-
+      Einen Starter abmelden = „visszaléptetés“ (Veranlassung), zurücknehmen = „visszalépés visszavonása“. Ein
+      WKR-Gerät gibt seine Liste ab („sign off“) = „kijelentkezés“ – anderes Wort.
+
+  # -------------------------------------------------------------------------------------------------------------------
+  # Bedienung
+  # -------------------------------------------------------------------------------------------------------------------
+  data_entry:
+    text: adatrögzítés
+    stamm: rögzít
+    kurz: adatrögzítés
+  enter:
+    text: rögzít
+    hinweis: >-
+      Werte in die App eintragen; auf Papier auch „beír“ (der Bericht meldet es dann – gewollt). „Entering gate 5“
+      im Regelwerk = „behajtás az 5. kapuba“, nicht dieses Wort.
+  device:
+    text: eszköz
+  operating_computer:
+    text: központi számítógép
+    stamm: központi
+    hinweis: Kurz „központi gép“; der Rechner, mit dem sich die Geräte verbinden.
+  pairing:
+    text: párosítás
+    stamm: párosít
+    kurz: párosítás
+    hinweis: Wie Bluetooth unter Android/iOS; „Eszköz párosítása“ (Pair a device), „párosítás megszüntetése“ (unpair).
+  read_link:
+    text: megtekintési link
+    hinweis: „link“ ist in ungarischen Oberflächen üblich; nicht „hivatkozás“ (zu förmlich).
+  room:
+    text: szoba
+    stamm: szob
+    hinweis: Wie Chat-Räume; „room“ im Sinn von Platz = „hely“.
+  form:
+    text: beviteli felület
+    stamm: felület
+  practice:
+    text: gyakorlás
+    stamm: gyakor
+    kurz: gyakorlás
+    hinweis: Stamm deckt „gyakorol“, „gyakorló“.
+  trial_run:
+    text: próba
+    stamm: prób
+    kurz: próba
+  undo:
+    text: visszavonás
+    stamm: visszavon
+    kurz: visszavonás
+    hinweis: >-
+      Das Wort der Plattformen; mit 11 Zeichen eins über der Grenze von „Undo“ (10) – der Bericht warnt, auf dem
+      Knopf der Maske prüfen (Phase C). „Vissza“ wäre kürzer, heißt aber Zurück.
+  backup:
+    text: biztonsági mentés
+    stamm: mentés
+  template:
+    text: sablon
+    hinweis: Für alle drei Bedeutungen (Vorlage-Datei, Meldungsvorlage, Grundlage eines Aufbaus).
+  history:
+    text: előzmények
+    stamm: előzmén
+    hinweis: Wie im Browser („Előzmények“); Stamm ohne „y“ wegen „előzménnyel“.
+  sample_data:
+    text: mintaadatok
+    stamm: minta
+    hinweis: „Sample view“ = „mintanézet“.
+  print:
+    text: nyomtatás
+    stamm: nyomta
+    kurz: nyomtatás
+    hinweis: Stamm ohne „t“ am Ende wegen „nyomtassa“.
+  page:
+    text: oldal
+    kurz: oldal
+    hinweis: „2. oldal“, „2/3. oldal“; siehe side.
+  column:
+    text: oszlop
+  settings:
+    text: beállítások
+    stamm: beállít
+    kurz: beállítások
+  lock:
+    text: zárolás
+    stamm: zárol
+    hinweis: „Release print lock“ = „nyomtatási zárolás feloldása“. Nicht „kizárás“ (Disqualifikation).

@@ -6,10 +6,10 @@
 //
 // Warnt nur und endet immer mit 0: Was den Bau aufhält, prüfen vue-tsc und die Tests (i18n.test.ts: Schlüssel,
 // Platzhalter, Zahlformen, NFC, Schrift, Kopien über 5 % – dieselben Regeln aus src/i18n/pruefung.ts, hier zur Übersicht
-// noch einmal). Der Bericht ist für die Durchsicht einer Übersetzung (Phase B, B3): Kurztexte über der Längengrenze
-// (Kataloge und Spaltenköpfe in config/i18n/<id>.yaml), Lücken gegenüber dem Glossar (src/i18n/glossar.yaml, ab B0),
-// derselbe englische Text verschieden übersetzt, und jeder Text, der wörtlich wie Deutsch oder Englisch geblieben ist.
-// Er prüft auch Ordner, die noch nicht als Sprache eingetragen sind.
+// noch einmal; glossar.test.ts: Aufbau des Glossars). Der Bericht ist für die Durchsicht einer Übersetzung (Phase B,
+// B3): Kurztexte über der Längengrenze (Kataloge und Spaltenköpfe in config/i18n/<id>.yaml), Lücken gegenüber dem
+// Glossar (src/i18n/glossar/, ab B0), derselbe englische Text verschieden übersetzt, und jeder Text, der wörtlich wie
+// Deutsch oder Englisch geblieben ist. Er prüft auch Ordner, die noch nicht als Sprache eingetragen sind.
 //
 // Vorlage jeder Übersetzung ist Englisch (Plan §5.2: „Englisch geht im Zweifel vor, weil es am Rulebook steht“), Quelle
 // der Schlüssel Deutsch – die beiden Sprachen aus SPRACH_ANNAHMEN.ablage (A-10).
@@ -17,20 +17,20 @@
 // Läuft mit Node ab 22.18 ohne Bundler (Node streicht die Typen selbst), wie parcours-sync.ts: Die Kataloge und
 // src/i18n/sprachen.ts/pruefung.ts haben dafür keine Importe außer Typen.
 //
-// Format von src/i18n/glossar.yaml, wie der Bericht es liest (B0 legt die Datei an; Erklärung, Beleg und Stilregeln
-// liest nur der Mensch):
-//
-//   begriffe:
-//     - en: race official               # Wortlaut im englischen Katalog (ganzes Wort, Groß/klein egal)
-//       beleg: UIM Rule 960 …
-//       cs: { wort: rozhodčí, stamm: rozhod }   # stamm: was jede Form enthält (Fälle); ohne stamm gilt das Wort
-//       pl: sędzia                      # kurz: Wort = Stamm
+// Glossar (Scheibe B0, 28.11.2026; Format im Kopf von src/i18n/glossar/begriffe.yaml): glossar/begriffe.yaml nennt die
+// Begriffe einmal für alle Sprachen (`en` und `formen` = Suchwörter im englischen Text, `unuebersetzt` = bleibt
+// wörtlich), glossar/<id>.yaml je Sprache die Übersetzung (`begriffe.<begriff-id>: { text, stamm, kurz }` oder nur der
+// Text). pruefung.ts glossarBegriffe macht daraus die Suchliste, glossarLuecken meldet Schlüssel, deren englischer Text
+// einen Begriff enthält, deren Übersetzung aber weder Stamm noch Kurzform – in den Katalogen und in den Spaltenköpfen
+// von config/i18n/<id>.yaml. Der Ordner glossar/ ist keine Sprache; Deutsch, die Quelle, prüft der Bericht nicht gegen
+// das Glossar.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { load as yamlLoad } from 'js-yaml'
 import { istSprachCode, SPRACH_ANNAHMEN, SPRACHDATEN, type SprachCode } from '../src/i18n/sprachen.ts'
 import {
+  glossarBegriffe,
   glossarLuecken,
   KOPIEN_HOECHSTENS,
   kopien,
@@ -38,14 +38,18 @@ import {
   pruefeKatalog,
   uneinheitlich,
   zuLang,
-  type GlossarBegriff,
+  type GlossarEintrag,
+  type GlossarLuecke,
+  type GlossarUebersetzung,
   type Texte,
 } from '../src/i18n/pruefung.ts'
 
 const wurzel = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const I18N = join(wurzel, 'src', 'i18n')
 const CONFIG_I18N = join(wurzel, 'src', 'config', 'i18n')
-const GLOSSAR = join(I18N, 'glossar.yaml')
+const GLOSSAR_ORDNER = 'glossar'
+const GLOSSAR = join(I18N, GLOSSAR_ORDNER)
+const BEGRIFFE = join(GLOSSAR, 'begriffe.yaml')
 const QUELLE: SprachCode = SPRACH_ANNAHMEN.ablage.grund
 const VORLAGE: SprachCode = SPRACH_ANNAHMEN.ablage.inline
 const HOECHSTENS_ZEILEN = 40
@@ -78,18 +82,19 @@ function positionsTexte(id: string): Record<string, string> | undefined {
   return roh?.uebersetzungen?.[id]?.texte
 }
 
-/** Die Begriffe des Glossars für eine Sprache; undefined, solange es die Datei nicht gibt (B0). */
-function glossar(id: string): GlossarBegriff[] | undefined {
-  if (!existsSync(GLOSSAR)) return undefined
-  const roh = yamlLoad(readFileSync(GLOSSAR, 'utf8')) as { begriffe?: Array<Record<string, unknown>> }
-  const begriffe: GlossarBegriff[] = []
-  for (const b of roh?.begriffe ?? []) {
-    const eintrag = b[id]
-    if (typeof b.en !== 'string' || eintrag === undefined) continue
-    const stamm = typeof eintrag === 'string' ? eintrag : (eintrag as { stamm?: string; wort?: string }).stamm ?? (eintrag as { wort?: string }).wort
-    if (typeof stamm === 'string' && stamm.trim() !== '') begriffe.push({ en: b.en, stamm: stamm.trim() })
-  }
-  return begriffe
+/** Die Begriffe aus glossar/begriffe.yaml; undefined, solange es die Datei nicht gibt (B0). Aufbau prüft glossar.test.ts. */
+function glossarEintraege(): GlossarEintrag[] | undefined {
+  if (!existsSync(BEGRIFFE)) return undefined
+  const roh = yamlLoad(readFileSync(BEGRIFFE, 'utf8')) as { begriffe?: GlossarEintrag[] }
+  return (roh?.begriffe ?? []).filter((b) => typeof b?.id === 'string' && typeof b.en === 'string')
+}
+
+/** Die Übersetzungen einer Sprache aus glossar/<id>.yaml; undefined ohne Datei. */
+function glossarUebersetzungen(id: string): Record<string, GlossarUebersetzung> | undefined {
+  const datei = join(GLOSSAR, `${id}.yaml`)
+  if (!existsSync(datei)) return undefined
+  const roh = yamlLoad(readFileSync(datei, 'utf8')) as { begriffe?: Record<string, GlossarUebersetzung> }
+  return roh?.begriffe ?? {}
 }
 
 let warnungen = 0
@@ -103,7 +108,8 @@ function abschnitt(titel: string, zeilen: string[], leer = 'nichts'): void {
 
 const kurz = (text: string) => JSON.stringify(text.length > 70 ? `${text.slice(0, 67)}…` : text)
 
-const ordner = readdirSync(I18N).filter((n) => statSync(join(I18N, n)).isDirectory()).sort()
+// Jeder Ordner unter src/i18n/ ist eine Sprache – außer dem Glossar.
+const ordner = readdirSync(I18N).filter((n) => n !== GLOSSAR_ORDNER && statSync(join(I18N, n)).isDirectory()).sort()
 const sprachen = gewuenscht.length > 0 ? gewuenscht : ordner.filter((id) => id !== VORLAGE)
 const quelle = await katalog(QUELLE)
 const vorlage = await katalog(VORLAGE)
@@ -111,7 +117,9 @@ const vorlagePositionen = positionsTexte(VORLAGE) ?? {}
 
 console.log(`Bericht über die Übersetzungen (warnt nur) – Vorlage ${VORLAGE}/, Quelle der Schlüssel ${QUELLE}/`)
 console.log(`Ordner: ${ordner.join(', ')}; geprüft: ${sprachen.join(', ') || '–'}`)
-if (!existsSync(GLOSSAR)) console.log('Glossar src/i18n/glossar.yaml fehlt noch (Plan B0) – der Abschnitt „Glossar“ entfällt.')
+const eintraege = glossarEintraege()
+if (!eintraege) console.log('Glossar src/i18n/glossar/begriffe.yaml fehlt noch (Plan B0) – der Abschnitt „Glossar“ entfällt.')
+else console.log(`Glossar: ${eintraege.length} Begriffe (src/i18n/glossar/begriffe.yaml)`)
 
 for (const id of sprachen) {
   if (!ordner.includes(id)) {
@@ -125,7 +133,7 @@ for (const id of sprachen) {
 
   abschnitt(
     'Pflicht (vue-tsc/i18n.test.ts halten hier an)',
-    pruefeKatalog(texte, quelle, plural).map((b) => `${b.key}: ${b.detail}`),
+    pruefeKatalog(texte, quelle, plural, istSprachCode(id) ? SPRACHDATEN[id].schrift : 'Latin').map((b) => `${b.key}: ${b.detail}`),
   )
 
   // Gegen Deutsch und Englisch, außer gegen sich selbst (wie i18n.test.ts).
@@ -146,8 +154,20 @@ for (const id of sprachen) {
   }
   abschnitt('Länge der Kurztexte über max(1,5 × en, en + 6)', lang)
 
-  const begriffe = glossar(id)
-  if (begriffe) abschnitt(`Glossar (${begriffe.length} Begriffe): englischer Begriff im Text, Stamm fehlt`, glossarLuecken(texte, vorlage, begriffe, id).map((l) => `${l.key}: „${l.begriff.en}“ → „${l.begriff.stamm}…“ fehlt in ${kurz(l.text)}`))
+  // Deutsch ist die Quelle der Schlüssel, keine Übersetzung des Englischen – gegen das Glossar nur die übrigen.
+  if (eintraege && id !== QUELLE) {
+    const uebersetzungen = glossarUebersetzungen(id)
+    const begriffe = glossarBegriffe(eintraege, uebersetzungen)
+    const bleiben = eintraege.filter((e) => e.unuebersetzt).length
+    const titel = uebersetzungen
+      ? `Glossar (${Object.keys(uebersetzungen).length} von ${eintraege.length - bleiben} Begriffen übersetzt, ${bleiben} bleiben)`
+      : `Glossar (src/i18n/glossar/${id}.yaml fehlt – nur die ${bleiben} Begriffe, die bleiben)`
+    const luecke = (wo: string) => (l: GlossarLuecke) =>
+      `${wo}${l.key}: „${l.begriff.en}“ → „${l.begriff.stamm}…“${l.begriff.kurz ? ` bzw. „${l.begriff.kurz}“` : ''} fehlt in ${kurz(l.text)}`
+    const zeilen = glossarLuecken(texte, vorlage, begriffe, id).map(luecke(''))
+    if (positionen) zeilen.push(...glossarLuecken(positionen, vorlagePositionen, begriffe, id).map(luecke('config/i18n ')))
+    abschnitt(`${titel}: englischer Begriff im Text, Stamm und Kurzform fehlen`, zeilen)
+  }
 
   if (id !== VORLAGE) {
     abschnitt(

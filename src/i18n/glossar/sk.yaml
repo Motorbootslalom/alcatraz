@@ -1,0 +1,757 @@
+# =====================================================================================================================
+# Glossar Slowakisch (sk) – Stilregeln und Begriffe (Plan Sprachen 28.11.2026, §5.3/§5.4, Scheibe B0)
+# =====================================================================================================================
+# Je Begriff aus glossar/begriffe.yaml (gleiche id) die slowakische Entsprechung: `text` in der Grundform, `stamm` =
+# was JEDE gebeugte Form enthält (Fälle, Mehrzahl – ohne Angabe gilt der Text), `kurz` = die feste Kurzform auf Knöpfen,
+# Reitern und Spaltenköpfen, `hinweis` = Unsicherheit oder Abgrenzung. Begriffe mit `unuebersetzt` (Dolphin, O.O.D.,
+# UIM, IOC, Codes, Bojen-Kürzel, Σ, Dummy, Alcatraz, ntfy, Formula Future) stehen hier nicht – sie bleiben wörtlich.
+#
+# Grundlage: Rulebook-Wortlaut aus begriffe.yaml, slowakische Sportsprache (Kanuslalom: bránka, trať, trestné
+# sekundy; Segeln: škrtnutá jazda, MOB; Motorsport: jazdec, spolujazdec, záťaž; Ergebnisse: výsledková listina,
+# poradie, štartové číslo) und die übliche Sprache slowakischer Bedienoberflächen (Uložiť, Zrušiť, Ťuknite).
+# Maschinell erstellt, ohne Muttersprachler geprüft (SP-12) – 28.11.2026, noch zu bestätigen.
+#
+# Slowakische Eigenheit für die Prüfung (pruefung.ts glossarLuecken sucht den Stamm als Teilzeichenkette): Viele
+# Wörter wechseln in der Beugung einen Laut (trať → trate, cieľ → v cieli, uzol → uzla, kolo → kôl, bránka → bránok).
+# Wo kein gemeinsamer Stamm länger als drei Buchstaben möglich ist, steht entweder ein kurzer (schwacher) Stamm oder der
+# volle Text; `hinweis` sagt jeweils, welche Formen der Bericht dann übersieht bzw. zu Unrecht meldet.
+
+stil:
+  anrede: >-
+    Vykanie (Höflichkeitsform, 2. Person Plural), in der Oberfläche klein geschrieben („vy“, „váš“) – groß
+    („Vy“, „Váš“) nur in Briefen, nie in der App. Wo es geht unpersönlich mit Reflexivpassiv: „Zoznam sa uloží.“,
+    „Nastavuje sa v časti …“ statt „Zoznam uložíte …“. Nie „Pán/Pani“, nie Duzen (tykanie) – auch nicht am
+    WKR-Gerät, in der Übung oder auf der Anzeigetafel.
+  knoepfe: >-
+    Knöpfe und Menüeinträge im Infinitiv, wie die slowakischen Fassungen von Windows, macOS, Android und iOS:
+    „Uložiť“, „Zrušiť“, „Zavrieť“, „Tlačiť“, „Pridať jazdca“, „Spárovať zariadenie“. Rückfragen ebenso im Infinitiv
+    („Odstrániť jazdca?“, „Zahodiť koncept?“). Anleitungen und Hinweise im Imperativ der Höflichkeitsform: „Ťuknite
+    na …“, „Vyberte …“, „Zadajte …“. Tippen = „ťuknúť“, lange drücken = „podržať“, wischen = „potiahnuť“. Zustände
+    als Partizip/Adjektiv („Uzamknuté“, „Odoslané“, „Pripojené“).
+  anfuehrungszeichen: >-
+    „…“ (U+201E unten, U+201C oben) wie im Deutschen; innen ‚…‘ (U+201A, U+2018). Englische “…” und "…" immer
+    umsetzen. Auslassung mit „…“ (U+2026), Gedankenstrich „ – “ (Halbgeviertstrich mit Leerzeichen) wie de/en,
+    Spannen ohne Leerzeichen („1–3“, „6–7 rokov“).
+  datum:
+    muster: DD.MM.RRRR
+    beispiel: 01.12.2019
+    hinweis: >-
+      `date.pattern` = „DD.MM.RRRR“ (deň, mesiac, rok) – passend zu SPRACHDATEN.sk.datum = punkt; die App schreibt
+      TT.MM.JJJJ ohne Leerzeichen („01.12.2019“). Die slowakische Norm (STN 01 6910) schreibt „1. 12. 2019“ mit
+      Leerzeichen – liesDatum liest beides (A-4), im Text nennen wie de/allgemein.ts „date.title“. Uhrzeit 24 h mit
+      Doppelpunkt: „14:05“. Monate und Wochentage im Satz klein („december“, „sobota“).
+  dezimal: >-
+    Dezimalkomma (SPRACHDATEN.sk.dezimal = „,“): „26,5 kg“, „65,32 s“ – Zahlen schreibt die App selbst über
+    dezimalzeichen('sk'), nie einen Punkt in den Text setzen. Tausender (wo ein Text eine Zahl ausschreibt) mit
+    geschütztem Leerzeichen: „1 000“. Einheiten mit Leerzeichen: „5 s“, „26 kg“, „10 %“. Ordnungszahlen mit Punkt:
+    „1. pokus“, „3. miesto“, „2. a 3. pokus“.
+  zahlformen:
+    folge: [one, few, other]
+    bedeutung:
+      one: genau 1
+      few: 2, 3 und 4 – nur diese; 22, 23, 24 sind `other` (anders als pl und hr)
+      other: >-
+        0, 5–20, 21 und jede weitere Zahl außer 2–4; Bruchzahlen (Intl `many`, z. B. 1,5) nehmen die letzte
+        Form (A-2)
+    katalog: "{n} jazdec | {n} jazdci | {n} jazdcov"
+    beispiele:
+      "1": 1 jazdec (one)
+      "2": 2 jazdci (few)
+      "5": 5 jazdcov (other)
+      "11": 11 jazdcov (other)
+      "21": 21 jazdcov (other)
+    weitere: >-
+      Feminin „{n} trieda | {n} triedy | {n} tried“, Neutrum „{n} zariadenie | {n} zariadenia | {n} zariadení“,
+      „{n} pokus | {n} pokusy | {n} pokusov“, „{n} stránka | {n} stránky | {n} stránok“.
+    verb: >-
+      Falle beim Verb: few mit Plural („2 jazdci sú odhlásení“), other mit Singular Neutrum („5 jazdcov je
+      odhlásených“, „5 jazdcov bolo odhlásených“), one mit Singular („1 jazdec je odhlásený“). Jede Form ist darum ein
+      ganzer Satz – nie nur das Nomen tauschen.
+  gross_klein: >-
+    Überschriften, Reiter, Knöpfe und Spaltenköpfe im Satzbau: nur das erste Wort und Eigennamen groß, kein Title
+    Case („Výsledková listina“, „Súťaž družstiev“, „Body UIM“, „Spárovať zariadenie“). Disziplinen, Runden und Klassen
+    im Satz klein („manévrovanie“, „paralelný slalom“, „semifinále“, „trieda Dolphin“, „trieda 3“). Sprachnamen im
+    Satz klein (die Sprachwahl nimmt ohnehin den Eigennamen aus SPRACHDATEN). Wo en GROSS schreibt (Band „PRACTICE“,
+    Knöpfe „OUTWARD“/„RETURN“), auch GROSS: „CVIČENIE“, „TAM“, „SPÄŤ“.
+  laenge: >-
+    Kurzschlüssel (nav.*, betrieb.reiter.*, results.col.*, individual.col.*, short.*, bogen.*, Knöpfe der WKR-Maske,
+    `texte` aus config/i18n/sk.yaml) höchstens max(1,5 × en, en + 6) Zeichen, Knöpfe der WKR-Maske höchstens 16.
+    Beispiele: „Leav.“ (5) → ≤ 11: „Odch.“; „Data entry“ (10) → ≤ 16: „Zadávanie údajov“ (16); „Starting order“
+    (14) → ≤ 21: „Štartové poradie“; „Late entries“ (12) → ≤ 18: „Dodat. prihlášky“ (nicht „Dodatočné prihlášky“,
+    19). Slowakisch läuft rund 10–25 % länger als Englisch: zuerst die Kurzform dieses Glossars, sonst eine übliche
+    Abkürzung mit Punkt (č., str., tr., por., diskv., napr.) – nie ohne Punkt mitten im Wort kürzen.
+  abkuerzungen: >-
+    Immer mit Punkt; Teile mehrteiliger Kürzel mit Leerzeichen („št. č.“, „dát. nar.“, „t. j.“), einteilige ohne
+    („diskv.“, „napr.“); am Satz- oder Spaltenanfang groß („Št. č.“, „Diskv. X“).
+  geschlecht: >-
+    Generisches Maskulinum wie auf slowakischen Ergebnislisten (jazdec, rozhodca, spolujazdec, náhradník), keine
+    Schrägstrichformen („jazdec/-kyňa“). Englisch „his/her“ über das Reflexivum „svoj/svoje“ lösen („každý jazdec
+    absolvuje svoje pokusy“). Zellen möglichst geschlechtsneutral („Postupuje“ statt „Kvalifikovaný/-á“).
+  unuebersetzt: >-
+    Wie A-22 und begriffe.yaml: Codes und Disq.-Buchstaben (6, 2x6, 20; A, D, E, F, J, Q, X – „O“ nie), Bojen-Kürzel
+    (H/R, R/L, I/A), „Dolphin“, „Formula Future“, „O.O.D.“, „UIM“, „IOC“, „Σ“, „Dummy“ (im Satz unverändert, ohne
+    Endung), „Alcatraz“, „ntfy“, Lizenz-, Geräte- und Dienstnamen, die Kürzel M/F (A-13), Platzhalter {name},
+    Startnummern, Zeiten, Einheiten. „Start“ bleibt als Spaltenkopf der Bögen (A-22), im Satz heißt es „štart“.
+  feste_wendungen: >-
+    WKR-Bogen = hárok rozhodcu; WKR-Liste am Gerät = zoznam rozhodcu; WKR-Gerät = zariadenie rozhodcu;
+    WKR-Einteilung = rozdelenie rozhodcov; Wertungsliste = výsledková listina; Starterliste = zoznam jazdcov;
+    Racecourse A/B = dráha A/B; Parcours 1 der Verzahnung = trať 1; Strafpunkte der Legende = trestné body;
+    Stoppuhr = stopky; laufende Nummer = poradové číslo; Betrieb → Geräte = Riadenie → Zariadenia; Tafel (Aushang)
+    = nástenka, nie „tabuľa“ (das ist die Anzeigetafel).
+  probebilder: >-
+    Aus den Probebildern der Pilotsprachen cs und ar (Scheibe B1, 28.11.2026: Handy 390 × 844, Anzeigetafel
+    1280 × 720, WKR-Bogen A4) – gilt in jeder Sprache zusätzlich zur Längengrenze: (1) Hauptknöpfe im Fuß der
+    WKR-Maske (wkr.geraet.fehlerfrei, fehlerfrei.ab/.an, inOrdnung) haben am Handy 145 px für den Text bei 24 px fett,
+    rund 10 Zeichen je Zeile. Kein Wort darin länger als 10 Zeichen: Sonst trennt der Browser (hyphens: auto) mitten
+    im Wort („Bez penali-“ + „zace ✓“); dann ein kürzeres, gängiges Wort statt des Glossarbegriffs. Das ✓ darf in die
+    zweite Zeile rutschen – auch Englisch tut es („No penalty ✓“). (2) Zeilenköpfe der Bojen-Maske („Tor 1“ aus
+    config/i18n/<id>.yaml `texte`) sind 4,2em breit, etwa 7 Zeichen; länger rutscht die Nummer in die zweite Zeile
+    („Branka“ / „1“) – erlaubt, nicht dafür kürzen. (3) Spaltenköpfe der Bögen im Paar „X / English“ brechen
+    ausgewogen (styles/bogen.css `text-wrap: balance`); ein Teil bis etwa 10 Zeichen steht über zwei Tor-Spalten in
+    einer Zeile. (4) Ein Platzhalter {klasse} bringt sein eigenes Wort im Nominativ mit („Kategorie Dolphin“, „الفئة
+    Dolphin“): davor keine Fügung, die eine gebeugte oder kleingeschriebene Klasse verlangte, sondern ein Gedankenstrich
+    („Trať – {klasse}“). (5) Was der Code setzt, nicht im Text vorwegnehmen: Silbentrennung, Richtung (Bidi),
+    Dezimalzeichen, Isolierung lateinischer Namen im arabischen Satz.
+
+begriffe:
+  # -------------------------------------------------------------------------------------------------------------------
+  # Rulebook
+  # -------------------------------------------------------------------------------------------------------------------
+  driver:
+    text: jazdec
+    stamm: jazd
+    hinweis: >-
+      jazdec, jazdca, jazdci, jazdcov – gemeinsam nur „jazd“. Nicht „pretekár“ (= Rennfahrer, Wettkämpfer) und nicht
+      „pilot“. Der Stamm trifft auch „spolujazdec“ und „jazda“ – schwach, aber ohne Ausweg.
+  race_official:
+    text: rozhodca
+    stamm: rozhodc
+    kurz: rozh.
+    hinweis: >-
+      Entsprechung von „WKR“: rozhodca, Mehrzahl rozhodcovia (Reiter „Rozhodcovia“), Kurzform „rozh.“ (wie cs
+      „rozh.“). Im Kanuslalom heißen die Helfer am Tor „bránkoví rozhodcovia“ – hier allgemein, weil es auch Steg,
+      Zeitnahme und Knoten gibt. Nicht „sudca“ (Richter – das wäre der Protest Judge).
+  racecourse:
+    text: dráha
+    stamm: dráh
+    kurz: dráha
+    hinweis: >-
+      „Racecourse A/B“ = „dráha A/B“. Das Slowakische nennt eine Wettkampfstrecke sonst ebenso gern „trať“; weil das
+      Englische racecourse und course trennt (begriffe.yaml), steht „trať“ für course. Unsicher, ob ein slowakischer
+      Verband es genau so teilen würde.
+  course:
+    text: trať
+    stamm: tra
+    hinweis: >-
+      „Course 1/2“ der Verzahnung = „trať 1/2“. Beugung trať, trate, trati, traťou, tratí – gemeinsam nur „tra“; der
+      Stamm ist schwach (steckt auch in „strana“, „stránka“, „kontrola“), fängt aber die wahrscheinlichste Verwechslung
+      („dráha 1“ statt „trať 1“). Ein von Hand vergebener Name bleibt.
+  attempt:
+    text: pokus
+    kurz: pok.
+    hinweis: >-
+      Auch der Anlauf an EINEM Element: „2. a 3. pokus o prvok trate“ – im Slowakischen trägt dasselbe Wort beides.
+      Nicht „jazda“ (das wäre ein Lauf im Kanuslalom; hier ist Rulebook „attempt“ gemeint).
+  element:
+    text: prvok
+    stamm: prv
+    hinweis: >-
+      prvok, prvku, prvky, prvkov – gemeinsam nur „prv“ (schwach: auch „prvý“). Kommt nur in den Regelwerkstexten vor
+      („2. a 3. pokus o prvok trate“).
+  manoeuvring:
+    text: manévrovanie
+    stamm: manévrova
+    hinweis: >-
+      Stamm trifft auch „manévrovacia trať“. In der tschechisch-slowakischen Praxis heißt die Disziplin womöglich „jazda
+      zručnosti“ – nicht belegt, darum wörtlich nach dem Rulebook.
+  parallel_slalom:
+    text: paralelný slalom
+    stamm: paraleln
+    kurz: par. slalom
+  stage:
+    text: disciplína
+    stamm: disciplín
+    hinweis: >-
+      Regel 960 meint mit „stage“ die beiden gewerteten Teile (Manövrieren, Parallelslalom) – die Oberfläche sagt dafür
+      sonst „discipline“, im Slowakischen ein Wort. Nicht „etapa“ (Etappenrennen) und nicht „kolo“ (das ist heat).
+  heat:
+    text: kolo
+    stamm: kol
+    hinweis: >-
+      kolo, kola, kole, kolá, kolách – Stamm „kol“ (schwach: auch „okolo“, „školenie“; gen. pl. „kôl“ fehlt). Nicht
+      „rozjazd“ (mehrdeutig, siehe re_run), nicht „baráž“ (das ist re-run) und nicht „jazda“.
+  preliminary_heat:
+    text: predkolo
+    stamm: predkol
+    kurz: predkolo
+    hinweis: >-
+      Unsicher: Sportsprache kennt auch „rozjazdy“ (Vorläufe im Kanu-Sprint, Rudern, Radsport; immer Mehrzahl) und
+      „kvalifikácia“. „predkolo“ gewählt, weil es eine EINZELNE Runde ist und heat = kolo (Folge predkolo – semifinále
+      – malé finále – finále); ab Platz 5 zählt das Ergebnis dieser Runde. gen. pl. „predkôl“ trifft der Stamm nicht.
+  semi_final:
+    text: semifinále
+    stamm: semifinál
+    kurz: semifinále
+  final:
+    text: finále
+    stamm: finál
+  re_run:
+    text: baráž
+    kurz: baráž
+    hinweis: >-
+      Lektorat 28.11.2026: statt „rozjazd“. „rozjazdy“ sind in der slowakischen Wassersportsprache (Kanu-Sprint,
+      Rudern) und im Radsport die VORLÄUFE („rozjazdy – semifinále – finále“), „rozjazd“ allein heißt sonst Anfahren –
+      eine Runde „Rozjazd“ hinter dem Predkolo läse man als Vorlauf. „baráž“ (Wörterbuch: entscheidender Wettkampf um
+      das Weiterkommen) passt genau: Stichfahrt nach Gleichstand an der Grenze zum Weiterkommen; „Predkolo – baráž“,
+      „Poradie rozhodla baráž“, „musia ísť do baráže“, Adjektiv „barážová jazda“. Alle Formen (baráže, baráži, barážou,
+      baráží) enthalten „baráž“. Alternative „rozhodujúca jazda“ (lang; die Kurzform „rozh.“ gehört schon rozhodca).
+      Nie „opakovanie“/„opakovaná jazda“ – das ist repeat (Wiederholung nach Ausfall) – und nie „opravná jazda“ (im
+      Rudern der Hoffnungslauf).
+  qualified:
+    text: postupuje
+    stamm: postup
+    kurz: postup
+    hinweis: >-
+      Zelle der Ergebnisliste „Postupuje“ – geschlechtsneutral statt „kvalifikovaný/-á“. Das perfektive „postúpil“ (ú)
+      trifft der Stamm nicht.
+  gate:
+    text: bránka
+    stamm: brán
+    kurz: br.
+    hinweis: >-
+      Wie im Kanuslalom; Spaltenkopf „Bránka 1“, eng „Br. 1“. Stamm „brán“ wegen gen. pl. „bránok“.
+  buoy:
+    text: bója
+    stamm: bój
+    kurz: bója
+  pontoon:
+    text: mólo
+    stamm: mól
+    kurz: mólo
+    hinweis: >-
+      Schwimmsteg = mólo (auch Position und Liste „Mólo“). „ponton“ wäre technisch, für Helfer weniger geläufig.
+  leaving:
+    text: odchod
+    stamm: odch
+    kurz: odch.
+    hinweis: >-
+      „odchod od móla“, Spalte „Odch.“. Seemännischer wäre „odrazenie (od móla)“ (Paddeln: odrážanie a pristávanie)
+      oder „odplávanie“ (Motorboot-Ausbildung) – unsicher, welches ein Verband nimmt; „odchod“ ist das allgemeinere wie
+      Rulebook „leaving“ und überall verständlich.
+  mooring:
+    text: pristátie
+    stamm: prist
+    kurz: prist.
+    hinweis: >-
+      „pristátie k mólu“, Spalte „Prist.“; Stamm „prist“ trifft auch pristáť, pristane.
+  start:
+    text: štart
+    kurz: Start
+    hinweis: >-
+      Im Satz „štart“ (štartu, štarty, štartovať); als Spaltenkopf der Bögen bleibt „Start“ (A-22,
+      GLEICH_IN_ALLEN_SPRACHEN).
+  finish:
+    text: cieľ
+    kurz: cieľ
+    hinweis: >-
+      „Štart/cieľ“, „cieľová čiara“. Lokativ „v cieli“ und Mehrzahl „ciele“ (l statt ľ) trifft der Bericht nicht –
+      ein Stamm „cie“ wäre wertlos (funkcie, pozície).
+  man_over_board:
+    text: muž cez palubu
+    stamm: cez palubu
+    kurz: MOB
+    hinweis: >-
+      Kurzform „MOB“ wie in der slowakischen Seglersprache („manéver MOB“) – eine eigene Bildung „MCP“ wäre
+      unverständlich. Unsicher, ob ein Verband lieber eine slowakische Kurzform hätte. Geschlechtsneutral kommt auch
+      „človek cez palubu“ vor; der Stamm „cez palubu“ trifft beides.
+  safety_belt:
+    text: záchranný kruh
+    stamm: záchrann
+    hinweis: >-
+      Gemeint ist der Rettungsring, nicht „bezpečnostný pás“ (Sicherheitsgurt).
+  knot:
+    text: uzol
+    stamm: uz
+    kurz: uzol
+    hinweis: >-
+      uzol, uzla, uzly, uzlov – gemeinsam nur „uz“ (schwach: auch „uzamknúť“, „uzavrieť“). Spaltenkopf „Uzly“.
+  reef_knot:
+    text: plochá spojka
+    kurz: plochá spojka
+    hinweis: >-
+      Unsicher – auch „ambulantný uzol“ ist geläufig (cs „ambulanční uzel“/„plochá spojka“).
+  bowline:
+    text: lodný uzol
+    kurz: lodný uzol
+    hinweis: >-
+      Nicht zu verwechseln mit „lodná slučka“ (clove-hitch). Unsicher: Tschechisch heißt der Palstek meist „dračí
+      smyčka“ (nicht „lodní uzel“); ob slowakische Segler und Pfadfinder „lodný uzol“ oder „dračia slučka“ sagen, muss
+      ein Muttersprachler bestätigen.
+  clove_hitch:
+    text: lodná slučka
+    kurz: lodná slučka
+    hinweis: >-
+      Wie cs „lodní smyčka“.
+  half_hitch:
+    text: polovičná slučka
+    kurz: polovičná slučka
+    hinweis: >-
+      Am unsichersten: ein fester slowakischer Fachausdruck für den halben Schlag ist nicht belegt. Die Zeichnung im
+      Anhang zeigt das Belegen an einer Klampe (deutsch darum „Klampe“) – Alternative wie im Deutschen: „kolík“
+      (Klampe) bzw. „uviazanie na kolík“. Länge genau an der Grenze (16 = en 10 + 6).
+  sheet_bend:
+    text: škotová spojka
+    kurz: škotová spojka
+    hinweis: >-
+      Wie cs „škotová spojka“; nur DM, trotzdem als Positionstext zu übersetzen.
+  penalty:
+    text: trest
+    kurz: trest
+    hinweis: >-
+      Mehrzahl „tresty“, Adjektiv „trestné body“ (Legende „points“) bzw. „trestné sekundy“. Spaltenkopf „Pen.“ =
+      „Trest“, „Knots pen.“ = „Tresty za uzly“ bzw. eng „Uzly – trest“.
+  including_penalties:
+    text: vrátane trestov
+    stamm: vrátane
+    kurz: vrát. trestov
+    hinweis: >-
+      „Time incl. pen.“ = „Čas vrát. trestov“ (17, Grenze 22), ausgeschrieben „Čas vrátane trestov“. Lektorat
+      28.11.2026: die übliche Abkürzung ist „vrát.“ (wie „vrát. DPH“), nicht „vr.“.
+  disqualification:
+    text: diskvalifikácia
+    stamm: diskvalifik
+    kurz: diskv.
+    hinweis: >-
+      Stamm trifft auch diskvalifikovaný, diskvalifikovať; Kurzform „diskv.“ (nicht „disk.“, das klingt nach
+      Datenträger).
+  results:
+    text: výsledky
+    stamm: výsled
+    kurz: výsledky
+    hinweis: >-
+      Listenart „výsledková listina“ (Mehrzahl „výsledkové listiny“); Stamm trifft auch „výsledok“.
+  overall_results:
+    text: celkové výsledky
+    stamm: celkov
+  ranking:
+    text: poradie
+    stamm: porad
+    kurz: por.
+    hinweis: >-
+      Spaltenkopf „Por.“; „Results sorted by ranking“ = „Výsledky podľa poradia“. Ein Platz einzeln = „miesto“
+      („3. miesto“). Stamm trifft auch „poradové číslo“ (laufende Nummer).
+  uim_points:
+    text: body UIM
+    stamm: bod
+    kurz: body UIM
+    hinweis: >-
+      Wortfolge „body UIM“ (bodov UIM, bodmi UIM); „UIM“ bleibt.
+  dead_heat:
+    text: rovnosť
+    stamm: rovnos
+    hinweis: >-
+      „pri rovnosti bodov/časov“, „pravidlo pri rovnosti“. „dead-heat result“ = „delené miesto“ – dort fehlt der Stamm
+      oft, der Bericht meldet es dann; nie wörtlich „mŕtve preteky“.
+  team_competition:
+    text: súťaž družstiev
+    stamm: družstiev
+    kurz: družstvá
+    hinweis: >-
+      Reiter/Listenart „Súťaž družstiev“, eng „Družstvá“. „tím“ wäre umgangssprachlicher; einheitlich „družstvo“.
+  individual_competition:
+    text: súťaž jednotlivcov
+    stamm: jednotliv
+  team:
+    text: družstvo
+    stamm: družst
+  class:
+    text: trieda
+    stamm: tried
+    kurz: tr.
+    hinweis: >-
+      Wie im Motorsport („trieda Dolphin“, „trieda 3“). Unsicher: Jugendsport sagt für Altersgruppen auch „kategória“.
+      Kurzform „tr.“ steckt auch in „str.“ (Seite) – für den Bericht schwach.
+  boat:
+    text: čln
+    hinweis: >-
+      Schlauchboot = „nafukovací čln“; čln, člna, člny, člnov – alle mit „čln“.
+  co_driver:
+    text: spolujazdec
+    stamm: spolujazd
+  race_number:
+    text: štartové číslo
+    stamm: štartov
+    kurz: št. č.
+    hinweis: >-
+      Spaltenkopf „Št. č.“ (Bögen „No.“). Auch für „start number“. Lektorat 28.11.2026: Stamm „štartov“ (štartové,
+      štartového, štartových čísel) statt „čís“ – „čís“ stand in jedem „číslo“ und übersah damit genau die naheliegende
+      Verwechslung mit „poradové číslo“ (laufende Nummer). Ein bloßes „číslo“ meldet der Bericht jetzt; im Satz nach der
+      ersten Nennung ist das gewollt. Schwach bleibt: „štartov“ steckt auch in „štartové poradie“.
+  extra_weight:
+    text: vyrovnávacia záťaž
+    stamm: záťaž
+    kurz: záťaž
+    hinweis: >-
+      Gewicht heißt „hmotnosť“ (amtlich), Ballast „záťaž“ wie im Motorsport. Unsicher, ob „vyrovnávacie závažie“
+      näher am Verband wäre.
+  average_weight:
+    text: priemerná hmotnosť
+    stamm: priemern
+    kurz: priem. hmotnosť
+  date_of_birth:
+    text: dátum narodenia
+    stamm: narod
+    kurz: dát. nar.
+  sex:
+    text: pohlavie
+    stamm: pohlav
+    kurz: pohlavie
+    hinweis: >-
+      Kürzel M/F bleiben (A-13).
+  surname:
+    text: priezvisko
+    stamm: priezvisk
+    kurz: priezvisko
+    hinweis: >-
+      Vorname = „meno“ – Falle wie im Deutschen „Name“.
+  nationality:
+    text: štátna príslušnosť
+    stamm: štátn
+    hinweis: >-
+      Nicht „národnosť“ (Volkszugehörigkeit). Der Stamm „štátn“ ist nötig, weil „príslušnosť“ allein die Herkunft
+      (origin) ist.
+  posting:
+    text: vyvesenie
+    stamm: vyves
+    hinweis: >-
+      „Time of posting“ = „Čas vyvesenia“; vyvesiť výsledky.
+  starting_order:
+    text: štartové poradie
+    stamm: štartov
+    kurz: štart. poradie
+    hinweis: >-
+      Reiter „Štartové poradie“ (16, passt). Stamm schwach (trifft auch „štartové číslo“), die Folge selbst heißt
+      überall so; das Dokument einer Startliste wäre „štartová listina“.
+  championship:
+    text: majstrovstvá
+    stamm: majstrovst
+    hinweis: >-
+      Pluraletantum; Clubmeisterschaft = „klubové majstrovstvá“.
+
+  # -------------------------------------------------------------------------------------------------------------------
+  # Organisation
+  # -------------------------------------------------------------------------------------------------------------------
+  small_final:
+    text: malé finále
+    stamm: mal
+    kurz: malé finále
+    hinweis: >-
+      Stamm „mal“ (malé, malého, malom finále) ist schwach („mal by“); „finále“ allein reichte nicht, weil es das Finale
+      ist.
+  dropped_attempt:
+    text: škrtnutý pokus
+    stamm: škrt
+    hinweis: >-
+      Wie „škrtnutá jazda“ im Segeln; Stamm trifft škrtnutý, škrtať, škrtá.
+  not_scored:
+    text: nehodnotiť
+    stamm: nehodnot
+    hinweis: >-
+      „Do not score“ = „Nehodnotiť“, „not scored“ = „nehodnotené“.
+  did_not_start:
+    text: neštartoval
+    stamm: neštartova
+    kurz: neštartoval
+    hinweis: >-
+      „Did not start · Disq. X“ = „Neštartoval · diskv. X“ (generisches Maskulinum wie auf Ergebnislisten).
+  penalty_code:
+    text: kód
+    kurz: kód
+    hinweis: >-
+      „Penalty codes“ = „trestné kódy“; Geräte-Code und QR-Code ebenso „kód“ (dasselbe Wort, wie begriffe.yaml sagt).
+  interleaving:
+    text: prepletenie
+    stamm: prepl
+    kurz: prepletenie
+    hinweis: >-
+      Unsicher, es gibt keinen Fachbegriff. Lektorat 28.11.2026: „prepletenie“ (Ergebnis, von „prepliesť“) statt
+      „prepletanie“ – das Imperfektiv heißt schriftsprachlich „preplietať“ (wie zaplietať, rozplietať), „prepletanie“
+      ist keine Standardform; der Reiter und „Uzamknúť prepletenie“ meinen ohnehin die fertige Planung. Stamm „prepl“,
+      weil prepletenie/prepletené (e) und preplietať/preplietajú (ie) nur das gemeinsam haben (schwach: auch
+      „preplnený“). Nicht „striedanie“ (heißt im Sport Spielerwechsel) und nicht „prekladanie“ (klingt nach Übersetzen).
+  lane:
+    text: pruh
+    kurz: pruh
+    hinweis: >-
+      „Lane A/B“ = „pruh A/B“ – eine Reihe der Planung, keine Bahn auf dem Wasser (die heißt dráha).
+  operation:
+    text: riadenie
+    stamm: riaden
+    kurz: riadenie
+    hinweis: >-
+      Wie „riadenie pretekov“ (Wettkampfleitung); passt zu „riadiaci počítač“. Unsicher: „riadenie“ heißt auch Lenkung
+      (eines Boots) – im Reiter eindeutig, sonst „riadenie pretekov“ ausschreiben. Englisch selbst vorläufig.
+  start_release:
+    text: povolenie štartu
+    stamm: povolen
+    kurz: povolenie štartu
+    hinweis: >-
+      Knopf „Release“ = „Povoliť“. Stamm schwach („povolené“ = erlaubt). Englisch selbst vorläufig.
+  display_board:
+    text: informačná tabuľa
+    stamm: informačn
+    hinweis: >-
+      tabuľa, tabule, tabuli – darum Stamm über das Adjektiv. Nicht „výsledková tabuľa“ (zeigt keine Ergebnisse) und
+      nicht „nástenka“ (Aushang).
+  spectator_list:
+    text: zoznam pre divákov
+    stamm: divá
+    hinweis: >-
+      divák, diváci, divákov – gemeinsam nur „divá“; „spectators“ = „diváci“.
+  notice_board:
+    text: nástenka
+    stamm: násten
+    kurz: nástenka
+    hinweis: >-
+      Gegenstück „Internal“ = „interná“ (Fassung der Liste). Unsicher: In Regelwerken (Segeln, Motorsport) heißt das
+      Brett „úradná tabuľa“; „nástenka“ ist alltäglicher und hält „tabuľa“ für die Anzeigetafel frei.
+  pontoon_entry:
+    text: nástup
+    kurz: nástup
+    hinweis: >-
+      Platz vor dem Steg, wo die nächsten warten; „to pontoon entry in …“ = „na nástup o …“; ausführlich „nástup na
+      mólo“. Unsicher, ob „nástupné miesto“ für die Position deutlicher wäre (Stamm gleich).
+  checklist:
+    text: sprievodka
+    stamm: sprievodk
+    kurz: sprievodka
+    hinweis: >-
+      Zettel, der mit den Bögen wandert („sprievodka“ = Begleitschein, in der Fertigung genau der Laufzettel, der mit
+      dem Los wandert). Unsicher, auch „sprievodný lístok“ möglich. Die Prüfliste der Knoten am Gerät darf „kontrolný
+      zoznam“ heißen (begriffe.yaml erlaubt ein anderes Wort). Gen. pl. „sprievodiek“ trifft der Stamm nicht; „sprievod“
+      wäre zu weit, es steckt in „sprievodca“ (Assistent).
+  results_booklet:
+    text: súhrn výsledkov
+    stamm: súhrn
+    hinweis: >-
+      Auch „výsledkový bulletin“ wäre üblich.
+  sheet:
+    text: hárok
+    stamm: hár
+    hinweis: >-
+      hárok, hárku, hárky, hárkov – gemeinsam nur „hár“. WKR-Bogen = „hárok rozhodcu“. Schwach: „hár“ steckt auch in
+      „pohár“ (Pokal, Mannschaftswertung).
+  position:
+    text: stanovište
+    stamm: stanoviš
+    hinweis: >-
+      „stanovište rozhodcu“; stanovište, stanovišťa, stanovišti. Nicht „pozícia“ (Platz in der Rangliste). Gen. pl.
+      „stanovíšť“ (í) trifft der Stamm nicht.
+  setup:
+    text: zostava
+    stamm: zostav
+    hinweis: >-
+      „vlastná zostava“ (eigener Aufbau). Nicht „usporiadanie“ (zu nah an „usporiadateľ“ = Veranstalter); denkbar
+      auch „rozostavenie (rozhodcov)“. Gen. pl. „zostáv“ (á) trifft der Stamm nicht.
+  course_drawing:
+    text: nákres trate
+    stamm: nákres
+  outward:
+    text: cesta tam
+    stamm: tam
+    kurz: tam
+    hinweis: >-
+      Knopf „TAM“, kurz „Tam“ (en „Out“). Stamm „tam“ schwach (auch das Wort „tam“ = dort).
+  return_run:
+    text: cesta späť
+    stamm: späť
+    kurz: späť
+    hinweis: >-
+      Knopf „SPÄŤ“, kurz „Späť“ – Englisch nimmt für beides „Back“, darum auch für den Knopf „← Back“. Rückgängig
+      (undo) heißt darum „Vrátiť“, nicht wie sonst auf der Plattform „Späť“.
+  side:
+    text: strana
+    stamm: stran
+    hinweis: >-
+      Seite einer Boje bzw. Racecourse A/B. Die Druckseite heißt „stránka“ (page) – zwei Wörter. Gen. pl. „strán“
+      trifft der Stamm nicht.
+  at_the_table:
+    text: pri stole
+    stamm: stol
+    kurz: pri stole
+  timing:
+    text: časomiera
+    stamm: časomier
+    hinweis: >-
+      Stoppuhr = „stopky“ („Stopky 1“).
+  late_entries:
+    text: dodatočné prihlášky
+    stamm: dodatočn
+    kurz: dodat. prihlášky
+    hinweis: >-
+      Ausgeschrieben 19 Zeichen, über der Grenze von „Late entries“ (18) – auf Bögen die Kurzform.
+  weighing:
+    text: váženie
+    stamm: váž
+    kurz: váženie
+    hinweis: >-
+      Stamm „váž“ trifft váženie, vážiť, vážia (schwach: auch „vážne“). Gewicht = „hmotnosť“.
+  substitute:
+    text: náhradník
+    stamm: náhradn
+  origin:
+    text: príslušnosť
+    stamm: príslušnos
+    hinweis: >-
+      Wofür ein Starter fährt (klub, kraj, krajina) – nicht „pôvod“ (Abstammung). Nationalität = „štátna
+      príslušnosť“.
+  club:
+    text: klub
+  country:
+    text: krajina
+    stamm: krajin
+    hinweis: >-
+      Gen. pl. „krajín“ trifft der Stamm nicht. Die Landseite des Parcours („Land 1“) ist „breh“ (Ufer), nicht krajina.
+  federal_state:
+    text: spolková krajina
+    stamm: spolkov
+    hinweis: >-
+      Deutsches Bundesland; die Oberfläche kurz „State“ = „spolk. krajina“ (nicht „štát“, nicht „stav“).
+  abbreviation:
+    text: skratka
+    stamm: skrat
+    hinweis: >-
+      Stamm „skrat“ statt „skratk“, damit auch gen. pl. „skratiek“ („zoznam skratiek“) zählt; „skrátiť“ (á) trifft er
+      nicht.
+  event:
+    text: podujatie
+    stamm: podujat
+    kurz: podujatie
+  pair:
+    text: dvojica
+    stamm: dvojic
+    hinweis: >-
+      Zwei Starter im Parallelslalom; nie „pár“/„spárovať“ (das ist pairing). Gen. pl. „dvojíc“ (í) trifft der Stamm
+      nicht.
+  repeat:
+    text: opakovanie
+    stamm: opakova
+    hinweis: >-
+      Wiederholung nach Ausfall („opakovaný štart“, „Opakovanie otvorené“). Nie „baráž“ (re-run).
+  message:
+    text: oznam
+    hinweis: >-
+      Meldung auf der Anzeigetafel („Krátka prestávka“, „Vyhlásenie víťazov“). Die technische Nachricht an Geräte darf
+      „správa“ heißen.
+  withdraw:
+    text: odhlásiť
+    stamm: odhlás
+    hinweis: >-
+      Starter abmelden; „Take back withdrawal“ = „Zrušiť odhlásenie“. Das Abmelden eines WKR-Geräts (sign off) braucht
+      ein anderes Wort: „odovzdať zoznam“ bzw. „odpojiť sa“.
+
+  # -------------------------------------------------------------------------------------------------------------------
+  # Bedienung
+  # -------------------------------------------------------------------------------------------------------------------
+  data_entry:
+    text: zadávanie údajov
+    stamm: zadáva
+    kurz: zadávanie
+    hinweis: >-
+      Reiter „Zadávanie údajov“ (16, an der Grenze), eng „Zadávanie“.
+  enter:
+    text: zadať
+    stamm: zad
+    hinweis: >-
+      zadať, zadaný, zadávať – gemeinsam nur „zad“ (schwach: auch „zadná strana“). „Entering gate 5“ im Regelwerk
+      heißt „vjazd do bránky 5“ – dort nicht „zadať“. Auf PAPIER schreibt der Rozhodca: „zapísať na hárok“ (zápis) –
+      dort meldet der Bericht eine Lücke, die gewollt ist; „zadať“ nur für die Eingabe in die App.
+  device:
+    text: zariadenie
+    stamm: zariaden
+  operating_computer:
+    text: riadiaci počítač
+    stamm: riadiac
+  pairing:
+    text: spárovanie
+    stamm: párov
+    kurz: spárovať
+    hinweis: >-
+      Knopf „Spárovať“; „unpair“ = „zrušiť spárovanie“. Das Präsens „spáruje“ trifft der Stamm nicht.
+  read_link:
+    text: odkaz na čítanie
+    stamm: na čítanie
+    hinweis: >-
+      Auch „odkaz len na čítanie“. Nicht „odkaz na zobrazenie“ (zobrazenie = Ansicht, überall sonst).
+  room:
+    text: miestnosť
+    stamm: miestnos
+    hinweis: >-
+      Wie der Raum eines Chats. „needs less room“ (Platz) = „miesto“, nicht dieses Wort.
+  form:
+    text: formulár
+    hinweis: >-
+      Eingabemaske am Gerät; Arten „tlačidlá“, „bóje“, „obrázok“, „tabuľka“, „kontrolný zoznam“.
+  practice:
+    text: cvičenie
+    stamm: cvič
+    kurz: cvičenie
+    hinweis: >-
+      Band „CVIČENIE“; Stamm trifft auch „cvičný“.
+  trial_run:
+    text: skúška
+    stamm: skúš
+    kurz: skúška
+    hinweis: >-
+      Stamm trifft skúška, skúšok, vyskúšať; nicht mit cvičenie (practice) vermischen.
+  undo:
+    text: vrátiť
+    stamm: vrát
+    kurz: vrátiť
+    hinweis: >-
+      Die Plattform sagt für Rückgängig oft „Späť“ – hier „Vrátiť“, weil „SPÄŤ“ am WKR-Gerät der Rückweg ist (return).
+      Stamm schwach („vrátane“).
+  backup:
+    text: záloha
+    stamm: záloh
+  template:
+    text: šablóna
+    stamm: šablón
+    hinweis: >-
+      Ein Wort für alle drei Vorlagen (Veranstaltung, Meldung, Aufbau).
+  history:
+    text: história
+    stamm: histór
+  sample_data:
+    text: ukážkové údaje
+    stamm: ukážk
+    hinweis: >-
+      „Sample view“ = „ukážkové zobrazenie“.
+  print:
+    text: tlačiť
+    stamm: tlač
+    kurz: tlačiť
+    hinweis: >-
+      Stamm schwach: „tlač“ steckt auch in „tlačidlo“ (Knopf), das in fast jedem Bedientext vorkommt.
+  page:
+    text: stránka
+    stamm: stránk
+    kurz: str.
+    hinweis: >-
+      Druckseite („Stránka 2 z 5“, kurz „Str. 2“) – nicht „strana“, das ist side. Gen. pl. „stránok“ trifft der Stamm
+      nicht. Unsicher: Für die gedruckte Seite sagt die Schreibnorm (und z. B. Word: „Strana 1 z 3“) eher „strana“,
+      Druckdialoge der Browser auch „stránka“; weil das Glossar zwei Wörter verlangt und „strana“ für die Seite der
+      Boje unersetzlich ist, bleibt „stránka“.
+  column:
+    text: stĺpec
+    stamm: stĺp
+  settings:
+    text: nastavenia
+    stamm: nastaven
+    kurz: nastavenia
+  lock:
+    text: uzamknúť
+    stamm: zamk
+    hinweis: >-
+      uzamknúť, uzamknuté, uzamknutie; „Release print lock“ = „Zrušiť uzamknutie tlače“. Das Imperfektiv „uzamyká“
+      trifft der Stamm nicht.

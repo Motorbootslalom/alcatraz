@@ -12,7 +12,8 @@ Modulstart zusammengeführt und über die reine, memoisierte `configFor()` aufge
   `aufbauten/{alcatraz,frontal,berlin,bawue,moewe}.yaml` (Tor-Positionen in Kurzform), `einstellungen.yaml`
   (Bojen-Kürzel, Beschriftungen, Laufzettel-Vorgabe, pokalPunkte, startabstaende), `i18n/en.yaml` (Englisch nach
   deutschem Wortlaut; Kopf beschreibt auch das Format weiterer Sprachen `i18n/<id>.yaml` mit `regelwerke.<id>` nach
-  Code – A-10, Plan Sprachen 28.11.2026; noch keine Datei einer neuen Sprache, eingelesen über aufbauten.yaml `sprachen`).
+  Code – A-10, Plan Sprachen 28.11.2026; seit Scheibe B1 `i18n/cs.yaml` und `i18n/ar.yaml`, eingelesen über aufbauten.yaml
+  `sprachen`; en.yaml hat seit B1 den Block `menue`, SP-08).
 - `konfig.ts` – lädt YAML, ROH_REGELWERKE/ROH_QUELLE (eingefroren), baue(), `configFor(wahl)` mit Zugriffen
   (getSheetDef, getAufbau, getDisziplin, getLegende, getLaufzettelConfig …).
 - `build.ts` – buildConfig: Roh → SheetDefs, Spalten, Legende, Laufzettel; regelwerkInfo(), RegelwerkInfo.
@@ -91,7 +92,8 @@ Modulstart zusammengeführt und über die reine, memoisierte `configFor()` aufge
 - Positionen werden gegen JEDES Regelwerk geprüft; eigene Aufbauten probeweise mit jedem gebaut (abgelehnteEigene).
 - Für jede Sprache in `sprachen` außer Deutsch ist jede fehlende Übersetzung ein Fehler (MISSING_TEXT {sprache}), ein
   Eintrag unter `regelwerke.<id>` ohne Gegenstück ebenso (UNKNOWN_TEXT); bei eigenen nur EN_TITEL_FEHLT (nur Englisch,
-  A-18). Menünamen (`menue`) prüft die Prüfung nur, wenn die Sprache einen Block `menue` hat (SP-08).
+  A-18). Menünamen (`menue`) prüft die Prüfung nur, wenn die Sprache einen Block `menue` hat (SP-08); ohne den Block
+  gilt die Kette wie für jeden Text (A-6) – seit B1 hat Englisch ihn, eine Sprache ohne zeigt also englische Menünamen.
 - Texte aus uebersetzt/bogenText können seit Scheibe A9 unsichtbare Bidi-Zeichen (U+2068/U+2069) tragen, sobald ein
   Teil rtl ist (RTL4): nur unter sich vergleichen (wie wkr/sprache.ts), nie zerlegen oder Zeichen zählen, ohne sie
   vorher herauszunehmen. Ein Wert hinter einem solchen Text („Klasse / Class 1“) nur über sprache.ts wertAnhaengen

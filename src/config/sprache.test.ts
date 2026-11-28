@@ -170,9 +170,12 @@ describe('Konfiguration in einer weiteren Sprache (A-10, A-17)', () => {
     expect(k.legende.quelle).toBe('cs Quelle')
     // Feste Texte aus dem Katalog der Sprache, ohne ihn Englisch (A-6) – dieselben wie bogenTexte (gilt vor und nach B1).
     expect(k.bogenTexte.nr).toBe(bogenTexte('cs').nr)
-    // Menünamen bleiben ohne Block `menue` deutsch (SP-08), auch in einer weiteren Sprache.
-    expect(def('steg').menuLabel).toBe('Steg (Ablegen / Anlegen)')
+    // Menünamen (SP-08): ohne eigenen Block `menue` die Kette wie jeder Text (A-6) – seit Scheibe B1 hat Englisch den
+    // Block (config/i18n/en.yaml), vorher stand hier Deutsch. Mit dem Block der Sprache ihr eigener Name.
+    expect(def('steg').menuLabel).toBe('Pontoon (leaving / mooring)')
     expect(mitCs('cs', { ...cs, menue: { 'Steg (Ablegen / Anlegen)': 'cs Menü' } }).def('steg').menuLabel).toBe('cs Menü')
+    // Deutsch bleibt Deutsch: Die DM hat keine weitere Sprache, ihre Menüs stehen wie in der YAML.
+    expect(configFor({ regelwerk: 'dm-2026', sprache: 'de' }).getSheetDef('steg').menuLabel).toBe('Steg (Ablegen / Anlegen)')
   })
 
   it('Paar „cs+en“: je Teil, die Quelle einmal englisch, die Hinweise in zwei Spalten mit den Langnamen der Sprache', () => {
@@ -200,10 +203,15 @@ describe('Konfiguration in einer weiteren Sprache (A-10, A-17)', () => {
     // Englisch (der zweite Teil) von links nach rechts, der Doppelpunkt bleibt am Ende.
     expect(rechts.split('\n')[0]).toBe(`${LRM}Buoy designation (unique):`)
     for (const zeile of [...links.split('\n'), ...rechts.split('\n')]) expect(zeile, JSON.stringify(zeile)).toMatch(/^[\u200E\u200F]/)
-    // Einsprachig „ar“ ohne arabischen Hinweis: der englische Rückfall von links nach rechts.
-    const nurAr = baue({ ...uim, sprachen: [...(uim.sprachen ?? []), 'ar'] }, quelle as RawPositionen, { sprache: 'ar' })
+    // Einsprachig „ar“ ohne arabischen Hinweis: der englische Rückfall von links nach rechts. Seit Scheibe B1 hat die
+    // echte Quelle eine arabische Datei (config/i18n/ar.yaml) – für die Probe ohne sie.
+    const ohneAr = { ...quelle, uebersetzungen: { ...quelle.uebersetzungen, ar: {} } } as RawPositionen
+    const nurAr = baue({ ...uim, sprachen: [...(uim.sprachen ?? []), 'ar'] }, ohneAr, { sprache: 'ar' })
     const note = nurAr.positions.find((p) => p.typeId === 'gate135')!.legendNote!
     expect(note.split('\n')[0]).toBe(`${LRM}Buoy designation (unique):`)
+    // Mit der echten Datei: jede Zeile von rechts nach links, ihre Quelle ist arabisch (Scheibe B1).
+    const echt = configFor({ regelwerk: 'uim-2026', sprache: 'ar' }).getSheetDef('gate135').legendNote!
+    expect(echt.split('\n')[0]).toMatch(new RegExp(`^${RLM}\\p{Script=Arabic}`, 'u'))
     // Gleichstand: kein Blatt von links nach rechts bekommt eine Marke.
     const ohneMarke = (defs: { legendNote?: string; legendNoteSpalten?: [string, string]; ohneCodes?: { legendNote?: string; legendNoteSpalten?: [string, string] } }[]) =>
       defs.flatMap((d) => [d.legendNote, ...(d.legendNoteSpalten ?? []), d.ohneCodes?.legendNote, ...(d.ohneCodes?.legendNoteSpalten ?? [])]).filter((t) => t && /[\u200E\u200F]/.test(t))

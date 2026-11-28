@@ -1,0 +1,595 @@
+# =====================================================================================================================
+# Glossar Litauisch (lt): Stilregeln und Begriffe (Plan Sprachen 28.11.2026, docs/plan-sprachen.md §5.3/§5.4, Scheibe B0)
+# =====================================================================================================================
+# Format im Kopf von glossar/begriffe.yaml: `stil` frei für Menschen, `begriffe.<id>: { text, stamm, kurz, hinweis }`.
+# Geprüft von glossar.test.ts (Aufbau) und scripts/sprachen-bericht.ts (`npm run sprachen:bericht -- lt`, Lücken).
+#
+# Entwurf vom 28.11.2026, maschinell und ohne Muttersprachler im Projekt (SP-12: „vorläufig, Korrekturen willkommen“),
+# noch zu bestätigen wie alle Auslegungen des Plans. Grundlage: die englischen Kataloge (Vorlage, Rulebook-Wortlaut),
+# litauische Sportsprache (Kanuslalom „slalomo trasa/distancija su vartais“, Wertung „komandinė/asmeninė įskaita“,
+# „starto numeris“, „švieslentė“, „persirungimas“ bei Gleichstand) und die übliche Bedienung litauischer Software
+# (Windows/Android lt: Infinitiv auf Knöpfen, „Anuliuoti“, „Susieti“, „Nustatymai“). Was unsicher ist, sagt `hinweis`.
+#
+# Stamm: Litauisch beugt in sieben Fällen, Endungen wechseln mitsamt Mitlaut (valtis → valčių, lytis → lyčiai). Der
+# `stamm` ist darum das Stück, das JEDE Form enthält – bei manchen Wörtern kurz (val, šal, pus, eig): dort findet der
+# Bericht weniger Lücken, als es gibt (Hinweis je Begriff). Datenschutz: keine echten Namen.
+
+stil:
+  anrede: >-
+    Förmlich mit „jūs“ (2. Person Plural), klein geschrieben wie in litauischer Software – die Großschreibung „Jūs“
+    gehört in Briefe an eine Person, nicht in eine Oberfläche. Wo es geht unpersönlich: „Reikia pasirinkti …“, „Bus
+    išsaugota …“, Passiv „Įrašyta“. Nie „tu“ (Duzen), auch nicht auf dem WKR-Gerät oder in der Übung.
+  knoepfe: >-
+    Knöpfe und Menüpunkte im Infinitiv wie unter Windows/Android lt: „Išsaugoti“, „Spausdinti“, „Atšaukti“, „Susieti“,
+    „Anuliuoti“, „Pridėti distanciją“. Anweisungen im Satz im Imperativ Plural (zugleich die höfliche Form):
+    „Pasirinkite …“, „Spustelėkite …“, „Įveskite …“. Reiter, Titel und Spaltenköpfe als Substantiv: „Nustatymai“,
+    „Svėrimas“, „Starto tvarka“. Rückfragen als Frage im Infinitiv, z. B. Pašalinti distanciją „{name}“? (im
+    litauischen Text eine Ebene „…“; ‚…‘ erst in Anführungszeichen darin).
+  anfuehrungszeichen: >-
+    „…“ (U+201E unten, U+201C oben), darin ‚…‘ (U+201A, U+2018). Nie "…" oder «…». Bedienelemente im Satz in
+    Anführungszeichen wie im Englischen: „Nustatymai“.
+  datum: >-
+    SPRACHDATEN.lt.datum = iso: geschrieben 2026-11-28 (JJJJ-MM-TT, litauische Norm). Muster im Eingabefeld
+    (`date.pattern`): „MMMM-MM-DD“ (metai – mėnuo – diena, so stehen litauische Formulare; Groß wie dort). Nie
+    TT.MM.JJJJ und nie mm/dd. Uhrzeit 24 h „14:05“, Dauer „2 min 30 s“.
+  dezimal: >-
+    Komma (SPRACHDATEN.lt.dezimal): „12,5 kg“, „63,42 s“. Tausender mit Leerzeichen („1 500“), in der App kaum
+    gebraucht. Zwischen Zahl und Einheit ein Leerzeichen; Einheiten (kg, s, min) bleiben.
+  zahlformen: >-
+    Drei Formen im Katalog in der Folge von SPRACHDATEN.lt.plural = one | few | other, getrennt durch „ | “.
+    one = endet auf 1, nicht auf 11 (1, 21, 31, 101): Nominativ Singular. few = endet auf 2–9, nicht auf 12–19
+    (2–9, 22–29, 102): Nominativ Plural – ACHTUNG, anders als cs/sk/hr/pl gehören 5–9 hierher. other = 0, 10–20,
+    30, 40 … 100, 111–119: Genitiv Plural. Beispiel „{n} Starter“ = '{n} vairuotojas | {n} vairuotojai | {n}
+    vairuotojų' → 1 vairuotojas (one), 2 vairuotojai (few), 5 vairuotojai (few), 11 vairuotojų (other), 21 vairuotojas
+    (one); dazu 0 vairuotojų, 10 vairuotojų (other). Brüche (1,5) sind bei Intl `many` und nehmen die letzte Form
+    (A-2) – richtig wäre der Genitiv Singular („1,5 kilogramo“); Zahlformen darum nur für ganze Zahlen, Werte mit
+    Komma mit Einheit („1,5 kg“) ohne tn(). Pluralia tantum (vartai, varžybos, pratybos) mit Ziffern: one und few
+    „{n} vartai“, other „{n} vartų“.
+  ordnungszahlen: >-
+    Kein Punkt nach der Ziffer (deutsch „1.“ heißt litauisch nichts). Mit Ziffer und Endung nach Bindestrich:
+    „1-asis bandymas“, kurz „1-as“, weiblich „1-oji vieta“, „3-ioji vieta“. Mit Platzhaltern und in Spaltenköpfen
+    lieber Nomen vorn und Zahl dahinter: „Bandymas {n}“, „Vartai {n}“, „Distancija {n}“, „Trasa {kennung}“ – das
+    braucht keine Endung. „2 bandymas“ (Einzahl) liest sich als „2. Versuch“, „2 bandymai“ als „zwei Versuche“; bei
+    „vartai“ (nur Mehrzahl) ist „5 vartai“ doppeldeutig, darum immer „Vartai 5“.
+  platzhalter: >-
+    Ein Platzhalter ({name}, {class}, {origin}, {position}) steht im Nominativ, weil die App ihn nicht beugt: in „…“,
+    hinter einem Doppelpunkt oder als Apposition („Klasė: {class}“, distancija „{name}“), nie mit angehängter
+    Endung. Sätze so bauen, dass die Zahlform nur am Nomen nach {n} hängt.
+  geschlecht: >-
+    Generisches Maskulinum für Personen („vairuotojas“, „teisėjas“, „kopilotas“), wie in litauischen Regelwerken; wo
+    das Englische „he/she“ schreibt: „jis (ji)“ bzw. „jo (jos)“. Kein Schrägstrich-Gendern im Wort.
+  gross_klein: >-
+    Nur das erste Wort groß, auch in Überschriften, Reitern, Knöpfen und Spaltenköpfen („Komandinė įskaita“, „Starto
+    tvarka“, nicht „Starto Tvarka“). Klein: Monate, Wochentage, Sprachen und Völker als Adjektiv („lietuvių kalba“).
+    Eigennamen und Akronyme wie im Original (Dolphin, UIM, O.O.D., Formula Future, Alcatraz, ŽUB).
+  laenge: >-
+    Kurzschlüssel (KURZ_SCHLUESSEL in pruefung.ts: nav.*, *.reiter.*, results.col.*, individual.col.*, short.*,
+    bogen.*, Knöpfe der WKR-Maske mit englisch ≤ 16 Zeichen) höchstens max(1,5 × en, en + 6) Zeichen. Litauisch läuft
+    rund 20–30 % länger als Englisch; reicht der Platz nicht, die festen Kurzformen der Begriffe unten nehmen (Nr., Kl.,
+    Psl., Band., Diskv., Vart., Plūd., Mazg., tšk., ŽUB, Atsišv., Prisišv., Teis.) – Abkürzung mit Punkt, Akronym
+    ohne. Wo das ganze Wort in die Grenze passt, das ganze Wort: „Baudos“ (nicht „Baud.“, sähe neben „Band.“ fast gleich
+    aus), „Finišas“ (nicht „Fin.“, das läse sich auch als finalas). Keine Abkürzung, die ein eigenes Wort ergibt („Vėl.“
+    = vėl, wieder; „Lyg.“ = lyg, als ob). Silbentrennung macht der Browser mit lang="lt" (A-23), nie ein Bindestrich von
+    Hand.
+  unuebersetzt: >-
+    Wie A-22: Dolphin („Dolphin klasė“, nie „Delfinas“), Formula Future, O.O.D., UIM, IOC, Alcatraz, ntfy, Codes und
+    Disq.-Buchstaben (6, 2x6, D, J, X), Bojen-Kürzel H/R, R/L, I/A, Σ, Dummy (ungebeugt: „su Dummy“), Startnummern
+    („E01“), Einheiten, Lizenz- und Dienstnamen. Die Geschlechtskürzel M/F bleiben englisch (A-13: litauisch hieße
+    „M“ moteris = Frau, der Import kippte) – nie V/M schreiben.
+  fallen: >-
+    Zwei Wörter, wo Deutsch eines hat: „Wiederholung“ nach Gleichstand = persirungimas (re-run), nach Ausfall =
+    pakartojimas (repeat); „abmelden“ eines Starters = išregistruoti (withdraw), eines WKR-Geräts = atsijungti (sign
+    off); „Seite“ der Boje = pusė, Druckseite = puslapis; „Parcours“ der Verzahnung = distancija (course), Rulebook-
+    Parcours und Racecourse A/B = trasa; „Land“ als Herkunft = šalis, Landseite der Bojen = krantas („Land 1“ →
+    „Krantas 1“, „Wasser 1“ → „Vanduo 1“). „Probe“ (repeticija) nie „bandymas“ – das ist der Versuch.
+  probebilder: >-
+    Aus den Probebildern der Pilotsprachen cs und ar (Scheibe B1, 28.11.2026: Handy 390 × 844, Anzeigetafel
+    1280 × 720, WKR-Bogen A4) – gilt in jeder Sprache zusätzlich zur Längengrenze: (1) Hauptknöpfe im Fuß der
+    WKR-Maske (wkr.geraet.fehlerfrei, fehlerfrei.ab/.an, inOrdnung) haben am Handy 145 px für den Text bei 24 px fett,
+    rund 10 Zeichen je Zeile. Kein Wort darin länger als 10 Zeichen: Sonst trennt der Browser (hyphens: auto) mitten
+    im Wort („Bez penali-“ + „zace ✓“); dann ein kürzeres, gängiges Wort statt des Glossarbegriffs. Das ✓ darf in die
+    zweite Zeile rutschen – auch Englisch tut es („No penalty ✓“). (2) Zeilenköpfe der Bojen-Maske („Tor 1“ aus
+    config/i18n/<id>.yaml `texte`) sind 4,2em breit, etwa 7 Zeichen; länger rutscht die Nummer in die zweite Zeile
+    („Branka“ / „1“) – erlaubt, nicht dafür kürzen. (3) Spaltenköpfe der Bögen im Paar „X / English“ brechen
+    ausgewogen (styles/bogen.css `text-wrap: balance`); ein Teil bis etwa 10 Zeichen steht über zwei Tor-Spalten in
+    einer Zeile. (4) Ein Platzhalter {klasse} bringt sein eigenes Wort im Nominativ mit („Kategorie Dolphin“, „الفئة
+    Dolphin“): davor keine Fügung, die eine gebeugte oder kleingeschriebene Klasse verlangte, sondern ein Gedankenstrich
+    („Trať – {klasse}“). (5) Was der Code setzt, nicht im Text vorwegnehmen: Silbentrennung, Richtung (Bidi),
+    Dezimalzeichen, Isolierung lateinischer Namen im arabischen Satz.
+
+begriffe:
+  # ---------------------------------------------------------------------------------------------------------------------
+  # Rulebook (Regel 960)
+  # ---------------------------------------------------------------------------------------------------------------------
+  driver:
+    text: vairuotojas
+    stamm: vairuotoj
+    hinweis: >-
+      Rulebook-nah („driver“ = vairuotojas, wie im Motorsport). Unsicher: litauische Berichte über Kinder-Motorboot-
+      rennen sagen oft „dalyvis“ (Teilnehmer) oder „sportininkas“; „pilotas“ gibt es auch, kollidierte aber mit
+      „kopilotas“. Generisches Maskulinum.
+  race_official:
+    text: teisėjas
+    stamm: teisėj
+    kurz: Teis.
+    hinweis: >-
+      Feste Entsprechung von WKR: „teisėjas“, ausgeschrieben am Parcours „trasos teisėjas“; Reiter „Teisėjai“,
+      WKR-Bogen „teisėjo protokolas“, WKR-Liste am Gerät „teisėjo protokolas“. Abkürzung „Teis.“ nur, wo kein Platz
+      ist. Der Protest Judge wäre „protestų teisėjas“ – kommt nicht vor.
+  racecourse:
+    text: trasa
+    stamm: tras
+    kurz: Trasa
+    hinweis: >-
+      Rulebook-Parcours und im Parallelslalom „Trasa A“/„Trasa B“ (Nomen vorn). „Gate 5 + racecourse“ → „Vartai 5 +
+      trasa“. Getrennt von course (distancija).
+  course:
+    text: distancija
+    stamm: distancij
+    hinweis: >-
+      Der Parcours der Verzahnung („Course 1“ → „Distancija 1“), wie im litauischen Kanuslalom („slalomo distancija su
+      vartais“) – so trennt die Übersetzung course und racecourse wie das Englische. Unsicher: Viele würden auch hier
+      „trasa“ sagen (wie deutsch beides „Parcours“); dann bliebe die Trennung nur über Ziffer gegen Buchstabe.
+  attempt:
+    text: bandymas
+    stamm: bandym
+    kurz: Band.
+    hinweis: >-
+      „1st att.“ → „1-as band.“ (wo Platz ist „1-as bandymas“), „Attempt {n}“ → „Bandymas {n}“. In den Fehlertexten
+      („2nd and 3rd attempt each element“) dasselbe Wort, gemeint ist der Anlauf an EINEM Element: „kiekvieno
+      elemento 2-as ir 3-ias bandymas“. Nicht „bandomasis“ für Probe (trial run), das wäre hier zweideutig.
+  element: { text: elementas, stamm: element }
+  manoeuvring: { text: manevravimas, stamm: manevravim }
+  parallel_slalom:
+    text: lygiagretusis slalomas
+    stamm: lygiagre
+    kurz: Lygiagr. slalomas
+    hinweis: >-
+      Wie im Ski- und Snowboardsport („lygiagretusis slalomas“); gebeugt „lygiagrečiojo slalomo“. Kurz „Lygiagr.“,
+      nicht „Lyg.“ (läse sich als lyg = als ob, oder lygis = Stufe).
+  stage:
+    text: rungtis
+    stamm: rung
+    hinweis: >-
+      Wertungsabschnitt = Disziplin („manevravimo rungtis“, „lygiagrečiojo slalomo rungtis“); gebeugt „rungties“,
+      „rungčių“ – darum der kurze Stamm (steckt auch in „persirungimas“, dort übersieht der Bericht eine Lücke). Nicht
+      „etapas“: das ist hier die Runde (heat).
+  heat:
+    text: etapas
+    stamm: etap
+    hinweis: >-
+      Runde des Parallelslaloms (atrankos etapas, pusfinalis, mažasis finalas, finalas, persirungimas). Unsicher:
+      „turas“ ginge auch (Sportwort für Runde), sein Stamm „tur“ steckt aber in „turi“ (hat) – der Bericht fände nichts.
+  preliminary_heat:
+    text: atrankos etapas
+    stamm: atrank
+    kurz: Atranka
+    hinweis: Kurz „Atranka“ (Qualifikation) in Köpfen und Rundennamen; „atrankoje“ = im Vorlauf.
+  semi_final: { text: pusfinalis, stamm: pusfinal, kurz: Pusfinalis }
+  final:
+    text: finalas
+    stamm: final
+    hinweis: „Final 1–2“ → „Finalas (1–2 vieta)“.
+  re_run:
+    text: persirungimas
+    stamm: persirung
+    kurz: Persirung.
+    hinweis: >-
+      Sportwort für das Stechen nach Gleichstand (wie „jump-off/swim-off“). Nie „pakartojimas“ – das ist die
+      Wiederholung nach Ausfall (repeat).
+  qualified:
+    text: kvalifikavosi
+    stamm: kvalifik
+    kurz: Kvalifikavosi
+    hinweis: >-
+      Vermerk auf der Wertungsliste; im Satz auch „pateko į pusfinalį“ (kam weiter) – dann fehlt der Stamm. „kvalifik“
+      steckt auch in „diskvalifikacija“: Dort übersieht der Bericht eine Lücke.
+  gate:
+    text: vartai
+    stamm: vart
+    kurz: Vart.
+    hinweis: >-
+      Nur Mehrzahl (wie im Kanuslalom): „vartai, vartų, vartuose“. „Gate 5“ → „Vartai 5“, nie „5 vartai“ (hieße auch
+      „fünf Tore“); „Entering gate 5“ → „įplaukimas į 5-uosius vartus“. „vart“ steckt auch in „atsišvartavimas“ und
+      „prisišvartavimas“: Dort übersieht der Bericht eine Lücke. Für „user“ darum „naudotojas“ (VLKK), nicht
+      „vartotojas“.
+  buoy:
+    text: plūduras
+    stamm: plūdur
+    kurz: Plūd.
+    hinweis: Navigationswort für die Boje (nicht „plūdė“ = Angelpose). „Buoy 1“ → „Plūduras 1“, eng „Plūd. 1“.
+  pontoon:
+    text: lieptas
+    stamm: liept
+    kurz: Lieptas
+    hinweis: >-
+      Der Bootssteg („starto lieptas“, „švartavimosi lieptas“). Unsicher: Verband/Hafen sagen auch „pontonas“ oder
+      „prieplauka“; „lieptas“ ist das Alltagswort für einen Steg kleiner Boote.
+  leaving:
+    text: atsišvartavimas
+    stamm: atsišvart
+    kurz: Atsišv.
+    hinweis: >-
+      Seemännisch „atsišvartuoti“ = ablegen; Spalte „Leaving: codes“ → „Atsišv.: kodai“.
+  mooring:
+    text: prisišvartavimas
+    stamm: prisišvart
+    kurz: Prisišv.
+    hinweis: >-
+      Seemännisch „prisišvartuoti“ = anlegen; „Mooring: pen.“ → „Prisišv.: baudos“.
+  start:
+    text: startas
+    stamm: start
+    kurz: Start
+    hinweis: Spaltenkopf der Bögen bleibt „Start“ (A-22); im Satz „startas“, „Next start“ → „Kitas startas“.
+  finish:
+    text: finišas
+    stamm: finiš
+    kurz: Finišas
+    hinweis: >-
+      „Start/Finish“ → „Startas/finišas“, „finishing line“ → „finišo linija“. Spaltenkopf „Fin.“ → „Finišas“ (passt
+      in die Grenze); nicht „Fin.“ – das läse sich auch als finalas (final).
+  man_over_board:
+    text: žmogus už borto
+    stamm: už borto
+    kurz: ŽUB
+    hinweis: >-
+      Seemannsruf „Žmogus už borto!“; Abkürzung „ŽUB“ wie MOB/MüB selbst gebildet (das Rulebook hat keine) –
+      unsicher, ob litauische Helfer sie ohne die Legende verstehen.
+  safety_belt: { text: gelbėjimosi ratas, stamm: gelbėjimosi rat }
+  knot: { text: mazgas, stamm: mazg, kurz: Mazg. }
+  reef_knot:
+    text: tiesusis mazgas
+    stamm: ties
+    kurz: Tiesusis
+    hinweis: >-
+      Litauischer Pfadfinder-/Seemannsname des Kreuzknotens; gebeugt „tiesiojo mazgo“ – darum der kurze Stamm.
+      Mittelsicher.
+  bowline:
+    text: bulinis mazgas
+    stamm: bulin
+    kurz: Bulinis
+    hinweis: >-
+      Unsicher (Palstek): „bulinis mazgas“ nach dem englischen „bowline“; Muttersprachler fragen.
+  clove_hitch:
+    text: stulpo mazgas
+    stamm: stulpo mazg
+    kurz: Stulpo mazgas
+    hinweis: >-
+      Unsicher (Webleinstek): beschreibend „Pfahlknoten“, weil ein fester litauischer Fachausdruck nicht belegt ist;
+      Muttersprachler fragen.
+  half_hitch:
+    text: pusmazgis
+    stamm: pusmazg
+    kurz: Pusmazgis
+    hinweis: >-
+      Unsicher („Half-hitch“, deutsch „Klampe“): „pusmazgis“ = halber Schlag; Belegen an der Klampe hieße
+      „užmetimas ant knechto“. Muttersprachler fragen.
+  sheet_bend:
+    text: audėjo mazgas
+    stamm: audėjo mazg
+    kurz: Audėjo mazgas
+    hinweis: Schotstek = Weberknoten (wie cs „tkalcovský uzel“); mittelsicher, nur DM.
+  penalty:
+    text: bauda
+    stamm: baud
+    kurz: Baudos
+    hinweis: >-
+      Strafsekunden: „baudos sekundės“, Legende „baudos ir diskvalifikacijos“, deutsch „Fehlerpunkte“ → „baudos taškai“
+      nur, wo wirklich Punkte gemeint sind (Einheit sind Sekunden). Spaltenkopf „Pen.“ → „Baudos“ (passt in die
+      Grenze), „Knots pen.“ → „Mazgų baudos“; nicht „Baud.“ – sähe neben „Band.“ (Versuch) fast gleich aus.
+  including_penalties:
+    text: su baudomis
+    stamm: su baud
+    kurz: su baud.
+    hinweis: „Time incl. pen.“ → „Laikas su baud.“, „Best time incl. knots pen.“ → „Geriausias laikas su mazgų baud.“.
+  disqualification:
+    text: diskvalifikacija
+    stamm: diskvalifik
+    kurz: Diskv.
+    hinweis: Deckt auch „diskvalifikuotas“ (disqualified) ab; „Disq.“ → „Diskv.“, nicht „Disk.“ (läse sich als Disk).
+  results:
+    text: rezultatai
+    stamm: rezultat
+    kurz: Rezultatai
+    hinweis: >-
+      Listenart „Wertungslisten“. Litauische Sportprotokolle heißen oft „rezultatų protokolas“ – hier nicht:
+      „protokolas“ ist der WKR-Bogen (sheet).
+  overall_results:
+    text: bendrieji rezultatai
+    stamm: bendr
+    hinweis: Gebeugt „bendrųjų rezultatų“ – darum nur „bendr“; „Manoeuvring overall“ → „Manevravimas (bendrai)“.
+  ranking:
+    text: vieta
+    stamm: viet
+    kurz: Vieta
+    hinweis: Platz auf der Liste („Rank.“ → „Vieta“, „by ranking“ → „pagal vietą“); kurzer Stamm.
+  uim_points:
+    text: UIM taškai
+    stamm: UIM tašk
+    kurz: UIM tšk.
+    hinweis: „tšk.“ ist die übliche litauische Abkürzung für taškai.
+  dead_heat:
+    text: rezultatų lygybė
+    stamm: lygyb
+    hinweis: Wie in litauischen Reglements („esant taškų lygybei“); „dead-heat rule“ → „lygybės taisyklė“.
+  team_competition:
+    text: komandinė įskaita
+    stamm: komandin
+    kurz: Komandinė įskaita
+    hinweis: Das litauische Sportwort für Mannschaftswertung.
+  individual_competition: { text: asmeninė įskaita, stamm: asmenin }
+  team: { text: komanda, stamm: komand }
+  class:
+    text: klasė
+    stamm: klas
+    kurz: Kl.
+    hinweis: „Class 1“ → „1 klasė“ (liest sich als Ordnungszahl), „Class Dolphin“ → „Dolphin klasė“.
+  boat:
+    text: valtis
+    stamm: val
+    hinweis: >-
+      Das Schlauchboot mit Motor („pripučiama valtis“, „maža/didelė valtis“). Gebeugt „valčiai, valčių“ – darum nur
+      „val“ (steckt auch in „valanda“, „valdymas“: der Bericht übersieht dort eine Lücke).
+  co_driver:
+    text: kopilotas
+    stamm: kopilot
+    hinweis: >-
+      Wie deutsch „Co-Pilot“. Unsicher: im Rallye-Sport heißt der Beifahrer „šturmanas“, für die erwachsene Begleitung
+      im Kinderboot wäre auch „lydintysis“ denkbar.
+  race_number:
+    text: starto numeris
+    stamm: starto numer
+    kurz: Nr.
+    hinweis: Gilt für „race number“ und „start number“ gleich; die Nummer selbst („E01“) bleibt.
+  extra_weight:
+    text: balastas
+    stamm: balast
+    kurz: Balastas
+    hinweis: Rulebook „ballast required“; im Motorsport üblich. Nicht „papildomas svoris“ mischen.
+  average_weight: { text: vidutinis svoris, stamm: vidutin, kurz: Vid. svoris }
+  date_of_birth: { text: gimimo data, stamm: gimimo dat, kurz: Gim. data }
+  sex:
+    text: lytis
+    stamm: lyt
+    kurz: Lytis
+    hinweis: Kürzel M/F bleiben (A-13). Die seltenen Formen „lyčiai, lyčių“ haben den Stamm nicht.
+  surname: { text: pavardė, stamm: pavard, kurz: Pavardė }
+  nationality:
+    text: pilietybė
+    stamm: pilietyb
+    hinweis: Staatsangehörigkeit, nicht „tautybė“ (ethnische Zugehörigkeit).
+  posting:
+    text: paskelbimas
+    stamm: paskelb
+    hinweis: „Time of posting“ → „Paskelbimo laikas“.
+  starting_order: { text: starto tvarka, stamm: starto tvark, kurz: Starto tvarka }
+  championship:
+    text: čempionatas
+    stamm: čempionat
+    hinweis: „club championship“ → „klubo čempionatas“.
+
+  # ---------------------------------------------------------------------------------------------------------------------
+  # Organisation
+  # ---------------------------------------------------------------------------------------------------------------------
+  small_final:
+    text: mažasis finalas
+    stamm: maž
+    kurz: Maž. finalas
+    hinweis: Gebeugt „mažojo finalo“ – gemeinsam ist nur „maž“; auch „finalas dėl 3 vietos“ verständlich.
+  dropped_attempt: { text: neįskaitytas bandymas, stamm: neįskait }
+  not_scored: { text: nevertinti, stamm: nevertin }
+  did_not_start: { text: nestartavo, stamm: nestart, kurz: Nestartavo }
+  penalty_code:
+    text: kodas
+    stamm: kod
+    kurz: Kodas
+    hinweis: >-
+      „Penalty codes“ → „Baudų kodai“; Geräte- und QR-Code ebenso „kodas“. Kurzer Stamm (steckt in „kodėl“).
+  interleaving:
+    text: kaitaliojimas
+    stamm: kaitalio
+    kurz: Kaitaliojimas
+    hinweis: >-
+      Unsicher, kein Fachwort: „startų kaitaliojimas“ (Abwechseln der Starts, damit das Boot wechselt); „Lock
+      interleaving“ → „Užfiksuoti kaitaliojimą“, „interleaved“ → „sukaitaliotas“. Andere Wahl wäre „supynimas“.
+  lane:
+    text: srautas
+    stamm: sraut
+    kurz: Srautas
+    hinweis: >-
+      Spur der Verzahnung („Lane A“ → „Srautas A“, „Two lanes alternating“ → „Du srautai pakaitomis“). Bewusst nicht
+      „takas“ (klänge nach Bahn auf dem Wasser) und nicht „eilė“ (Stamm steckt in „eilutė“ = Zeile). Unsicher.
+  operation:
+    text: varžybų eiga
+    stamm: eig
+    kurz: Eiga
+    hinweis: >-
+      Reiter „Eiga“ (Ablauf der Veranstaltung); „Betrieb → Geräte“ → „Eiga → Įrenginiai“. Kurzer Stamm (steckt in
+      „pareiga“, „teigiamas“). Vorläufig wie das Englische.
+  start_release:
+    text: starto leidimas
+    stamm: starto leid
+    kurz: Starto leidimas
+    hinweis: Vorläufig wie das Englische; „Release start“ → „Leisti startuoti“ hat den Stamm nicht.
+  display_board:
+    text: švieslentė
+    stamm: švieslen
+    hinweis: Sportwort für die Anzeigetafel; gebeugt „švieslenčių“ – darum ohne „t“. Nicht die Aushangtafel.
+  spectator_list: { text: žiūrovų sąrašas, stamm: žiūrov }
+  notice_board:
+    text: skelbimų lenta
+    stamm: skelbimų lent
+    kurz: Skelbimų lenta
+    hinweis: >-
+      Fassung „Notice board“ ↔ „Internal“ → „Skelbimų lentai“ ↔ „Vidaus reikmėms“ (beide „wofür“, gleich gebaut).
+  pontoon_entry:
+    text: laukimo zona
+    stamm: laukimo zon
+    kurz: Laukimo zona
+    hinweis: >-
+      Platz vor dem Steg, an dem die Nächsten warten („to pontoon entry in …“ → „į laukimo zoną po …“); auch Position
+      und Liste. Unsicher: kein festes Wort; ausführlich „laukimo zona prie liepto“.
+  checklist:
+    text: kontrolinis lapas
+    stamm: kontrolin
+    kurz: Kontr. lapas
+    hinweis: >-
+      Laufzettel, der mit den Bögen wandert. Die Prüfliste der Knoten am Gerät heißt anders: „patikros sąrašas“.
+      Andere Wahl wäre „lydraštis“ (Begleitschein).
+  results_booklet: { text: rezultatų knygelė, stamm: rezultatų knygel }
+  sheet:
+    text: protokolas
+    stamm: protokol
+    hinweis: >-
+      Wie litauische Kampfrichter-Formulare („teisėjo protokolas“, auch am Gerät). Das Papier selbst („fold the sheet“)
+      darf „lapas“ heißen – nur nie „puslapis“ (Druckseite).
+  position:
+    text: postas
+    stamm: post
+    hinweis: Sportwort für den Platz eines Kampfrichters („teisėjų postas“); andere Wahl wäre „pozicija“.
+  setup:
+    text: išdėstymas
+    stamm: išdėstym
+    hinweis: „postų išdėstymas“ – welche Posten und Protokolle eine Distanz hat.
+  course_drawing:
+    text: trasos schema
+    stamm: trasos schem
+    hinweis: Die Zeichnung zeigt die Bahn mit Toren und Bojen – darum „trasos“ (racecourse), nicht „distancijos“.
+  outward:
+    text: pirmyn
+    kurz: Pirmyn
+    hinweis: Knopf „OUTWARD“ → „PIRMYN“, „outward run“ → „kelias pirmyn“; unveränderlich.
+  return_run:
+    text: atgal
+    kurz: Atgal
+    hinweis: Knopf „RETURN“ → „ATGAL“, „Rück 2“ → „Atgal 2“; dasselbe Wort steckt in „← Atgal“ (Zurück).
+  side:
+    text: pusė
+    stamm: pus
+    hinweis: >-
+      Seite der Boje bzw. Racecourse A/B („kairė pusė“); Druckseite = „puslapis“. Kurzer Stamm (steckt in
+      „puslapis“, „pusfinalis“).
+  at_the_table: { text: prie stalo, kurz: Prie stalo }
+  timing:
+    text: laiko matavimas
+    stamm: laiko matavim
+    hinweis: „Electronic timing“ → „Elektroninis laiko matavimas“, „Stopwatch“ → „Chronometras“.
+  late_entries:
+    text: vėlyvoji registracija
+    stamm: vėlyv
+    kurz: Vėlyvoji registr.
+    hinweis: >-
+      Leere Zeilen auf dem Bogen; „vėlyvieji dalyviai“ (die Nachgemeldeten) hat den Stamm ebenso. Kurz nie „Vėl.“ –
+      läse sich als vėl (wieder). Andere Wahl wäre „vėlyvosios paraiškos“ (paraiška = Meldung).
+  weighing: { text: svėrimas, stamm: svėrim, kurz: Svėrimas }
+  substitute:
+    text: pakaitinis
+    stamm: pakaitin
+    hinweis: „pakaitinis kopilotas“; nicht „atsarginis“ – das ist die Sicherung (atsarginė kopija).
+  origin:
+    text: atstovavimas
+    stamm: atstov
+    hinweis: >-
+      Wofür ein Starter fährt; Spaltenkopf wie in litauischen Ergebnislisten „Atstovauja“, im Satz „atstovaujamas
+      klubas, žemė ar šalis“. Nie „kilmė“ (Abstammung). Unsicher, ob ein Substantiv natürlicher wäre.
+  club: { text: klubas, stamm: klub }
+  country:
+    text: šalis
+    stamm: šal
+    hinweis: >-
+      Gebeugt „šalies, šalyje“ – darum nur „šal“ (steckt auch in „pašalinti“, „šalia“). Landseite der Bojen dagegen
+      „krantas“.
+  federal_state:
+    text: federalinė žemė
+    stamm: žem
+    hinweis: Deutsches Bundesland; kurz „žemė“. Kurzer Stamm (steckt in „žemiau“, „žemėlapis“).
+  abbreviation: { text: santrumpa, stamm: santrump }
+  event:
+    text: varžybos
+    stamm: varžyb
+    kurz: Varžybos
+    hinweis: >-
+      Nur Mehrzahl. Bewusst nicht „renginys“: sein Stamm steckt in „įrenginys“ (Gerät).
+  pair: { text: pora, stamm: por }
+  repeat:
+    text: pakartojimas
+    stamm: pakarto
+    hinweis: Wiederholung nach Ausfall („pakartoti startą“); nie „persirungimas“ (re-run).
+  message: { text: pranešimas, stamm: pranešim }
+  withdraw:
+    text: išregistruoti
+    stamm: išregistr
+    hinweis: >-
+      Einen Starter abmelden („išregistravimas“, „Take back withdrawal“ → „Atšaukti išregistravimą“). Ein WKR-Gerät,
+      das seine Liste abgibt (sign off), dagegen „atsijungti“.
+
+  # ---------------------------------------------------------------------------------------------------------------------
+  # Bedienung
+  # ---------------------------------------------------------------------------------------------------------------------
+  data_entry:
+    text: duomenų įvedimas
+    stamm: įvedim
+    kurz: Įvedimas
+  enter:
+    text: įvesti
+    stamm: įve
+    hinweis: >-
+      „įveda, įvedė, įvestas, įvedimas“ – gemeinsam nur „įve“. „Entering gate 5“ (Regelwerk) ist das Einfahren:
+      „įplaukimas į vartus“, nicht dieses Wort.
+  device: { text: įrenginys, stamm: įrengin }
+  operating_computer:
+    text: valdymo kompiuteris
+    stamm: kompiuter
+    hinweis: Auch „control computer“; andere Wahl wäre „pagrindinis kompiuteris“.
+  pairing:
+    text: susieti
+    stamm: susie
+    kurz: Susieti
+    hinweis: >-
+      Wie Bluetooth unter Android lt („Susieti įrenginį“, „susietas“). „unpair“ → „Panaikinti susiejimą“ (mit Stamm),
+      nicht „atsieti“.
+  read_link: { text: peržiūros nuoroda, stamm: peržiūros nuorod }
+  room:
+    text: kambarys
+    stamm: kambar
+    hinweis: Wie ein Chat-Raum („Uždaryti kambarį“). „needs less room“ (Platz) → „užima mažiau vietos“.
+  form:
+    text: forma
+    stamm: form
+    hinweis: >-
+      Eingabemaske des WKR-Geräts („mygtukų forma“, „lentelės forma“). Kurzer Stamm (steckt in „informacija“).
+  practice:
+    text: pratybos
+    stamm: pratyb
+    kurz: Pratybos
+    hinweis: Nur Mehrzahl; Band „PRACTICE“ → „PRATYBOS“.
+  trial_run:
+    text: repeticija
+    stamm: repetic
+    kurz: Repeticija
+    hinweis: >-
+      Probedurchgang vor dem Ernst („generalinė repeticija“); nie „bandymas“ (Versuch). Unsicher, ob „bandomasis
+      režimas“ vertrauter wäre – es klänge aber wie „pratybos“.
+  undo: { text: anuliuoti, stamm: anuli, kurz: Anuliuoti }
+  backup: { text: atsarginė kopija, stamm: atsargin }
+  template:
+    text: šablonas
+    stamm: šablon
+    hinweis: Für alle drei Bedeutungen (Datei, Meldungstext, eigener Aufbau).
+  history: { text: istorija, stamm: istorij }
+  sample_data: { text: pavyzdiniai duomenys, stamm: pavyzd }
+  print: { text: spausdinti, stamm: spausdin, kurz: Spausdinti }
+  page:
+    text: puslapis
+    stamm: puslap
+    kurz: Psl.
+    hinweis: „Page 2“ → „Psl. 2“ bzw. „2 psl.“ (übliche Abkürzung).
+  column: { text: stulpelis, stamm: stulpel }
+  settings: { text: nustatymai, stamm: nustatym, kurz: Nustatymai }
+  lock:
+    text: užfiksuoti
+    stamm: fiks
+    hinweis: >-
+      Festschreiben („užfiksuota“, „fiksavimas“); „Release print lock“ → „Atšaukti spausdinimo fiksavimą“. Nicht
+      „užrakinti“ (mit Schlüssel abschließen).

@@ -3,6 +3,7 @@ import { configFor, resolveRegelwerkId } from './konfig'
 import { regelwerkOf, versucheNacheinander } from './catalog'
 import type { Sprache } from '../types'
 import { istSprachCode } from '../i18n/sprachen'
+import { LOCALES } from '../i18n/kern'
 import { CLASS_IDS } from '../domain/classes'
 import { defFuerKlasse } from '../lib/bogen'
 import { allowedSet, sanitizeBuoy } from '../lib/disq'
@@ -219,8 +220,10 @@ describe('A4-Legende', () => {
 
 describe('Sprachen', () => {
   it('nur Regelwerke mit Englisch stellen um: DM bleibt deutsch', () => {
-    // Phase A des Plans Sprachen (28.11.2026): noch keine weitere Sprache eingetragen – UIM bekommt sie in B1/B4.
-    expect(getRegelwerke().map((r) => r.sprachen)).toEqual([['de'], ['de', 'en']])
+    // Plan Sprachen (28.11.2026): Die DM bleibt deutsch (Nutzer: „Bitte übersetze nur das UIM Regelwerk“); die UIM
+    // bietet jede Sprache mit Katalog an – seit B1 auch cs und ar, B4 trägt die übrigen ein. Aus LOCALES gerechnet,
+    // damit das Eintragen einer Sprache (kern.ts) ohne `sprachen` im Regelwerk hier auffällt.
+    expect(getRegelwerke().map((r) => r.sprachen)).toEqual([['de'], LOCALES.map((l) => l.id)])
     for (const r of getRegelwerke()) expect(r.sprachen.every(istSprachCode), r.id).toBe(true)
     applySprache('en')
     expect(getSheetDef('mueb').title).toBe('Mann-über-Bord')

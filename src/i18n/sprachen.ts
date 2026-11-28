@@ -18,6 +18,9 @@ export type PluralKategorie = 'zero' | 'one' | 'two' | 'few' | 'many' | 'other'
 /** Schreibrichtung einer Sprache – die Werte von HTML `dir` (SPRACH_ANNAHMEN.richtungJeSprache, RTL1). */
 export type Schreibrichtung = 'ltr' | 'rtl'
 
+/** Schrift einer Sprache – der Name der Unicode-Eigenschaft `Script` (i18n/pruefung.ts fremdeZeichen). */
+export type Schrift = 'Latin' | 'Arabic'
+
 export interface SprachDaten {
   /** Eigenname der Sprache – so steht sie in jeder Sprachwahl, nie übersetzt (A-20). */
   endonym: string
@@ -37,6 +40,12 @@ export interface SprachDaten {
    * dieser Sprache – nie, was am Parcours hängt (RTL2). Gelesen nur über {@link richtungVon}.
    */
   richtung: Schreibrichtung
+  /**
+   * Schrift der Übersetzung (Scheibe B1, 28.11.2026): Die Prüfung (i18n/pruefung.ts fremdeZeichen) erlaubt sie und
+   * dazu immer Latein – Codes, „Dolphin“, „O.O.D.“, Eigennamen bleiben in jeder Sprache lateinisch (A-22). Ein
+   * kyrillisches „с“ statt „c“ fällt so weiter auf, auch im arabischen Katalog.
+   */
+  schrift: Schrift
 }
 
 /**
@@ -58,28 +67,28 @@ const EINS_SONST = ['one', 'other'] as const
 const EINS_WENIGE_SONST = ['one', 'few', 'other'] as const
 
 export const SPRACHDATEN: Record<SprachCode, SprachDaten> = {
-  de: { endonym: 'Deutsch', staat: 'DE', dezimal: ',', datum: 'punkt', plural: EINS_SONST, richtung: 'ltr' },
-  en: { endonym: 'English', staat: 'GB', dezimal: '.', datum: 'iso', plural: EINS_SONST, richtung: 'ltr' },
-  cs: { endonym: 'Čeština', staat: 'CZ', dezimal: ',', datum: 'punkt', plural: EINS_WENIGE_SONST, richtung: 'ltr' },
-  et: { endonym: 'Eesti', staat: 'EE', dezimal: ',', datum: 'punkt', plural: EINS_SONST, richtung: 'ltr' },
+  de: { endonym: 'Deutsch', staat: 'DE', dezimal: ',', datum: 'punkt', plural: EINS_SONST, richtung: 'ltr', schrift: 'Latin' },
+  en: { endonym: 'English', staat: 'GB', dezimal: '.', datum: 'iso', plural: EINS_SONST, richtung: 'ltr', schrift: 'Latin' },
+  cs: { endonym: 'Čeština', staat: 'CZ', dezimal: ',', datum: 'punkt', plural: EINS_WENIGE_SONST, richtung: 'ltr', schrift: 'Latin' },
+  et: { endonym: 'Eesti', staat: 'EE', dezimal: ',', datum: 'punkt', plural: EINS_SONST, richtung: 'ltr', schrift: 'Latin' },
   // Irisch: fünf Formen – 1 one, 2 two, 3–6 few, 7–10 many, 0 und ab 11 other.
-  ga: { endonym: 'Gaeilge', staat: 'IE', dezimal: '.', datum: 'iso', plural: ['one', 'two', 'few', 'many', 'other'], richtung: 'ltr' },
-  hr: { endonym: 'Hrvatski', staat: 'HR', dezimal: ',', datum: 'punkt', plural: EINS_WENIGE_SONST, richtung: 'ltr' },
+  ga: { endonym: 'Gaeilge', staat: 'IE', dezimal: '.', datum: 'iso', plural: ['one', 'two', 'few', 'many', 'other'], richtung: 'ltr', schrift: 'Latin' },
+  hr: { endonym: 'Hrvatski', staat: 'HR', dezimal: ',', datum: 'punkt', plural: EINS_WENIGE_SONST, richtung: 'ltr', schrift: 'Latin' },
   // Lettisch: `zero` gilt für 0 und für 10–20 (auch 30, 40 …), `one` für 1, 21, 31 …
-  lv: { endonym: 'Latviešu', staat: 'LV', dezimal: ',', datum: 'punkt', plural: ['zero', 'one', 'other'], richtung: 'ltr' },
+  lv: { endonym: 'Latviešu', staat: 'LV', dezimal: ',', datum: 'punkt', plural: ['zero', 'one', 'other'], richtung: 'ltr', schrift: 'Latin' },
   // Litauisch schreibt ohnehin ISO; Ungarisch das Jahr zuerst.
-  lt: { endonym: 'Lietuvių', staat: 'LT', dezimal: ',', datum: 'iso', plural: EINS_WENIGE_SONST, richtung: 'ltr' },
+  lt: { endonym: 'Lietuvių', staat: 'LT', dezimal: ',', datum: 'iso', plural: EINS_WENIGE_SONST, richtung: 'ltr', schrift: 'Latin' },
   // Ungarisch: Nach einer Zahl steht das Nomen in der Einzahl – beide Formen sind dann meist gleich.
-  hu: { endonym: 'Magyar', staat: 'HU', dezimal: ',', datum: 'iso', plural: EINS_SONST, richtung: 'ltr' },
+  hu: { endonym: 'Magyar', staat: 'HU', dezimal: ',', datum: 'iso', plural: EINS_SONST, richtung: 'ltr', schrift: 'Latin' },
   // Polnisch: `many` statt `other` für ganze Zahlen (5 startujących, 12, 25 …), `few` für 2–4, 22–24 …
-  pl: { endonym: 'Polski', staat: 'PL', dezimal: ',', datum: 'punkt', plural: ['one', 'few', 'many'], richtung: 'ltr' },
-  sk: { endonym: 'Slovenčina', staat: 'SK', dezimal: ',', datum: 'punkt', plural: EINS_WENIGE_SONST, richtung: 'ltr' },
-  fi: { endonym: 'Suomi', staat: 'FI', dezimal: ',', datum: 'punkt', plural: EINS_SONST, richtung: 'ltr' },
+  pl: { endonym: 'Polski', staat: 'PL', dezimal: ',', datum: 'punkt', plural: ['one', 'few', 'many'], richtung: 'ltr', schrift: 'Latin' },
+  sk: { endonym: 'Slovenčina', staat: 'SK', dezimal: ',', datum: 'punkt', plural: EINS_WENIGE_SONST, richtung: 'ltr', schrift: 'Latin' },
+  fi: { endonym: 'Suomi', staat: 'FI', dezimal: ',', datum: 'punkt', plural: EINS_SONST, richtung: 'ltr', schrift: 'Latin' },
   // Arabisch (Scheibe A9, 28.11.2026, NACHTRAG 2 des Plans; WM 2027 in Fujairah): Flagge der VAE, Ziffern 0–9 wie in den
   // VAE üblich (RTL3), Dezimalpunkt, Datum JJJJ-MM-TT – bleibt in einer Zeile von rechts nach links als Ganzes stehen
   // (Ziffern und „-“ dazwischen bilden einen Lauf von links nach rechts). Sechs Formen: 0 zero, 1 one, 2 two, 3–10 few,
   // 11–99 many, 100–102 other – und 103–110 wieder few, 111–199 many (nach Intl, i18n.test.ts 0…1000).
-  ar: { endonym: 'العربية', staat: 'AE', dezimal: '.', datum: 'iso', plural: ['zero', 'one', 'two', 'few', 'many', 'other'], richtung: 'rtl' },
+  ar: { endonym: 'العربية', staat: 'AE', dezimal: '.', datum: 'iso', plural: ['zero', 'one', 'two', 'few', 'many', 'other'], richtung: 'rtl', schrift: 'Arabic' },
 }
 
 /**
@@ -420,8 +429,8 @@ export const SPRACH_ANNAHMEN = {
   /**
    * (A-16) WKR-Gerät nach „Weg B“ (Plan §3.2, Scheibe A7): Die Maske gibt es in jeder Sprache, die das Regelwerk
    * anbietet; übersetzt wird auf dem Gerät (wkr/sprache.ts sichtInSprache), die Sicht trägt dafür Regelwerk und
-   * Beschriftung statt einer zweiten Sprache. Fassungen nach Plan §3.3: Listen-Sicht `lv` 15, Sicht `sv` 10. Im
-   * Einzelnen WKR_ANNAHMEN SG1–SG6 (wkr/annahmen.ts). 28.11.2026, noch zu bestätigen.
+   * Beschriftung statt einer zweiten Sprache. Fassungen nach Plan §3.3: Listen-Sicht `lv` 15, Sicht `sv` 10 (11 seit
+   * Scheibe B1, neue Sprachen). Im Einzelnen WKR_ANNAHMEN SG1–SG6 (wkr/annahmen.ts). 28.11.2026, noch zu bestätigen.
    */
   maskeAufDemGeraet: true,
   /**
@@ -436,7 +445,8 @@ export const SPRACH_ANNAHMEN = {
    * (A-22) Stil der Übersetzungen: förmliche bzw. unpersönliche Anrede, Knöpfe nach der Gewohnheit der Plattform,
    * Anführungszeichen der Sprache; unübersetzt bleiben Codes und Disq.-Buchstaben (A, B, …, X), die Bojen-Kürzel,
    * „Dolphin“, „Start“ und „Dummy“ der Listen, „O.O.D.“, IOC-Kürzel, Eigennamen, Lizenznamen, URLs und Platzhalter.
-   * Die Stilregeln je Sprache stehen ab Phase B0 im Glossar (src/i18n/glossar.yaml, nicht gebündelt). Was unübersetzt
+   * Die Stilregeln je Sprache stehen ab Phase B0 im Glossar (src/i18n/glossar/<id>.yaml `stil`, die Begriffe in
+   * glossar/begriffe.yaml mit `unuebersetzt`; nicht gebündelt). Was unübersetzt
    * bleibt, zählt seit Scheibe A8 beim Prüfen nicht als Kopie: i18n/pruefung.ts GLEICH_IN_ALLEN_SPRACHEN, EINHEITEN und
    * einzelne Großbuchstaben (Codes); höchstens KOPIEN_HOECHSTENS (5 %) der übrigen Texte dürfen wörtlich wie Deutsch
    * oder Englisch bleiben (i18n.test.ts je Sprachordner). 28.11.2026, noch zu bestätigen.
@@ -460,8 +470,8 @@ export const SPRACH_ANNAHMEN = {
    * Anzeigetafel und die Zuschauerliste (Wurzel nach `sicht.sprache`, auch eingebettet), das WKR-Gerät (WkrGeraet und
    * jede `.wkr-spalte` nach ihrer Maskensprache) und jede gedruckte Liste nach IHRER Sprache (ListenDokument je Seite,
    * BogenSeite/BogenRueckseite je Blatt nach `texte.sprache`), nicht nach der Oberfläche. Für Deutsch und Englisch steht
-   * überall `ltr`, sichtbar ändert sich nichts. Arabisch hat noch keinen Katalog (LOCALES de, en): Bis Phase B kann nur
-   * eine Liste oder Sicht es tragen, die Oberfläche nicht. Nutzer 28.11.2026 (WM 2027 in Fujairah): „Ist eine
+   * überall `ltr`, sichtbar ändert sich nichts. Arabisch hat seit Scheibe B1 (28.11.2026) seinen Katalog – die
+   * Oberfläche selbst kann es seitdem sprechen. Nutzer 28.11.2026 (WM 2027 in Fujairah): „Ist eine
    * rtl-Sprache gewählt, steht die Oberfläche gespiegelt.“ Gebaut 28.11.2026, noch zu bestätigen.
    */
   richtungJeSprache: true,

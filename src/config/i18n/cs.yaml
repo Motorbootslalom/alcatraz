@@ -1,0 +1,200 @@
+# =====================================================================
+# Tschechische Texte der Positionen und des UIM-Regelwerks (cs, Čeština)
+# =====================================================================
+# Format wie i18n/en.yaml (Kopf dort; Plan Sprachen 28.11.2026, A-10): `uebersetzungen.cs` mit
+# texte, hinweise, bezeichnungen nach deutschem Wortlaut und `menue` (SP-08, noch zu bestätigen),
+# dazu `regelwerke.uim-2026` mit den Texten des Regelwerks nach Code. Nur das UIM-Regelwerk – die
+# DM bleibt deutsch (Nutzer 28.11.2026: „Bitte übersetze nur das UIM Regelwerk“).
+# Eingelesen erst, wenn `cs` in aufbauten.yaml `sprachen` und in regelwerke/uim-2026.yaml
+# `sprachen` steht (Phase B, B1/B4); geprüft von config/validate.ts (MISSING_TEXT, UNKNOWN_TEXT).
+#
+# Wörter nach dem Glossar src/i18n/glossar/cs.yaml (Begriffe der Regel 960 auf Tschechisch:
+# trať = racecourse, parkur = course, branka = gate, bóje = buoy, molo = pontoon, jízda =
+# attempt, penalizace = penalty, odplutí/přistání = leaving/mooring, Knotennamen nach
+# cs.wikipedia „Seznam uzlů“). Eine tschechische Fassung der Regel 960 gibt es nicht; Entwurf
+# ohne Muttersprachler (SP-12), noch zu bestätigen.
+# Die Bojen-Kürzel (H/R, R/L, I/A …) und die Codes bleiben in allen Sprachen gleich, damit die
+# Listen zur Auswertung passen; die Hinweise erklären sie auf Tschechisch. Spaltenköpfe sind
+# Kurztexte: höchstens max(1,5 × en, en + 6) Zeichen (scripts/sprachen-bericht.ts) – darum
+# „Ambul. spojka“ (Glossar reef_knot) und „Penal.“ (Glossar penalty).
+uebersetzungen:
+  cs:
+    hinweise:
+      blickrichtung: |-
+        Označení bóje (jednoznačné):
+        1. znak = směr jízdy: hin = cesta tam, rueck = cesta zpět
+        2. znak = strana: seiteA = seiteAlang, seiteB = seiteBlang
+        iahinweis
+        Start = dotyk bóje vjezdové branky · Cíl = dotyk bóje výjezdové branky (vždy jen strana)
+        Penalizace: za každou bóji, které se člun dotkne (i mimo manévr) = 5
+      knoten: "Penalizace: 5 za každý nesprávně uvázaný uzel"
+      parcours: "Sleduje se jen samotný průjezd tratí – žádné dotyky bójí!"
+    # Langnamen der Bojen-Seiten je Bezeichnungs-Schema (siehe beschriftungen). Sie stehen nur im
+    # Hinweis hinter „=“ („2. znak = strana: R = vpravo“), darum klein wie im tschechischen Satz.
+    # „Land“ ist das Ufer (Glossar country: „Land 1“ der Bojen = „břeh 1“), „See“ die Wasserseite.
+    bezeichnungen:
+      rl: { seiteAlang: "vpravo", seiteBlang: "vlevo" }
+      ls: { seiteAlang: "břeh", seiteBlang: "voda" }
+      sl: { seiteAlang: "voda", seiteBlang: "břeh" }
+      kh: { seiteAlang: "nábřeží", seiteBlang: "přístav" }
+      pfeile: { seiteAlang: "vpravo", seiteBlang: "vlevo" }
+      ia:
+        seiteAlang: "vpravo"
+        seiteBlang: "vlevo"
+        iahinweis: "Branky 1–4: I = vnitřní, A = vnější (místo R/L; branka 5/start/cíl zůstávají R/L)"
+    # Titel und Spaltennamen. Gleiche Schreibweise wie im Deutschen (Start, Σ ...) ergibt
+    # zweisprachig keine Dopplung.
+    texte:
+      "Zeit": "Čas"
+      "Zeit 1": "Čas 1"
+      "Zeit 2": "Čas 2"
+      "Zeit 3": "Čas 3"
+      "Elektronische Zeiterfassung": "Elektronická časomíra"
+      # Spaltenkopf neben „Stopky 1“: Adjektiv zu „časomíra“ wie assist.timing.e (Review B1 28.11.2026).
+      "Elektronisch": "Elektronická"
+      "Stoppuhr": "Stopky"
+      "Stoppuhr 1": "Stopky 1"
+      "Stoppuhr 2": "Stopky 2"
+      "Stoppuhr 3": "Stopky 3"
+      "Steg": "Molo"
+      "Vorsteg": "Vstup na molo"
+      "Tor 1": "Branka 1"
+      "Tor 2": "Branka 2"
+      "Tor 3": "Branka 3"
+      "Tor 4": "Branka 4"
+      "Tor 5": "Branka 5"
+      "Tor 5 + Parcours": "Branka 5 + trať"
+      "Tor 5 tief": "Branka 5 hluboká"
+      "Tor 1 / 3 / 5": "Branky 1 / 3 / 5"
+      "Tor 2 / 4 / 5": "Branky 2 / 4 / 5"
+      "Mann-über-Bord": "Muž přes palubu"
+      # Glossar man_over_board: „MOB“ wie im tschechischen Segeln (MOB manévr).
+      "MüB": "MOB"
+      # Fehlercodes und ihre Punkte (config/kurzform.ts: allein „Fehler“/„Fehlerpunkte“, neben Bojen
+      # „Fehler Tor 5“/„F-Pkt.“): die Code-Spalte „kódy“ wie am Steg („Odplutí: kódy“), die Punkte
+      # „penalizace“/„penal.“ – Englisch nennt beide „penalty“, auf Tschechisch stünde sonst zweimal
+      # „Penalizace“ nebeneinander.
+      "Fehler Tor 5": "Branka 5: kódy"
+      "Fehler MüB": "MOB: kódy"
+      "MüB Fehler": "MOB: kódy"
+      "F-Pkt.": "Penal."
+      "MüB Punkte": "MOB: penal."
+      "Parcours": "Trať"
+      "Parallelslalom": "Paralelní slalom"
+      "Start": "Start"
+      "Ziel": "Cíl"
+      "Start/Ziel": "Start/cíl"
+      "Rechts": "Vpravo"
+      "Links": "Vlevo"
+      "Land 1": "Břeh 1"
+      "Land 2": "Břeh 2"
+      "Wasser 1": "Voda 1"
+      "Wasser 2": "Voda 2"
+      "Boje 1": "Bóje 1"
+      "Boje 2": "Bóje 2"
+      "Boje 3": "Bóje 3"
+      "Boje 4": "Bóje 4"
+      "Boje 5": "Bóje 5"
+      "Speed 1": "Rychlost 1"
+      "Speed 2": "Rychlost 2"
+      "Sp. 1": "Rychl. 1"
+      "Sp. 2": "Rychl. 2"
+      "Fehler": "Kódy penal."
+      "Tor 5 Fehler": "Branka 5: kódy"
+      # Regel 960 Pkt. 4.1 „leaving the starting pontoon“ und Pkt. 4.1.1 „Mooring“ (wie en.yaml);
+      # „kódy“ nimmt die Codes der Legende auf, „penal.“ deren Strafsekunden (Pkt. 5.3 „Penalties“).
+      "Fehler AB": "Odplutí: kódy"
+      "Fehler AN": "Přistání: kódy"
+      "F-Pkt. AB": "Odplutí: penal."
+      "F-Pkt. AN": "Přistání: penal."
+      "Fehlerpunkte": "Penalizace"
+      "Bemerkung": "Poznámka"
+      "Disq.": "Diskv."
+      "Σ": "Σ"
+      # Knoten nach Regel 960 Pkt. 4.3.1 (Reef knot, Bowline, Half-hitch, Clove-hitch), Namen nach
+      # cs.wikipedia „Seznam uzlů“; Klampe = Half-hitch = „knagovací uzel“ (Lektorat 28.11.2026,
+      # Glossar half_hitch).
+      "Knoten": "Uzly"
+      "Kreuzknoten": "Ambul. spojka"
+      "Palstek": "Dračí smyčka"
+      "Schotstek": "Škotová spojka"
+      "Webleinstek": "Lodní smyčka"
+      "Klampe": "Knagovací uzel"
+    # Menünamen der Positionen (SP-08, noch zu bestätigen). Eigennamen der Aufbauten (Möwe) bleiben.
+    menue:
+      "Zeitnahme": "Časomíra"
+      "Steg (Ablegen / Anlegen)": "Molo (odplutí / přistání)"
+      "Vorsteg": "Vstup na molo"
+      "Tor 5 (Einfahrt)": "Branka 5 (vjezd)"
+      "Tor 5 (Einfahrt + Parcoursüberwachung)": "Branka 5 (vjezd + sledování trati)"
+      "Tor 5 (Einfahrt + Parcoursüberwachung mit Start und Ziel)": "Branka 5 (vjezd + sledování trati se startem a cílem)"
+      "Mann-über-Bord / Schikane": "Muž přes palubu / šikana"
+      "Parcours einfach (nur Fahrweg)": "Trať jednoduchá (jen průjezd)"
+      "Parcours einfach mit Start und Ziel": "Trať jednoduchá se startem a cílem"
+      "Knoten": "Uzly"
+      "Elektronische Zeiterfassung mit Start und Ziel": "Elektronická časomíra se startem a cílem"
+      "Tore 1 / 3 / 5 mit Fehler Tor 5 (Möwe)": "Branky 1 / 3 / 5 s penalizací branky 5 (Möwe)"
+      "Tore 2 / 4 / 5 von links (Möwe)": "Branky 2 / 4 / 5 zleva (Möwe)"
+      "Start/Ziel (Zeitnahme + Start-/Zieltor-Bojen)": "Start/cíl (časomíra + bóje startovní a cílové branky)"
+      "Rechts (Tor 1 / 3 + Mann-über-Bord)": "Vpravo (branky 1 / 3 + muž přes palubu)"
+      "Links (Tor 2 / 4 / 5 + Speedbojen)": "Vlevo (branky 2 / 4 / 5 + rychlostní bóje)"
+      "Tore 1 / 3 / 5": "Branky 1 / 3 / 5"
+      "Tore 1 / 3 / 5 ohne Start/Ziel": "Branky 1 / 3 / 5 bez startu a cíle"
+      "Tore 2 / 4 / 5": "Branky 2 / 4 / 5"
+      "Tore 2 / 4 / 5 ohne Start/Ziel": "Branky 2 / 4 / 5 bez startu a cíle"
+      "Tore 1 / 3 / 5 (frontal)": "Branky 1 / 3 / 5 (čelně)"
+      "Tore 2 / 4 / 5 (frontal)": "Branky 2 / 4 / 5 (čelně)"
+      "Parallelslalom (nur Fahrweg)": "Paralelní slalom (jen průjezd)"
+    # Texte des UIM-Regelwerks nach Code (A-10) – die Vorlage ist der englische Wortlaut nach
+    # Regel 960 Pkt. 5.3 in regelwerke/uim-2026.yaml (`en`, `titelEn` …). Die Codes 6, 7, 19, 20
+    # („2nd and 3rd attempt each element“) meinen einen neuen Anlauf an EINEM Element: „pokus u
+    # prvku“, nicht „jízda“ (das ist attempt = ganze Fahrt; Glossar attempt). „safety belt“ ist
+    # der Rettungsring (Pkt. 5.3, auch „lifebuoy“) = „záchranný kruh“.
+    regelwerke:
+      uim-2026:
+        quelle: "UIM Circuit Rulebook 2026, pravidlo 960 Formula Future, bod 5.3 Penalties"
+        einheit: "sekundy"
+        fehlerHinweis: "Penalizace lze kombinovat: každý zapsaný kód se počítá zvlášť a sekundy se sčítají (2. a 3. pokus: kód lze zapsat dvakrát, např. 2x6)."
+        legendeHinweise:
+          - "Trestné sekundy se přičítají k ujetému času."
+          - "Manévr muž přes palubu jedou jen kategorie 4 a 5."
+        disqualifikationen:
+          # Wie der englische Wortlaut „4th attempt of the racecourse“ (Review B1 28.11.2026, Rulebook-Nähe);
+          # die Codes 6/7/19/20 darüber nennen das Element.
+          D: "4. pokus na trati"
+          E: "Sezení na boku nafukovacího člunu nebo vyklánění se"
+          F: "Stání při manévrování nebo paralelním slalomu"
+          J: "Chyba při průjezdu tratí (kromě výše uvedených)"
+          Q: "Člun couvá při manévru muž přes palubu"
+          X: "Nestartoval"
+        direktpunkte:
+          Bojen: { titel: "Bóje", text: "Dotyk bóje" }
+          Knoten: { titel: "Uzly", text: "Nesprávně uvázaný uzel, každý (max. 60 sekund na uzel)" }
+        kataloge:
+          stegAblegen:
+            titel: "Odplutí od startovního mola"
+            fehler:
+              "3": "Další dotyk startovního mola"
+              "6": "2. a 3. pokus u každého prvku trati (za každý pokus)"
+          stegAnlegen:
+            titel: "Přistání"
+            fehler:
+              "7": "2. a 3. pokus u každého prvku trati (za každý pokus)"
+              "9": "Náraz do přistávacího mola (odraz o více než 300 mm během 1 sekundy, bod 4.1.1)"
+              "11": "Couvání při přibližování k molu"
+              "12": "Člun se u přistávacího mola nezastavil, když jezdec vystrčil ruce z člunu"
+          tor5:
+            titel: "Vjezd do branky 5:"
+            fehler:
+              "1": "Člun neprojel brankou celou svou délkou"
+              "20": "2. a 3. pokus u každého prvku trati (za každý pokus)"
+          mueb:
+            titel: "Penalizace (muž přes palubu):"
+            fehler:
+              "14": "Zvednutí záchranného kruhu jednou rukou"
+              "15": "Položení záchranného kruhu jednou rukou"
+              "17": "Člun se u značky při manévru muž přes palubu nezastavil"
+              "18": "Záchranný kruh nezvednut nad hlavu (tj. níže než hlava jezdce)"
+              "19": "2. a 3. pokus u každého prvku trati (za každý pokus)"
+              "21": "Upuštění nebo hození záchranného kruhu u značky"
+              "22": "Druhý pokus o zvednutí záchranného kruhu"

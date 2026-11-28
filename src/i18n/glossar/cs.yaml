@@ -1,0 +1,635 @@
+# =====================================================================================================================
+# Glossar Tschechisch (cs, Čeština): Stilregeln und Begriffe der Übersetzung (Plan Sprachen 28.11.2026, §5.3/§5.4,
+# Scheiben B0/B1 – cs ist die Pilotsprache)
+# =====================================================================================================================
+# Format im Kopf von glossar/begriffe.yaml: `stil` frei für Menschen, `begriffe.<id>` je Begriff `text` (Grundform),
+# `stamm`, `kurz`, `hinweis`. Gelesen von scripts/sprachen-bericht.ts (Glossar-Lücken: ein Schlüssel nennt den Begriff
+# englisch, die Übersetzung enthält aber weder `stamm` noch `kurz`) und src/i18n/glossar.test.ts (Aufbau). Nicht
+# gebündelt. Begriffe mit `unuebersetzt` (Dolphin, O.O.D., UIM, IOC, Codes, Bojen-Kürzel, Σ, Dummy, Alcatraz, ntfy,
+# Formula Future) stehen hier nicht – sie bleiben wörtlich.
+#
+# Stamm: was JEDE gebeugte Form enthält (sieben Fälle, Einzahl und Mehrzahl). Im Tschechischen ist er oft kürzer als
+# das Wort, weil der Stamm wechselt (trať/trati, branka/brance/branek, uzel/uzlu): Ein kurzer Stamm deckt im Bericht
+# auch fremde Wörter („tra“ steht auch in „strana“) – das zählt nur in Schlüsseln, deren englischer Text den Begriff
+# nennt, und ist dort selten; ein zu langer meldete richtige Übersetzungen (ein Agent „verbesserte“ sie dann in den
+# Nominativ). Wo ein vollständiger Stamm nicht geht oder zu viel deckte, nennt `hinweis` die Formen, die fehlen.
+# `text` und `kurz` stehen klein (Grundform); am Satzanfang, in Überschriften und Spaltenköpfen groß.
+#
+# Grundlage (28.11.2026): begriffe.yaml (Erklärungen, Belege aus Regel 960) und die englischen Kataloge. Eine
+# tschechische Fassung der Regel 960 gibt es nicht; die Fachwörter folgen dem tschechischen Wassersport mit Toren,
+# Strafsekunden und Wertungslisten – den Rafting-Regeln des tschechischen Kanuverbands (Pravidla raftingu 2022, SVoČR,
+# veröffentlicht auf kanoe.cz: trať, branka/branky/branek, jízda, „Do výsledku se započítává čas lepší jízdy“,
+# penalizace, trestný čas, diskvalifikace, rozhodčí/brankoví rozhodčí, startovní listina, startovní pořadí, výsledková
+# listina, vyvěšení výsledků, věkové kategorie, náhradník, časoměřiči, dodatečné přihlášky, „opravná jízda“ nach
+# Störung oder „selhání časomíry“) – und den Knotennamen der tschechischen Wikipedia („Seznam uzlů“, „Lodní smyčka“,
+# „Ambulanční spojka“). Entwurf eines Agenten ohne Muttersprachler (SP-12) – noch zu bestätigen wie alle Auslegungen
+# des Plans; die Wörter mit `hinweis` „unsicher“ zuerst. Datenschutz: keine echten Namen – das Repo ist öffentlich.
+# Lektorat (28.11.2026, zweiter Agent, ebenfalls ohne Muttersprachler): half_hitch von „poloviční lodní smyčka“ (= im
+# Tschechischen der Halbmastwurf der Kletterer) auf „knagovací uzel“ (Cleat Hitch der Kapitänskurse, wie deutsch
+# „Klampe“); Kürzel „diskv.“ statt „disk.“; Kurzform paralelní slalom ausgeschrieben; Stämme „přist“ und „povol“ (decken
+# die Verbformen); Zahlformen gegen Intl nachgerechnet (21/22 im Kroatischen und Polnischen richtig gestellt),
+# Präpositionen vor {n}. Zum Re-run zusätzlich die Regeln der Plochá dráha (AČR, Příloha N 070) gelesen.
+
+stil:
+  anrede: >-
+    Förmlich (vykání, 2. Person Plural): „Zadejte datum.“, „Vyberte kategorii.“, „Máte neuložené změny.“ – „vy/váš“
+    in der Oberfläche klein (groß nur in Briefen). Wo es geht unpersönlich: „Uloženo.“, „Soubor nelze otevřít.“,
+    „Hodnoty se uloží hned.“ (reflexives Passiv). Nie Duzen (tykání) – auch nicht auf dem WKR-Gerät, in der Übung,
+    auf der Anzeigetafel oder der Zuschauerliste.
+  knoepfe: >-
+    Infinitiv, wie Windows, Android und iOS auf Tschechisch: „Uložit“, „Zrušit“, „Tisknout“, „Spárovat“, „Vrátit“,
+    „Zavřít“; ebenso Menüeinträge und Links, die etwas tun. Anweisungen in Sätzen im Imperativ der 2. Person Plural
+    (Klepněte na „Uložit“. Zvolte trať.). Reiter, Überschriften und Spaltenköpfe als Substantiv („Nastavení“,
+    „Vážení“, „Zápis“). „OK“ bleibt. Knöpfe der WKR-Maske möglichst ein Wort (Großschrift wie en/: „TAM“, „ZPĚT“).
+  anfuehrungszeichen: >-
+    „…“ (U+201E unten, U+201C oben) wie im Deutschen, innen ‚…‘ (U+201A, U+2018). Nie "…", “…” (englisch) oder »…«.
+    Wo en/ einen Knopf oder Reiter in “…” nennt (under “Settings”), steht er tschechisch in „…“ (v „Nastavení“) – mit
+    dem Namen genau wie im tschechischen Katalog.
+  datum: >-
+    Eingabefeld (`date.pattern`): „DD.MM.RRRR“ (den, měsíc, rok) – passend zu SPRACHDATEN.cs.datum = punkt. Die App
+    schreibt „28.11.2026“ ohne Leerzeichen (A-3), obwohl die tschechische Norm „28. 11. 2026“ kennt; gelesen wird auch
+    mit Leerzeichen, mit Schlusspunkt und als 2026-11-28 (A-4) – `date.title` zählt die erkannten Formen auf wie en/.
+    Uhrzeit 24 Stunden mit Doppelpunkt („14:05“); Monats- und Tagesnamen klein („listopad“, „sobota“).
+  dezimalzeichen: >-
+    Komma (SPRACHDATEN.cs.dezimal = ','): „5,5 kg“, „62,35 s“ – kommt aus dezimalzeichen(), nie fest in den Text.
+    Zwischen Zahl und Einheit ein Leerzeichen („26 kg“, „5 s“, „5 %“). Ordnungszahlen mit Punkt wie im Deutschen
+    („1. jízda“, „2. kolo“ für „1st attempt“, „2nd heat“). Tausender kommen kaum vor (sonst Leerzeichen, nie Punkt).
+  zahlformen:
+    folge: >-
+      SPRACHDATEN.cs.plural = [one, few, other] – im Katalog genau drei Formen in dieser Folge, getrennt durch „ | “,
+      in jeder Form derselbe Platzhalter {n}.
+    one: "1 – Nominativ Singular („1 jezdec“)"
+    few: "2, 3, 4 – Nominativ Plural („2 jezdci“)"
+    other: >-
+      0, 5 bis 20, 21, 22, 23, 24, 25 … 100, 101 … – im Nominativ/Akkusativ der Genitiv Plural („5 jezdců“), das Verb
+      dann in der 3. Person Singular, in der Vergangenheit sächlich („5 jezdců čeká“, „5 jezdců startovalo“). Anders
+      als im Kroatischen (21 one, 22 few) und im Polnischen (21 many, 22 few) zählt hinter 20 nur die ganze Zahl:
+      Intl.PluralRules('cs') liefert für 0, 21, 22, 101, 102 „other“ (geprüft 28.11.2026, Node; Slowakisch gleich).
+    brueche: >-
+      Brüche (1,5) sind bei Intl „many“; die App nimmt dann die letzte Form (A-2), richtig wäre der Genitiv Singular
+      („1,5 kilogramu“). Darum Zahlformen nur für Zählbares (Starter, Starts, Seiten, Geräte), Maße mit Einheitenkürzel
+      ohne Zahlform („{kg} kg“).
+    andereFaelle: >-
+      Steht das gezählte Wort nicht im Nominativ/Akkusativ, folgt es auch nach 5 und mehr dem Fall des Satzes:
+      „u {n} jezdce | u {n} jezdců | u {n} jezdců“ (Genitiv), „pro {n} jezdce | pro {n} jezdce | pro {n} jezdců“
+      (Akkusativ: bei belebten Maskulina wie jezdec in Einzahl UND Mehrzahl anders als der Nominativ – „Vyberte 2
+      jezdce“, nicht „jezdci“). Im Zweifel den Satz so bauen, dass die Zahl im Nominativ steht. Nie eine vokalisierende Präposition (s/se, k/ke, v/ve, z/ze) direkt vor {n}: Die Form
+      hängt an der gesprochenen Zahl („se 2“, „se 3“, „se 4“, „se 7“, aber „s 5“, „s 1“) – den Satz umstellen („u“,
+      „pro“, „po“, „na“ haben keine zweite Form).
+    beispiel: "'{n} jezdec | {n} jezdci | {n} jezdců' (Starter = driver = jezdec; das Muster „startující“ im Plan §1.2 ist nur ein Beispiel)"
+    beispiele:
+      "1": 1 jezdec (one)
+      "2": 2 jezdci (few)
+      "5": 5 jezdců (other)
+      "11": 11 jezdců (other)
+      "21": 21 jezdců (other – nicht one wie im Kroatischen)
+      "22": 22 jezdců (other – nicht few wie im Polnischen und Kroatischen)
+    mitVerb: "'{n} jezdec čeká | {n} jezdci čekají | {n} jezdců čeká'"
+  grossKlein: >-
+    Satzstil überall – Überschriften, Reiter, Knöpfe, Spaltenköpfe, Listentitel: nur das erste Wort groß
+    („Výsledková listina“, „Startovní pořadí“, „Soutěž družstev“), nie Title Case wie im Englischen („Results Sorted By
+    Ranking“ → „Výsledky podle pořadí“). Groß bleiben Eigennamen und Feste: „Dolphin“, „UIM“, „O.O.D.“, „IOC“, „Formula
+    Future“, „Alcatraz“, Namen von Veranstaltungen und von Hand vergebene Namen eines Parcours. Kategorien im Satz klein
+    („kategorie 3“, „kategorie Dolphin“). Nach einem Doppelpunkt klein weiter. Großschrift-Bänder (PRACTICE) groß.
+  laengenregel: >-
+    Kurzschlüssel (i18n/pruefung.ts KURZ_SCHLUESSEL: nav.*, *.reiter.*, results.col.*, individual.col.*, short.*,
+    bogen.*, Knöpfe der WKR-Maske mit englischem Text ≤ 16 Zeichen, dazu `texte` aus config/i18n/cs.yaml) haben
+    höchstens max(⌊1,5 × en⌋, en + 6) Zeichen (Codepunkte; bei Zahlformen zählt die längste). Beispiele: „Cl.“ 3 → ≤ 9,
+    „Pen.“ 4 → ≤ 10, „Gate 1“ 6 → ≤ 12, „Reef knot“ 9 → ≤ 15, „Half-hitch“ 10 → ≤ 16, „Late entries“ 12 → ≤ 18,
+    „Race official“ 13 → ≤ 19. Tschechisch ist meist länger als Englisch: zuerst die feste Kurzform `kurz` unten, dann
+    die üblichen Kürzel mit Punkt (abkuerzungen); keine selbst erfundenen Kürzel ohne Punkt. Codes, Ziffern,
+    Startnummern und Einheiten bleiben ungekürzt. Alle `kurz` unten halten die Grenze ihres englischen Gegenstücks.
+  abkuerzungen: >-
+    Ein Kürzel, das das Wort abschneidet, endet mit Punkt – geschnitten wird vor einem Vokal („penal.“, „odpl.“,
+    „přist.“, „rozh.“, „diskv.“). Ein Kürzel darf kein anderes Wort ergeben („disk.“ = Laufwerk/Diskus, „par.“ =
+    paragraf) – dann länger schneiden oder ausschreiben. Üblich: č. (číslo), st. č. (startovní číslo), kat. (kategorie), poř. (pořadí), vč. (včetně),
+    str. (stránka), prům. (průměrný), dat. nar. (datum narození), max., min. (minimum), tj., např., cca (ohne Punkt).
+    Einheiten ohne Punkt: s, min, h, kg, g, mm, m.
+  unuebersetzt: >-
+    Wie A-22 und begriffe.yaml `unuebersetzt`: Codes und Disq.-Buchstaben (A, D, E, F, J, Q, X; „2x6“), Bojen-Kürzel
+    (H/R, R/L, I/A – die Legende erklärt sie tschechisch: H = cesta tam, R = cesta zpět …), „Dolphin“, „Formula
+    Future“, „O.O.D.“, „UIM“, „IOC“ und die Kürzel GER/CZE, „Dummy“ (Mehrzahl im Satz „dummy“ unverändert), „Σ“,
+    „Alcatraz“, „ntfy“, Platzhalter {name}, URLs, Startnummern, Zeiten, Einheiten, Lizenznamen, Geräte- und
+    Dienstnamen (iPad, GitHub, YAML), die Kürzel M/F (A-13). „Start“ ist zugleich tschechisch (start, startu, startem).
+  geschlecht: >-
+    Generisches Maskulinum („jezdec“, „spolujezdec“; „rozhodčí“ ist für beide gleich); keine Doppelformen
+    „jezdec/jezdkyně“. Partizipien, die nach dem Geschlecht des Starters gingen, möglichst unpersönlich fassen
+    („Odstoupení zapsáno.“ statt „Jezdec odstoupil.“); feste Vermerke auf Listen („nestartoval“) bleiben in der
+    Grundform.
+  typografie: >-
+    Unicode NFC, lateinische Schrift mit Háček und Čárka (č ď ě ň ř š ť ž, á é í ó ú ů ý). Gedankenstrich „–“ mit
+    Leerzeichen, Bindestrich ohne; Bereiche mit „–“ ohne Leerzeichen („5–7“, „E–3“, „6–7 let“). Einbuchstabige Präpositionen (k, s, v, z, o, u) dürfen in der Oberfläche am
+    Zeilenende stehen – keine geschützten Leerzeichen in den Katalogen; die Silbentrennung macht der Browser mit
+    lang=cs (A-23).
+  quellen: >-
+    Für eine Prüfung durch Muttersprachler (SP-12) zuerst: trať/parkur (racecourse/course), jízda (attempt), etapa
+    (stage), rozjížďka/kolo/rozjezd (preliminary heat/heat/re-run), odplutí/přistání (leaving/mooring), knagovací
+    uzel (half-hitch, im Lektorat ersetzt), kategorie (class), prokládání/pruh (interleaving/lane), povolení startu
+    (start release), průvodka (checklist). Die Motorbootsprache des tschechischen Verbands (SVM ČR) konnte nicht
+    eingesehen werden. Weitere Belege (Lektorat 28.11.2026): cs.wikipedia „Ambulanční spojka“ (= Reef knot, auch
+    refový uzel), „Seznam uzlů“ (Dračí smyčka = bowline, Lodní smyčka = clove hitch, Poloviční lodní smyčka =
+    Halbmastwurf zum Sichern), Kapitänskurse (kapitansky-kurz.cz: Knagovací uzel = Cleat Hitch, Dračí smyčka = Bow
+    Line), Plochá dráha AČR Příloha N 070 (rozjížďka, dodatková jízda, opakovaná jízda, „N = nestartoval“).
+  probebilder: >-
+    Aus den Probebildern der Pilotsprachen cs und ar (Scheibe B1, 28.11.2026: Handy 390 × 844, Anzeigetafel
+    1280 × 720, WKR-Bogen A4) – gilt in jeder Sprache zusätzlich zur Längengrenze: (1) Hauptknöpfe im Fuß der
+    WKR-Maske (wkr.geraet.fehlerfrei, fehlerfrei.ab/.an, inOrdnung) haben am Handy 145 px für den Text bei 24 px fett,
+    rund 10 Zeichen je Zeile. Kein Wort darin länger als 10 Zeichen: Sonst trennt der Browser (hyphens: auto) mitten
+    im Wort („Bez penali-“ + „zace ✓“); dann ein kürzeres, gängiges Wort statt des Glossarbegriffs. Das ✓ darf in die
+    zweite Zeile rutschen – auch Englisch tut es („No penalty ✓“). (2) Zeilenköpfe der Bojen-Maske („Tor 1“ aus
+    config/i18n/<id>.yaml `texte`) sind 4,2em breit, etwa 7 Zeichen; länger rutscht die Nummer in die zweite Zeile
+    („Branka“ / „1“) – erlaubt, nicht dafür kürzen. (3) Spaltenköpfe der Bögen im Paar „X / English“ brechen
+    ausgewogen (styles/bogen.css `text-wrap: balance`); ein Teil bis etwa 10 Zeichen steht über zwei Tor-Spalten in
+    einer Zeile. (4) Ein Platzhalter {klasse} bringt sein eigenes Wort im Nominativ mit („Kategorie Dolphin“, „الفئة
+    Dolphin“): davor keine Fügung, die eine gebeugte oder kleingeschriebene Klasse verlangte, sondern ein Gedankenstrich
+    („Trať – {klasse}“). (5) Was der Code setzt, nicht im Text vorwegnehmen: Silbentrennung, Richtung (Bidi),
+    Dezimalzeichen, Isolierung lateinischer Namen im arabischen Satz.
+  probebilderCs: >-
+    Probebilder B1 (28.11.2026): Hauptknopf „Bez chyb ✓“ (wie deutsch „Fehlerfrei“) statt „Bez penalizace ✓“ – bewusst
+    ohne den Glossarbegriff penalty, der Bericht meldet die Lücke, sie ist gewollt; in Sätzen und Listen bleibt „bez
+    penalizace“. „Odplutí OK ✓“/„Přistání OK ✓“ brechen nur das ✓ um (wie en/). Bildunterschrift der Zeichnung „Trať –
+    {klasse}“. Übrige Bilder (Starter, Tafel, Bogen „cs + English“, Übung) ohne Überlauf und ohne deutsche Reste.
+
+begriffe:
+  # -------------------------------------------------------------------------------------------------------------------
+  # Rulebook (Regel 960)
+  # -------------------------------------------------------------------------------------------------------------------
+  driver:
+    text: jezdec
+    stamm: jezd
+    hinweis: "jezdec, jezdce, jezdci, jezdců, jezdcem – alle mit „jezd“ (steckt auch in spolujezdec und rozjezd – selten im selben Text). Im Wassermotorsport üblich; „závodník“ (Rafting-Regeln) ist allgemeiner – nicht mischen."
+  race_official:
+    text: rozhodčí
+    kurz: rozh.
+    hinweis: "Für „WKR“ immer „rozhodčí“ (undekliniert im Stamm: rozhodčího, rozhodčímu, rozhodčích); „WKR-Liste/-Bogen“ = „arch rozhodčího“, „seznam rozhodčího“. Wie die Rafting-Regeln (brankoví rozhodčí, rozhodčí na trati); nie „soudce“ (judge, Protest Judge). Kürzel „rozh.“ nur, wo der Platz fehlt."
+  racecourse:
+    text: trať
+    stamm: tra
+    kurz: trať
+    hinweis: "Unsicher (Wahl der Fachsprache). trať, trati, tratě, tratí – gemeinsam nur „tra“ (deckt im Bericht auch strana, trasa, registrace). Parallelslalom „trať A“, „trať B“ wie im Ski-Parallelslalom; von course (parkur) getrennt halten."
+  course:
+    text: parkur
+    hinweis: "Unsicher. Der an der Veranstaltung aufgebaute Parcours („Parkur 1“, „Parkur 2“; parkur, parkuru, parkurem – alle mit „parkur“), wie im Agility und im Springreiten ein Hindernislauf in fester Folge. Getrennt von racecourse = trať, wie Englisch course/racecourse trennt. Ein von Hand vergebener Name bleibt."
+  attempt:
+    text: jízda
+    stamm: jízd
+    kurz: jízda
+    hinweis: "Unsicher, Alternative „pokus“ (wörtlich attempt). „jízda“ wie die Rafting-Regeln („dvou jízd“, „čas lepší jízdy“); jízda, jízdy, jízdě, jízdu, jízd. Ordnungszahl vorn: „1. jízda“. Falle: „2nd and 3rd attempt each element“ ist ein neuer Anlauf an EINEM Element (prvek) – dort „2. a 3. pokus u každého prvku“ (ohne „jízd“, der Bericht meldet diese vier Codetexte bewusst)."
+  element:
+    text: prvek
+    stamm: prv
+    hinweis: "prvek, prvku, prvky, prvků, prvcích – gemeinsam nur „prv“ (deckt auch „první“). „Prvek trati“ = Element des Parcours; kommt nur in den Codetexten 6, 7, 19, 20 vor."
+  manoeuvring:
+    text: manévrování
+    stamm: manévrov
+    hinweis: "Deckt auch das Adjektiv (manévrovací trať = manoeuvring racecourse)."
+  parallel_slalom:
+    text: paralelní slalom
+    stamm: paralel
+    kurz: paralelní slalom
+    hinweis: "Kurzform = ganzes Wort: 16 Zeichen halten die Grenze 22 („parallel slalom“); „par.“ ist kein übliches Kürzel (liest sich wie paragraf)."
+  stage:
+    text: etapa
+    stamm: etap
+    hinweis: "Unsicher. Gewerteter Abschnitt (Manövrieren, Parallelslalom) – im Tschechischen auch allgemein „Phase“, klingt aber zuerst nach Radsport/Rallye (etapa Tour de France, Dakaru). Alternativen „část soutěže“ oder „disciplína“ (so sagen es die Rafting-Regeln für sjezd, slalom, sprint; in Regel 960 Pkt. 5.1 meint „stage“ genau die Disziplin). Im englischen Katalog steht „stage“ heute nur im Zitat aus Pkt. 5.1 (notScored.hint)."
+  heat:
+    text: kolo
+    stamm: kol
+    hinweis: "Runde des Parallelslaloms („1. kolo“). kolo, kola, kole, kolem, kol – gemeinsam nur „kol“ (deckt auch kolem, kolik, protokol). Nie „jízda“ (das ist attempt)."
+  preliminary_heat:
+    text: rozjížďka
+    stamm: rozjíž
+    kurz: rozjížďka
+    hinweis: "Wie im Kanu- und Rudersport (rozjížďky – semifinále – finále). rozjížďka, rozjížďce, rozjížděk – gemeinsam „rozjíž“. Nicht verwechseln mit re-run = rozjezd."
+  semi_final:
+    text: semifinále
+    stamm: semifinál
+    kurz: semifinále
+  final:
+    text: finále
+    stamm: finál
+    hinweis: "finále bleibt in allen Fällen gleich; „finál“ deckt auch das Adjektiv (finálová jízda)."
+  re_run:
+    text: rozjezd
+    kurz: rozjezd
+    hinweis: "Entscheidungsfahrt nach Gleichstand (sportsprachlich, vor allem Presse, „rozjezd o …“); rozjezd, rozjezdu, rozjezdy – alle mit „rozjezd“. Nie dasselbe Wort wie repeat (opravná jízda). Unsicher: klingt ähnlich wie rozjížďka (preliminary heat) – falls verwechselt, „rozjezd při rovnosti“. Lektorat 28.11.2026: Die amtlichen Regeln der Plochá dráha (AČR, Příloha N 070, Art. 070.11.3 „Rovnost jezdců“) sagen „rozjížďka k vyřešení rovnosti bodů“ bzw. „dodatková jízda“ – beides hier nicht nehmen: rozjížďka ist schon der Vorlauf, und „jízda“ ist attempt (ein Re-run besteht aus zwei jízdy). Muttersprachler fragen (SP-12)."
+  qualified:
+    text: postupuje
+    stamm: postup
+    kurz: postup
+    hinweis: "Vermerk „postupuje“ (rückt vor) statt „kvalifikován/a“ – ohne Geschlecht."
+  gate:
+    text: branka
+    stamm: bran
+    kurz: branka
+    hinweis: "Wie im Kanuslalom und in den Rafting-Regeln (branka, branky, brance, branek – gemeinsam nur „bran“; deckt im Bericht auch vybraný). Nicht „brána“. „Vjezd do branky 5“ = Entering gate 5."
+  buoy:
+    text: bóje
+    stamm: bój
+    kurz: bóje
+    hinweis: "bóje, bóji, bójí – „bój“ deckt auch die Verkleinerung bójka."
+  pontoon:
+    text: molo
+    stamm: mol
+    kurz: molo
+    hinweis: "Startovní molo (Schwimmsteg); molo, mola, mole, molem – gemeinsam „mol“."
+  leaving:
+    text: odplutí
+    stamm: odplu
+    kurz: odpl.
+    hinweis: "Unsicher. Ablegen vom Steg; deckt odplutí, odplout, odpluje. Spalten „Odplutí: kódy“, „Odplutí: penal.“"
+  mooring:
+    text: přistání
+    stamm: přist
+    kurz: přist.
+    hinweis: "Unsicher, Alternative „připlutí“. Anlegen am Steg ohne Aufprall („přistát k molu“, wie přístav); „přist“ deckt přistání, přistát, přistávací und auch přistane, přistál (mit kurzem a)."
+  start:
+    text: start
+    kurz: start
+    hinweis: "Tschechisch gleich (start, startu, startem, starty). „Start/cíl“ für Start/Finish."
+  finish:
+    text: cíl
+    kurz: cíl
+    hinweis: "Ziel(linie) – cíl, cíle, cílem, cílová čára (finishing line). Nicht „konec“."
+  man_over_board:
+    text: muž přes palubu
+    stamm: přes palubu
+    kurz: MOB
+    hinweis: "Wie im tschechischen Segeln, wo auch „MOB“ (MOB manévr) üblich ist – darum MOB als Kürzel statt eines neuen. Zählt als Kopie des Englischen; drückt das die Kopien-Grenze, „MPP“."
+  safety_belt:
+    text: záchranný kruh
+    stamm: kruh
+    hinweis: "Der Rettungsring (Rulebook „safety belt“, auch „lifebuoy“). „kruh“ statt „záchrann“, weil záchranná vesta (Weste) sonst mitzählte."
+  knot:
+    text: uzel
+    stamm: uz
+    kurz: uzel
+    hinweis: "uzel, uzlu, uzly, uzlů, uzlem – gemeinsam nur „uz“. Spaltenkopf „Uzly“; „Knots pen.“ = „Penal. uzly“."
+  reef_knot:
+    text: ambulanční spojka
+    stamm: ambulan
+    kurz: ambul. spojka
+    hinweis: "Name nach cs.wikipedia („Ambulanční spojka“, auch ambulantní uzel, plochá spojka, refový uzel); „ambulan“ deckt ambulanční und ambulantní."
+  bowline:
+    text: dračí smyčka
+    stamm: dračí smyč
+    kurz: dračí smyčka
+    hinweis: "cs.wikipedia „Seznam uzlů“: Bowline = dračí smyčka. Falle: „lodní smyčka“ ist NICHT bowline, sondern clove hitch."
+  clove_hitch:
+    text: lodní smyčka
+    stamm: lodní smyč
+    kurz: lodní smyčka
+    hinweis: "cs.wikipedia „Lodní smyčka“ (auch lodní uzel, „loďák“) = clove hitch. „Poloviční lodní smyčka“ ist etwas anderes (Halbmastwurf der Kletterer) – siehe half_hitch."
+  half_hitch:
+    text: knagovací uzel
+    stamm: knag
+    kurz: knagovací uzel
+    hinweis: "Unsicher, Lektorat 28.11.2026. Wie deutsch „Klampe“: Die Zeichnung im Anhang (S. 288) zeigt das Belegen an einer Klampe, tschechisch „knaga“; „Knagovací uzel (vyvazovací uzel)“ = Cleat Hitch in den jachtařské uzly der Kapitänskurse (kapitansky-kurz.cz). „knag“ deckt knaga, knagu, knagovací, zaknagovat. NICHT „poloviční lodní smyčka“: Das ist im Tschechischen der Halbmastwurf (Munter hitch, „PLS“, Sicherungsknoten der Kletterer mit HMS-Karabiner – cs.wikipedia „Seznam uzlů“: „pro jištění v horolezectví“), nicht der halbe Schlag. Ein gängiges tschechisches Fachwort für den einzelnen halben Schlag nicht gefunden („poloviční uzel/půluzel“ der Feuerwehr, HZS ČR „Uzlování“, ist der Halbknoten des Kreuzknotens). 14 Zeichen, Grenze 16 („Half-hitch“)."
+  sheet_bend:
+    text: škotová spojka
+    stamm: škotov
+    kurz: škotová spojka
+    hinweis: "cs.wikipedia „Seznam uzlů“ (auch škotový uzel)."
+  penalty:
+    text: penalizace
+    stamm: penaliz
+    kurz: penal.
+    hinweis: "Strafsekunden wie in den Rafting-Regeln („penalizace“, „trestný čas“); deckt penalizace, penalizaci, penalizovat. „Penalties“ = „Penalizace“, „penalty seconds“ = „trestné sekundy“ (dann ohne Stamm – selten)."
+  including_penalties:
+    text: včetně penalizace
+    stamm: včetně penaliz
+    kurz: vč. penal.
+    hinweis: "„Čas vč. penal.“ = „Time incl. pen.“"
+  disqualification:
+    text: diskvalifikace
+    stamm: diskvalifik
+    kurz: diskv.
+    hinweis: "Deckt diskvalifikace, diskvalifikován, diskvalifikovat. Die Buchstaben (D, E, F, J, Q, X) bleiben; „Disq. X“ = „Diskv. X“. Kurzform „diskv.“, nicht „disk.“ – das liest sich in einer Rechner-App als „disk“ (Laufwerk) und im Sport als Diskus (hod diskem)."
+  results:
+    text: výsledky
+    stamm: výsled
+    kurz: výsledky
+    hinweis: "Die Listenart „Wertungsliste“ = „výsledková listina“ (Rafting-Regeln), sonst „výsledky“; „výsled“ deckt beide und výsledek, výsledcích."
+  overall_results:
+    text: celkové výsledky
+    stamm: celkov
+    hinweis: "Auch „celkové pořadí“; „celkov“ deckt beide."
+  ranking:
+    text: pořadí
+    kurz: poř.
+    hinweis: "Spaltenkopf „Poř.“ wie auf tschechischen Ergebnislisten; pořadí bleibt in allen Fällen gleich. Teilt das Wort mit starting order (startovní pořadí) – der Bericht trennt die beiden nicht."
+  uim_points:
+    text: body UIM
+    stamm: bod
+    kurz: body UIM
+    hinweis: "Wortfolge „body UIM“ (body, bodů, bodům – gemeinsam „bod“); „UIM“ bleibt. Nicht mit „bod“ = Punkt der Regel (bod 5.3) verwechseln – im Satz „bod 5.3 pravidla“."
+  dead_heat:
+    text: rovnost
+    hinweis: "Gleichstand wie in tschechischen Regeln („při rovnosti časů rozhoduje …“); rovnost, rovnosti, rovností. „Dead-heat rule“ = „pravidlo při rovnosti“. Nicht „mrtvý“ und nicht „remíza“ (Unentschieden im Spiel)."
+  team_competition:
+    text: soutěž družstev
+    stamm: družstev
+    kurz: družstva
+    hinweis: "Reiter/Listenart kurz „Družstva“."
+  individual_competition:
+    text: soutěž jednotlivců
+    stamm: jednotlivc
+  team:
+    text: družstvo
+    stamm: družst
+    hinweis: "družstvo, družstva, družstev, družstvech – gemeinsam „družst“. Amtlicher als „tým“; nicht mischen."
+  class:
+    text: kategorie
+    stamm: kategori
+    kurz: kat.
+    hinweis: "Unsicher, Alternative „třída“ (UIM „class“, im Motorbootsport für Bootsklassen). „kategorie“ wie die Altersklassen der Rafting-Regeln („věkové kategorie“) und weil „3. třída“ im Tschechischen die Schulklasse ist. „Kategorie Dolphin“, „kategorie 3“."
+  boat:
+    text: člun
+    hinweis: "člun, člunu, čluny, člunů – nafukovací člun (Schlauchboot); nicht „loď“ (Schiff). „Malý/velký člun“ = small/large boat."
+  co_driver:
+    text: spolujezdec
+    stamm: spolujezd
+    hinweis: "Wie im Rallyesport; spolujezdec, spolujezdce, spolujezdci, spolujezdců."
+  race_number:
+    text: startovní číslo
+    stamm: čís
+    kurz: st. č.
+    hinweis: "číslo, čísla, čísel – gemeinsam „čís“. Spaltenkopf „St. č.“ wie auf tschechischen Ergebnislisten. Die Nummer selbst (E01) bleibt."
+  extra_weight:
+    text: vyrovnávací zátěž
+    stamm: zátěž
+    kurz: zátěž
+    hinweis: "Unsicher, Alternative „vyrovnávací závaží“. zátěž, zátěže, zátěží – „zátěž“ deckt alle; auch Rulebook „ballast“."
+  average_weight:
+    text: průměrná hmotnost
+    stamm: průměrn
+    kurz: prům. hmotnost
+    hinweis: "„hmotnost“ statt „váha“ (amtlich); „průměrn“ deckt průměrná, průměrné, průměrnou."
+  date_of_birth:
+    text: datum narození
+    stamm: narozen
+    kurz: dat. nar.
+  sex:
+    text: pohlaví
+    stamm: pohlav
+    kurz: pohlaví
+    hinweis: "Die Kürzel M/F bleiben (A-13)."
+  surname:
+    text: příjmení
+    stamm: příjmen
+    kurz: příjmení
+    hinweis: "„Name“ der deutschen Oberfläche = příjmení; first name = jméno."
+  nationality:
+    text: státní příslušnost
+    hinweis: "Nie „národnost“ (Volkszugehörigkeit). Auf UIM-Listen das IOC-Kürzel."
+  posting:
+    text: vyvěšení
+    stamm: vyvě
+    hinweis: "Wie die Rafting-Regeln („vyvěšení výsledků“); „vyvě“ deckt vyvěšení, vyvěšeny, vyvěsit. „time of posting“ = „čas vyvěšení“."
+  starting_order:
+    text: startovní pořadí
+    stamm: pořadí
+    kurz: start. pořadí
+    hinweis: "Wie die Rafting-Regeln; „order of starts“ = „pořadí startů“. Die Liste selbst (Reiter Startliste) darf „startovní listina“ heißen – sie enthält dann den Stamm nicht, darum im Text „startovní pořadí“ bevorzugen."
+  championship:
+    text: mistrovství
+    stamm: mistrovstv
+    hinweis: "Club championship = „klubové mistrovství“."
+
+  # -------------------------------------------------------------------------------------------------------------------
+  # Organisation (kein Rulebook-Wort)
+  # -------------------------------------------------------------------------------------------------------------------
+  small_final:
+    text: malé finále
+    stamm: finále
+    kurz: malé finále
+    hinweis: "Wie im tschechischen Mannschaftssport (Spiel um Platz 3). Stamm nur „finále“, weil „malé“ sich beugt (malého, malém finále)."
+  dropped_attempt:
+    text: škrtnutá jízda
+    stamm: škrt
+    hinweis: "Wie „škrtnutý závod“ im Segeln; „škrt“ deckt škrtnutá, škrtací, škrtat."
+  not_scored:
+    text: nehodnotit
+    stamm: nehodno
+    hinweis: "„do not score“ = „nehodnotit“, „not scored“ = „nehodnoceno“."
+  did_not_start:
+    text: nestartoval
+    stamm: nestart
+    kurz: nestartoval
+    hinweis: "Fester Vermerk der Ergebnislisten (auch für Starterinnen); im Satz unpersönlich („bez startu“ nur, wo es nicht anders geht). Der Buchstabe X bleibt."
+  penalty_code:
+    text: kód
+    kurz: kód
+    hinweis: "„penalty codes“ = „kódy penalizace“; Geräte-Code und QR-Code ebenso „kód“."
+  interleaving:
+    text: prokládání
+    stamm: proklád
+    kurz: prokládání
+    hinweis: "Unsicher, kein Fachwort bekannt. „Prokládání kategorií“; deckt prokládání, prokládaný, prokládat – „interleaved“ also „prokládaný“, nicht „proložený“ (ohne Stamm)."
+  lane:
+    text: pruh
+    kurz: pruh
+    hinweis: "Unsicher. Spur der Verzahnung („pruh A“, „dva pruhy střídavě: A, B, A, B …“) wie ein Fahrstreifen; „pruh“ deckt alle Formen außer dem seltenen Lokativ Plural „pruzích“. Kein „dráha“ (Bahn auf dem Wasser) und kein „řada“ (steckt in pořadí)."
+  operation:
+    text: provoz
+    kurz: provoz
+    hinweis: "Reiter „Provoz“ (Ablauf am Wettkampftag); „device operation“ = „provoz zařízení“. Englisch selbst vorläufig."
+  start_release:
+    text: povolení startu
+    stamm: povol
+    kurz: povolení startu
+    hinweis: "Unsicher, Alternative „uvolnění startu“. „povol“ deckt das Substantiv (povolení, povolen, povolený) und das Verb auf Knöpfen und in Sätzen („Povolit start“, „povolte“, „povoleno“)."
+  display_board:
+    text: informační tabule
+    stamm: tabul
+    hinweis: "Wie die Abfahrtstafel am Bahnhof („informační tabule“) – zeigt den laufenden und die nächsten Starts. Nicht „vývěska“ (notice board). „tabul“ deckt auch „tabulka“ (Tabelle) – selten im selben Text."
+  spectator_list:
+    text: seznam pro diváky
+    stamm: divá
+    hinweis: "„divá“ deckt diváky, diváci, diváků, divácký."
+  notice_board:
+    text: vývěska
+    stamm: vývěs
+    kurz: vývěska
+    hinweis: "Offizielle Aushangtafel; die Fassung der Wertungsliste „Vývěska“ gegenüber „Interní“. Getrennt von posting (vyvěšení – „vyvě“ ohne ý)."
+  pontoon_entry:
+    text: vstup na molo
+    stamm: vstup
+    kurz: vstup na molo
+    hinweis: "Unsicher (kein Fachwort). Wartebereich vor dem Steg; „Ke vstupu na molo za …“ = „to pontoon entry in …“."
+  checklist:
+    text: průvodka
+    stamm: průvod
+    kurz: průvodka
+    hinweis: "Unsicher. Wie die Begleitkarte einer Fertigung (výrobní průvodka), die mit den Bögen wandert und deren Schritte abgehakt werden. Die Prüfliste der Knoten am Gerät dagegen „kontrolní seznam“. „průvod“ deckt průvodka, průvodce, průvodek (auch průvodce = Assistent)."
+  results_booklet:
+    text: sborník výsledků
+    stamm: sborník
+  sheet:
+    text: arch
+    hinweis: "„záznamový arch rozhodčího“; arch, archu, archy, archů – „arch“ deckt alle außer dem seltenen Lokativ Plural „arších“. Am Gerät dieselbe Liste: „seznam rozhodčího“."
+  position:
+    text: stanoviště
+    stamm: stanoviš
+    hinweis: "Stanoviště rozhodčího; stanoviště, stanovišť, stanovištích – gemeinsam „stanoviš“."
+  setup:
+    text: rozestavení
+    stamm: rozestav
+    hinweis: "„rozestavení rozhodčích“ (wo welche WKR stehen und welche Bögen es gibt); „Aufbau-Assistent“ = „průvodce rozestavením“."
+  course_drawing:
+    text: nákres parkuru
+    stamm: nákres
+  outward:
+    text: cesta tam
+    stamm: tam
+    kurz: tam
+    hinweis: "Knopf „TAM“ gegenüber „ZPĚT“ (return), wie „tam a zpět“. Kurzer Stamm „tam“ (deckt tamto) – selten im selben Text."
+  return_run:
+    text: cesta zpět
+    stamm: zpět
+    kurz: zpět
+    hinweis: "Knopf „ZPĚT“. Darum heißt undo NICHT „Zpět“, sondern „Vrátit“ – beide Knöpfe stehen auf der WKR-Maske."
+  side:
+    text: strana
+    stamm: stran
+    hinweis: "Seite einer Boje („levá/pravá strana“). Die Druckseite (page) ist „stránka“ – zwei Wörter."
+  at_the_table:
+    text: u stolu
+    stamm: stol
+    kurz: u stolu
+  timing:
+    text: časomíra
+    stamm: časomí
+    hinweis: "Wie die Rafting-Regeln (časomíra, časoměřiči); časomíra, časomíře – gemeinsam „časomí“. Stopwatch = „stopky“, electronic timing = „elektronická časomíra“."
+  late_entries:
+    text: dodatečné přihlášky
+    stamm: dodateč
+    kurz: dodat. přihlášky
+    hinweis: "Wie die Rafting-Regeln; Einzahl „dodatečná přihláška“."
+  weighing:
+    text: vážení
+    stamm: vážen
+    kurz: vážení
+  substitute:
+    text: náhradník
+    stamm: náhradní
+    hinweis: "Wie die Rafting-Regeln; „náhradní“ deckt auch „náhradní spolujezdec“."
+  origin:
+    text: příslušnost
+    hinweis: "Verein, Bundesland oder Land, für das ein Starter fährt (oddílová/státní příslušnost); nie „původ“ (Abstammung). Steckt auch in nationality (státní příslušnost)."
+  club:
+    text: klub
+    hinweis: "Club championship = „klubové mistrovství“. „oddíl“ (Rafting-Regeln) wäre ebenso möglich – nicht mischen."
+  country:
+    text: stát
+    hinweis: "Nicht „země“ – das ist federal state (spolková země). Falle: „Land 1“ der Bojen ist das Ufer („břeh 1“)."
+  federal_state:
+    text: spolková země
+    stamm: spolkov
+  abbreviation:
+    text: zkratka
+    stamm: zkrat
+    hinweis: "zkratka, zkratce, zkratek – gemeinsam „zkrat“."
+  event:
+    text: závod
+    kurz: závod
+    hinweis: "Reiter „Závod“ (název, datum, místo závodu). „závod“ steckt auch in závodní, závodník – selten im selben Text."
+  pair:
+    text: dvojice
+    stamm: dvojic
+    hinweis: "Zwei Starter im Parallelslalom; nie „pár“ (verwechselbar mit spárovat = koppeln)."
+  repeat:
+    text: opravná jízda
+    stamm: opravn
+    hinweis: "Wie die Rafting-Regeln („opravná jízda“ nach Störung oder „selhání časomíry“, gewertet wird ihre Zeit). „Repeat pending“ = „Opravná jízda čeká“. Nie „rozjezd“ (re-run). „opravn“ trennt von oprava/opravit (Korrektur)."
+  message:
+    text: zpráva
+    stamm: zpráv
+  withdraw:
+    text: odstoupit
+    stamm: odstoup
+    hinweis: "Starter zieht zurück: „odstoupení“, „Zrušit odstoupení“ (take back withdrawal). Ein WKR-Gerät meldet sich ab (sign off): „odhlásit“ – zwei Wörter, wie begriffe.yaml verlangt."
+
+  # -------------------------------------------------------------------------------------------------------------------
+  # Bedienung
+  # -------------------------------------------------------------------------------------------------------------------
+  data_entry:
+    text: zápis
+    kurz: zápis
+    hinweis: "Reiter „Zápis“ (Abtippen der Bögen, Übernahme von den Geräten); zápis, zápisu, zápisy."
+  enter:
+    text: zapsat
+    stamm: zap
+    hinweis: "zapsat, zapsáno, zapisovat, zapíše – gemeinsam nur „zap“ (deckt auch zapnout). Für das Abtippen in die App ebenso „zapsat“; „Entering gate 5“ ist „vjezd do branky 5“, nicht dieses Wort. In einem Eingabefeld („Enter the date“) ist das übliche „Zadejte …“ ebenso richtig – der Bericht meldet es dann; so lassen, nicht in „Zapište“ ändern."
+  device:
+    text: zařízení
+    stamm: zařízen
+  operating_computer:
+    text: řídicí počítač
+    stamm: řídicí
+    hinweis: "Schreibung „řídicí“ (zum Steuern bestimmt), nicht „řídící“."
+  pairing:
+    text: spárovat
+    stamm: párov
+    kurz: spárovat
+    hinweis: "Wie Bluetooth auf Tschechisch; párování, spárováno, „zrušit spárování“ (unpair). Nicht „pár“/„dvojice“."
+  read_link:
+    text: odkaz pro čtení
+    stamm: odkaz
+  room:
+    text: místnost
+    hinweis: "Wie in Chat-Diensten; „Ukončit místnost“, „Opustit místnost“. „room“ im Sinn von Platz = „místo“."
+  form:
+    text: formulář
+    hinweis: "Die Maske am WKR-Gerät (Knöpfe, Bóje, Obrázek, Tabulka, Kontrolní seznam)."
+  practice:
+    text: cvičení
+    stamm: cvič
+    kurz: cvičení
+    hinweis: "Band „CVIČENÍ“; deckt cvičný (cvičný režim). Alternative „nácvik“."
+  trial_run:
+    text: zkouška
+    stamm: zkouš
+    kurz: zkouška
+    hinweis: "zkouška, zkoušce, zkoušek – gemeinsam „zkouš“; das Adjektiv „zkušební“ enthält ihn nicht, darum im Text das Substantiv."
+  undo:
+    text: vrátit
+    stamm: vrá
+    kurz: vrátit
+    hinweis: "Wie Google Docs auf Tschechisch; nicht „Zpět“, weil return „ZPĚT“ auf derselben Maske steht. vrátit, vráceno, vrácení – gemeinsam „vrá“; das unvollendete „vrací“ (kurzes a) deckt er nicht – im Text die vollendeten Formen („Vrátí poslední zadání.“)."
+  backup:
+    text: záloha
+    stamm: zálo
+    hinweis: "záloha, záloze, zálohovat – gemeinsam „zálo“."
+  template:
+    text: šablona
+    stamm: šablon
+    hinweis: "Für alle drei Bedeutungen (Einstellungsdatei, Meldungsvorlage, Grundlage eines Aufbaus)."
+  history:
+    text: historie
+    stamm: histori
+  sample_data:
+    text: ukázková data
+    stamm: ukázkov
+    hinweis: "„Sample view“ = „ukázkový náhled“."
+  print:
+    text: tisknout
+    stamm: tisk
+    kurz: tisk
+    hinweis: "Knopf „Tisknout“; tisk, tisku, vytisknout. „printed“ als „vytisknutý/vytisknuto“ trägt den Stamm, „vytištěný“ nicht (beides richtig; der Bericht meldet nur das zweite)."
+  page:
+    text: stránka
+    stamm: strán
+    kurz: str.
+    hinweis: "Druckseite („Stránka 2 z 3“); getrennt von side = strana."
+  column:
+    text: sloupec
+    stamm: sloup
+  settings:
+    text: nastavení
+    stamm: nastaven
+    kurz: nastavení
+  lock:
+    text: uzamknout
+    stamm: uzam
+    hinweis: "uzamknout, uzamčeno, uzamčení – gemeinsam „uzam“; immer mit uz- (nicht zamknout/zamčeno, die der Stamm nicht deckt). „Release print lock“ = „Uvolnit uzamčení tisku“."

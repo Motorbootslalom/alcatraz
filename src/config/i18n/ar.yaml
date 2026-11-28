@@ -1,0 +1,200 @@
+# =====================================================================
+# Arabische Texte der Positionen und des UIM-Regelwerks (ar, العربية)
+# =====================================================================
+# Plan Sprachen 28.11.2026 (docs/plan-sprachen.md, NACHTRAG 2, Phase B, Paket P4), A-10: Format im Kopf
+# von i18n/en.yaml. Eingelesen erst, wenn `ar` in aufbauten.yaml `sprachen` und in
+# regelwerke/uim-2026.yaml `sprachen` steht (Schritt B4, „Eintragen“) – nur UIM, die DM bleibt deutsch.
+#
+# Hocharabisch nach dem Glossar src/i18n/glossar/ar.yaml (Begriffe, Kurzformen, Stil) und
+# glossar/begriffe.yaml. Vorlage ist der englische Wortlaut (i18n/en.yaml, Regelwerk `en`), wörtlich
+# nach dem UIM Circuit Rulebook, Regel 960; Bedeutung nach dem deutschen. Maschinell übersetzt ohne
+# Muttersprachler, noch zu bestätigen (SP-12).
+#
+# Was lateinisch bleibt (A-22): Codes und Disq.-Buchstaben (D, E, F, J, Q, X), die Bojen-Kürzel
+# (H/R, R/L, I/A – die Platzhalter hin, rueck, seiteA, seiteB, iahinweis im Hinweis bleiben als
+# ganze Wörter stehen), der Spaltenkopf „Start“, „MOB“ (Glossar man_over_board), Σ, Einheiten (mm),
+# „UIM Circuit Rulebook“ und „Formula Future“ als Name der Quelle, „Möwe“ als Name eines Aufbaus.
+# Keine Richtungszeichen (LRM, RLM, FSI, PDI) – die setzt der Code (config/sprache.ts paar, RTL4;
+# Hinweise der Legende Zeile für Zeile, RTL10). Ziffern immer 0–9 (RTL3).
+uebersetzungen:
+  ar:
+    hinweise:
+      blickrichtung: |-
+        تسمية العوامات (فريدة):
+        الحرف الأول = اتجاه السير: hin = ذهاب، rueck = إياب
+        الحرف الثاني = الجانب: seiteA = seiteAlang، seiteB = seiteBlang
+        iahinweis
+        الانطلاق = لمس عوامتي بوابة الدخول · النهاية = لمس عوامتي بوابة الخروج (الجانب فقط)
+        الجزاء: لكل عوامة ملموسة (حتى خارج المناورة) = 5
+      knoten: "الجزاء: 5 لكل عقدة غير صحيحة"
+      parcours: "تجب مراقبة المسار الفعلي فقط - بلا تسجيل لمس العوامات!"
+    # Langnamen der Bojen-Seiten je Bezeichnungs-Schema (siehe beschriftungen in einstellungen.yaml).
+    # Rechts/Links bleiben physisch (die Seiten der Bojen spiegeln nie, RTL2).
+    bezeichnungen:
+      rl: { seiteAlang: "يمين", seiteBlang: "يسار" }
+      ls: { seiteAlang: "اليابسة", seiteBlang: "البحر" }
+      sl: { seiteAlang: "البحر", seiteBlang: "اليابسة" }
+      # Kai/Hafen: „الرصيف“ (Kai) ist sonst der Steg (Glossar pontoon) – hier steht es als Seite neben
+      # „الميناء“ (Hafen) und ist im Paar eindeutig. Noch zu bestätigen.
+      kh: { seiteAlang: "الرصيف", seiteBlang: "الميناء" }
+      pfeile: { seiteAlang: "يمين", seiteBlang: "يسار" }
+      ia:
+        seiteAlang: "يمين"
+        seiteBlang: "يسار"
+        iahinweis: "البوابات 1-4: I = داخلي، A = خارجي (بدلًا من R/L؛ تبقى البوابة 5 والانطلاق/النهاية R/L)"
+    # Titel und Spaltennamen nach deutschem Wortlaut. „Start“ bleibt als Spaltenkopf lateinisch
+    # (Glossar start: kurz „Start“), „Start/Ziel“ heißt nach dem Glossar „الانطلاق/النهاية“.
+    texte:
+      "Zeit": "الزمن"
+      "Zeit 1": "الزمن 1"
+      "Zeit 2": "الزمن 2"
+      "Zeit 3": "الزمن 3"
+      "Elektronische Zeiterfassung": "التوقيت الإلكتروني"
+      "Elektronisch": "إلكتروني"
+      "Stoppuhr": "ساعة الإيقاف"
+      "Stoppuhr 1": "ساعة الإيقاف 1"
+      "Stoppuhr 2": "ساعة الإيقاف 2"
+      "Stoppuhr 3": "ساعة الإيقاف 3"
+      "Steg": "الرصيف"
+      "Vorsteg": "مدخل الرصيف"
+      "Tor 1": "البوابة 1"
+      "Tor 2": "البوابة 2"
+      "Tor 3": "البوابة 3"
+      "Tor 4": "البوابة 4"
+      "Tor 5": "البوابة 5"
+      "Tor 5 + Parcours": "البوابة 5 + المسار"
+      "Tor 5 tief": "البوابة 5 العميقة"
+      "Tor 1 / 3 / 5": "البوابات 1 / 3 / 5"
+      "Tor 2 / 4 / 5": "البوابات 2 / 4 / 5"
+      "Mann-über-Bord": "رجل في البحر"
+      # Keine arabische Abkürzung, „رجل في البحر“ passt nicht in die Spaltenköpfe (Glossar man_over_board).
+      "MüB": "MOB"
+      "Fehler Tor 5": "جزاء البوابة 5"
+      "Fehler MüB": "جزاء MOB"
+      "MüB Fehler": "جزاء MOB"
+      "F-Pkt.": "جزاء"
+      "MüB Punkte": "جزاء MOB"
+      "Parcours": "المسار"
+      "Parallelslalom": "السلالوم المتوازي"
+      "Start": "Start"
+      "Ziel": "النهاية"
+      "Start/Ziel": "الانطلاق/النهاية"
+      "Rechts": "يمين"
+      "Links": "يسار"
+      # Land/Wasser = die Seiten des Parcours zum Ufer bzw. zum Wasser (Glossar country: „جهة اليابسة“).
+      "Land 1": "اليابسة 1"
+      "Land 2": "اليابسة 2"
+      "Wasser 1": "الماء 1"
+      "Wasser 2": "الماء 2"
+      "Boje 1": "العوامة 1"
+      "Boje 2": "العوامة 2"
+      "Boje 3": "العوامة 3"
+      "Boje 4": "العوامة 4"
+      "Boje 5": "العوامة 5"
+      "Speed 1": "السرعة 1"
+      "Speed 2": "السرعة 2"
+      "Sp. 1": "سرعة 1"
+      "Sp. 2": "سرعة 2"
+      "Fehler": "جزاء"
+      "Tor 5 Fehler": "جزاء البوابة 5"
+      # AB und AN sind deutsche Kürzel (Ablegen, Anlegen). Nach Regel 960: Pkt. 4.1 „right from the
+      # moment of leaving the starting pontoon“ und Pkt. 4.1.1 „Mooring: After passing the finishing
+      # line a boat must approach the mooring pontoon and land smoothly …“ (Glossar leaving, mooring).
+      # Die Spalte „Fehler“ nimmt die Codes der Legende auf, „F-Pkt.“ deren Strafsekunden (Pkt. 5.3).
+      "Fehler AB": "المغادرة: الرموز"
+      "Fehler AN": "الرسو: الرموز"
+      "F-Pkt. AB": "المغادرة: الجزاء"
+      "F-Pkt. AN": "الرسو: الجزاء"
+      "Fehlerpunkte": "الجزاءات"
+      "Bemerkung": "ملاحظات"
+      "Disq.": "استبعاد"
+      "Σ": "Σ"
+      # Knoten nach Regel 960, Pkt. 4.3.1 (Reef knot, Bowline, Half-hitch, Clove-hitch); Namen nach dem
+      # Glossar (reef_knot, bowline, clove_hitch, half_hitch). Der Schotstek (sheet_bend) gilt nur unter
+      # der DM, steht aber wie jede Position unter jedem Regelwerk geprüft hier.
+      "Knoten": "العقد"
+      "Kreuzknoten": "عقدة مربعة"
+      "Palstek": "عقدة البولين"
+      "Schotstek": "عقدة النساج"
+      "Webleinstek": "عقدة الوتد"
+      "Klampe": "نصف عقدة"
+    # Menünamen der Positionen (SP-08, 28.11.2026, noch zu bestätigen): jeder Name aus `menue` der
+    # Aufbauten (aufbauten/*.yaml); Positionen ohne eigenen Menünamen nehmen ihren Titel aus `texte`.
+    menue:
+      "Zeitnahme": "التوقيت"
+      "Steg (Ablegen / Anlegen)": "الرصيف (المغادرة / الرسو)"
+      "Vorsteg": "مدخل الرصيف"
+      "Tor 5 (Einfahrt)": "البوابة 5 (الدخول)"
+      "Tor 5 (Einfahrt + Parcoursüberwachung)": "البوابة 5 (الدخول + مراقبة المسار)"
+      "Tor 5 (Einfahrt + Parcoursüberwachung mit Start und Ziel)": "البوابة 5 (الدخول + مراقبة المسار مع الانطلاق والنهاية)"
+      # Schikane: im arabischen Motorsport als Lehnwort „شيكان“ (chicane). Noch zu bestätigen.
+      "Mann-über-Bord / Schikane": "رجل في البحر / الشيكان"
+      "Parcours einfach (nur Fahrweg)": "المسار البسيط (خط السير فقط)"
+      "Parcours einfach mit Start und Ziel": "المسار البسيط مع الانطلاق والنهاية"
+      "Knoten": "العقد"
+      "Parallelslalom (nur Fahrweg)": "السلالوم المتوازي (خط السير فقط)"
+      "Tore 1 / 3 / 5": "البوابات 1 / 3 / 5"
+      "Tore 1 / 3 / 5 ohne Start/Ziel": "البوابات 1 / 3 / 5 بلا الانطلاق/النهاية"
+      "Tore 2 / 4 / 5": "البوابات 2 / 4 / 5"
+      "Tore 2 / 4 / 5 ohne Start/Ziel": "البوابات 2 / 4 / 5 بلا الانطلاق/النهاية"
+      "Tore 1 / 3 / 5 (frontal)": "البوابات 1 / 3 / 5 (أمامي)"
+      "Tore 2 / 4 / 5 (frontal)": "البوابات 2 / 4 / 5 (أمامي)"
+      "Start/Ziel (Zeitnahme + Start-/Zieltor-Bojen)": "الانطلاق/النهاية (التوقيت + عوامات بوابتي الانطلاق والنهاية)"
+      "Rechts (Tor 1 / 3 + Mann-über-Bord)": "اليمين (البوابتان 1 / 3 + رجل في البحر)"
+      "Links (Tor 2 / 4 / 5 + Speedbojen)": "اليسار (البوابات 2 / 4 / 5 + عوامات السرعة)"
+      "Elektronische Zeiterfassung mit Start und Ziel": "التوقيت الإلكتروني مع الانطلاق والنهاية"
+      # „Möwe“ ist der Name des Aufbaus (aufbauten/moewe.yaml) und bleibt.
+      "Tore 1 / 3 / 5 mit Fehler Tor 5 (Möwe)": "البوابات 1 / 3 / 5 مع جزاء البوابة 5 (Möwe)"
+      "Tore 2 / 4 / 5 von links (Möwe)": "البوابات 2 / 4 / 5 من اليسار (Möwe)"
+    # Texte des Regelwerks nach Code (A-10). Nur UIM (Nutzer 28.11.2026: „Bitte übersetze nur das UIM
+    # Regelwerk“). Vorlage ist der englische Wortlaut aus regelwerke/uim-2026.yaml (`en`, `titelEn` …),
+    # dort wörtlich nach Regel 960, Pkt. 5.3 („safety belt“ = Rettungsring: Glossar safety_belt „طوق النجاة“).
+    regelwerke:
+      uim-2026:
+        quelle: "UIM Circuit Rulebook 2026، القاعدة 960 Formula Future، البند 5.3 Penalties (الجزاءات)"
+        # Steht in Klammern hinter „رموز الجزاء“ (bogen.legende.fehlercodes, config/build.ts).
+        einheit: "ثوانٍ"
+        fehlerHinweis: "يمكن الجمع بين الجزاءات: كل رمز يتم إدخاله يُحتسب منفردًا، وتُجمع الثواني (المحاولة الثانية والثالثة: يمكن إدخال الرمز مرتين، مثل 2x6)."
+        legendeHinweise:
+          - "تُضاف ثواني الجزاء إلى زمن السير."
+          - "لا تؤدي مناورة رجل في البحر إلا الفئتان 4 و5."
+        disqualifikationen:
+          D: "المحاولة الرابعة في المسار"
+          E: "الجلوس على جانب القارب المطاطي أو الانحناء"
+          F: "الوقوف أثناء المناورة أو السلالوم المتوازي"
+          J: "خطأ في أداء المسار (غير الأخطاء المذكورة أعلاه)"
+          Q: "رجوع القارب إلى الخلف أثناء مناورة رجل في البحر"
+          # Glossar did_not_start: als Verbalnomen, ohne Geschlecht.
+          X: "عدم الانطلاق"
+        direktpunkte:
+          Bojen: { titel: "العوامات", text: "لمس عوامة" }
+          Knoten: { titel: "العقد", text: "كل عقدة غير صحيحة (60 ثانية على الأكثر لكل عقدة)" }
+        kataloge:
+          stegAblegen:
+            titel: "مغادرة رصيف الانطلاق"
+            fehler:
+              "3": "لمس إضافي لرصيف الانطلاق"
+              "6": "المحاولة الثانية والثالثة لكل عنصر في المسار (لكل محاولة)"
+          stegAnlegen:
+            titel: "الرسو"
+            fehler:
+              "7": "المحاولة الثانية والثالثة لكل عنصر في المسار (لكل محاولة)"
+              "9": "الاصطدام برصيف الرسو (ارتداد أكثر من 300 mm خلال ثانية واحدة، البند 4.1.1)"
+              "11": "القيادة إلى الخلف أثناء التوجه إلى الرصيف"
+              "12": "لم يتوقف القارب عند رصيف الرسو حين أخرج المتسابق يديه من القارب"
+          tor5:
+            titel: "الدخول في البوابة 5:"
+            fehler:
+              "1": "عدم عبور البوابة بكامل طول القارب"
+              "20": "المحاولة الثانية والثالثة لكل عنصر في المسار (لكل محاولة)"
+          mueb:
+            titel: "الجزاءات (رجل في البحر):"
+            fehler:
+              "14": "رفع طوق النجاة بيد واحدة"
+              "15": "وضع طوق النجاة بيد واحدة"
+              "17": "لم يتوقف القارب عند العلامة أثناء مناورة رجل في البحر"
+              # Regel 960 schreibt „Not rising the safety belt above the head (i.e. lower than driver's head)“.
+              "18": "عدم رفع طوق النجاة فوق الرأس (أي أدنى من رأس المتسابق)"
+              "19": "المحاولة الثانية والثالثة لكل عنصر في المسار (لكل محاولة)"
+              "21": "إسقاط طوق النجاة أو رميه عند العلامة"
+              "22": "المحاولة الثانية لرفع طوق النجاة"

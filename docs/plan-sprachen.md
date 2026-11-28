@@ -595,7 +595,8 @@ Jede Scheibe endet mit `npx vue-tsc -b` und gezielten Tests. Am Ende jeder Phase
 ### Phase B: Übersetzungen
 
 **B0 Glossar und Stilregeln** (vor jeder Übersetzung)
-- Neu `src/i18n/glossar.yaml` (nicht gebündelt, nur von Test und Bericht gelesen):
+- Neu `src/i18n/glossar.yaml` (nicht gebündelt, nur von Test und Bericht gelesen) – gebaut als Ordner
+  `src/i18n/glossar/`: `begriffe.yaml` (Begriffe für alle Sprachen) und `<id>.yaml` je Sprache (Übersetzung, Stil):
   - rund 80 Begriffe × elf Sprachen, je Eintrag mit kurzer Erklärung und Beleg (Rulebook-Begriff bzw. „Organisation“);
   - Stilregeln je Sprache: förmliche bzw. unpersönliche Anrede (cs/sk Vy, pl unpersönlich statt Pan/Pani, hr Vi,
     hu Ön, lt/lv Jūs, et Teie, fi passiv bzw. Te); Knöpfe nach der Gewohnheit der Plattform (cs/sk Infinitiv, pl/hr

@@ -1,0 +1,84 @@
+# Issue-Formular (GitHub Issue Forms) für Korrekturen an einer Übersetzung, zweisprachig deutsch/englisch wie
+# regelwerk.yml. Plan Sprachen 28.11.2026, SP-12 (noch zu bestätigen): Die Übersetzungen außer Deutsch und Englisch
+# sind maschinell und vorläufig, im Projekt gibt es keine Muttersprachler. Verlinkt aus jeder README.<id>.md
+# („Korrekturen willkommen“, Scheibe B1):
+#   https://github.com/Motorbootslalom/alcatraz/issues/new?template=uebersetzung.yml
+# Die Sprachen in der Folge der Sprachwahl (src/i18n/sprachen.ts SPRACH_CODES) mit ihrem Eigennamen; eine neue Sprache
+# kommt hier mit dazu. Kontakt nur über GitHub: Das Formular fragt nach keiner E-Mail-Adresse, das Repo ist öffentlich.
+# Das Label „uebersetzung“ muss im Repository angelegt sein, sonst setzt GitHub es nicht.
+name: Übersetzung / Translation
+description: "Eine Übersetzung verbessern · Improve a translation"
+title: "Übersetzung / Translation: "
+labels:
+  - uebersetzung
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Deutsch:** Die Übersetzungen außer Deutsch und Englisch sind maschinell entstanden und vorläufig.
+        Wenn Ihnen ein Wort falsch, unverständlich oder zu lang vorkommt, nennen Sie es bitte hier – am besten mit
+        dem Begriff, den Wettkampfrichter und Starter in Ihrem Land wirklich benutzen. Rückfragen stellen wir hier im
+        Issue – bitte keine E-Mail-Adressen oder Telefonnummern eintragen: Das Issue ist öffentlich.
+
+        **English:** The translations other than German and English were made by machine and are provisional.
+        If a word looks wrong, unclear or too long, please report it here – ideally with the term race officials and
+        drivers in your country really use. We will ask any questions here in the issue – please do not enter e-mail
+        addresses or phone numbers: this issue is public.
+  - type: dropdown
+    id: sprache
+    attributes:
+      label: Sprache · Language
+      options:
+        - Deutsch (de)
+        - English (en)
+        - Čeština (cs)
+        - Eesti (et)
+        - Gaeilge (ga)
+        - Hrvatski (hr)
+        - Latviešu (lv)
+        - Lietuvių (lt)
+        - Magyar (hu)
+        - Polski (pl)
+        - Slovenčina (sk)
+        - Suomi (fi)
+        - العربية (ar)
+    validations:
+      required: true
+  - type: textarea
+    id: stelle
+    attributes:
+      label: Stelle · Where
+      description: |
+        Wo steht der Text? Reiter, Liste, Wettkampfrichter-Bogen, WKR-Gerät, Anzeigetafel oder README – und der Text,
+        wie er heute dasteht. Ein Bildschirmfoto hilft (nur mit Beispieldaten, ohne echte Namen).
+        Where is the text? Tab, list, race official's sheet, race official device, scoreboard or README – and the text
+        as it reads today. A screenshot helps (sample data only, no real names).
+      placeholder: |
+        z. B. / e.g. Einstellungen → Anzeigetafel / Settings → Scoreboard: „…“
+    validations:
+      required: true
+  - type: textarea
+    id: vorschlag
+    attributes:
+      label: Vorschlag · Suggestion
+      description: |
+        Wie sollte es heißen? Bei Knöpfen und Spaltenköpfen bitte kurz (etwa so lang wie das Englische).
+        What should it say? For buttons and column headings please keep it short (about as long as the English).
+    validations:
+      required: true
+  - type: textarea
+    id: begruendung
+    attributes:
+      label: Begründung · Reason
+      description: |
+        Warum? Zum Beispiel der Begriff im Regelwerk oder im nationalen Verband, falsche Grammatik, missverständlich.
+        Why? For example the term in the rulebook or in the national federation, wrong grammar, misleading.
+    validations:
+      required: false
+  - type: checkboxes
+    id: datenschutz
+    attributes:
+      label: Datenschutz · Privacy
+      options:
+        - label: "Ich habe keine Namen, Geburtsdaten oder Ergebnisse von Startern eingetragen oder angehängt. · I have not entered or attached names, dates of birth or results of drivers."
+          required: true

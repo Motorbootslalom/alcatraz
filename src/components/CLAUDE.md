@@ -17,7 +17,7 @@ Logik in src/lib (CLAUDE.md dort), Zustand nur per dispatch (Actions: src/state/
   ParallelWkrListen zeigt wie WkrListen darunter ParcoursNachweis (no-print), wenn ein Bogen ein Bild trägt (bogenMitBild). Reiter: WkrListen, ParallelWkrListen,
   WkrVorschau (nie gedruckt; UIM: auch Muster-Runde), WkrEinteilung (Name + Sprache je Parcours/Racecourse × Liste,
   einteilungsZellen; Tabelle volle Breite, damit 2–3 Personen je Feld lesbar sind; Sprachen seit 28.11.2026 über
-  lib/listensprache.ts angeboteneSprachen/waehlbar – nur die angebotenen, unter UIM heute de, en, de+en; je Zelle eine
+  lib/listensprache.ts angeboteneSprachen/waehlbar – nur die angebotenen, unter UIM seit B1 de, en, cs, ar und die Paare „X+en“; je Zelle eine
   Auswahl mit Kürzeln `wkr-sprache|<parcours>|<liste>`, „Alle auf …“ eine Auswahl mit Eigennamen `wkr-sprache-alle` und
   Knopf `data-knopf="wkr-sprache-alle"` (aus, solange alle schon so stehen; Hinweis `wkr-sprache-alle-gleich`), Scheibe A6;
   eine gemerkte, nicht angebotene Sprache zeigt die Zelle als Vorgabe).
