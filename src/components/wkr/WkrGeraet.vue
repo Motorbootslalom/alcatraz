@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
-import { locale, type Locale } from '../../i18n'
+import { locale, richtungVon, type Locale } from '../../i18n'
 import type { ErfassungsQuelle } from '../../geraete/erfassen'
 import { liesAnsicht, maskeGewaehlt, merkeProbe, mitMaskenWahl, probeErledigt, schreibeAnsicht, type Ablage, type GeraetAnsicht, type RaumBezug } from '../../geraete/ablage'
 import { maskenArt, probeMaske } from '../../wkr/maske'
@@ -157,6 +157,12 @@ const spalten = computed<SpaltenInhalt[]>(() => {
   })
 })
 const reiterListen = computed(() => anordnung.value.reiter)
+/**
+ * Ablegen und Anlegen desselben Stegs nebeneinander (Pad, `data-steg-teil`): Ihre Folge ist die am Steg, nach Blick –
+ * sie spiegelt sich nie, auch nicht unter einer Sprache von rechts nach links (Scheibe A9, RTL2). Jede Spalte steht
+ * innen wieder in der Richtung ihrer Maskensprache.
+ */
+const stegNebeneinander = computed(() => spalten.value.some((x) => !!x.spalte.teil))
 /** Liste ohne Lauf (am Tisch, W5.3): die Sicht trägt den Bestand – dann die Prüfliste statt der Maske mit Schlange. */
 const istPruefliste = (liste: string) => !!rohVon(liste)?.bestand
 const abmeldungVon = (liste: string) => abgemeldet.value.find((a) => a.liste === liste) ?? null
@@ -256,6 +262,7 @@ const imBand = (liste: string) => !!rundenBand.value && !!liesListe(liste)?.race
     :data-anordnung="anordnung.art"
     :data-spalten="spalten.length"
     :lang="sprache"
+    :dir="richtungVon(sprache)"
   >
     <!-- Übung (Nutzer 21.11.2026, W3-15, GF4): Erklärung in der Übung selbst, einklappbar, gemerkt je Gerät. -->
     <details v-if="quelle.uebung" class="wkr-uebung-erklaerung" data-teil="uebung-erklaerung" :open="!ansicht.uebungErklaerungZu" @toggle="erklaerungUmschalten">
@@ -278,8 +285,15 @@ const imBand = (liste: string) => !!rundenBand.value && !!liesListe(liste)?.race
       <p v-if="rundenBand" class="wkr-band wkr-runden-band" role="status" data-teil="runden-band">
         <b>{{ rundenBand }}</b>
       </p>
-      <div class="wkr-spalten" data-teil="spalten" :style="{ '--wkr-spalten': String(spalten.length) }">
-        <div v-for="x in spalten" :key="`${x.reiter ? 'reiter' : x.spalte.liste}|${x.spalte.teil ?? ''}`" class="wkr-spalte" :data-liste="x.aufgabe.liste" :data-steg-teil="x.spalte.teil">
+      <div class="wkr-spalten" data-teil="spalten" :style="{ '--wkr-spalten': String(spalten.length) }" :dir="stegNebeneinander ? 'ltr' : undefined">
+        <div
+          v-for="x in spalten"
+          :key="`${x.reiter ? 'reiter' : x.spalte.liste}|${x.spalte.teil ?? ''}`"
+          class="wkr-spalte"
+          :data-liste="x.aufgabe.liste"
+          :data-steg-teil="x.spalte.teil"
+          :dir="richtungVon(spracheVon(x.aufgabe.liste))"
+        >
           <!-- Pad: Reiter der Listen, die sich diese Spalte teilen, oben in der Spalte (Handy: unten wie bisher). -->
           <nav v-if="x.reiter && pad" class="wkr-listenreiter" role="tablist" :aria-label="w('wkr.geraet.listen')" data-teil="listen-reiter">
             <button

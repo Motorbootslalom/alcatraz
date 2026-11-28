@@ -36,7 +36,7 @@ html.geraet-fenster body {
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  margin-left: auto;
+  margin-inline-start: auto;
 }
 
 /* Sprachwahl des Geräts bei einer Meldung ohne Leiste (SP-10, 28.11.2026; in der Leiste steht sie bei den Knöpfen). */

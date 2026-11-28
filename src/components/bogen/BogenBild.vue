@@ -25,8 +25,9 @@ const gedreht = computed(() => Math.abs(props.bild.drehung) === 90)
 
 <template>
   <!-- Um ±90° gedreht und formatfüllend: Inline-SVG mit preserveAspectRatio füllt die
-       (beliebig hohe) Box proportional. -->
-  <svg v-if="gedreht" class="bogen-bild-svg" viewBox="0 0 100 237" preserveAspectRatio="xMidYMid meet" role="img" :aria-label="alt">
+       (beliebig hohe) Box proportional. Beide Fassungen `dir="ltr"` (Scheibe A9, RTL2): Die Zeichnung ist der Parcours
+       selbst, auch auf einem Bogen in einer Sprache von rechts nach links nie gespiegelt. -->
+  <svg v-if="gedreht" dir="ltr" class="bogen-bild-svg" viewBox="0 0 100 237" preserveAspectRatio="xMidYMid meet" role="img" :aria-label="alt">
     <image
       v-if="src"
       :href="src"
@@ -36,5 +37,5 @@ const gedreht = computed(() => Math.abs(props.bild.drehung) === 90)
       preserveAspectRatio="xMidYMid meet"
     />
   </svg>
-  <img v-else-if="src" :src="src" :alt="alt" :style="bild.drehung === 180 ? { transform: 'rotate(180deg)' } : undefined" />
+  <img v-else-if="src" dir="ltr" :src="src" :alt="alt" :style="bild.drehung === 180 ? { transform: 'rotate(180deg)' } : undefined" />
 </template>

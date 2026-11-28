@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import type { ClassId, SichtKlasse, SichtStart, SichtStarter, ZuschauerBereich, ZuschauerSicht } from '../../types'
-import { tIn, type MessageKey } from '../../i18n'
+import { richtungVon, tIn, type MessageKey } from '../../i18n'
 import { CLASS_IDS } from '../../domain/classes'
 import { merke } from '../../lib/merken'
 import { wartezeitAnzeige, wartezeiten, type Wartezeit } from '../../betrieb/prognose'
@@ -214,7 +214,8 @@ const mitWartezeiten = computed(() => ansichten.value.length === 0 || ansichten.
 </script>
 
 <template>
-  <div class="zuschauer-liste">
+  <!-- Sprache und Schreibrichtung der Liste (RTL1) – wie die Tafel, auch eingebettet in eine andere Oberfläche. -->
+  <div class="zuschauer-liste" :lang="sicht.sprache" :dir="richtungVon(sicht.sprache)">
     <div v-if="klassen.length > 1" class="zuschauer-filter" role="group" :aria-label="tx('zuschauer.klasse')" data-teil="filter">
       <button type="button" :class="['zuschauer-chip', filter === '' ? 'active' : '']" :aria-pressed="filter === ''" data-klasse="" @click="gemerkt = ''">
         {{ tx('zuschauer.alle') }}

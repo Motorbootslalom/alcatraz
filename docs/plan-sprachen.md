@@ -1,8 +1,9 @@
 # NACHTRAG 28.11.2026 – gilt vor allem unten Gesagten
 
 **Nutzer (28.11.2026, nach dem Plan):**
-- „Bei Irland nimm bitte auch Irisch“ → **zehn** neue Sprachen: cs, sk, pl, hr, hu, lt, lv, et, fi **und ga (Irisch,
-  Gaeilge)**. Wo der Plan unten „neun“ bzw. „elf“ sagt, gilt „zehn“ bzw. „zwölf“ (mit ga).
+- „Bei Irland nimm bitte auch Irisch“ → cs, sk, pl, hr, hu, lt, lv, et, fi **und ga (Irisch, Gaeilge)**; dazu seit
+  NACHTRAG 2 (unten) **ar (Arabisch)** – zusammen **elf** neue Sprachen, mit de und en **dreizehn**. Wo der Plan unten
+  „neun“ bzw. „elf“ sagt, gilt „elf“ bzw. „dreizehn“.
 - „Wir haben hin und wieder die Kombination Deutsch/Englisch. Das soll es mit den anderen Landessprachen auch geben.
   Jeweils immer Landessprache/Englisch. Nicht Landessprache A mit Landessprache B.“ → SP-02 ist damit **entschieden**:
   Paare nur „X + English“ (X zuerst) für jede Landessprache X, dazu wie heute de+en; nie zwei Landessprachen. Gilt
@@ -15,9 +16,19 @@ kennt ga („Éire“, „an Ghearmáin“); über alle zwölf Sprachen keine Ko
 Folge in der Sprachwahl: Deutsch, English, dann nach Eigennamen: Čeština, Eesti, Gaeilge, Hrvatski, Latviešu,
 Lietuvių, Magyar, Polski, Slovenčina, Suomi.
 
-**Arabisch (VAE, Fujairah):** Die VAE stehen im PDF nur in den Klassenlisten (eigene Starter), nicht in der
-Länderwertung. Arabisch (von rechts nach links) wird JETZT NICHT gebaut; es kommt als Frage auf die Fragenseite (SP-13).
-Die VAE kommen als Land in die Beispieldaten (SP-14).
+**Arabisch (VAE, Fujairah) – NACHTRAG 2, Nutzer 28.11.2026 nachmittags:** „Warum sollte Arabisch nicht dazu kommen?
+Hier findet nächstes Jahr die WM statt. Daher wäre das auch eine wichtige Sprache“ → **ar kommt dazu** (dreizehn
+Sprachen, elf neue). SP-13 ist damit entschieden. Gebaut in einer eigenen Scheibe **A9 „Arabisch und Schreibrichtung“**
+nach Phase A und vor Phase B:
+- SPRACHDATEN ar: Eigenname „العربية“, Flagge AE, Ziffern 0–9 (wie in den VAE üblich und wie Intl unter ar-AE),
+  Dezimalpunkt, Datum iso, Zahlformen `[zero, one, two, few, many, other]` (0, 1, 2, 3–10, 11–99, ab 100 other; 103
+  wieder few – nach Intl), neues Feld `richtung: 'ltr' | 'rtl'` für alle Sprachen.
+- Schreibrichtung: Ist eine rtl-Sprache gewählt, steht die Oberfläche gespiegelt (`dir="rtl"` am Dokument bzw. an
+  Tafel, Zuschauerliste, Gerät und am einzelnen Bogen/der Liste nach ihrer Sprache). **Nie gespiegelt** wird, was am
+  Parcours hängt: Parcours-Zeichnungen, Seiten der Bojen (links/rechts), Folge der Tor-Spalten auf WKR-Bögen und in der
+  Erfassung, Anordnung der Knöpfe/Bojen der WKR-Maske nach Blick, Zeiten, Startnummern, Codes („2x6, 20“), QR-Codes –
+  dort dreht sich höchstens die Schrift. Paare „العربية + English“ mit Bidi-Isolierung je Teil.
+- Die VAE kommen als Land in die Beispieldaten (SP-14).
 
 **Entscheidungen zum Bau (Claude, 28.11.2026, „noch zu bestätigen“, Fragen kommen auf die Fragenseite):** Alle
 Vorschläge SP-01, SP-03 bis SP-12, SP-14 bis SP-16 und die Auslegungen A-1 bis A-24 sowie SG1–SG6 werden SO gebaut,

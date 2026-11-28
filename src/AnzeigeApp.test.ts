@@ -117,6 +117,8 @@ describe('Fenster der Anzeigetafel', () => {
     ereignis()
     await flushPromises()
     expect(document.documentElement.lang).toBe('en')
+    // Mit der Sprache kommt die Schreibrichtung (Scheibe A9, RTL1) – für Englisch wie für Deutsch von links nach rechts.
+    expect(document.documentElement.dir).toBe('ltr')
     expect(document.title).toBe('Display board – Musterpokal 2026')
     expect(w.find('.anzeige').exists()).toBe(true)
   })

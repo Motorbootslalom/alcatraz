@@ -66,7 +66,7 @@ function entfernen() {
       <button type="button" class="btn" data-action="verborgene-entfernen" @click="entfernen">{{ t('entries.hidden.remove') }}</button>
     </p>
     <button type="button" class="verborgen-schalter" data-action="verborgene-einzelheiten" :aria-expanded="offen" @click="offen = !offen">
-      <span aria-hidden="true">{{ offen ? '▾' : '▸' }}</span> {{ t('entries.hidden.details') }}
+      <span class="pfeil-richtung" aria-hidden="true">{{ offen ? '▾' : '▸' }}</span> {{ t('entries.hidden.details') }}
     </button>
     <div v-if="offen" class="verborgen-einzeln">
       <p class="verborgen-erklaerung">{{ zaehlend === 0 ? t('entries.hidden.explainNone') : tn('entries.hidden.explain', zaehlend) }}</p>

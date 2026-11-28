@@ -7,8 +7,9 @@ unter UIM auch für den Parallelslalom (Plan zur Übernahme der Tafel, 16.11.202
 Anzeigetafel und Zuschauerliste über Lese-Links (QR) auf anderen Geräten, Start-Freigabe vom gekoppelten Handy (E7),
 verschlüsselt über einen fremden ntfy-Server.
 Regelwerke: DM-Reglement (`dm-2026`) und UIM Regel 960 „Formula Future“ (`uim-2026`, mit Parallelslalom).
-Sprachen: Oberfläche und Listen deutsch und englisch; zehn weitere (Nationen der UIM-WM, dazu Irisch) nach
-docs/plan-sprachen.md – Phase A (gebaut 28.11.2026): alles für N Sprachen, SPRACHDATEN aller zwölf, Kataloge erst in B.
+Sprachen: Oberfläche und Listen deutsch und englisch; elf weitere (Nationen der UIM-WM, dazu Irisch und Arabisch für
+die WM 2027 in Fujairah) nach docs/plan-sprachen.md – Phase A (gebaut 28.11.2026): alles für N Sprachen, SPRACHDATEN
+aller dreizehn, Kataloge erst in B; Scheibe A9: Schreibrichtung von rechts nach links vorbereitet (Feste Regeln).
 Daten nur im Browser (localStorage + IndexedDB-Verlauf, Sicherung als Datei); GitHub Pages oder eine HTML-Datei.
 Einzige Ausnahme: der bewusst eingeschaltete Gerätebetrieb (Betrieb → Geräte) – dann gehen Startnummer, Name nach
 der öffentlichen Namensregel, Herkunft, Klasse, Startfolge und Meldungen verschlüsselt über den ntfy-Server (dazu nur
@@ -59,7 +60,7 @@ src/views/       *    Reiter: Event, Starters, Weighing, Verzahnung(+Parallel), 
 src/domain/           Klassen, Startnummern, Kürzel, Staaten, Flaggen, Gewicht, Geschlecht, Beispielstarter
 src/planung/          Verzahnung, Boote, laufende Nummern, Parallelslalom: Paarung, Runden, Re-run
 src/import/           Excel/TSV-Import und -Export der Starter, Zusammenführen, Klassenprüfung
-src/i18n/        *    sprachen.ts (SPRACHDATEN aller zwölf Sprachen, SPRACH_ANNAHMEN), kern.ts (LOCALES = mit Katalog, tIn/tnIn,
+src/i18n/        *    sprachen.ts (SPRACHDATEN aller dreizehn Sprachen samt Schreibrichtung, SPRACH_ANNAHMEN), kern.ts (LOCALES = mit Katalog, tIn/tnIn,
                       Datum), index.ts (t(), reaktiv), pruefung.ts (Prüfregeln der Übersetzungen); de.ts (Quelle aller Schlüssel),
                       en.ts: setzen <id>/ nach Bereichen zusammen; t()/tIn()/texteIn()
 src/data/             Beispieldaten: erfundene Namen; Clubs teils an reale angelehnt (in Bildern nie Herkunft „Verein“)
@@ -93,6 +94,7 @@ Laden: persistenz/storage.ts bzw. backup.ts → state/migrate.ts migrate() → L
 | … Fortsetzung | i18n <id>/listenoptionen.ts (listopt.*); backup.ts nur bei Veranstaltungs-/Personendaten; lib/verlauf.ts ARTEN optional |
 | … Sonderfälle | nur UIM: SettingsView `v-if="parallel"`, Muster parallelZebra; Wertung: lib/listenStand.ts WERTUNG |
 | Bedientext | i18n/<id>/<bereich>.ts in JEDEM Sprachordner (heute de/, en/; Präfix → Datei: i18n/CLAUDE.md „Text ergänzen“); auf Listen useListenSprache()/texteIn(), nicht t() |
+| Schreibrichtung (rtl, Arabisch; Scheibe A9, 28.11.2026): `dir`, nie gespiegelte Stellen, Bidi in Paaren, Ziffern 0–9 | i18n/sprachen.ts SPRACHDATEN `richtung`, richtungVon/mitRtlTeil/bidiIsoliert/zeileInRichtung/intlZahlKennung, SPRACH_ANNAHMEN RTL1–RTL10; i18n/index.ts spracheDerSeite (AnzeigeApp/ZuschauerApp/GeraetApp); `:dir` an AnzeigeTafel, ZuschauerListe, WkrGeraet (+ `.wkr-spalte`), ListenDokument, BogenSeite/BogenRueckseite, LaufzettelBlatt, CodesAushang; fest `dir="ltr"` laut components/CLAUDE.md „Fallen“; CSS logisch (margin-inline-*, inset-inline-*, text-align: start/end), was keine logische Form hat mit `:dir(rtl)`, Pfeile der Vorlagen `.pfeil-richtung` (styles/app.css, RTL7; nie um ‹ › « » – Unicode spiegelt sie selbst); Hand der WKR-Maske physisch (RTL8); Werte im Satz i18n wertImText, hinter einem Bogen-Paar config/sprache.ts wertAnhaengen (RTL9); Hinweise der Legende je Zeile in der Richtung ihrer Quelle (config/build.ts + styles/bogen.css `unicode-bidi: plaintext`, RTL10); config/sprache.ts paar + lib/parcoursNachweis.ts (FSI … PDI); domain/flaggen.ts flaggenSchluessel (arabische Namen); Tests components/richtung.test.ts (auch Wächter: Raster nach Blick, Pfeile), i18n/richtung.test.ts, config/sprache.test.ts „Bidi-Isolierung“, „Arabisch (RTL10)“ |
 | Neue Sprache eintragen (Phase B, docs/plan-sprachen.md) | Schritt für Schritt: i18n/CLAUDE.md „Neue Sprache eintragen“ (SPRACHDATEN steht schon; Ordner <id>/ → Tests ohne Eintrag → config/i18n/<id>.yaml → README.<id>.md → <id>.ts + kern.ts LOCALES → Sprachleisten, `sv`) |
 | Übersetzung prüfen | i18n/pruefung.ts (Regeln an EINER Stelle) → i18n.test.ts je Ordner (Pflicht, Kopien ≤ KOPIEN_HOECHSTENS), scripts/sprachen-bericht.ts (Länge der Kurzschlüssel, Glossar src/i18n/glossar.yaml ab B0, Uneinheitliches); Meldungsvorlagen ≤ MELDUNG_MAX betrieb/meldungen.test.ts je Ordner |
 | Zahlform, Datum, Dezimalzeichen je Sprache | i18n/sprachen.ts SPRACHDATEN (`plural` = Folge der Formen im Katalog, `datum` punkt\|iso, `dezimal`) → kern.ts waehleForm/tnIn, formatDateIn/formatDateTimeIn, sprachen.ts dezimalzeichen (Nutzer: i18n/CLAUDE.md „Je Sprache“); Auslegungen SPRACH_ANNAHMEN (A-2 … A-5); Datum lesen lib/datum.ts liesDatum (A-4) |
@@ -222,8 +224,23 @@ Laden: persistenz/storage.ts bzw. backup.ts → state/migrate.ts migrate() → L
   Folge SPRACHDATEN[id].plural (de/en „Einzahl | Mehrzahl“, cs drei, ga fünf). Regelwerks- und Positionstexte in YAML
   (`en` inline, weitere Sprachen config/i18n/<id>.yaml), feste Bogentexte im Katalog (`bogen.*`).
 - Nie zwischen genau Deutsch und Englisch entscheiden (`=== 'de'`, `['de', 'en']`, `'de' | 'en'`): Was je Sprache
-  verschieden ist (Datum, Dezimalzeichen, Zahlformen, Name, Flagge), steht in i18n/sprachen.ts SPRACHDATEN, Listen
-  kommen aus SPRACH_CODES (alle zwölf) bzw. LOCALES (mit Katalog). Wächter i18n/zweisprachig.test.ts.
+  verschieden ist (Datum, Dezimalzeichen, Zahlformen, Name, Flagge, Schreibrichtung), steht in i18n/sprachen.ts
+  SPRACHDATEN, Listen kommen aus SPRACH_CODES (alle dreizehn) bzw. LOCALES (mit Katalog). Wächter i18n/zweisprachig.test.ts.
+- Schreibrichtung (Scheibe A9, 28.11.2026, Nutzer: WM 2027 in Fujairah; SPRACH_ANNAHMEN RTL1–RTL10): Ist eine Sprache
+  von rechts nach links gewählt (heute nur `ar`, noch ohne Katalog), steht gespiegelt, was in ihr spricht – `dir` immer
+  über i18n richtungVon: Seite (i18n/index.ts spracheDerSeite, EINE Stelle für `<html lang dir>`), Tafel und
+  Zuschauerliste nach `sicht.sprache`, WKR-Gerät nach der Maskensprache, jede Liste/jeder Bogen nach SEINER Sprache.
+  NIE gespiegelt (fest `dir="ltr"` mit Kommentar, je Stelle in components/richtung.test.ts): Parcours-Zeichnungen,
+  Seiten der Bojen (links/rechts, Hin/Rück), Folge der Tor-/Bojen-Spalten auf Bögen, in der Erfassung und in
+  WkrTabelle, Anordnung der WKR-Maske nach Blick (Bojen, Ortswahl der Disq., Bild, Steg-Teile nebeneinander; jedes
+  Raster nach `boje.spalte` in einem `dir="ltr"`, Wächter), Racecourse A/B auf der Tafel, Zeiten und Zeitfelder,
+  Ziffernblöcke und Ziffern-Eingaben, Startnummern, Codes („2x6, 20“, „5, J, D“), QR-Codes, Flaggen – dort dreht sich
+  höchstens die Schrift einzelner Texte. Ziffern immer 0–9: Intl-Zahlen nur über
+  intlZahlKennung (`-u-nu-latn`). Paare „ar+en“ isolieren jeden Teil (FSI … PDI, config/sprache.ts paar); für Deutsch
+  und Englisch ändert sich kein Zeichen. CSS nur logisch (margin-inline-start, inset-inline-end, text-align: start …),
+  physisch nur in einem `dir="ltr"` oder mit Kommentar; keine logische Form (box-shadow, env()) → Regel mit `:dir(rtl)`.
+  Ein Wert in einem Satz (Code, Zeit) über i18n wertImText – auf dem Gerät UND am Bedienrechner; neue Pfeile in
+  Vorlagen (→ ▸) mit `.pfeil-richtung`, nie Zeichen, die Unicode selbst spiegelt (‹ › « », Wächter).
 - Reducer rein und deterministisch: kein Date.now(), Math.random(), uid() darin oder in dem, was er ruft.
   Zeit setzt der Store, IDs und `saat` kommen mit der Action. Unverändert → dieselbe Referenz zurückgeben.
 - Neue Zustandsfelder explizit in migrate() (Objekt `stand`, mit Typprüfung und Rückfall), Starterfelder in
@@ -232,7 +249,7 @@ Laden: persistenz/storage.ts bzw. backup.ts → state/migrate.ts migrate() → L
   Filter, aufgeklappt) nicht in den AppState, sondern lib/merken.ts.
 - Datumsfelder nie als `<input type="date">` (zeigt je nach System mm/dd/yyyy – „darf es nie geben“), immer
   components/DatumFeld.vue: je Sprache nach SPRACHDATEN.datum – `punkt` TT.MM.JJJJ (de, cs, et, hr, lv, pl, sk, fi),
-  `iso` JJJJ-MM-TT (en, ga, hu, lt); Schrägstrich = Tag zuerst; gespeichert JJJJ-MM-TT.
+  `iso` JJJJ-MM-TT (en, ga, hu, lt, ar); Schrägstrich = Tag zuerst; gespeichert JJJJ-MM-TT.
 - Kein Geburtsdatum auf Wertungslisten. Klasse E heißt unter DM „E“, unter UIM „Dolphin“, nie „ME“.
 - Parallelslalom nur unter UIM; unter DM fehlt er auch in Texten und Hinweisen (config/catalog.ts hasParallel).
 - Betrieb (16.11.2026): „Anzeigetafel“ (Code `anzeige`; „Tafel“ ist das Aushangbrett), „Start-Freigabe“. Tafel und

@@ -6,7 +6,7 @@ import { leseLinkUrl, type SeitenOrt } from '../../geraete/paket'
 import { verbindungsLage, type Fehlercode, type VerbindungsLage } from '../../geraete/transport/typen'
 import { PAGES_URL } from '../../lib/build'
 import { adresse } from '../../lib/router'
-import { locale, t, tn } from '../../i18n'
+import { intlZahlKennung, locale, t, tn } from '../../i18n'
 import { fingerabdruckText, uhrzeitText } from './texte'
 import { kontingentLage, tagesGrenze, tagVon } from '../../geraete/kontingent'
 import { useUhr } from '../../lib/uhr'
@@ -158,7 +158,7 @@ async function beenden(): Promise<void> {
           <span class="note">{{ tn('geraete.kontingent.anfragen', kontingent.anfragen) }}</span>
         </p>
         <p v-if="kontingentWarnung !== 'ok'" class="boat-banner warn" role="status" data-teil="kontingent-warnung">
-          {{ grenze === null ? t('geraete.kontingent.gebremst') : t('geraete.kontingent.warnung', { grenze: grenze.toLocaleString(locale) }) }}
+          {{ grenze === null ? t('geraete.kontingent.gebremst') : t('geraete.kontingent.warnung', { grenze: grenze.toLocaleString(intlZahlKennung(locale)) }) }}
           <template v-if="kontingent.gedrosselt !== null"> {{ t('geraete.kontingent.gedrosselt', { zeit: uhrzeitText(kontingent.gedrosselt, uhr) }) }}</template>
         </p>
         <p v-if="host.neueFassung.value" class="boat-banner" role="status" data-teil="neue-fassung">

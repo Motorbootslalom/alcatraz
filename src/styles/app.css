@@ -105,6 +105,17 @@ select {
   opacity: 0.95;
 }
 
+/* ---------- Schreibrichtung (Scheibe A9, SPRACH_ANNAHMEN RTL7) ---------- */
+/* Pfeile und Spitzen, die in Leserichtung zeigen („Veranstaltung → Besetzung“, „Nächster Bogen →“, ▸ zum Aufklappen):
+   von rechts nach links gespiegelt – Unicode spiegelt → ▸ ▶ nicht von selbst. Nie an Zeichen, die Unicode schon spiegelt
+   (Bidi_Mirrored: ‹ › « » und Klammern): Die zeigten sonst doppelt gespiegelt wieder zurück (Prüfbefund 28.11.2026,
+   › vor dem aktiven Start in WkrSeite; Wächter components/richtung.test.ts). Nur im Vorlage-Text; Pfeile in
+   Katalogtexten setzt die Übersetzung. Unter ltr wirkt die Klasse nicht. */
+.pfeil-richtung:dir(rtl) {
+  display: inline-block;
+  transform: scaleX(-1);
+}
+
 /* ---------- Tabs ---------- */
 .tabs {
   display: flex;
@@ -395,7 +406,7 @@ table.starters {
 }
 
 table.starters th {
-  text-align: left;
+  text-align: start;
   color: var(--muted);
   font-size: 11px;
   text-transform: uppercase;
@@ -449,7 +460,7 @@ table.starters tr.starter-abgemeldet td {
 
 .abgemeldet-marke {
   display: inline-block;
-  margin-left: 6px;
+  margin-inline-start: 6px;
   padding: 0 6px;
   border: 1px solid var(--border);
   border-radius: 999px;
@@ -491,7 +502,7 @@ table.starters tr.starter-abgemeldet td {
 
 .app-dialog-liste {
   margin: 0 0 10px;
-  padding-left: 20px;
+  padding-inline-start: 20px;
 }
 
 .app-dialog-knoepfe {
@@ -683,7 +694,8 @@ table.starters tr.starter-abgemeldet td {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 5px 6px 5px 10px;
+  padding: 5px 6px;
+  padding-inline-start: 10px;
   border-radius: 8px;
   background: repeating-linear-gradient(
     45deg,
@@ -763,7 +775,7 @@ table.starters tr.starter-abgemeldet td {
   padding: 2px 7px;
   font-size: 11px;
   font-weight: 700;
-  margin-left: 8px;
+  margin-inline-start: 8px;
 }
 
 .add-pause:hover {
@@ -788,7 +800,7 @@ table.starters tr.starter-abgemeldet td {
   position: sticky;
   top: 0;
   background: var(--panel-2);
-  text-align: left;
+  text-align: start;
   color: var(--muted);
   font-size: 11px;
   text-transform: uppercase;
@@ -1083,14 +1095,14 @@ table.starters tr.starter-abgemeldet td {
 }
 .parallel-weg {
   margin: 0 0 6px;
-  padding-left: 18px;
+  padding-inline-start: 18px;
 }
 .parallel-weg li {
   margin: 2px 0;
 }
 .parallel-weg .btn,
 .parallel-naechste .btn {
-  margin-left: 8px;
+  margin-inline-start: 8px;
 }
 .parallel-veraltet {
   color: var(--danger);
@@ -1105,7 +1117,7 @@ table.starters tr.starter-abgemeldet td {
 }
 
 .run-tag {
-  margin-left: 6px;
+  margin-inline-start: 6px;
   color: var(--muted);
   font-weight: 700;
 }
@@ -1269,7 +1281,7 @@ label.class-count {
   background: transparent;
   color: inherit;
   padding: 0;
-  text-align: left;
+  text-align: start;
 }
 
 .class-toggle-btn .chevron {
@@ -1420,7 +1432,7 @@ label.class-count {
   min-width: 0;
   max-width: 34%;
   padding: 4px 14px;
-  border-right: 2px solid var(--blatt-linie);
+  border-inline-end: 2px solid var(--blatt-linie);
   font-size: 15px;
   line-height: 1.2;
   text-align: center;
@@ -1486,16 +1498,16 @@ label.class-count {
 /* 0,9 mm Abstand zum Rahmen der Tabelle (2 px) – das Dreieck steht frei daneben. */
 .sheet-table tbody tr.markiert-a td:first-child::before,
 .sheet-table tbody tr.markiert td:first-child::before {
-  right: calc(100% + 1.4mm);
-  border-right-width: 0;
-  border-left: 2.6mm solid var(--blatt-text);
+  inset-inline-end: calc(100% + 1.4mm);
+  border-inline-end-width: 0;
+  border-inline-start: 2.6mm solid var(--blatt-text);
 }
 
 .sheet-table tbody tr.markiert-b td:last-child::after,
 .sheet-table tbody tr.markiert td:last-child::after {
-  left: calc(100% + 1.4mm);
-  border-left-width: 0;
-  border-right: 2.6mm solid var(--blatt-text);
+  inset-inline-start: calc(100% + 1.4mm);
+  border-inline-start-width: 0;
+  border-inline-end: 2.6mm solid var(--blatt-text);
 }
 
 .sheet-table .sheet-cols th {
@@ -1525,7 +1537,7 @@ label.class-count {
   box-sizing: border-box;
   height: 0.9em;
   width: auto;
-  margin-right: 0.35em;
+  margin-inline-end: 0.35em;
   vertical-align: -0.1em;
   border: 1px solid var(--blatt-blass);
   /* Die Flagge ist Inhalt, kein Schmuck: Sie wird auch gedruckt, wenn „Hintergrundgrafiken“ aus sind. */
@@ -1534,7 +1546,7 @@ label.class-count {
 }
 
 .flagge--allein {
-  margin-right: 0;
+  margin-inline-end: 0;
 }
 
 /* „Nur Flagge“: Das Kürzel daneben gibt es nur auf Papier (siehe @media print unten) –
@@ -1816,7 +1828,7 @@ details.panel[open] > summary {
 
 /* Einstellungen: rechts außen, mit Zahnrad. */
 .topbar a.tab.settings {
-  margin-left: auto;
+  margin-inline-start: auto;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -1830,7 +1842,7 @@ details.panel[open] > summary {
 /* „Update“: nur da, wenn eine neue Fassung bereitliegt (App.vue) – vor „Einstellungen“, in der
    hellen Farbe des Zeichens, damit er auf der dunklen Kopfzeile auffällt, ohne zu blinken. */
 .topbar .update-knopf {
-  margin-left: auto;
+  margin-inline-start: auto;
   align-self: center;
   display: inline-flex;
   align-items: center;
@@ -1865,7 +1877,7 @@ details.panel[open] > summary {
 }
 
 .topbar .update-knopf + a.tab.settings {
-  margin-left: 4px;
+  margin-inline-start: 4px;
 }
 
 .file-list {
@@ -1935,7 +1947,7 @@ details.panel[open] > summary {
 }
 
 .weigh-table .right {
-  text-align: right;
+  text-align: end;
 }
 
 /* Starterlaubnis nach Geburtstag (DM-Reglement C8, 24.11.2026): Hinweis gelb wie der Rückstand der
@@ -1967,7 +1979,7 @@ details.panel[open] > summary {
 .geburtstag-hinweis {
   padding: 10px 12px;
   border: 1px solid var(--rueckstand);
-  border-left-width: 4px;
+  border-inline-start-width: 4px;
   border-radius: 8px;
   background: var(--rueckstand-soft);
   color: var(--text);
@@ -1977,7 +1989,7 @@ details.panel[open] > summary {
 
 .geburtstag-hinweis--warnung {
   border-color: var(--danger);
-  border-left-width: 6px;
+  border-inline-start-width: 6px;
   background: var(--danger-soft);
 }
 
@@ -1991,7 +2003,7 @@ details.panel[open] > summary {
 
 .geburtstag-hinweis ul {
   margin: 6px 0 0;
-  padding-left: 20px;
+  padding-inline-start: 20px;
 }
 
 .geburtstag-hinweise > .note {
@@ -2006,9 +2018,19 @@ details.panel[open] > summary {
   box-shadow: inset 4px 0 0 var(--danger);
 }
 
+/* Von rechts nach links (Scheibe A9, SPRACH_ANNAHMEN RTL7): der Streifen an der Anfangskante – box-shadow kennt keine
+   logischen Seiten, darum je Streifen eine Regel mit :dir(rtl). Gleiche Spezifität, die Warnung steht danach. */
+.geburtstag-zelle:dir(rtl) {
+  box-shadow: inset -3px 0 0 var(--rueckstand);
+}
+
+.geburtstag-zelle--warnung:dir(rtl) {
+  box-shadow: inset -4px 0 0 var(--danger);
+}
+
 .geburtstag-marke {
   display: inline-block;
-  margin-left: 6px;
+  margin-inline-start: 6px;
   padding: 0 6px;
   border-radius: 999px;
   background: var(--rueckstand-soft);
@@ -2128,7 +2150,7 @@ details.panel[open] > summary {
 .sheet.ausgleich .sheet-table td.ungewogen .ungewogen-vermerk {
   position: absolute;
   top: 1px;
-  left: 3px;
+  inset-inline-start: 3px;
   font-size: 7.5px;
   font-style: italic;
   line-height: 1;
@@ -2136,7 +2158,7 @@ details.panel[open] > summary {
 }
 .sheet.ausgleich .sheet-table td.ungewogen .ungewogen-kg {
   position: absolute;
-  right: 4px;
+  inset-inline-end: 4px;
   bottom: 3px;
   line-height: 1;
 }
@@ -2159,7 +2181,7 @@ details.panel[open] > summary {
 
 .lock-bar .lock-text b {
   color: var(--text);
-  margin-right: 6px;
+  margin-inline-end: 6px;
 }
 
 .lock-bar.locked {
@@ -2184,16 +2206,16 @@ fieldset.lockable:disabled .drag-handle {
 }
 
 .own-actions {
-  text-align: right;
+  text-align: end;
   white-space: nowrap;
 }
 
 .own-actions .btn {
-  margin-left: 6px;
+  margin-inline-start: 6px;
 }
 
 .own-active {
-  margin-left: 8px;
+  margin-inline-start: 8px;
   padding: 2px 10px;
   border-radius: 999px;
   background: var(--accent-soft);
@@ -2204,7 +2226,7 @@ fieldset.lockable:disabled .drag-handle {
 
 .own-setups .boat-banner ul {
   margin: 4px 0 0;
-  padding-left: 20px;
+  padding-inline-start: 20px;
 }
 
 .assistent h3 {
@@ -2214,7 +2236,7 @@ fieldset.lockable:disabled .drag-handle {
 
 .assistent-blick ul {
   margin: 0 0 6px;
-  padding-left: 20px;
+  padding-inline-start: 20px;
 }
 
 .assistent-bausteine {
@@ -2245,7 +2267,7 @@ fieldset.lockable:disabled .drag-handle {
   min-width: 170px;
   background: var(--panel-2);
   font-weight: 400;
-  text-align: left;
+  text-align: start;
 }
 
 .assistent-tabelle thead th > * {
@@ -2263,7 +2285,7 @@ fieldset.lockable:disabled .drag-handle {
 }
 
 .assistent-tabelle .zeilenkopf {
-  text-align: left;
+  text-align: start;
   white-space: nowrap;
   font-weight: 600;
   min-width: 0;
@@ -2272,7 +2294,7 @@ fieldset.lockable:disabled .drag-handle {
 .assistent-tabelle .zeilenkopf small {
   color: var(--muted);
   font-weight: 400;
-  margin-left: 4px;
+  margin-inline-start: 4px;
 }
 
 .assistent-tabelle tbody td {
@@ -2304,7 +2326,7 @@ fieldset.lockable:disabled .drag-handle {
 }
 
 .assistent-tabelle tr.haelfte .zeilenkopf {
-  padding-left: 32px;
+  padding-inline-start: 32px;
   font-weight: 400;
 }
 
@@ -2318,7 +2340,7 @@ fieldset.lockable:disabled .drag-handle {
 
 .assistent-tabelle .aufklappen {
   padding: 0 4px;
-  margin-right: 4px;
+  margin-inline-end: 4px;
   border: none;
   background: none;
 }
@@ -2394,7 +2416,7 @@ fieldset.lockable:disabled .drag-handle {
 }
 
 .zib-zurueck {
-  margin-left: auto;
+  margin-inline-start: auto;
 }
 
 /* Pfeil nach links vor „Rückgängig“ (27.11.2026, wie .wkr-pfeil der WKR-Maske, R11-30 (2)): gezeichnet statt ↩,
@@ -2409,6 +2431,11 @@ fieldset.lockable:disabled .drag-handle {
   stroke-width: 2.4;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+
+/* „Zurück“ zeigt gegen die Leserichtung: von rechts nach links also nach rechts (Scheibe A9, RTL7). */
+.zib-pfeil:dir(rtl) {
+  transform: scaleX(-1);
 }
 
 /* Die Zeichnung ist dunkel auf durchsichtig – ihr Grund bleibt deshalb auch im dunklen Modus hell. */
@@ -2503,7 +2530,7 @@ fieldset.lockable:disabled .drag-handle {
   margin-top: 12px;
   padding: 10px 12px;
   border: 1px solid var(--border);
-  border-left: 5px solid var(--farbe);
+  border-inline-start: 5px solid var(--farbe);
   border-radius: 8px;
   background: var(--panel-2);
 }
@@ -2598,7 +2625,7 @@ fieldset.lockable:disabled .drag-handle {
 /* Rollt, wenn die Sprachen nicht mehr unter den Kopf passen (zwölf Einträge am Handy quer, Plan Sprachen §1.5). */
 .lang-list {
   position: absolute;
-  right: 0;
+  inset-inline-end: 0;
   top: calc(100% + 4px);
   z-index: 20;
   min-width: 100%;
@@ -2639,7 +2666,7 @@ fieldset.lockable:disabled .drag-handle {
 }
 
 .lang-select--geraet .lang-list {
-  text-align: left;
+  text-align: start;
 }
 
 .lang-list li {
@@ -2742,7 +2769,7 @@ fieldset.lockable:disabled .drag-handle {
 
 /* Was eingetragen ist, steht auch zugeklappt in der Kopfzeile – klein neben dem Titel. */
 .besetzung-stand {
-  margin-left: 10px;
+  margin-inline-start: 10px;
   font-size: 13px;
   font-weight: 400;
   color: var(--muted);
@@ -2770,7 +2797,7 @@ fieldset.lockable:disabled .drag-handle {
 .besetzung-tabelle td {
   border: 1px solid var(--border);
   padding: 5px 8px;
-  text-align: left;
+  text-align: start;
 }
 
 .besetzung-tabelle thead th {
@@ -2884,7 +2911,7 @@ fieldset.lockable:disabled .drag-handle {
   color: var(--muted);
   font-weight: 600;
   font-size: 12px;
-  text-align: left;
+  text-align: start;
 }
 
 .wkr-tabelle .cell-input {
@@ -2980,14 +3007,17 @@ fieldset.lockable:disabled .drag-handle {
 .settings-nav button {
   padding: 8px 12px;
   border: none;
-  border-left: 3px solid transparent;
-  border-radius: 0 8px 8px 0;
+  border-inline-start: 3px solid transparent;
+  border-start-start-radius: 0;
+  border-start-end-radius: 8px;
+  border-end-end-radius: 8px;
+  border-end-start-radius: 0;
   background: none;
   color: var(--muted);
   font: inherit;
   font-size: 14px;
   font-weight: 600;
-  text-align: left;
+  text-align: start;
   cursor: pointer;
 }
 
@@ -2997,7 +3027,7 @@ fieldset.lockable:disabled .drag-handle {
 }
 
 .settings-nav button.active {
-  border-left-color: var(--accent);
+  border-inline-start-color: var(--accent);
   color: var(--accent);
 }
 
@@ -3023,7 +3053,7 @@ fieldset.lockable:disabled .drag-handle {
 
   .settings-nav button {
     flex: none;
-    border-left: none;
+    border-inline-start: none;
     border-bottom: 3px solid transparent;
     border-radius: 8px 8px 0 0;
     white-space: nowrap;
@@ -3292,7 +3322,7 @@ table.starters th .sortier-kopf.aktiv {
 
 .herkunft-feld .flagge {
   height: 1em;
-  margin-right: 6px;
+  margin-inline-end: 6px;
   vertical-align: middle;
 }
 
@@ -3335,7 +3365,7 @@ table.starters th .sortier-kopf.aktiv {
 }
 
 .betrieb-karte-kopf .btn {
-  margin-left: auto;
+  margin-inline-start: auto;
 }
 
 .betrieb-imboot,
@@ -3437,7 +3467,12 @@ table.starters th .sortier-kopf.aktiv {
 /* Der Start, den die Eingabetaste im Suchfeld zeigen würde. */
 .betrieb-folge-liste li.enter-ziel {
   box-shadow: inset 3px 0 0 var(--accent);
-  padding-left: 8px;
+  padding-inline-start: 8px;
+}
+
+/* Streifen an der Anfangskante auch von rechts nach links (RTL7, wie .geburtstag-zelle). */
+.betrieb-folge-liste li.enter-ziel:dir(rtl) {
+  box-shadow: inset -3px 0 0 var(--accent);
 }
 
 .btn.active {
@@ -3483,7 +3518,7 @@ table.starters th .sortier-kopf.aktiv {
 /* Was gerade gilt, auch zugeklappt: „Boot fehlt: 2“, „zurückgestellt“. */
 .betrieb-aktiv {
   display: inline-block;
-  margin-left: 6px;
+  margin-inline-start: 6px;
   padding: 0 6px;
   border-radius: 5px;
   font-size: 12px;
@@ -3583,7 +3618,7 @@ table.starters th .sortier-kopf.aktiv {
 
 .betrieb-meldung-aktiv {
   font-weight: 400;
-  margin-left: 6px;
+  margin-inline-start: 6px;
 }
 
 /* Startliste im Betrieb (components/betrieb/StartListe.vue, E3): die ganze Folge als Tabelle, gegliedert nach Lauf. */
@@ -3617,7 +3652,7 @@ table.starters th .sortier-kopf.aktiv {
 .betrieb-startliste-tabelle th,
 .betrieb-startliste-tabelle td {
   padding: 4px 6px;
-  text-align: left;
+  text-align: start;
   border-top: 1px solid var(--border);
   vertical-align: middle;
 }
@@ -3630,13 +3665,14 @@ table.starters th .sortier-kopf.aktiv {
 }
 
 .betrieb-startliste-tabelle .zahl {
-  text-align: right;
+  text-align: end;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
 
 .betrieb-startliste-tabelle td .note {
-  margin: 0 0 0 4px;
+  margin: 0;
+  margin-inline-start: 4px;
 }
 
 .betrieb-startliste-punkt th {
@@ -3675,7 +3711,7 @@ table.starters th .sortier-kopf.aktiv {
 }
 
 .betrieb-startliste-knopf {
-  text-align: right;
+  text-align: end;
   white-space: nowrap;
 }
 
@@ -3699,7 +3735,7 @@ table.starters th .sortier-kopf.aktiv {
 .startnr-bereiche th,
 .startnr-bereiche td {
   padding: 4px 8px;
-  text-align: left;
+  text-align: start;
   vertical-align: top;
 }
 
@@ -3736,7 +3772,7 @@ table.starters th .sortier-kopf.aktiv {
 .startabstaende td,
 .startabstaende th {
   padding: 4px 8px;
-  text-align: left;
+  text-align: start;
   vertical-align: middle;
 }
 
@@ -3912,7 +3948,7 @@ table.starters th .sortier-kopf.aktiv {
 
 .wkr-koppeln {
   display: inline-block;
-  margin-left: 6px;
+  margin-inline-start: 6px;
   font-size: 0.9em;
 }
 
@@ -3985,7 +4021,7 @@ table.starters th .sortier-kopf.aktiv {
 }
 
 .geraete-eintrag-kopf .btn {
-  margin-left: auto;
+  margin-inline-start: auto;
 }
 
 /* W2.2: Betrieb → WKR (components/betrieb/WkrMatrix.vue, WkrListeBedienung.vue, WkrEingang.vue). Nur Bildschirm;
@@ -4023,7 +4059,7 @@ table.starters th .sortier-kopf.aktiv {
 .wkr-mtabelle td {
   border-bottom: 1px solid var(--border);
   padding: 4px 6px;
-  text-align: left;
+  text-align: start;
   vertical-align: middle;
 }
 
@@ -4045,6 +4081,11 @@ table.starters th .sortier-kopf.aktiv {
   box-shadow: inset 3px 0 0 var(--danger);
 }
 
+/* Streifen an der Anfangskante auch von rechts nach links (RTL7, wie .geburtstag-zelle). */
+.wkr-mtabelle tr.warnt > th:dir(rtl) {
+  box-shadow: inset -3px 0 0 var(--danger);
+}
+
 .wkr-liste {
   white-space: nowrap;
 }
@@ -4063,7 +4104,7 @@ table.starters th .sortier-kopf.aktiv {
   color: inherit;
   padding: 0;
   font: inherit;
-  text-align: left;
+  text-align: start;
   cursor: pointer;
   white-space: nowrap;
 }
@@ -4174,7 +4215,7 @@ table.starters th .sortier-kopf.aktiv {
 
 .wkr-abschluesse {
   margin: 6px 0 0;
-  padding-left: 1.2em;
+  padding-inline-start: 1.2em;
 }
 
 .wkr-abweichend {
@@ -4298,7 +4339,7 @@ table.starters th .sortier-kopf.aktiv {
   color: inherit;
   font: inherit;
   font-size: 0.9em;
-  text-align: left;
+  text-align: start;
   width: 100%;
 }
 
@@ -4307,7 +4348,7 @@ table.starters th .sortier-kopf.aktiv {
 }
 
 .wkr-leiste-knopf {
-  margin-left: auto;
+  margin-inline-start: auto;
 }
 
 .wkr-leiste-feld {
@@ -4407,7 +4448,7 @@ table.starters th .sortier-kopf.aktiv {
   display: inline-block;
   width: 0.6em;
   height: 0.6em;
-  margin-right: 0.4em;
+  margin-inline-end: 0.4em;
   border-radius: 50%;
   border: 1px solid var(--muted);
   flex: none;
@@ -4437,7 +4478,7 @@ table.starters th .sortier-kopf.aktiv {
 }
 
 .offline-zeile .offline-punkt {
-  margin-right: 0;
+  margin-inline-end: 0;
 }
 
 .offline-fassungen {
@@ -4456,7 +4497,7 @@ table.starters th .sortier-kopf.aktiv {
 .app > .boat-banner .btn.sm,
 .offline-panel .boat-banner .btn.sm,
 .offline-panel .hint .btn.sm {
-  margin-left: 8px;
+  margin-inline-start: 8px;
 }
 
 .banner-knoepfe {
@@ -4469,7 +4510,7 @@ table.starters th .sortier-kopf.aktiv {
 }
 
 .verborgen-kurz .btn {
-  margin-left: 6px;
+  margin-inline-start: 6px;
 }
 
 /* Sieht aus wie die Zeile eines <details>, ist aber ein Knopf: Der Zustand gilt in jeder Ansicht. */
@@ -4528,7 +4569,7 @@ table.starters th .sortier-kopf.aktiv {
 }
 
 .verborgen-zahl {
-  margin-left: auto;
+  margin-inline-start: auto;
   color: var(--muted);
   font-weight: 400;
 }
@@ -4552,7 +4593,7 @@ table.starters th .sortier-kopf.aktiv {
 .verborgen-tabelle td {
   padding: 5px 10px;
   border-top: 1px solid var(--border);
-  text-align: left;
+  text-align: start;
   vertical-align: top;
 }
 
@@ -4691,7 +4732,7 @@ table.starters th .sortier-kopf.aktiv {
 
 .verlauf-marke {
   display: inline-block;
-  margin-left: 6px;
+  margin-inline-start: 6px;
   padding: 0 6px;
   border: 1px solid var(--border);
   border-radius: 999px;
@@ -4735,11 +4776,11 @@ table.starters th .sortier-kopf.aktiv {
 
 /* Racecourse B beginnt mit einer kräftigen Linie: Die beiden Hälften der Zeile lesen sich getrennt. */
 .parallel-startliste .sheet-table .psl-b {
-  border-left: 2px solid var(--blatt-linie);
+  border-inline-start: 2px solid var(--blatt-linie);
 }
 
 .parallel-startliste .sheet-table td.psl-name {
-  text-align: left;
+  text-align: start;
 }
 
 /* A und B nebeneinander: Die Breiten gibt die colgroup vor (186 mm geteilt) – lange Herkünfte

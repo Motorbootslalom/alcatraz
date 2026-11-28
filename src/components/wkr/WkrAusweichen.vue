@@ -62,7 +62,8 @@ defineExpose({ zu, oeffne })
     <div v-if="offen" class="wkr-ziffern" data-teil="ziffernfeld">
       <p class="wkr-ziffern-anzeige" data-teil="eingabe" aria-live="polite">{{ eingabe || '–' }}</p>
       <p v-if="nichtGefunden" class="wkr-band wkr-band--warn" role="alert" data-teil="nicht-gefunden">{{ w('wkr.geraet.nichtGefunden', { nr: nichtGefunden }) }}</p>
-      <div class="wkr-ziffern-tasten">
+      <!-- Ziffernblock wie WkrZiffern: nie gespiegelt (RTL2). -->
+      <div class="wkr-ziffern-tasten" dir="ltr">
         <button v-for="k in tasten" :key="k" type="button" class="wkr-knopf" data-ziel="gross" :data-taste="k" @click="taste(k)">{{ k }}</button>
       </div>
       <div class="wkr-reihe">

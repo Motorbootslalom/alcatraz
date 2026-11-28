@@ -655,7 +655,7 @@
   grid-template-columns: 2.2em minmax(0, 1fr) auto;
   align-items: center;
   justify-items: start;
-  text-align: left;
+  text-align: start;
   width: 100%;
 }
 
@@ -682,7 +682,7 @@
 }
 
 .wkr-code-punkte {
-  margin-left: auto;
+  margin-inline-start: auto;
   white-space: nowrap;
 }
 
@@ -690,7 +690,7 @@
   min-width: 2em;
   font-size: 26px;
   font-weight: 800;
-  text-align: right;
+  text-align: end;
   white-space: nowrap;
 }
 
@@ -724,7 +724,7 @@
 }
 
 .wkr-disq-zustand {
-  margin-left: auto;
+  margin-inline-start: auto;
   font-weight: 800;
 }
 
@@ -753,6 +753,16 @@
 
 .wkr-fuss--links {
   flex-direction: row-reverse;
+}
+
+/* Die Hand ist körperlich (Scheibe A9, SPRACH_ANNAHMEN RTL8): Auch von rechts nach links liegt der Hauptknopf unter dem
+   Daumen der gewählten Hand – rechts bzw. mit „Linkshand“ links; Texte und Pfeile darin laufen in ihrer Richtung. */
+.wkr-fuss:dir(rtl) {
+  flex-direction: row-reverse;
+}
+
+.wkr-fuss--links:dir(rtl) {
+  flex-direction: row;
 }
 
 .wkr-fuss-neben {
@@ -786,6 +796,11 @@
   stroke-width: 2.4;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+
+/* „Zurück“ zeigt gegen die Leserichtung: von rechts nach links also nach rechts (RTL7, wie .zib-pfeil). */
+.wkr-pfeil:dir(rtl) {
+  transform: scaleX(-1);
 }
 
 /* --- Ausweichen, Ziffernfeld --- */
@@ -1141,7 +1156,7 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  text-align: left;
+  text-align: start;
 }
 
 /* --- Korrektur-Rückfrage --- */
@@ -1209,7 +1224,7 @@
   align-items: center;
   gap: var(--wkr-abstand);
   width: 100%;
-  text-align: left;
+  text-align: start;
 }
 
 .wkr-pruef-mitte,
@@ -1642,7 +1657,7 @@
 }
 
 .wkr-ziffern-titel {
-  margin-right: var(--wkr-abstand);
+  margin-inline-end: var(--wkr-abstand);
   font-size: var(--wkr-schrift);
   font-weight: 400;
 }

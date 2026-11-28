@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import type { BereichId, OeffentlicheSicht } from '../../types'
-import { tIn } from '../../i18n'
+import { richtungVon, tIn } from '../../i18n'
 import { vFit } from '../../lib/fit'
 import { logoUrl } from '../../lib/listenLogos'
 import AnzeigeBereich from './AnzeigeBereich.vue'
@@ -89,7 +89,8 @@ const cssVars = computed(() => ({
 </script>
 
 <template>
-  <div class="anzeige" :style="cssVars" :lang="sicht.sprache">
+  <!-- Sprache und Schreibrichtung der Tafel (RTL1): auch, wo sie im Fenster einer anderen Sprache steht (Vorschau). -->
+  <div class="anzeige" :style="cssVars" :lang="sicht.sprache" :dir="richtungVon(sicht.sprache)">
     <header v-if="hatKopf" class="anzeige-kopf">
       <!-- Schmuck: alt leer. Ein fehlendes Logo lässt seinen Platz frei. -->
       <img v-if="logos?.links" class="anzeige-logo" data-logo="links" :src="logos.links" alt="" />

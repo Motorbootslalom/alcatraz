@@ -1,6 +1,6 @@
 import type { ParallelRunde, Sprache } from '../types'
 import { rundenName } from '../planung/parallelRunden'
-import { SPRACH_ANNAHMEN, SPRACH_CODES, sprachName, type SprachCode } from '../i18n/sprachen'
+import { BIDI_ISOLIERT, bidiIsoliert, mitRtlTeil, SPRACH_ANNAHMEN, SPRACH_CODES, sprachName, type SprachCode } from '../i18n/sprachen'
 import { tIn, type Locale, type MessageKey, type Params } from '../i18n/kern'
 
 // Sprachen der Listen und Fehlertexte (Plan Sprachen 28.11.2026, Scheibe A5). Ein Regelwerk nennt in `sprachen`, was es
@@ -86,19 +86,39 @@ function textIn(teil: SprachCode, texte: TextTabelle): string {
 }
 
 /**
- * Jeder Teil der Sprache für sich, dann verbunden. Stehen beide Teile gleich da (Übersetzung fehlt, oder sie schreibt
- * sich gleich: Start, Disq., Σ), steht der Text nur einmal.
+ * Jeder Teil der Sprache für sich, dann verbunden; `trenner` steht dazwischen und darf auf den ersten Teil sehen. Stehen
+ * beide Teile gleich da (Übersetzung fehlt, oder sie schreibt sich gleich: Start, Disq., Σ), steht der Text nur einmal.
+ *
+ * Schreibt ein Teil von rechts nach links („ar+en“), steht jeder Teil in Bidi-Isolierung (Scheibe A9, 28.11.2026, RTL4):
+ * Sonst nähme der Algorithmus der Schreibrichtung Zahlen und Zeichen an der Grenze zur anderen Schrift mit – die „1“
+ * aus „Gate 1“ rutschte neben den arabischen Teil. Die Zeichen sind unsichtbar und haben keine Breite; der Trenner sieht
+ * den Text ohne sie. Für jedes Paar von links nach rechts („de+en“, „cs+en“) bleibt die Ausgabe Zeichen für Zeichen, wie
+ * sie war.
  */
-function paar(sprache: Sprache, text: (teil: SprachCode) => string, verbinde: (erster: string, zweiter: string) => string): string {
+function paar(sprache: Sprache, text: (teil: SprachCode) => string, trenner: (erster: string) => string): string {
   const [erste, zweite] = teileSprache(sprache)
   const erster = text(erste)
   if (!zweite) return erster
   const zweiter = text(zweite)
-  return zweiter === erster ? erster : verbinde(erster, zweiter)
+  if (zweiter === erster) return erster
+  const teil = mitRtlTeil(sprache) ? bidiIsoliert : (t: string) => t
+  return `${teil(erster)}${trenner(erster)}${teil(zweiter)}`
+}
+
+/**
+ * Ein Wert hinter einem Text des Blatts – „Klasse / Class Dolphin“, „Seite / Page 1 / 2“, „WKR / Race official:“. Steht
+ * der letzte Teil in Bidi-Isolierung (ein Paar mit einem Teil von rechts nach links, RTL4), kommt der Wert mit hinein
+ * (Scheibe A9, RTL9, Sichtprüfung 28.11.2026): Sonst stünde er von rechts nach links am anderen Ende der Zeile, und der
+ * englische Teil läse sich „1 Class“. `wert` bringt seinen Trenner mit (` Dolphin`, `:`). Ohne Isolierung – jedes Paar
+ * von links nach rechts, jede einzelne Sprache – einfach angehängt, Zeichen für Zeichen wie vorher.
+ */
+export function wertAnhaengen(text: string, wert: string): string {
+  const { ende } = BIDI_ISOLIERT
+  return text.endsWith(ende) ? `${text.slice(0, -ende.length)}${wert}${ende}` : `${text}${wert}`
 }
 
 /** Auf einer Zeile: „Tor 1 / Gate 1“; enthält der erste Teil selbst „ / “ (Tor 1 / 3 / 5), trennt „ · “ die Sprachen. */
-const aufEinerZeile = (erster: string, zweiter: string) => `${erster}${erster.includes(' / ') ? ' · ' : ' / '}${zweiter}`
+const aufEinerZeile = (erster: string) => (erster.includes(' / ') ? ' · ' : ' / ')
 
 /**
  * Text in der Sprache; zweisprachig auf einer Zeile: „Landessprache / English“. Enthält
@@ -110,7 +130,7 @@ export function uebersetzt(sprache: Sprache, texte: TextTabelle): string {
 
 /** Wie {@link uebersetzt}, für ganze Sätze: zweisprachig untereinander. */
 export function uebersetztBlock(sprache: Sprache, texte: TextTabelle): string {
-  return paar(sprache, (teil) => textIn(teil, texte), (erster, zweiter) => `${erster}\n${zweiter}`)
+  return paar(sprache, (teil) => textIn(teil, texte), () => '\n')
 }
 
 /**
@@ -202,19 +222,19 @@ export function bogenTexte(sprache: Sprache, klassenNamen: Record<string, string
     sprache,
     nr: t('bogen.nr'),
     klasseKurz: t('bogen.klasseKurz'),
-    wkr: `${t('bogen.wkr')}:`,
+    wkr: wertAnhaengen(t('bogen.wkr'), ':'),
     wkrPlatzhalter: t('bogen.wkrPlatzhalter'),
     unterschrift: t('bogen.unterschrift'),
     rueckseite: t('bogen.rueckseite'),
     // Nur das Wort ist übersetzt, der Name der Klasse steht einmal dahinter: „Klasse / Class Dolphin“.
-    klasse: (id) => `${t('bogen.klasse')} ${name(id)}`,
-    klassen: (ids) => `${t('bogen.klassen')} ${ids.map(name).join(', ')}`,
+    klasse: (id) => wertAnhaengen(t('bogen.klasse'), ` ${name(id)}`),
+    klassen: (ids) => wertAnhaengen(t('bogen.klassen'), ` ${ids.map(name).join(', ')}`),
     fortsetzung: t('bogen.fortsetzung'),
     nachmeldungen: t('bogen.nachmeldungen'),
     klasseName: name,
     lauf: (n) => t('bogen.lauf', { n }),
     parcoursName: (n) => parcoursName(n, sprache),
-    seite: (n, von) => `${t('bogen.seite')} ${n} / ${von}`,
+    seite: (n, von) => wertAnhaengen(t('bogen.seite'), ` ${n} / ${von}`),
     start: t('bogen.start'),
     attempt: t('bogen.attempt'),
     dummy: t('bogen.dummy'),

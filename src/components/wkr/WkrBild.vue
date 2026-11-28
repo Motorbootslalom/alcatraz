@@ -282,6 +282,10 @@ watch([svgText, schema], () => void nextTick(messen))
 </script>
 
 <template>
+  <!-- Nie gespiegelt (Scheibe A9, 28.11.2026, RTL2): Zeichnung, Treffer, Umschalter und die Ersatzliste der Bojen liegen,
+       wie der Parcours liegt (Lage nach Wahl, BL1–BL7, dreht nur die Zeichnung) – sie tragen dir="ltr", das auch die
+       Anker der Schrift im SVG (text-anchor) festhält. Hinweise, Disq.-Wahl und Codes stehen in der Richtung der Maske
+       (RTL7, Sichtprüfung 28.11.2026: sonst stand ein arabischer Absatz linksbündig). -->
   <div class="wkr-bild" data-teil="bild" :data-art="zuordnung.art" :data-weg="zustand" :data-klasse="klasse">
     <div v-if="mitBojenDisq" class="wkr-bojen-disq" data-teil="bild-disq">
       <button
@@ -325,7 +329,7 @@ watch([svgText, schema], () => void nextTick(messen))
       </button>
     </template>
     <template v-else>
-      <nav v-if="wege.length > 1" class="wkr-bojen-weg wkr-bild-weg" role="tablist" :aria-label="w('wkr.geraet.bild.weg')" data-teil="bild-weg-umschalter">
+      <nav v-if="wege.length > 1" dir="ltr" class="wkr-bojen-weg wkr-bild-weg" role="tablist" :aria-label="w('wkr.geraet.bild.weg')" data-teil="bild-weg-umschalter">
         <button
           v-for="x in wege"
           :key="x"
@@ -345,6 +349,7 @@ watch([svgText, schema], () => void nextTick(messen))
 
       <!-- Ohne Überschrift (Nutzer 23.11.2026: „nimmt kostbaren Platz weg“) – der Name steht nur noch für Screenreader. -->
       <figure
+        dir="ltr"
         class="wkr-bild-figur"
         :data-disq-wahl="disqWahl || undefined"
         :aria-label="zuordnung.racecourse ? w('wkr.geraet.bild.racecourse', { rc: zuordnung.racecourse }) : w('wkr.geraet.bild', { klasse })"
@@ -399,7 +404,7 @@ watch([svgText, schema], () => void nextTick(messen))
       </figure>
 
       <!-- Ohne Lage der Bojen (kein Layout): dieselben Treffer als Knopfliste in Fahrtfolge (BD6). -->
-      <section v-if="!lage" class="wkr-bild-ersatz" data-teil="bild-ersatz">
+      <section v-if="!lage" dir="ltr" class="wkr-bild-ersatz" data-teil="bild-ersatz">
         <h3 class="wkr-bojen-titel">{{ w('wkr.geraet.bild.ersatz') }}</h3>
         <div class="wkr-bild-ersatz-liste">
           <button

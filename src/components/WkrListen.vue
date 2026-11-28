@@ -188,7 +188,7 @@ const { zoom } = useBogenZoom(stapel)
     <p v-if="state.wkrRueckseite" class="boat-banner ok" role="status">{{ t('lists.wkr.duplex') }}</p>
     <p class="note">
       {{ t('lists.wkr.settings') }} <a :href="adresse('einstellungen')">{{ t('nav.einstellungen') }}</a
-      >. {{ t('lists.wkr.names') }} <a :href="adresse('veranstaltung', { ziel: 'wkr' })">{{ t('nav.veranstaltung') }} → {{ t('crew.title') }}</a
+      >. {{ t('lists.wkr.names') }} <a :href="adresse('veranstaltung', { ziel: 'wkr' })">{{ t('nav.veranstaltung') }} <span class="pfeil-richtung">→</span> {{ t('crew.title') }}</a
       >.
     </p>
   </div>

@@ -171,6 +171,9 @@ export const STAAT_NAMEN: Readonly<Record<string, string>> = {
   slovensko: 'SK',
   'slovenská republika': 'SK',
   suomi: 'FI',
+  // Arabisch (Scheibe A9, 28.11.2026, RTL5): der Eigenname der VAE und die kurze Form, wie man sie dort nennt.
+  'الإمارات العربية المتحدة': 'AE',
+  الإمارات: 'AE',
 }
 
 /**

@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { bietetSprache, bogenTexte, hauptSprache, isSprache, parcoursName, parcoursNameIn, SPRACHEN, sprachenFuer, teileSprache, uebersetzt, uebersetztBlock } from './sprache'
+import { bietetSprache, bogenText, bogenTexte, hauptSprache, isSprache, parcoursName, parcoursNameIn, SPRACHEN, sprachenFuer, teileSprache, uebersetzt, uebersetztBlock, wertAnhaengen } from './sprache'
+import { nachweisZeile } from '../lib/parcoursNachweis'
+import { PARCOURS_HERKUNFT } from '../lib/parcoursQuelle'
 import { baue, configFor, ROH_QUELLE, ROH_REGELWERKE } from './konfig'
 import { aufloesen } from './kurzform'
 import type { RawPositionen, RawUebersetzung } from './schema'
@@ -11,7 +13,7 @@ import type { Sprache } from '../types'
 // und keinen Katalog – die Proben unten bauen sich eine, nur um zu prüfen, dass der Weg trägt.
 
 describe('Sprachen der Listen (A-9)', () => {
-  it('zwölf Sprachen und je Landessprache ein Paar mit Englisch – nie zwei Landessprachen, nie „en+en“', () => {
+  it('dreizehn Sprachen und je Landessprache ein Paar mit Englisch – nie zwei Landessprachen, nie „en+en“', () => {
     const ids = SPRACHEN.map((s) => s.id)
     expect(ids).toHaveLength(SPRACH_CODES.length * 2 - 1)
     // Folge wie bisher Deutsch, English, Deutsch + English vor den neuen.
@@ -81,6 +83,62 @@ describe('Zusammensetzen je Teil (A-6, A-11)', () => {
   })
 })
 
+describe('Bidi-Isolierung in Paaren mit einer Sprache von rechts nach links (Scheibe A9, RTL4)', () => {
+  const FSI = '\u2068'
+  const PDI = '\u2069'
+  const tor = { de: 'Tor 1', en: 'Gate 1', ar: 'بوابة 1' }
+
+  it('„ar+en“: jeder Teil für sich isoliert, Trenner dazwischen offen; einsprachig nichts', () => {
+    expect(uebersetzt('ar+en', tor)).toBe(`${FSI}بوابة 1${PDI} / ${FSI}Gate 1${PDI}`)
+    expect(uebersetztBlock('ar+en', { de: 'Satz.', en: 'Sentence.', ar: 'جملة.' })).toBe(`${FSI}جملة.${PDI}\n${FSI}Sentence.${PDI}`)
+    // Der Trenner sieht den Text ohne die Zeichen: „ / “ im ersten Teil ergibt „ · “ wie bisher.
+    expect(uebersetzt('ar+en', { de: 'Tor 1 / 3', en: 'Gate 1 / 3', ar: 'بوابة 1 / 3' })).toBe(`${FSI}بوابة 1 / 3${PDI} · ${FSI}Gate 1 / 3${PDI}`)
+    // Allein steht eine Sprache in der Richtung ihrer Liste (dir am Bogen) – ohne Zeichen.
+    expect(uebersetzt('ar', tor)).toBe('بوابة 1')
+    // Fehlt der arabische Text, steht Englisch einmal – nichts zu trennen, nichts zu isolieren.
+    expect(uebersetzt('ar+en', { de: 'Steg', en: 'Pontoon' })).toBe('Pontoon')
+  })
+
+  it('Gleichstand: kein Paar von links nach rechts bekommt ein unsichtbares Zeichen – Ausgabe Zeichen für Zeichen wie vorher', () => {
+    const ohne = (text: string) => expect(text, JSON.stringify(text)).not.toMatch(/[\u2066-\u2069]/)
+    expect(uebersetzt('de+en', tor)).toBe('Tor 1 / Gate 1')
+    expect(uebersetzt('de+en', { de: 'Tor 1 / 3 / 5', en: 'Gate 1 / 3 / 5' })).toBe('Tor 1 / 3 / 5 · Gate 1 / 3 / 5')
+    expect(uebersetztBlock('de+en', { de: 'Satz.', en: 'Sentence.' })).toBe('Satz.\nSentence.')
+    for (const sprache of SPRACHEN.map((x) => x.id).filter((id) => !id.startsWith('ar'))) {
+      const texte = bogenTexte(sprache)
+      for (const text of [texte.nr, texte.wkr, texte.klasse('E'), texte.lauf(2), texte.seite(1, 2), texte.racecourse('A'), texte.runde('pre'), uebersetzt(sprache, tor)]) ohne(text)
+      ohne(nachweisZeile(sprache))
+    }
+    // Die Namensnennung wie vor Scheibe A9 zusammengesetzt (lib/parcoursNachweis.ts).
+    const quelle = PARCOURS_HERKUNFT.repo.replace(/^https?:\/\//, '')
+    const alt = (sprache: Sprache) =>
+      `${bogenText(sprache, 'parcours.credit', { author: PARCOURS_HERKUNFT.urheber })} ${bogenText(sprache, 'parcours.creditSource')} ${quelle} (${bogenText(sprache, 'parcours.creditRevision', { commit: PARCOURS_HERKUNFT.commit.slice(0, 7) })}) · ${bogenText(sprache, 'parcours.creditLicense')} ${PARCOURS_HERKUNFT.lizenz}`
+    for (const sprache of ['de', 'en', 'de+en'] as const) expect(nachweisZeile(sprache)).toBe(alt(sprache))
+  })
+
+  it('Ein Wert hinter einem Paar gehört in dessen letzten Teil (RTL9): „Class 1“ bleibt von rechts nach links beisammen', () => {
+    expect(wertAnhaengen(`${FSI}صنف${PDI} / ${FSI}Class${PDI}`, ' 1')).toBe(`${FSI}صنف${PDI} / ${FSI}Class 1${PDI}`)
+    expect(wertAnhaengen(`${FSI}مسؤول${PDI} / ${FSI}Race official${PDI}`, ':')).toBe(`${FSI}مسؤول${PDI} / ${FSI}Race official:${PDI}`)
+    // Ohne Isolierung schlicht angehängt – so wie vorher.
+    expect(wertAnhaengen('Klasse / Class', ' Dolphin')).toBe('Klasse / Class Dolphin')
+    expect(bogenTexte('de+en', { E: 'Dolphin' }).klasse('E')).toBe('Klasse / Class Dolphin')
+    expect(bogenTexte('de+en').seite(1, 2)).toBe('Seite / Page 1 / 2')
+    expect(bogenTexte('de+en').wkr).toBe('WKR / Race official:')
+  })
+
+  it('Namensnennung auf einem arabischen Bogen: Adresse und Lizenz lateinisch, jedes Stück isoliert', () => {
+    for (const sprache of ['ar', 'ar+en'] as const) {
+      const zeile = nachweisZeile(sprache)
+      expect(zeile).toContain(`${FSI}${PARCOURS_HERKUNFT.repo.replace(/^https?:\/\//, '')}${PDI}`)
+      expect(zeile).toContain(`${FSI}${PARCOURS_HERKUNFT.lizenz}${PDI}`)
+      // Ohne die Zeichen bleibt die Zeile, wie sie in der Sprache stünde.
+      expect(zeile.replace(/[\u2068\u2069]/g, '')).toBe(
+        `${bogenText(sprache, 'parcours.credit', { author: PARCOURS_HERKUNFT.urheber })} ${bogenText(sprache, 'parcours.creditSource')} ${PARCOURS_HERKUNFT.repo.replace(/^https?:\/\//, '')} (${bogenText(sprache, 'parcours.creditRevision', { commit: PARCOURS_HERKUNFT.commit.slice(0, 7) })}) · ${bogenText(sprache, 'parcours.creditLicense')} ${PARCOURS_HERKUNFT.lizenz}`.replace(/[\u2068\u2069]/g, ''),
+      )
+    }
+  })
+})
+
 describe('Konfiguration in einer weiteren Sprache (A-10, A-17)', () => {
   const uim = ROH_REGELWERKE.find((r) => r.id === 'uim-2026')!
   const quelle = aufloesen(ROH_QUELLE)
@@ -127,6 +185,33 @@ describe('Konfiguration in einer weiteren Sprache (A-10, A-17)', () => {
     expect(links).toContain('cs Bezeichnung cs Rechts')
     expect(rechts).toContain('Buoy designation')
     expect(rechts).not.toContain('cs ')
+  })
+
+  it('Arabisch (RTL10): jede Zeile der Hinweise trägt vorn die Marke der Richtung ihrer Quelle – Paare von links nach rechts keine', () => {
+    // Probe ohne Katalog und ohne Datei: ein erfundener arabischer Hinweis, der Rest fällt auf Englisch zurück (A-6).
+    const ar: RawUebersetzung = { hinweise: { blickrichtung: 'تسمية العوامات:\nH = ذهاب، R = إياب' } }
+    const positionen = { ...quelle, uebersetzungen: { ...quelle.uebersetzungen, ar } } as RawPositionen
+    const k = baue({ ...uim, sprachen: [...(uim.sprachen ?? []), 'ar'] }, positionen, { sprache: 'ar+en' })
+    const [links, rechts] = k.positions.find((p) => p.typeId === 'gate135')!.legendNoteSpalten!
+    const LRM = '\u200E'
+    const RLM = '\u200F'
+    // Der arabische Hinweis von rechts nach links – auch die Zeile, die mit dem lateinischen „H“ beginnt.
+    expect(links.split('\n').slice(0, 2)).toEqual([`${RLM}تسمية العوامات:`, `${RLM}H = ذهاب، R = إياب`])
+    // Englisch (der zweite Teil) von links nach rechts, der Doppelpunkt bleibt am Ende.
+    expect(rechts.split('\n')[0]).toBe(`${LRM}Buoy designation (unique):`)
+    for (const zeile of [...links.split('\n'), ...rechts.split('\n')]) expect(zeile, JSON.stringify(zeile)).toMatch(/^[\u200E\u200F]/)
+    // Einsprachig „ar“ ohne arabischen Hinweis: der englische Rückfall von links nach rechts.
+    const nurAr = baue({ ...uim, sprachen: [...(uim.sprachen ?? []), 'ar'] }, quelle as RawPositionen, { sprache: 'ar' })
+    const note = nurAr.positions.find((p) => p.typeId === 'gate135')!.legendNote!
+    expect(note.split('\n')[0]).toBe(`${LRM}Buoy designation (unique):`)
+    // Gleichstand: kein Blatt von links nach rechts bekommt eine Marke.
+    const ohneMarke = (defs: { legendNote?: string; legendNoteSpalten?: [string, string]; ohneCodes?: { legendNote?: string; legendNoteSpalten?: [string, string] } }[]) =>
+      defs.flatMap((d) => [d.legendNote, ...(d.legendNoteSpalten ?? []), d.ohneCodes?.legendNote, ...(d.ohneCodes?.legendNoteSpalten ?? [])]).filter((t) => t && /[\u200E\u200F]/.test(t))
+    expect(ohneMarke(mitCs('cs+en').k.positions)).toEqual([])
+    for (const [regelwerk, sprache] of [['uim-2026', 'en'], ['dm-2026', 'de'], ['dm-2026', 'de+en']] as const) {
+      const c = configFor({ regelwerk, sprache })
+      expect(ohneMarke(c.getAufbauten()[0].order.map((id) => c.getSheetDef(id))), `${regelwerk} ${sprache}`).toEqual([])
+    }
   })
 
   it('A-17: eine Sprache, die das Regelwerk nicht anbietet, ergibt seine Sprache – nicht Deutsch', () => {

@@ -25,13 +25,17 @@ Modulstart zusammengeführt und über die reine, memoisierte `configFor()` aufge
 - `kurzform.ts` – FAHRWEG, Kurzform → Position, Ergebnisspalten und Überwachung aus dem Fahrweg, aufloesen().
 - `merge-positionen.ts` (Dateireihenfolge, Listen anhängen), `eigene.ts` (eigene Aufbauten prüfen/einbauen,
   YAML-Austausch), `feld.ts` (Feld-Kennungen), `kombi.ts` (`ersetzt`), `zeitnahme.ts` (Zeitspalten je Gerät),
-  `sprache.ts` (Scheibe A5, 28.11.2026: SPRACHEN = zwölf Sprachen + elf Paare „X+en“ (A-9), isSprache, teileSprache,
+  `sprache.ts` (Scheibe A5, 28.11.2026: SPRACHEN = dreizehn Sprachen + zwölf Paare „X+en“ (A-9, seit Scheibe A9 mit
+  „ar+en“), isSprache, teileSprache,
   hauptSprache (die eine Sprache, wo nur eine Platz hat: „X+en“ → X, WKR-Maske, Scheibe A7), parcoursNameIn(text, von,
   nach) (Vorgabename „Parcours n“ vom Blatt in eine andere Sprache, Eigennamen bleiben – für wkr/sprache.ts),
   bietetSprache/sprachenFuer (was ein Regelwerk anbietet; Einträge SprachEintrag {id, name, kurz} – nach dem Regelwerk
   gefragt über lib/listensprache.ts angeboteneSprachen/bietetAn, Scheibe A6), GRUNDSPRACHE de/INLINE_SPRACHE en (A-10), uebersetzt/
   uebersetztBlock(sprache, TextTabelle) = je Teil mit Kette A-6, bogenText(sprache, key) und bogenTexte() aus den
-  i18n-Schlüsseln `bogen.*`, Rundennamen über rundenName/parallel.round.* – A-11), `pokal.ts` (pokalRegeln, pokalWert).
+  i18n-Schlüsseln `bogen.*`, Rundennamen über rundenName/parallel.round.* – A-11; alle über `paar(sprache, text,
+  trenner)`: hat das Paar einen Teil von rechts nach links („ar+en“), steht jeder Teil in Bidi-Isolierung FSI … PDI –
+  Scheibe A9, SPRACH_ANNAHMEN RTL4; jedes andere Paar Zeichen für Zeichen wie vorher, Test sprache.test.ts
+  „Gleichstand“; wertAnhaengen(text, wert) hängt einen Wert in den letzten isolierten Teil – RTL9), `pokal.ts` (pokalRegeln, pokalWert).
 
 ## Abläufe
 
@@ -88,6 +92,13 @@ Modulstart zusammengeführt und über die reine, memoisierte `configFor()` aufge
 - Für jede Sprache in `sprachen` außer Deutsch ist jede fehlende Übersetzung ein Fehler (MISSING_TEXT {sprache}), ein
   Eintrag unter `regelwerke.<id>` ohne Gegenstück ebenso (UNKNOWN_TEXT); bei eigenen nur EN_TITEL_FEHLT (nur Englisch,
   A-18). Menünamen (`menue`) prüft die Prüfung nur, wenn die Sprache einen Block `menue` hat (SP-08).
+- Texte aus uebersetzt/bogenText können seit Scheibe A9 unsichtbare Bidi-Zeichen (U+2068/U+2069) tragen, sobald ein
+  Teil rtl ist (RTL4): nur unter sich vergleichen (wie wkr/sprache.ts), nie zerlegen oder Zeichen zählen, ohne sie
+  vorher herauszunehmen. Ein Wert hinter einem solchen Text („Klasse / Class 1“) nur über sprache.ts wertAnhaengen
+  (RTL9): Er kommt in den letzten isolierten Teil, sonst stünde er von rechts nach links am anderen Ende der Zeile.
+  Hinweise der Legende (legendNote, legendNoteSpalten, ohneCodes) tragen auf einem Blatt mit rtl-Teil vor jeder Zeile
+  die Marke der Richtung ihrer Quelle (U+200E/U+200F, i18n zeileInRichtung – RTL10, Prüfbefund 28.11.2026); jedes
+  andere Blatt keine (Test sprache.test.ts „Arabisch (RTL10)“).
 - Bietet das Regelwerk eine gewünschte Sprache nicht an, gilt seine `listenSprache` (A-17, build.ts spracheFuer) –
   unter UIM englisch, nicht deutsch. `listenSprache` ist immer eine Locale (mit Katalog).
 - Parallelslalom: Positionen/Spalten ohne `klassen` (PARALLEL_KLASSEN). configFor, ROH_* sind tief eingefroren –

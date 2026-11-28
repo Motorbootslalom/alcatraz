@@ -39,8 +39,8 @@ describe('Kürzel der Herkunft', () => {
     expect(kuerzelOf('Deutschland', { Deutschland: 'D' }, 'ioc')).toBe('D')
   })
 
-  // Plan Sprachen (28.11.2026, §1.8, Scheibe A4; SPRACH_ANNAHMEN A-15): in allen zwölf Sprachen, auch ohne Katalog.
-  it('kennt Länder in allen zwölf Sprachen der App – jeder Name des Browsers mit dem Kürzel seines Staates', () => {
+  // Plan Sprachen (28.11.2026, §1.8, Scheibe A4; SPRACH_ANNAHMEN A-15): in allen dreizehn Sprachen, auch ohne Katalog (seit Scheibe A9 mit Arabisch).
+  it('kennt Länder in allen dreizehn Sprachen der App – jeder Name des Browsers mit dem Kürzel seines Staates', () => {
     let zahl = 0
     for (const sprache of SPRACH_CODES) {
       const namen = new Intl.DisplayNames([sprache], { type: 'region' })

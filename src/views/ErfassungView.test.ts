@@ -231,6 +231,32 @@ describe('Erfassung', () => {
     wrapper.unmount()
   })
 
+  it('Seite von rechts nach links (Scheibe A9, RTL2/RTL7): Tor-Spalten wie unter ltr, Rollrahmen und Tabelle bleiben ltr', async () => {
+    // Arabisch hat noch keinen Katalog – die Seite bekommt die Richtung wie über spracheDerSeite, die Texte bleiben deutsch.
+    const folge = async () => {
+      const wrapper = ansicht(store)
+      await waehle(wrapper, 'liste', 'gate135')
+      const kopf = wrapper.findAll('.erf-tabelle thead th').map((t) => t.text())
+      const spalten = zeilen(wrapper)[0].findAll('td[data-spalte]').map((td) => td.attributes('data-spalte'))
+      const tabelle = wrapper.find('.erf-tabelle').element
+      // Die nächste Richtung über der Tabelle und über ihrem Rollrahmen: beide fest ltr, gleich wie die Seite steht.
+      const richtung = [tabelle, wrapper.find('.erf-rahmen').element].map((e) => e.closest('[dir]')?.getAttribute('dir'))
+      wrapper.unmount()
+      return { kopf, spalten, richtung }
+    }
+    const ltr = await folge()
+    document.documentElement.dir = 'rtl'
+    try {
+      const rtl = await folge()
+      expect(rtl.spalten.length).toBeGreaterThan(4)
+      expect(rtl.spalten).toEqual(ltr.spalten)
+      expect(rtl.kopf).toEqual(ltr.kopf)
+      expect(rtl.richtung).toEqual(['ltr', 'ltr'])
+    } finally {
+      document.documentElement.dir = 'ltr'
+    }
+  })
+
   it('Bojen: Punkte oder ein erlaubter Disq-Buchstabe; die Zelle sagt, an welcher Boje', async () => {
     const wrapper = ansicht(store)
     await waehle(wrapper, 'liste', 'gate135')

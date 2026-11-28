@@ -75,11 +75,11 @@
 }
 
 .erg-tabelle thead tr.erg-spaltenkopf th:first-child {
-  border-left: 1.6px solid var(--blatt-linie);
+  border-inline-start: 1.6px solid var(--blatt-linie);
 }
 
 .erg-tabelle thead tr.erg-spaltenkopf th:last-child {
-  border-right: 1.6px solid var(--blatt-linie);
+  border-inline-end: 1.6px solid var(--blatt-linie);
 }
 
 /* Ein Wort, das in seiner schmalen Spalte nicht umbrechen kann (ErgebnisLaufBlatt.vue `kopfKlasse`). */
@@ -107,7 +107,7 @@
 /* Kräftigere Linie vor jeder Gruppe (Tor, Lauf). */
 .erg-tabelle td.erg-gruppe,
 .erg-tabelle thead th.erg-gruppe {
-  border-left: 0.35mm solid var(--blatt-linie);
+  border-inline-start: 0.35mm solid var(--blatt-linie);
 }
 
 .erg-tabelle td.erg-platz {
@@ -179,8 +179,8 @@
 }
 
 .erg-kopf-titel {
-  border-left: 1.6px solid var(--blatt-linie);
-  border-right: 1.6px solid var(--blatt-linie);
+  border-inline-start: 1.6px solid var(--blatt-linie);
+  border-inline-end: 1.6px solid var(--blatt-linie);
 }
 
 /* Listen einer Runde des Parallelslaloms: Der Titel nennt Runde und Liste („Preliminary heat –
@@ -214,13 +214,13 @@
   font-size: 9pt;
   font-weight: 700;
   line-height: 1.1;
-  text-align: left;
+  text-align: start;
   white-space: nowrap;
 }
 
 .erg-tabelle thead tr.erg-teil-titel th {
-  border-left: 1.6px solid var(--blatt-linie);
-  border-right: 1.6px solid var(--blatt-linie);
+  border-inline-start: 1.6px solid var(--blatt-linie);
+  border-inline-end: 1.6px solid var(--blatt-linie);
 }
 
 .erg-w-platz {
@@ -397,7 +397,7 @@
 }
 
 .erg-fuss .listen-seitenzahl {
-  text-align: right;
+  text-align: end;
 }
 
 /* Nur der Zeitstempel; die Beschriftung „Letzte Änderung“ steht unsichtbar davor (`.sr-only`). */

@@ -11,7 +11,7 @@ import { holeNeueFassung } from './lib/offline'
 import { useTafelFenster } from './lib/tafelFenster'
 import { useUhr } from './lib/uhr'
 import { useWachBleiben } from './lib/wachBleiben'
-import { locale, t, tIn } from './i18n'
+import { locale, spracheDerSeite, t, tIn } from './i18n'
 import { fingerabdruckText } from './components/betrieb/texte'
 import AnzeigeTafel from './components/anzeige/AnzeigeTafel.vue'
 import ZuschauerListe from './components/zuschauer/ZuschauerListe.vue'
@@ -145,11 +145,11 @@ watchEffect(
     const s = tafel.value ?? liste.value
     const titel = s ? tIn(s.sprache, art.value === 'anzeige' ? 'anzeige.titel' : 'zuschauer.titel') : t('geraete.sehen.titel')
     document.title = [titel, s?.kopf].filter(Boolean).join(' – ')
-    // Sprache von Tafel bzw. Liste (Vorlesen, Silbentrennung); ohne Sicht bleibt die der Seite. Liest `locale` und läuft
-    // nach dem Rendern: Stellt die Sprachwahl des Geräts (SP-10) die Oberfläche um, setzt i18n/index.ts `lang` auf die
-    // Oberfläche – danach gilt hier wieder die Sprache der Sicht.
+    // Sprache von Tafel bzw. Liste (Vorlesen, Silbentrennung) und ihre Schreibrichtung (RTL1); ohne Sicht bleibt die der
+    // Seite. Liest `locale` und läuft nach dem Rendern: Stellt die Sprachwahl des Geräts (SP-10) die Oberfläche um, setzt
+    // i18n/index.ts `lang` und `dir` auf die Oberfläche – danach gilt hier wieder die Sprache der Sicht.
     void locale.value
-    if (s) document.documentElement.lang = s.sprache
+    if (s) spracheDerSeite(s.sprache)
   },
   { flush: 'post' },
 )

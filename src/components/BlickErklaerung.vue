@@ -17,7 +17,8 @@ const PFEILE = [
 </script>
 
 <template>
-  <svg class="blick-erklaerung" viewBox="0 0 1280 520" role="img" :aria-label="t('assist.viewPic.label')">
+  <!-- Zeigt den Blick auf den Parcours: nie gespiegelt (Scheibe A9, RTL2); links bleibt links. -->
+  <svg dir="ltr" class="blick-erklaerung" viewBox="0 0 1280 520" role="img" :aria-label="t('assist.viewPic.label')">
     <defs>
       <marker id="blick-spitze" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
         <path d="M0 0 L10 5 L0 10 z" fill="context-stroke" />

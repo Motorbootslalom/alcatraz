@@ -69,7 +69,8 @@ const ausgleichText = computed(() => {
   >
     <p v-if="korrektur" class="wkr-starterkarte-art" data-teil="korrektur">{{ w(korrektur === 'vorschlag' ? 'wkr.geraet.korrektur.vorschlagTitel' : 'wkr.geraet.korrektur.titel', { nr: start.startNr }) }}</p>
     <div class="wkr-starterkarte-zeile">
-      <span class="wkr-startnr" data-teil="startnr">{{ start.startNr }}</span>
+      <!-- Startnummer wie geschrieben (Scheibe A9, RTL2): „E 12“ dreht sich unter keiner Sprache. -->
+      <span class="wkr-startnr" data-teil="startnr" dir="ltr">{{ start.startNr }}</span>
       <span class="wkr-starterkarte-angaben">
         <span data-teil="klasse">{{ klasse }}</span>
         <span class="wkr-starterkarte-klein" data-teil="start-titel">{{ start.titel }}</span>

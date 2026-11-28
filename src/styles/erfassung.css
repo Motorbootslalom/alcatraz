@@ -35,7 +35,7 @@
 }
 
 .erf-titel > span + span {
-  border-left: 2px solid var(--blatt-linie);
+  border-inline-start: 2px solid var(--blatt-linie);
 }
 
 .erf-titel > .erf-wkr {
@@ -47,7 +47,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 6px 12px;
-  margin-left: auto;
+  margin-inline-start: auto;
   font-size: 14px;
   font-variant-numeric: tabular-nums;
 }
@@ -81,6 +81,7 @@
   /* Beim Zurückgehen (←, Umschalt+Tab) rollt der Browser das Feld an den linken Rand – dorthin,
      wo die stehende Nummern-Spalte liegt. Mit diesem Abstand (etwas mehr als die Spalte breit
      ist) landet es daneben statt darunter. */
+  /* Physisch: Der Rahmen steht in jeder Sprache von links nach rechts (ErfassungTabelle.vue, RTL2). */
   scroll-padding-left: 96px;
 }
 
@@ -93,6 +94,7 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* Seiten in der Tabelle physisch: Sie steht in jeder Sprache von links nach rechts wie der Bogen (RTL2). */
 .erf-tabelle th,
 .erf-tabelle td {
   border-right: 1px solid var(--blatt-linie);
@@ -345,7 +347,7 @@
 
 .erf-hinweise {
   margin: 10px 0 0;
-  padding-left: 20px;
+  padding-inline-start: 20px;
   color: var(--blatt-warn);
   font-size: 13px;
 }
@@ -445,7 +447,7 @@
 
 @media (max-width: 560px) {
   .erf-stand {
-    margin-left: 0;
+    margin-inline-start: 0;
   }
 
   .erf-panel {
@@ -480,18 +482,18 @@
 .scan-hinweis {
   margin: 12px 0;
   border: 1px solid var(--border);
-  border-left-width: 4px;
+  border-inline-start-width: 4px;
   border-radius: var(--radius);
   padding: 10px 14px;
   background: var(--panel);
 }
 
 .scan-hinweis--ok {
-  border-left-color: var(--accent);
+  border-inline-start-color: var(--accent);
 }
 
 .scan-hinweis--fehler {
-  border-left-color: var(--danger);
+  border-inline-start-color: var(--danger);
 }
 
 .scan-zeile {

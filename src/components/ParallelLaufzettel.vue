@@ -111,7 +111,7 @@ const { zoom } = useBogenZoom(stapel)
   <div v-if="!gesperrt" class="panel no-print laufzettel-wahl" data-listen="parallel">
     <p class="hint">{{ t('parallel.runsheet.hint') }}</p>
     <p v-if="parallel.boegen.length === 0" class="boat-banner warn" role="status" data-hinweis="parallel-plan">
-      {{ t('parallel.lists.needPlan') }} <a :href="adresse('verzahnung', { reiter: 'parallel' })">{{ t('nav.verzahnung') }} → {{ t('parallel.title') }}</a>
+      {{ t('parallel.lists.needPlan') }} <a :href="adresse('verzahnung', { reiter: 'parallel' })">{{ t('nav.verzahnung') }} <span class="pfeil-richtung">→</span> {{ t('parallel.title') }}</a>
     </p>
     <template v-else>
       <p class="note wkr-listen-stand" role="status">{{ tn('runsheet.count', zettel.length) }}</p>

@@ -322,6 +322,9 @@ describe('Gerät mit Lese-Link: Meldungen statt einer Sicht', () => {
     expect(w.find('[data-action="raum-verlassen"]').text()).toBe('Leave room')
     expect(w.find('.anzeige-app').text()).toBe(tafelVorher)
     expect(document.documentElement.lang).toBe('de')
+    // Schreibrichtung mit der Sprache der Sicht (Scheibe A9, RTL1), nicht mit der des Geräts.
+    expect(document.documentElement.dir).toBe('ltr')
+    expect(w.find('.anzeige').attributes('dir')).toBe('ltr')
   })
 })
 

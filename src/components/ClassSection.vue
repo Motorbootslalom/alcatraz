@@ -407,7 +407,7 @@ const MOVES = [
         <span v-if="ohneDatum > 0" class="missing-badge" data-hinweis="ohne-datum">{{ tn('starters.birthdateMissingCount', ohneDatum) }}</span>
         <span v-if="geburtstagZahl('warnung') > 0" class="geburtstag-badge geburtstag-badge--warnung" data-hinweis="geburtstag-warnung-zahl">{{ tn('starters.geburtstag.badgeWarnung', geburtstagZahl('warnung')) }}</span>
         <span v-if="geburtstagZahl('hinweis') > 0" class="geburtstag-badge" data-hinweis="geburtstag-zahl">{{ tn('starters.geburtstag.badge', geburtstagZahl('hinweis')) }}</span>
-        <span class="chevron">{{ open ? '▾' : '▸' }}</span>
+        <span class="chevron pfeil-richtung">{{ open ? '▾' : '▸' }}</span>
       </button>
       <div class="class-tools">
         <button v-if="unsorted" class="btn sm primary" :title="t('starters.sortTitle')" @click="sortNow">

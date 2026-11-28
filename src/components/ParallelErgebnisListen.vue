@@ -152,7 +152,7 @@ function setze(feld: 'runde' | 'klasse' | 'umfang' | 'ordnung', e: Event) {
     <p class="hint">{{ t('parallel.results.hint') }}</p>
     <!-- Ohne festgeschriebenen Plan gibt es nichts zu werten. -->
     <p v-if="!mitPlan" class="boat-banner warn" role="status" data-hinweis="parallel-plan">
-      {{ t('parallel.results.needPlan') }} <a :href="adresse('verzahnung', { reiter: 'parallel' })">{{ t('nav.verzahnung') }} → {{ t('parallel.title') }}</a>
+      {{ t('parallel.results.needPlan') }} <a :href="adresse('verzahnung', { reiter: 'parallel' })">{{ t('nav.verzahnung') }} <span class="pfeil-richtung">→</span> {{ t('parallel.title') }}</a>
     </p>
     <template v-else>
       <div class="row">
@@ -211,13 +211,13 @@ function setze(feld: 'runde' | 'klasse' | 'umfang' | 'ordnung', e: Event) {
       </p>
       <!-- Gleichstand an der Grenze zum Weiterkommen: Er sperrt es, bis der Re-run gefahren ist (Pkt. 5.2.6). -->
       <p v-for="g in gleichstand" :key="g.schluessel" class="boat-banner warn" role="alert" data-hinweis="parallel-gleichstand" :data-klasse="g.klasse">
-        {{ g.text }} <a :href="adresse('verzahnung', { reiter: 'parallel' })">{{ t('nav.verzahnung') }} → {{ t('parallel.title') }}</a>
+        {{ g.text }} <a :href="adresse('verzahnung', { reiter: 'parallel' })">{{ t('nav.verzahnung') }} <span class="pfeil-richtung">→</span> {{ t('parallel.title') }}</a>
       </p>
       <p v-if="offen.length > 0" class="note" role="status" data-hinweis="parallel-offen">{{ t('parallel.results.open', { classes: offen.join(', ') }) }}</p>
       <p v-if="entschieden.length > 0" class="boat-banner ok" role="status" data-hinweis="parallel-entschieden">{{ t('parallel.results.decided', { classes: entschieden.join(', ') }) }}</p>
       <!-- Das Gesamtergebnis einer Klasse gibt es erst, wenn sie alle ihre Runden gefahren ist. -->
       <p v-if="ohneStage.length > 0" class="note" role="status" data-hinweis="parallel-stage-offen">
-        {{ t('parallel.stage.open', { classes: ohneStage.join(', ') }) }} <a :href="adresse('verzahnung', { reiter: 'parallel' })">{{ t('nav.verzahnung') }} → {{ t('parallel.title') }}</a>
+        {{ t('parallel.stage.open', { classes: ohneStage.join(', ') }) }} <a :href="adresse('verzahnung', { reiter: 'parallel' })">{{ t('nav.verzahnung') }} <span class="pfeil-richtung">→</span> {{ t('parallel.title') }}</a>
       </p>
       <p v-if="fertig.length > 0" class="boat-banner ok" role="status" data-hinweis="parallel-stage-fertig">{{ t('parallel.stage.done', { classes: fertig.join(', ') }) }}</p>
       <p class="note" data-hinweis="parallel-mannschaft">{{ t('parallel.results.team') }}</p>

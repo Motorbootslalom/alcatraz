@@ -9,7 +9,7 @@ import { geraetVonZeile } from '../../state/reducer/wkr'
 import { punktVonRef } from '../../wkr/abschluss'
 import { liesListe } from '../../wkr/liste'
 import { useGeraeteHost } from '../../geraete/host'
-import { t } from '../../i18n'
+import { locale, t, wertImText } from '../../i18n'
 import { punktText, punktVon, uhrzeitText } from './texte'
 
 /**
@@ -57,7 +57,8 @@ function felderVon(liste: string, starter: string): Feld[] {
   return listenFelder(konfig.value, l.typeId, s.klasse)
 }
 
-const leer = (w: string) => (w === '' ? t('betrieb.wkr.eingang.leerWert') : w)
+// Ein Wert vom Gerät („5, J“, „2x6, 20“) im Satz der Oberfläche – von rechts nach links isoliert (RTL9).
+const leer = (w: string) => (w === '' ? t('betrieb.wkr.eingang.leerWert') : wertImText(locale.value, w))
 /** Ein X (nicht gestartet) in einer Disq.-Zelle vom Gerät (F5; seit 24.11.2026 von jeder Liste, NG2). */
 const istX = (f: Feld | undefined, wert: string) => f?.kind === 'disq' && wert.split(/[\s,]+/).includes(NICHT_GESTARTET)
 

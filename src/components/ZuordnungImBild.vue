@@ -317,7 +317,8 @@ const hatFeld = (id: string) => !!props.entwurf.zuordnung[id]?.includes(aktiv.va
     <p v-if="entwurf.spalten.length === 0" class="boat-banner warn" role="status">{{ t('assist.img.noPosition') }}</p>
     <p v-if="!zeichnung" class="boat-banner warn" role="status">{{ t('assist.img.missing') }}</p>
 
-    <div v-else ref="rahmen" class="zib-bild" :class="{ gesperrt: !aktiv }">
+    <!-- Die Zeichnung samt Überlage ist der Parcours: nie gespiegelt (Scheibe A9, 28.11.2026, RTL2). -->
+    <div v-else ref="rahmen" dir="ltr" class="zib-bild" :class="{ gesperrt: !aktiv }">
       <!-- eslint-disable-next-line vue/no-v-html -- eigene Zeichnung aus src/assets/parcours, beim Bauen eingebunden -->
       <div class="zib-quelle" v-html="zeichnung.svg"></div>
       <svg

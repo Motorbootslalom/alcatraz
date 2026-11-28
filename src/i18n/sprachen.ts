@@ -2,8 +2,9 @@
 // 28.11.2026, docs/plan-sprachen.md §1.1, Auslegung A-1). Rein: kein Vue, keine Kataloge, kein Speicher. Darauf greifen
 // domain/, config/, betrieb/ und kern.ts zu, ohne die Oberfläche zu laden.
 //
-// Hier stehen ALLE zwölf Sprachen (Nationen der UIM-WM Formula Future 2025, dazu Irisch auf Wunsch des Nutzers vom
-// 28.11.2026: „Bei Irland nimm bitte auch Irisch“), auch solche, die noch keinen Katalog haben: Welche Sprache die
+// Hier stehen ALLE dreizehn Sprachen (Nationen der UIM-WM Formula Future 2025, dazu Irisch auf Wunsch des Nutzers vom
+// 28.11.2026: „Bei Irland nimm bitte auch Irisch“, und Arabisch für die WM 2027 in Fujairah, NACHTRAG 2 des Plans –
+// „Hier findet nächstes Jahr die WM statt“), auch solche, die noch keinen Katalog haben: Welche Sprache die
 // Oberfläche wirklich spricht, sagt LOCALES in kern.ts. Die Daten werden früher gebraucht als die Kataloge – Zahlformen
 // und Datum lassen sich prüfen, die Ländererkennung (A-15) kennt die Namen der Staaten in allen Sprachen.
 //
@@ -13,6 +14,9 @@
 
 /** Kategorien von Intl.PluralRules (CLDR) – nur ganze Zahlen kommen in den Folgen vor. */
 export type PluralKategorie = 'zero' | 'one' | 'two' | 'few' | 'many' | 'other'
+
+/** Schreibrichtung einer Sprache – die Werte von HTML `dir` (SPRACH_ANNAHMEN.richtungJeSprache, RTL1). */
+export type Schreibrichtung = 'ltr' | 'rtl'
 
 export interface SprachDaten {
   /** Eigenname der Sprache – so steht sie in jeder Sprachwahl, nie übersetzt (A-20). */
@@ -28,13 +32,18 @@ export interface SprachDaten {
    * genau dieser Reihenfolge. Geprüft gegen Intl.PluralRules für 0…1000 (i18n.test.ts).
    */
   plural: readonly PluralKategorie[]
+  /**
+   * Schreibrichtung (Scheibe A9, 28.11.2026, RTL1): `rtl` spiegelt die Oberfläche, die Tafel, das Gerät und jede Liste in
+   * dieser Sprache – nie, was am Parcours hängt (RTL2). Gelesen nur über {@link richtungVon}.
+   */
+  richtung: Schreibrichtung
 }
 
 /**
- * Alle Sprachen in der Folge der Sprachwahl (A-20): Deutsch, English, dann nach Eigennamen. Auch die Ländererkennung
- * fragt in dieser Folge (de, en vor den neuen, A-15).
+ * Alle Sprachen in der Folge der Sprachwahl (A-20): Deutsch, English, dann nach Eigennamen – erst die lateinischen,
+ * dahinter Arabisch (RTL6). Auch die Ländererkennung fragt in dieser Folge (de, en vor den neuen, A-15).
  */
-export const SPRACH_CODES = ['de', 'en', 'cs', 'et', 'ga', 'hr', 'lv', 'lt', 'hu', 'pl', 'sk', 'fi'] as const
+export const SPRACH_CODES = ['de', 'en', 'cs', 'et', 'ga', 'hr', 'lv', 'lt', 'hu', 'pl', 'sk', 'fi', 'ar'] as const
 
 export type SprachCode = (typeof SPRACH_CODES)[number]
 
@@ -49,23 +58,28 @@ const EINS_SONST = ['one', 'other'] as const
 const EINS_WENIGE_SONST = ['one', 'few', 'other'] as const
 
 export const SPRACHDATEN: Record<SprachCode, SprachDaten> = {
-  de: { endonym: 'Deutsch', staat: 'DE', dezimal: ',', datum: 'punkt', plural: EINS_SONST },
-  en: { endonym: 'English', staat: 'GB', dezimal: '.', datum: 'iso', plural: EINS_SONST },
-  cs: { endonym: 'Čeština', staat: 'CZ', dezimal: ',', datum: 'punkt', plural: EINS_WENIGE_SONST },
-  et: { endonym: 'Eesti', staat: 'EE', dezimal: ',', datum: 'punkt', plural: EINS_SONST },
+  de: { endonym: 'Deutsch', staat: 'DE', dezimal: ',', datum: 'punkt', plural: EINS_SONST, richtung: 'ltr' },
+  en: { endonym: 'English', staat: 'GB', dezimal: '.', datum: 'iso', plural: EINS_SONST, richtung: 'ltr' },
+  cs: { endonym: 'Čeština', staat: 'CZ', dezimal: ',', datum: 'punkt', plural: EINS_WENIGE_SONST, richtung: 'ltr' },
+  et: { endonym: 'Eesti', staat: 'EE', dezimal: ',', datum: 'punkt', plural: EINS_SONST, richtung: 'ltr' },
   // Irisch: fünf Formen – 1 one, 2 two, 3–6 few, 7–10 many, 0 und ab 11 other.
-  ga: { endonym: 'Gaeilge', staat: 'IE', dezimal: '.', datum: 'iso', plural: ['one', 'two', 'few', 'many', 'other'] },
-  hr: { endonym: 'Hrvatski', staat: 'HR', dezimal: ',', datum: 'punkt', plural: EINS_WENIGE_SONST },
+  ga: { endonym: 'Gaeilge', staat: 'IE', dezimal: '.', datum: 'iso', plural: ['one', 'two', 'few', 'many', 'other'], richtung: 'ltr' },
+  hr: { endonym: 'Hrvatski', staat: 'HR', dezimal: ',', datum: 'punkt', plural: EINS_WENIGE_SONST, richtung: 'ltr' },
   // Lettisch: `zero` gilt für 0 und für 10–20 (auch 30, 40 …), `one` für 1, 21, 31 …
-  lv: { endonym: 'Latviešu', staat: 'LV', dezimal: ',', datum: 'punkt', plural: ['zero', 'one', 'other'] },
+  lv: { endonym: 'Latviešu', staat: 'LV', dezimal: ',', datum: 'punkt', plural: ['zero', 'one', 'other'], richtung: 'ltr' },
   // Litauisch schreibt ohnehin ISO; Ungarisch das Jahr zuerst.
-  lt: { endonym: 'Lietuvių', staat: 'LT', dezimal: ',', datum: 'iso', plural: EINS_WENIGE_SONST },
+  lt: { endonym: 'Lietuvių', staat: 'LT', dezimal: ',', datum: 'iso', plural: EINS_WENIGE_SONST, richtung: 'ltr' },
   // Ungarisch: Nach einer Zahl steht das Nomen in der Einzahl – beide Formen sind dann meist gleich.
-  hu: { endonym: 'Magyar', staat: 'HU', dezimal: ',', datum: 'iso', plural: EINS_SONST },
+  hu: { endonym: 'Magyar', staat: 'HU', dezimal: ',', datum: 'iso', plural: EINS_SONST, richtung: 'ltr' },
   // Polnisch: `many` statt `other` für ganze Zahlen (5 startujących, 12, 25 …), `few` für 2–4, 22–24 …
-  pl: { endonym: 'Polski', staat: 'PL', dezimal: ',', datum: 'punkt', plural: ['one', 'few', 'many'] },
-  sk: { endonym: 'Slovenčina', staat: 'SK', dezimal: ',', datum: 'punkt', plural: EINS_WENIGE_SONST },
-  fi: { endonym: 'Suomi', staat: 'FI', dezimal: ',', datum: 'punkt', plural: EINS_SONST },
+  pl: { endonym: 'Polski', staat: 'PL', dezimal: ',', datum: 'punkt', plural: ['one', 'few', 'many'], richtung: 'ltr' },
+  sk: { endonym: 'Slovenčina', staat: 'SK', dezimal: ',', datum: 'punkt', plural: EINS_WENIGE_SONST, richtung: 'ltr' },
+  fi: { endonym: 'Suomi', staat: 'FI', dezimal: ',', datum: 'punkt', plural: EINS_SONST, richtung: 'ltr' },
+  // Arabisch (Scheibe A9, 28.11.2026, NACHTRAG 2 des Plans; WM 2027 in Fujairah): Flagge der VAE, Ziffern 0–9 wie in den
+  // VAE üblich (RTL3), Dezimalpunkt, Datum JJJJ-MM-TT – bleibt in einer Zeile von rechts nach links als Ganzes stehen
+  // (Ziffern und „-“ dazwischen bilden einen Lauf von links nach rechts). Sechs Formen: 0 zero, 1 one, 2 two, 3–10 few,
+  // 11–99 many, 100–102 other – und 103–110 wieder few, 111–199 many (nach Intl, i18n.test.ts 0…1000).
+  ar: { endonym: 'العربية', staat: 'AE', dezimal: '.', datum: 'iso', plural: ['zero', 'one', 'two', 'few', 'many', 'other'], richtung: 'rtl' },
 }
 
 /**
@@ -98,9 +112,71 @@ export function dezimalzeichen(sprache: SprachCode): ',' | '.' {
   return sprachDatenVon(sprache).dezimal
 }
 
+/**
+ * Schreibrichtung einer Sprache oder eines Paars der Bögen (RTL1): „ar+en“ → die des ersten Teils, der Landessprache –
+ * die Liste steht in ihr, Englisch ist die Zugabe (A-9). Unbekanntes wie die Rückfall-Sprache (ltr). Die EINE Stelle,
+ * an der `dir` entsteht: Seite (i18n/index.ts spracheDerSeite), Tafel, Zuschauerliste, Gerät, WKR-Maske, Listen, Bögen.
+ */
+export function richtungVon(sprache: string): Schreibrichtung {
+  return sprachDatenVon(sprache.split('+')[0]).richtung
+}
+
+/** Schreibt ein Teil der Sprache (eine allein oder einer der beiden eines Paars) von rechts nach links? (RTL4) */
+export function mitRtlTeil(sprache: string): boolean {
+  return sprache.split('+').some((teil) => sprachDatenVon(teil).richtung === 'rtl')
+}
+
+/** U+2068 FIRST STRONG ISOLATE und U+2069 POP DIRECTIONAL ISOLATE (Unicode-Bidi, UAX #9) – unsichtbar, ohne Breite. */
+export const BIDI_ISOLIERT = { anfang: '\u2068', ende: '\u2069' } as const
+
+/**
+ * Ein Text in Bidi-Isolierung (RTL4): Er richtet sich nach seinem ersten starken Zeichen und nimmt seine Nachbarn nicht
+ * mit – „Tor 1 / بوابة 1“ bleibt so, statt dass die Zahlen und der Schrägstrich zwischen die Schriften rutschen.
+ * Nur dort, wo eine Sprache von rechts nach links und eine von links nach rechts aneinanderstoßen (config/sprache.ts
+ * paar, lib/parcoursNachweis.ts nachweisZeile) – für Deutsch und Englisch ändert sich kein Zeichen.
+ */
+export function bidiIsoliert(text: string): string {
+  return `${BIDI_ISOLIERT.anfang}${text}${BIDI_ISOLIERT.ende}`
+}
+
+/** U+200E LEFT-TO-RIGHT MARK und U+200F RIGHT-TO-LEFT MARK – unsichtbar, ohne Breite, je ein starkes Zeichen. */
+export const RICHTUNGS_MARKE = { ltr: '\u200E', rtl: '\u200F' } as const
+
+/**
+ * Eine Zeile mit der Marke der Richtung IHRER Sprache vorn (RTL10): Unter `unicode-bidi: plaintext` richtet sich jede
+ * Zeile nach ihrem ersten starken Zeichen – mit der Marke ist das die Sprache, aus der die Zeile kommt, nicht ihr erster
+ * Buchstabe. So steht eine englische Zeile auf einem arabischen Bogen von links nach rechts („Buoy designation
+ * (unique):“, der Doppelpunkt am Ende) und eine arabische, die mit einem Kürzel beginnt („H = …“), trotzdem von rechts
+ * nach links. Nur dort, wo ein Teil der Sprache des Blatts rtl ist (config/build.ts Hinweise der Legende).
+ */
+export function zeileInRichtung(sprache: string, zeile: string): string {
+  return `${RICHTUNGS_MARKE[richtungVon(sprache)]}${zeile}`
+}
+
+/**
+ * Ein Wert (Code, Bojenzelle, Zeit) mitten in einem Satz der Sprache (RTL9): von rechts nach links in Bidi-Isolierung –
+ * „5, J, D“ stünde sonst als „J, D ,5“ da, weil Ziffern und Buchstaben zwischen die Satzrichtung geraten. Das erste
+ * starke Zeichen eines Codes ist lateinisch (oder es gibt keines), die Isolierung steht also von links nach rechts.
+ * Für jede Sprache von links nach rechts unverändert, Zeichen für Zeichen.
+ */
+export function wertImText(sprache: string, wert: string): string {
+  return richtungVon(sprache) === 'rtl' ? bidiIsoliert(wert) : wert
+}
+
+/**
+ * Die Kennung für Intl-Formate, die Zahlen schreiben (NumberFormat, DateTimeFormat, toLocaleString …): die Sprache mit
+ * `-u-nu-latn`, also immer die Ziffern 0–9 (RTL3). Ohne den Zusatz schreiben Browser mit älteren ICU-Daten unter „ar“
+ * arabisch-indische Ziffern (١٢٣) – in den VAE liest man 0–9, und Startnummern, Zeiten und Codes stehen überall gleich.
+ * Die EINE Stelle dafür; ein Wächter in i18n/richtung.test.ts findet jeden Aufruf ohne sie. Ein Paar nimmt seinen ersten
+ * Teil.
+ */
+export function intlZahlKennung(sprache: string): string {
+  return `${sprache.split('+')[0]}-u-nu-latn`
+}
+
 export const SPRACH_ANNAHMEN = {
   /**
-   * (A-1) Drei Module: `i18n/sprachen.ts` (diese Datei: Daten aller zwölf Sprachen, rein), `i18n/kern.ts` (Kataloge,
+   * (A-1) Drei Module: `i18n/sprachen.ts` (diese Datei: Daten aller dreizehn Sprachen, rein), `i18n/kern.ts` (Kataloge,
    * LOCALES, tIn/tnIn, Datum, Dezimalzeichen, texteIn – rein, ohne Vue und ohne Speicher) und `i18n/index.ts` (nur das
    * Reaktive: Sprache der Oberfläche, t()/tn(), Speichern der Wahl; reicht kern.ts und sprachen.ts weiter). Warum:
    * betrieb/sicht.ts und künftig config/sprache.ts brauchen Texte, dürfen aber `ref`/`watch` und das Lesen von
@@ -219,11 +295,11 @@ export const SPRACH_ANNAHMEN = {
    */
   sortierungImReducerDeutsch: true,
   /**
-   * (A-15) Ländererkennung über alle zwölf SPRACH_CODES, unabhängig von den Katalogen (LOCALES): domain/flaggen.ts
+   * (A-15) Ländererkennung über alle SPRACH_CODES (seit Scheibe A9 dreizehn, mit Arabisch – RTL5), unabhängig von den Katalogen (LOCALES): domain/flaggen.ts
    * staatMap (Flagge) und domain/kuerzel.ts defaultMap (Kürzel) fragen die Namen der Staaten in jeder Sprache beim
    * Browser (domain/staaten.ts staatNameVomBrowser), in der Folge von SPRACH_CODES – de und en vor den neuen, der erste
    * Name gewinnt. Warum alle: Eine tschechische Mannschaft trägt sich als „Česko“ ein, auch wenn die Veranstaltung
-   * deutsch läuft. Geprüft: Über alle zwölf Sprachen fällt kein Name zweier Staaten zusammen (flaggen.test.ts). Dazu,
+   * deutsch läuft. Geprüft: Über alle Sprachen fällt kein Name zweier Staaten zusammen (flaggen.test.ts). Dazu,
    * über den Plan hinaus: die Eigennamen der Staaten der zwölf Sprachen stehen fest in STAAT_NAMEN (auch ohne Intl im
    * Browser erkannt, samt „Česká republika“, „Slovenská republika“); der Schlüssel macht ł → l und đ → d (wie A-19),
    * und „und“ zählt in jeder der zwölf Sprachen als Bindewort („Bosna i Hercegovina“ = „Bosna & Hercegovina“). Eine
@@ -255,7 +331,7 @@ export const SPRACH_ANNAHMEN = {
    * (A-9, SP-02) Zweisprachig gibt es nur Paare „X + English“, X zuerst (wie bisher „de+en“) – für jede Landessprache X
    * eines, nie zwei Landessprachen zusammen. Der Nutzer am 28.11.2026: „Jeweils immer Landessprache/Englisch. Nicht
    * Landessprache A mit Landessprache B.“ Gilt überall, wo es Zweisprachigkeit gibt: WKR-Bögen und Legende (Typ
-   * Sprache in types/bogen.ts, config/sprache.ts SPRACHEN: zwölf Sprachen und elf Paare, auch „ga+en“), künftig Tafel
+   * Sprache in types/bogen.ts, config/sprache.ts SPRACHEN: seit Scheibe A9 dreizehn Sprachen und zwölf Paare, auch „ga+en“ und „ar+en“ – dieses mit Bidi-Isolierung je Teil, RTL4), künftig Tafel
    * und Gerät. Ein Paar heißt „Čeština + English“ (sprachName), kurz „CS+EN“. Der Wert ist die zweite Sprache jedes
    * Paars. Entschieden vom Nutzer 28.11.2026; Folge und Kurzform noch zu bestätigen.
    */
@@ -326,7 +402,7 @@ export const SPRACH_ANNAHMEN = {
    * Titel der Listen in der Start-Freigabe –, keine je Gerät. Zur Wahl (views/SettingsView.vue, lib/listensprache.ts
    * tafelSprachen): „wie die Listen“ (Vorgabe, BETRIEB_ANNAHMEN.spracheVorgabe), jede Einzelsprache, die das Regelwerk
    * anbietet, und unter jedem Regelwerk die Sprachen hier – Englisch für Gäste, auch bei der DM. Unter der DM bleibt es
-   * damit bei „wie die Listen / Deutsch / English“, unter UIM kommen mit Phase B alle zwölf. Nur Sprachen mit Katalog
+   * damit bei „wie die Listen / Deutsch / English“, unter UIM kommen mit Phase B alle dreizehn. Nur Sprachen mit Katalog
    * (kern.ts LOCALES): Die Texte der Tafel kommen aus ihm. Keine Paare: Die Tafel wird aus der Entfernung gelesen,
    * „Tor 1 / Gate 1“ verdoppelte jede Zeile, und zweisprachig war sie nie. Gespeichert wird jede Sprache aus SPRACH_CODES
    * (state/reducer/betrieb.ts normalisiereAnzeige) – ob sie gilt, entscheidet erst betrieb/sicht.ts anzeigeSprache
@@ -376,4 +452,121 @@ export const SPRACH_ANNAHMEN = {
    * bestätigen.
    */
   silbentrennungMitLang: true,
+  /**
+   * (RTL1, Scheibe A9) Schreibrichtung je Sprache in SPRACHDATEN `richtung` (alle `ltr`, Arabisch `rtl`), gelesen nur
+   * über richtungVon (ein Paar „ar+en“ nach seinem ersten Teil, der Landessprache – A-9). Ist eine Sprache von rechts
+   * nach links gewählt, steht gespiegelt, was in ihr spricht: die Seite (`<html dir>` über i18n/index.ts spracheDerSeite
+   * – nach der Oberfläche, in AnzeigeApp/ZuschauerApp nach der Tafel-Sprache, in GeraetApp nach der Sicht), die
+   * Anzeigetafel und die Zuschauerliste (Wurzel nach `sicht.sprache`, auch eingebettet), das WKR-Gerät (WkrGeraet und
+   * jede `.wkr-spalte` nach ihrer Maskensprache) und jede gedruckte Liste nach IHRER Sprache (ListenDokument je Seite,
+   * BogenSeite/BogenRueckseite je Blatt nach `texte.sprache`), nicht nach der Oberfläche. Für Deutsch und Englisch steht
+   * überall `ltr`, sichtbar ändert sich nichts. Arabisch hat noch keinen Katalog (LOCALES de, en): Bis Phase B kann nur
+   * eine Liste oder Sicht es tragen, die Oberfläche nicht. Nutzer 28.11.2026 (WM 2027 in Fujairah): „Ist eine
+   * rtl-Sprache gewählt, steht die Oberfläche gespiegelt.“ Gebaut 28.11.2026, noch zu bestätigen.
+   */
+  richtungJeSprache: true,
+  /**
+   * (RTL2) Nie gespiegelt wird, was am Parcours hängt oder Zahlen zeigt – dort steht fest `dir="ltr"`, nur die Schrift
+   * einzelner Texte läuft in ihrer Richtung (Nutzer 28.11.2026): Parcours-Zeichnungen (bogen/BogenBild, wkr/WkrBild,
+   * wkr/WkrParcoursBild, ZuordnungImBild, BlickErklaerung), die Folge der Tor- und Bojen-Spalten (Tabelle des WKR-Bogens
+   * in BogenSeite – Kopf und Fuß darin wieder nach der Sprache –, erfassung/ErfassungTabelle, wkr/WkrTabelle), die
+   * Anordnung der WKR-Maske nach Blick (wkr/WkrBojen, wkr/WkrWegUmschalter, die Zeilen der Bojen in der Ortswahl der
+   * Disq. wkr/WkrDisqOrt – Prüfbefund 28.11.2026: sie erbten die Richtung der Maske, links und rechts tauschten –,
+   * Ablegen und Anlegen nebeneinander in WkrGeraet `.wkr-spalten`), Racecourse A und B auf der Tafel, wie sie auf dem Wasser liegen (AnzeigeBereich
+   * `.anzeige-paar`, jede Bahn innen wieder nach der Sprache), Ziffernblöcke (WkrZiffern, WkrAusweichen), Zeiten und
+   * Zeitfelder (erfassung/ZeitZelle, Wert in WkrZeiten und WkrZiffern), jede Ziffern-Eingabe (`inputmode` decimal/numeric),
+   * Startnummern (AnzeigeBereich, WkrStarterKarte), Codes („2x6, 20“, „5, J, D“ – stehen in den Tabellen oben), QR-Codes
+   * (QrCode). Flaggen sind Bilder und spiegeln sich mit `dir` ohnehin nicht. Geprüft je Stelle in
+   * components/richtung.test.ts (NIE_GESPIEGELT; dazu ein Wächter: jedes Raster nach `boje.spalte` – gridColumn – liegt
+   * in einem `dir="ltr"`). Gebaut 28.11.2026, noch zu bestätigen.
+   */
+  nieGespiegelt: true,
+  /**
+   * (RTL3) Ziffern immer 0–9, auch unter Arabisch – so liest man in den VAE (Intl schreibt unter „ar-AE“ selbst so),
+   * und Startnummern, Zeiten und Codes sehen auf jedem Gerät gleich aus. Wer Intl Zahlen schreiben lässt
+   * (NumberFormat, DateTimeFormat, toLocaleString …), nimmt die Kennung aus intlZahlKennung (`-u-nu-latn`, EINE
+   * Stelle; Wächter in i18n/richtung.test.ts). Heute die einzige solche Stelle: components/betrieb/GeraeteRaum.vue
+   * (Kontingent). Datum und Uhrzeit schreibt die App ohnehin von Hand (kern.ts formatDateIn, components/betrieb/texte.ts).
+   * localeCompare, Intl.Collator, Intl.PluralRules und Intl.DisplayNames schreiben keine Ziffern. Der Wert ist das
+   * Zahlensystem. Gebaut 28.11.2026, noch zu bestätigen.
+   */
+  ziffern: 'latn' as const,
+  /**
+   * (RTL4) Paare „X + English“ mit einer Sprache von rechts nach links („ar+en“): jeder Teil in Bidi-Isolierung
+   * (U+2068 FSI … U+2069 PDI, bidiIsoliert) – in config/sprache.ts `paar` (uebersetzt, uebersetztBlock, bogenText, Runden)
+   * und in lib/parcoursNachweis.ts jedes Stück der Namensnennung (Adresse und Lizenz sind lateinisch). Nur dort, wo ein
+   * Teil rtl ist: Jedes Paar von links nach rechts bleibt Zeichen für Zeichen, wie es war (Gleichstand-Test in
+   * config/sprache.test.ts). Die Zeichen sind unsichtbar und ohne Breite; nachgesehen am 28.11.2026: lib/fit.ts misst
+   * Pixel, lib/seiten.ts und lib/paging.ts zählen Zeilen, MELDUNG_MAX gilt für Meldungen der Tafel, die nie Paare sind
+   * (SP-06) – keine Messung zählt Zeichen eines Paars. Wer künftig Zeichen eines übersetzten Textes zählt oder ihn
+   * zerlegt, nimmt die Zeichen vorher heraus. Gebaut 28.11.2026, noch zu bestätigen.
+   */
+  bidiIsolierungNurBeiRtl: true,
+  /**
+   * (RTL5, zu A-15) Ländererkennung auch an arabischen Namen: domain/flaggen.ts flaggenSchluessel behält arabische
+   * Buchstaben und gleicht an, wie man von Hand schreibt (ohne Vokalzeichen und Tatweel, أ إ آ ٱ → ا, ى → ي, ة → ه);
+   * die Namen kommen wie in jeder Sprache vom Browser (Intl.DisplayNames 'ar'), fest in domain/staaten.ts STAAT_NAMEN nur
+   * die der VAE („الإمارات العربية المتحدة“, kurz „الإمارات“). „و“ (und) hängt am nächsten Wort und braucht keinen Eintrag
+   * in BINDEWOERTER. Geprüft über alle dreizehn Sprachen: kein Name zweier Staaten fällt zusammen (flaggen.test.ts,
+   * kuerzel.test.ts). Gebaut 28.11.2026, noch zu bestätigen.
+   */
+  laenderArabisch: true,
+  /**
+   * (RTL6, zu A-20) Folge der Sprachwahl: Deutsch, English, die lateinischen Eigennamen nach dem Alphabet, dann Arabisch
+   * („العربية“) – eine Sortierung über Schriften hinweg hinge an der Sprache des Vergleichs (unter „ar“ stünde Arabisch
+   * vorn). Nachtrag 2 des Plans: „ar nach den lateinischen Eigennamen“. Gebaut 28.11.2026, noch zu bestätigen.
+   */
+  folgeLateinVorArabisch: true,
+  /**
+   * (RTL7, Scheibe A9 Teil 2, Sichtprüfung 28.11.2026 mit einem Probe-Katalog) Wie sich die Oberfläche spiegelt: Ränder,
+   * Innenabstände, Kanten, Lage und Bündigkeit in styles/*.css stehen logisch (margin-inline-start, inset-inline-end,
+   * text-align: start/end …) – unter ltr gleich den physischen, für Deutsch und Englisch Pixel für Pixel unverändert
+   * (verglichen an 15 Ansichten). Physisch bleibt mit Kommentar, was in einem `dir="ltr"` liegt (Tor-Trenner der
+   * Bögen, Erfassungstabelle) oder zu einer Mechanik gehört (Verkleinern der Bögen und Laufzettel). Was keine logische
+   * Form hat, bekommt eine Regel mit :dir(rtl): Streifen aus box-shadow, „Nach oben“ unten links, die Nummern der
+   * flachen Parallel-Tafel. Pfeile und Spitzen der Vorlagen (→ in „Veranstaltung → Besetzung“, ▸, der gezeichnete
+   * Zurück-Pfeil) spiegeln sich über `.pfeil-richtung` bzw. .wkr-pfeil/.zib-pfeil – nie Zeichen, die Unicode schon
+   * selbst spiegelt (Bidi_Mirrored: ‹ › « », Klammern; „›“ vor dem aktiven Start in WkrSeite zeigte doppelt gespiegelt
+   * vom Start weg, Prüfbefund 28.11.2026); ein Wächter in components/richtung.test.ts findet → ▸ ◂ ▶ ◀ ← außerhalb
+   * von .pfeil-richtung und `dir="ltr"` (so fehlten fünf in SettingsView). Pfeile IN Katalogtexten („← Back“,
+   * „Betrieb → Geräte“) setzt die Übersetzung in Leserichtung (Phase B). Rollrahmen breiter Tabellen (Erfassung, Maske
+   * „Tabelle“) stehen selbst ltr, sonst begänne die Tabelle am Ende. Racecourse A/B untereinander haben kein Links und
+   * Rechts: das Paar folgt dort der Tafel. Laufzettel und Aushang tragen ihre eigene Richtung (sonst erbten sie die der
+   * Oberfläche). Der Kopf des WKR-Bogens spiegelt sich mit (QR-Code oben links, Zeichnung neben der Legende links).
+   * Gebaut 28.11.2026, noch zu bestätigen.
+   */
+  spiegelnLogisch: true,
+  /**
+   * (RTL8) Die Hand ist körperlich: Auch unter einer Maskensprache von rechts nach links liegt der Hauptknopf der
+   * WKR-Maske rechts unter dem Daumen, mit „Linkshand“ links (styles/wkr-geraet.css .wkr-fuss:dir(rtl)) – sonst stünde
+   * er bei „Rechtshand“ links. Texte und Pfeile auf den Knöpfen laufen in ihrer Richtung. Gebaut 28.11.2026, noch zu
+   * bestätigen.
+   */
+  handKoerperlich: true,
+  /**
+   * (RTL9) Werte mitten in einem Satz von rechts nach links stehen isoliert (wertImText): Codes und Bojenzellen
+   * („5, J, D“, „2x6, 20“) und Zeiten in „Zuletzt“, Rückfragen und Korrekturen der Maske (components/wkr/texte.ts
+   * zellenText; das Rückfrage-Band WkrZuletzt `stehtText` je Zelle) und am Bedienrechner in den Rückfragen (WkrEingang),
+   * der Karte der Matrix (WkrMatrix, neben ◆) und der Frage „Wert vom Gerät ersetzen?“ der Erfassung (ErfassungTabelle)
+   * – Prüfbefund 28.11.2026: die letzten drei fehlten – ohne Isolierung stünde „J, D ,5“ da. Ein Wert
+   * hinter einem Paar des Bogens („Klasse / Class 1“, „Seite / Page 1 / 2“, „WKR / Race official:“, Disq.-Titel mit
+   * Regelwerk) kommt in dessen letzten, isolierten Teil (config/sprache.ts wertAnhaengen) – sonst läse sich der
+   * englische Teil „1 Class“. Jede Sprache von links nach rechts bleibt Zeichen für Zeichen. Gebaut 28.11.2026, noch
+   * zu bestätigen.
+   */
+  werteIsoliert: true,
+  /**
+   * (RTL10, Prüfbefund 28.11.2026) Hinweise der Legende eines Bogens von rechts nach links („ar“, „ar+en“) Zeile für
+   * Zeile in der Richtung ihrer Sprache: config/build.ts setzt vor jede Zeile die Marke der Richtung ihrer Quelle
+   * (zeileInRichtung, U+200E/U+200F – die Quelle nach der Kette A-6, also auch Englisch als Rückfall), styles/bogen.css
+   * `.bl-note:dir(rtl)` liest sie mit `unicode-bidi: plaintext` je Zeile. Eine englische Zeile steht so von links nach
+   * rechts und links bündig („Buoy designation (unique):“), eine arabische von rechts nach links und rechts bündig –
+   * auch wenn sie mit einem Kürzel beginnt („H = …“). Vorher stand jede englische Zeile im Absatz von rechts nach
+   * links, der Doppelpunkt sprang an den Anfang („:Buoy designation (unique)“). Bidi-Isolierung je Zeile (wie RTL4)
+   * hätte die Reihenfolge gerettet, die Zeile aber rechts bündig gelassen und eine arabische Zeile mit lateinischem
+   * Anfang von links nach rechts gesetzt. Eigene Aufbauten tragen den Hinweis in ihrem Wortlaut (Quelle Grundsprache,
+   * also ltr). Jedes Blatt von links nach rechts bleibt Zeichen für Zeichen und Pixel für Pixel. Gebaut 28.11.2026,
+   * noch zu bestätigen.
+   */
+  legendeZeilenweise: true,
 } as const

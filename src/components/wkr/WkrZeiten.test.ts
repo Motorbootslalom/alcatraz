@@ -93,6 +93,16 @@ describe('WkrZiffern (Zeit, W5.4)', () => {
 })
 
 describe('Zeit-Maske in der Übung (W5.4)', () => {
+  it('Schreibrichtung (Scheibe A9, RTL1/RTL2): das Gerät nach der Maskensprache, Ziffernblock und Zeiten immer ltr', async () => {
+    const { w } = await zeitUebung()
+    expect(w.find('.wkr-geraet').attributes('dir')).toBe('ltr')
+    expect(w.find('.wkr-spalte').attributes('dir')).toBe('ltr')
+    // Ein Steg-Teil steht hier nicht daneben – die Spalten haben kein festes dir.
+    expect(w.find('.wkr-spalten').attributes('dir')).toBeUndefined()
+    expect(w.find('[data-teil="zeiten"] .wkr-ziffern-tasten').attributes('dir')).toBe('ltr')
+    expect(w.findAll('[data-teil="zeit-feld-wert"]').every((x) => x.attributes('dir') === 'ltr')).toBe(true)
+  })
+
   it('Handy: Feld-Reiter, gesperrt bis das ERSTE Feld fertig, Sprung nach fertiger Zeit, „Keine Zeit“ mit Grund, Zeile mit allen Zeiten, Zuletzt mit Uhr', async () => {
     vi.useFakeTimers()
     const { q, w } = await zeitUebung()

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import type { MessageKey } from '../../i18n'
+import { wertImText, type MessageKey } from '../../i18n'
 import type { EntwurfEintrag, ZuletztZeile } from '../../geraete/erfassen'
 import { WKR_ANNAHMEN } from '../../wkr/annahmen'
 import { stufeZeichen, useWkrText } from './texte'
@@ -23,7 +23,7 @@ const props = defineProps<{
   erledigt: ReadonlySet<number>
 }>()
 const emit = defineEmits<{ korrigiere: [z: number]; soLassen: [z: number]; rueckgaengig: []; entwurf: [e: EntwurfEintrag] }>()
-const { w } = useWkrText()
+const { w, sprache } = useWkrText()
 
 const offen = ref(false)
 const leiste = computed(() => props.zeilen.slice(0, WKR_ANNAHMEN.zuletztLeiste))
@@ -34,8 +34,12 @@ function grundText(z: ZuletztZeile): string {
   if (z.stufe.stufe !== 'abgelehnt') return ''
   return z.stufe.grund === 'verworfen' ? w('wkr.geraet.verworfen') : w(`geraete.ablehnung.${z.stufe.grund}` as MessageKey)
 }
+/**
+ * Was am Bedienrechner steht, mitten im Satz der Maske: jeder Wert für sich isoliert (RTL9, Prüfbefund 28.11.2026) –
+ * von rechts nach links stünde „5, J, D“ sonst als „J, D ,5“ da. Jede Sprache von links nach rechts bleibt, wie sie war.
+ */
 function stehtText(z: ZuletztZeile): string {
-  return z.stufe.stufe === 'rueckfrage' ? z.stufe.zellen.map((c) => c.steht || '–').join(', ') : ''
+  return z.stufe.stufe === 'rueckfrage' ? z.stufe.zellen.map((c) => (c.steht ? wertImText(sprache.value, c.steht) : '–')).join(', ') : ''
 }
 const stufeWort = (z: ZuletztZeile) => w(`wkr.geraet.stufe.${z.stufe.stufe}`)
 </script>

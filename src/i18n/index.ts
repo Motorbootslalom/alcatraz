@@ -1,5 +1,5 @@
 import { ref, watch } from 'vue'
-import { SPRACH_ANNAHMEN } from './sprachen'
+import { richtungVon, SPRACH_ANNAHMEN } from './sprachen'
 import { formatDateIn, formatDateTimeIn, isLocale, tIn, tnIn, type Locale, type MessageKey, type Params } from './kern'
 
 /**
@@ -38,6 +38,19 @@ export function initialLocale(): Locale {
 
 export const locale = ref<Locale>(initialLocale())
 
+/**
+ * Sprache UND Schreibrichtung der Seite (`<html lang dir>`) – die EINE Stelle dafür (Scheibe A9, 28.11.2026, RTL1):
+ * hier für die Oberfläche, in AnzeigeApp/ZuschauerApp nach der Tafel-Sprache, in GeraetApp nach der Sicht. `dir` folgt
+ * i18n/sprachen.ts richtungVon – eine Sprache, die von rechts nach links schreibt, spiegelt die ganze Seite; was am
+ * Parcours hängt, trägt selbst `dir="ltr"` (RTL2). Für jede Sprache von links nach rechts steht `ltr` da wie vorher
+ * der Vorgabewert.
+ */
+export function spracheDerSeite(sprache: string): void {
+  if (typeof document === 'undefined') return
+  document.documentElement.lang = sprache
+  document.documentElement.dir = richtungVon(sprache)
+}
+
 export function setLocale(next: Locale): void {
   locale.value = next
 }
@@ -50,7 +63,7 @@ watch(
     } catch {
       // nicht speicherbar – die Wahl gilt dann nur für diese Sitzung
     }
-    if (typeof document !== 'undefined') document.documentElement.lang = value
+    spracheDerSeite(value)
   },
   { immediate: true },
 )

@@ -129,7 +129,7 @@ const { zoom } = useBogenZoom(stapel)
     <p class="hint">{{ t('parallel.lists.hint') }}</p>
     <!-- Ohne festgeschriebenen Plan gibt es nichts zu drucken. -->
     <p v-if="alle.length === 0" class="boat-banner warn" role="status" data-hinweis="parallel-plan">
-      {{ t('parallel.lists.needPlan') }} <a :href="adresse('verzahnung', { reiter: 'parallel' })">{{ t('nav.verzahnung') }} → {{ t('parallel.title') }}</a>
+      {{ t('parallel.lists.needPlan') }} <a :href="adresse('verzahnung', { reiter: 'parallel' })">{{ t('nav.verzahnung') }} <span class="pfeil-richtung">→</span> {{ t('parallel.title') }}</a>
     </p>
     <template v-else>
       <div class="row wkr-listen-leiste">
@@ -160,7 +160,7 @@ const { zoom } = useBogenZoom(stapel)
       <p v-if="state.wkrRueckseite" class="boat-banner ok" role="status">{{ t('lists.wkr.duplex') }}</p>
       <p class="note">
         {{ t('lists.wkr.settings') }} <a :href="adresse('einstellungen')">{{ t('nav.einstellungen') }}</a
-        >. {{ t('lists.wkr.names') }} <a :href="adresse('veranstaltung', { ziel: 'wkr' })">{{ t('nav.veranstaltung') }} → {{ t('crew.title') }}</a
+        >. {{ t('lists.wkr.names') }} <a :href="adresse('veranstaltung', { ziel: 'wkr' })">{{ t('nav.veranstaltung') }} <span class="pfeil-richtung">→</span> {{ t('crew.title') }}</a
         >.
       </p>
     </template>

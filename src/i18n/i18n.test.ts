@@ -3,7 +3,7 @@ import { geburtsdatumAufListe } from './index'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { initialLocale, LOCALES, setLocale, t, tn, formatDate, formatDateTime } from './index'
 import { catalogOf, formatDateIn, formatDateTimeIn, isLocale, RUECKFALL_SPRACHE, tIn, tnIn, waehleForm, type Locale, type MessageKey } from './kern'
-import { dezimalzeichen, istSprachCode, SPRACH_ANNAHMEN, SPRACH_CODES, SPRACHDATEN, sprachDatenVon, sprachName, type PluralKategorie, type SprachCode } from './sprachen'
+import { bidiIsoliert, dezimalzeichen, intlZahlKennung, istSprachCode, mitRtlTeil, richtungVon, SPRACH_ANNAHMEN, SPRACH_CODES, SPRACHDATEN, sprachDatenVon, sprachName, type PluralKategorie, type SprachCode } from './sprachen'
 import { KOPIEN_HOECHSTENS, kopien, pruefeKatalog } from './pruefung'
 import de from './de'
 import en from './en'
@@ -94,14 +94,54 @@ describe('t()', () => {
 })
 
 describe('Sprachdaten (sprachen.ts)', () => {
-  it('alle zwölf Sprachen, die mit Katalog darunter; Folge: Deutsch, English, dann nach Eigennamen (A-20)', () => {
-    expect([...SPRACH_CODES].sort()).toEqual(['cs', 'de', 'en', 'et', 'fi', 'ga', 'hr', 'hu', 'lt', 'lv', 'pl', 'sk'])
+  it('alle dreizehn Sprachen, die mit Katalog darunter; Folge: Deutsch, English, dann nach Eigennamen – lateinische vor Arabisch (A-20, RTL6)', () => {
+    expect([...SPRACH_CODES].sort()).toEqual(['ar', 'cs', 'de', 'en', 'et', 'fi', 'ga', 'hr', 'hu', 'lt', 'lv', 'pl', 'sk'])
     expect(Object.keys(SPRACHDATEN).sort()).toEqual([...SPRACH_CODES].sort())
     for (const { id } of LOCALES) expect(SPRACH_CODES).toContain(id)
     expect(SPRACH_CODES.slice(0, 2)).toEqual(['de', 'en'])
+    // Der Collator vergleicht nur innerhalb einer Schrift verlässlich: Welche Schrift vorn steht, hängt an seiner Sprache
+    // (unter „ar“ stünde Arabisch zuerst). Darum gilt er nur für die lateinischen Eigennamen; die übrigen Schriften
+    // stehen danach, fest in der Folge von SPRACH_CODES (RTL6, 28.11.2026: „ar nach den lateinischen Eigennamen“).
     const neue = SPRACH_CODES.slice(2).map((id) => SPRACHDATEN[id].endonym)
-    expect(neue).toEqual([...neue].sort(new Intl.Collator('en').compare))
-    expect(neue).toEqual(['Čeština', 'Eesti', 'Gaeilge', 'Hrvatski', 'Latviešu', 'Lietuvių', 'Magyar', 'Polski', 'Slovenčina', 'Suomi'])
+    const lateinisch = neue.filter((name) => /^\p{Script=Latin}/u.test(name))
+    expect(neue.slice(0, lateinisch.length)).toEqual(lateinisch)
+    expect(lateinisch).toEqual([...lateinisch].sort(new Intl.Collator('en').compare))
+    expect(neue).toEqual(['Čeština', 'Eesti', 'Gaeilge', 'Hrvatski', 'Latviešu', 'Lietuvių', 'Magyar', 'Polski', 'Slovenčina', 'Suomi', 'العربية'])
+  })
+
+  it('Schreibrichtung (RTL1): nur Arabisch von rechts nach links; ein Paar nach seinem ersten Teil, Unbekanntes ltr', () => {
+    expect(SPRACH_CODES.filter((id) => SPRACHDATEN[id].richtung === 'rtl')).toEqual(['ar'])
+    // Gegen Intl: Die Richtung ist die, die Intl.Locale der Sprache selbst gibt (getTextInfo bzw. textInfo, Node 26).
+    for (const id of SPRACH_CODES) {
+      const loc = new Intl.Locale(id) as Intl.Locale & { getTextInfo?: () => { direction: string }; textInfo?: { direction: string } }
+      const info = loc.getTextInfo?.() ?? loc.textInfo
+      if (info) expect(SPRACHDATEN[id].richtung, id).toBe(info.direction)
+    }
+    expect(richtungVon('ar')).toBe('rtl')
+    expect(richtungVon('ar+en')).toBe('rtl')
+    expect(richtungVon('de+en')).toBe('ltr')
+    expect(richtungVon('en')).toBe('ltr')
+    expect(richtungVon('xx')).toBe('ltr')
+    expect(mitRtlTeil('ar+en')).toBe(true)
+    expect(mitRtlTeil('ar')).toBe(true)
+    for (const id of ['de', 'en', 'de+en', 'cs+en', 'ga+en', 'xx']) expect(mitRtlTeil(id), id).toBe(false)
+    expect(bidiIsoliert('Gate 1')).toBe('\u2068Gate 1\u2069')
+  })
+
+  it('Ziffern immer 0–9 (RTL3): intlZahlKennung hängt -u-nu-latn an – auch unter Arabisch, wo Intl sonst ١٢٣ schreiben kann', () => {
+    expect(intlZahlKennung('ar')).toBe('ar-u-nu-latn')
+    expect(intlZahlKennung('ar+en')).toBe('ar-u-nu-latn')
+    const nurLatein = /^[0-9\s.,'’\u00a0\u202f\u200e\u200f\u061c/:\-–]+$/u
+    const tag = new Date(2026, 10, 28, 14, 5)
+    for (const id of [...SPRACH_CODES, 'ar-EG', 'ar-SA']) {
+      const k = intlZahlKennung(id)
+      expect((1234567.5).toLocaleString(k), id).toMatch(nurLatein)
+      expect(new Intl.NumberFormat(k).format(12.5), id).toMatch(nurLatein)
+      expect(new Intl.DateTimeFormat(k, { year: 'numeric', month: '2-digit', day: '2-digit' }).format(tag), id).toMatch(nurLatein)
+      expect(new Intl.DateTimeFormat(k, { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(tag), id).toMatch(nurLatein)
+    }
+    // Gegenprobe: Ohne den Zusatz schreibt Intl in Ägypten arabisch-indische Ziffern – der Test sähe es.
+    expect(new Intl.NumberFormat('ar-EG').format(12)).not.toMatch(nurLatein)
   })
 
   it('der Eigenname ist der Name, den Intl der Sprache in ihr selbst gibt (bis auf den großen Anfangsbuchstaben)', () => {
@@ -142,7 +182,9 @@ describe('Sprachdaten (sprachen.ts)', () => {
   it('Datum und Dezimalzeichen nach dem Nachtrag vom 28.11.2026 (SP-04, Irisch wie Englisch)', () => {
     const punkt = SPRACH_CODES.filter((id) => SPRACHDATEN[id].datum === 'punkt')
     expect(punkt).toEqual(['de', 'cs', 'et', 'hr', 'lv', 'pl', 'sk', 'fi'])
-    expect(SPRACH_CODES.filter((id) => SPRACHDATEN[id].dezimal === '.')).toEqual(['en', 'ga'])
+    // Arabisch (Scheibe A9): Punkt wie in den VAE, Datum JJJJ-MM-TT.
+    expect(SPRACH_CODES.filter((id) => SPRACHDATEN[id].dezimal === '.')).toEqual(['en', 'ga', 'ar'])
+    expect(SPRACHDATEN.ar.datum).toBe('iso')
   })
 })
 
@@ -158,6 +200,8 @@ describe('Zahlformen (A-2): waehleForm', () => {
     expect(form('lt', 1, 2, 10, 21)).toEqual(['one', 'few', 'other', 'one'])
     expect(form('hr', 1, 2, 5, 11, 21)).toEqual(['one', 'few', 'other', 'other', 'one'])
     expect(form('ga', 0, 1, 2, 3, 6, 7, 10, 11)).toEqual(['other', 'one', 'two', 'few', 'few', 'many', 'many', 'other'])
+    // Arabisch: 0 zero, 1 one, 2 two, 3–10 few, 11–99 many, 100–102 other, ab 103 wieder few (NACHTRAG 2 des Plans).
+    expect(form('ar', 0, 1, 2, 3, 10, 11, 99, 100, 102, 103, 111)).toEqual(['zero', 'one', 'two', 'few', 'few', 'many', 'many', 'other', 'other', 'few', 'many'])
   })
 
   it('Bruchzahl, deren Kategorie die Folge nicht kennt: die letzte Form', () => {

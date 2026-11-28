@@ -466,7 +466,7 @@ function takeLegacy() {
       <strong>{{ t('listopt.language') }}:</strong>
       {{ t('listopt.language.rule', { rulebook: regelwerk.label, language: sprachName(listenSprache) }) }}
       <template v-if="spracheWaehlbar">
-        {{ t('listopt.language.sheets') }} <a :href="adresse('veranstaltung', { ziel: 'wkr' })">{{ t('nav.veranstaltung') }} → {{ t('wkr.title') }}</a
+        {{ t('listopt.language.sheets') }} <a :href="adresse('veranstaltung', { ziel: 'wkr' })">{{ t('nav.veranstaltung') }} <span class="pfeil-richtung">→</span> {{ t('wkr.title') }}</a
         >.
       </template>
       <template v-else>{{ t('listopt.language.sheetsFixed') }}</template>
@@ -676,7 +676,7 @@ function takeLegacy() {
   <div class="panel" id="wkr-listen">
     <h2>{{ t('listopt.wkr.title') }}</h2>
     <p class="note" data-hinweis="besetzung">
-      {{ t('crew.moved') }} <a :href="adresse('veranstaltung', { ziel: 'besetzung' })">{{ t('nav.veranstaltung') }} → {{ t('crew.title') }}</a
+      {{ t('crew.moved') }} <a :href="adresse('veranstaltung', { ziel: 'besetzung' })">{{ t('nav.veranstaltung') }} <span class="pfeil-richtung">→</span> {{ t('crew.title') }}</a
       >.
     </p>
     <!-- Papier sparen (Clubmeisterschaft): Auf gemeinsamen Bögen stehen die Leerzeilen einmal je Seite. -->
@@ -920,10 +920,12 @@ function takeLegacy() {
       </div>
       <div v-if="stufeWahl === 'eigen'" class="field" style="max-width: 160px">
         <label :for="`${id}-ausgleich-stufe-eigen`">{{ t('listopt.ausgleich.eigenWert') }}</label>
+        <!-- Ziffern-Eingabe von links nach rechts (Scheibe A9, RTL2). -->
         <input
           :id="`${id}-ausgleich-stufe-eigen`"
           class="input"
           data-feld="ausgleich-stufe-eigen"
+          dir="ltr"
           inputmode="decimal"
           :value="kgText(state.ausgleichStufe)"
           @change="setzeEigeneStufe"
@@ -966,7 +968,7 @@ function takeLegacy() {
     <h2>{{ t('listopt.anzeige.title') }}</h2>
     <p class="hint">
       {{ t('listopt.anzeige.hint') }}
-      <a :href="adresse('betrieb')">{{ t('nav.betrieb') }} → {{ t('betrieb.title') }}</a>
+      <a :href="adresse('betrieb')">{{ t('nav.betrieb') }} <span class="pfeil-richtung">→</span> {{ t('betrieb.title') }}</a>
     </p>
     <div class="row" style="align-items: flex-end; gap: 20px">
       <label class="boat-check">
@@ -1105,7 +1107,7 @@ function takeLegacy() {
     <h2>{{ t('listopt.betrieb.title') }}</h2>
     <p class="hint">
       {{ t('listopt.betrieb.hint') }}
-      <a :href="adresse('betrieb')">{{ t('nav.betrieb') }} → {{ t('betrieb.title') }}</a>
+      <a :href="adresse('betrieb')">{{ t('nav.betrieb') }} <span class="pfeil-richtung">→</span> {{ t('betrieb.title') }}</a>
     </p>
     <label class="boat-check">
       <input
@@ -1259,7 +1261,7 @@ function takeLegacy() {
     <h2>{{ t('listopt.geraete.title') }}</h2>
     <p class="hint">
       {{ t('listopt.geraete.hint') }}
-      <a :href="adresse('betrieb', { reiter: 'geraete' })">{{ t('nav.betrieb') }} → {{ t('betrieb.reiter.geraete') }}</a>.
+      <a :href="adresse('betrieb', { reiter: 'geraete' })">{{ t('nav.betrieb') }} <span class="pfeil-richtung">→</span> {{ t('betrieb.reiter.geraete') }}</a>.
     </p>
     <div class="row" style="align-items: flex-end; gap: 12px">
       <div class="field" style="flex: 1; min-width: 260px">

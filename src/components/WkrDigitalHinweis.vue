@@ -16,7 +16,7 @@ const trotzdem = defineModel<boolean>('trotzdem', { required: true })
     <p :class="['boat-banner', trotzdem ? 'warn' : 'ok']">
       {{ trotzdem ? tn('lists.wkr.digital.gedruckt', anzahl) : tn('lists.wkr.digital.hinweis', anzahl) }}
       {{ t('lists.wkr.digital.listen', { listen: listen.join(', ') }) }}
-      {{ t('lists.wkr.digital.wo') }} <a :href="adresse('betrieb', { reiter: 'wkr' })">{{ t('nav.betrieb') }} → {{ t('betrieb.reiter.wkr') }}</a>.
+      {{ t('lists.wkr.digital.wo') }} <a :href="adresse('betrieb', { reiter: 'wkr' })">{{ t('nav.betrieb') }} <span class="pfeil-richtung">→</span> {{ t('betrieb.reiter.wkr') }}</a>.
     </p>
     <label class="check">
       <input v-model="trotzdem" type="checkbox" data-feld="digital-drucken" />

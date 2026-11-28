@@ -110,7 +110,8 @@ const aktivGrund = computed(() => props.entwurf.keineZeit[aktiv.value] ?? null)
         @click="waehle(z.feld)"
       >
         <span class="wkr-zeit-feld-titel">{{ z.titel }}</span>
-        <span class="wkr-zeit-feld-wert" data-teil="zeit-feld-wert">{{ wertVon(z.feld) }}</span>
+        <!-- Die Zeit von links nach rechts (RTL2), der Titel in der Richtung der Maske. -->
+        <span class="wkr-zeit-feld-wert" data-teil="zeit-feld-wert" dir="ltr">{{ wertVon(z.feld) }}</span>
       </button>
     </div>
 

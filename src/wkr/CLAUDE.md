@@ -14,6 +14,15 @@ gebaut 21.11.2026, K1–K9 noch zu bestätigen; W3.4 (Liste abschließen, Probe,
 components/wkr/WkrBojen.vue) gebaut 21.11.2026, P17 und Q1–Q7 noch zu bestätigen; W4.3 („Nicht vorbeigekommen“, löst
 G15 ein) gebaut 21.11.2026 – seit 24.11.2026 ersetzt durch „Nicht gestartet · Disq. X“ (NG1–NG8, unten) – W4 fertig,
 Feldtest offen.
+**Schreibrichtung (Scheibe A9, 28.11.2026, SPRACH_ANNAHMEN RTL1/RTL2 in i18n/sprachen.ts):** Die Maske spiegelt sich
+mit einer Maskensprache von rechts nach links (WkrGeraet/`.wkr-spalte` `dir` nach maskenSprache), NIE aber, was nach
+Blick oder am Parcours steht: Bojen-Maske und Hin/Rück (WkrBojen, WkrWegUmschalter), die Bojen-Zeilen der Ortswahl der
+Disq. (WkrDisqOrt, Prüfbefund 28.11.2026), Bild (WkrBild), Tabelle (WkrTabelle),
+Ziffernblock, Zeiten, Startnummer, Ablegen/Anlegen nebeneinander – dort fest `dir="ltr"` (components/richtung.test.ts;
+in WkrBild nur Zeichnung, Hin/Rück und Ersatzliste, die Disq.-Wahl steht in der Maskensprache). Der Fuß liegt nach der
+Hand, nicht nach der Sprache (RTL8); Werte in „Zuletzt“/Rückfragen isoliert (components/wkr/texte.ts zellenText,
+WkrZuletzt stehtText, RTL9).
+Die Logik hier (bojen.ts Seiten, bild.ts Lage, anordnung.ts) kennt keine Richtung und braucht keine.
 **Antworten 21.11.2026 abends** (Fragenseite Runden 3–6): G–T bestätigt bis auf G1, G3, G6, G11, G13, G15, J1–J3,
 K7, L3, L4, M5, N4 (Teil), N8, P9/U2, P10/Q2, T9 und die Form von P16/R (künftig Disq. J) – je Eintrag in annahmen.ts
 vermerkt, noch nicht umgebaut (docs/entscheidungen.md „Antworten 21.11.2026 abends (Runden 3–6)“). Umgebaut 21.11.2026

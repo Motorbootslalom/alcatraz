@@ -24,7 +24,10 @@ export interface Flagge {
 
 /**
  * Text vergleichbar machen: klein, ohne Akzente und Umlautpunkte (ö → o), ß → ss, ł → l,
- * đ → d, nur Buchstaben und Ziffern. „Baden-Württemberg“, „baden wuerttemberg“ und
+ * đ → d, nur Buchstaben und Ziffern – lateinische und seit Scheibe A9 (28.11.2026, RTL5) arabische.
+ * Arabisch ohne Vokalzeichen (Taschkil) und Tatweel, alle Formen des Alif mit Hamza oder Madda
+ * als Alif (أ إ آ ٱ → ا, nach NFD fällt das Zeichen darüber/darunter mit den Vokalzeichen weg),
+ * ى → ي und ة → ه: So schreibt man es von Hand oft, und „الامارات“ soll „الإمارات“ finden. „Baden-Württemberg“, „baden wuerttemberg“ und
  * „BADENWÜRTTEMBERG“ sollen dasselbe sein – die Schreibweise mit „ue“ deckt `varianten` ab.
  * ł und đ zerfallen nicht in Grundbuchstabe und Akzent (wie in persistenz/backup.ts slug, A-19):
  * Ohne die Ersetzung trennten sie Wörter, und „Lotwa“ fände das polnische „Łotwa“ nicht.
@@ -41,8 +44,11 @@ export function flaggenSchluessel(text: string): string {
     .replace(/ł/g, 'l')
     .replace(/đ/g, 'd')
     .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .split(/[^a-z0-9]+/)
+    .replace(/[\u0300-\u036f\u0610-\u061a\u0640\u064b-\u065f\u0670]/g, '')
+    .replace(/\u0671/g, '\u0627')
+    .replace(/\u0649/g, '\u064a')
+    .replace(/\u0629/g, '\u0647')
+    .split(/[^a-z0-9\u0621-\u064a]+/)
     .filter(Boolean)
   if (woerter.length < 2) return woerter.join('')
   return woerter
@@ -55,6 +61,8 @@ export function flaggenSchluessel(text: string): string {
  * „und“ in den Sprachen der App (SPRACH_CODES, seit 28.11.2026, A-15), ohne Akzent wie im Schlüssel: de, en, cs/sk „a“,
  * pl/hr „i“, hu „és“, lt „ir“, lv „un“, et/fi „ja“, ga „agus“ – „Bosna i Hercegovina“ gilt wie „Bosna & Hercegovina“.
  * Nur zwischen anderen Wörtern: Der Test, dass kein Name zweier Staaten zusammenfällt, gilt mit ihnen (flaggen.test.ts).
+ * Arabisch braucht keinen Eintrag (RTL5): „و“ hängt am nächsten Wort („البوسنة والهرسك“), und weil der Schlüssel die
+ * Wörter ohne Trenner verbindet, ist „البوسنة و الهرسك“ mit Leerzeichen derselbe Schlüssel.
  */
 const BINDEWOERTER = new Set(['and', 'und', 'a', 'i', 'es', 'ir', 'un', 'ja', 'agus'])
 

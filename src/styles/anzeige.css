@@ -197,7 +197,7 @@ html.anzeige-fenster body {
   display: inline-block;
   width: 0.7em;
   height: 0.7em;
-  margin-right: 0.25em;
+  margin-inline-end: 0.25em;
   border-radius: 0.1em;
   vertical-align: baseline;
 }
@@ -221,7 +221,7 @@ html.anzeige-fenster body {
   flex-direction: column;
   justify-content: center;
   min-width: 0;
-  text-align: left;
+  text-align: start;
 }
 
 .anzeige-startnr {
@@ -248,7 +248,7 @@ html.anzeige-fenster body {
   height: 0.72em;
   width: auto;
   vertical-align: baseline;
-  margin-right: 0.3em;
+  margin-inline-end: 0.3em;
   border: 0;
   box-shadow: 0 0 0 max(1px, 0.025em) var(--anzeige-flaggenrand);
 }
@@ -348,6 +348,9 @@ html.anzeige-fenster body {
   text-align: center;
 }
 
+/* Physisch mit Absicht (Scheibe A9, RTL2): Nebeneinander steht das Paar fest von links nach rechts (AnzeigeBereich.vue,
+   A und B wie auf dem Wasser); die Linie liegt zwischen den Seiten, auch wenn jede Seite innen von rechts nach links
+   spricht. */
 .anzeige-bahn + .anzeige-bahn {
   border-left: 3px solid var(--anzeige-trenner);
   padding-left: calc(var(--anzeige-u) * 0.05);
@@ -398,19 +401,28 @@ html.anzeige-fenster body {
     '. nr herkunft .';
   align-content: center;
   align-items: center;
-  text-align: left;
+  text-align: start;
 }
 
 .anzeige-paar.untereinander.flach .anzeige-racecourse {
   grid-area: rc;
 }
 
+/* Die Nummer selbst steht von links nach rechts (dir="ltr", RTL2) – logische Angaben richteten sich nach ihr statt nach
+   der Tafel. Darum physisch, und von rechts nach links die Regel darunter. */
 .anzeige-paar.untereinander.flach .anzeige-startnr {
   grid-area: nr;
   text-align: right;
   margin-right: calc(var(--anzeige-u) * 0.06);
   /* So hoch wie Racecourse, Name und Herkunft daneben zusammen (je mit line-height 1,12). */
   font-size: calc(var(--anzeige-u) * 0.28 * var(--fit-scale));
+}
+
+/* Von rechts nach links (RTL7): Die Nummern stehen rechts von „Racecourse“, Name und Herkunft – bündig zu ihnen hin. */
+.anzeige-paar.untereinander.flach:dir(rtl) .anzeige-startnr {
+  text-align: left;
+  margin-right: 0;
+  margin-left: calc(var(--anzeige-u) * 0.06);
 }
 
 .anzeige-paar.untereinander.flach .anzeige-name {

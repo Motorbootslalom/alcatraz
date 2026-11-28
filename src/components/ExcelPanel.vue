@@ -180,7 +180,7 @@ function onRaw(e: Event) {
   <div class="panel">
     <div class="export-head">
       <button class="btn ghost sm" :aria-expanded="open" @click="open = !open">
-        {{ open ? '▾' : '▸' }} {{ t('import.toggle') }}
+        <span class="pfeil-richtung">{{ open ? '▾' : '▸' }}</span> {{ t('import.toggle') }}
       </button>
       <span style="flex: 1" />
       <button class="btn sm" :title="t('import.copyStartersTitle')" @click="copy('starters')">

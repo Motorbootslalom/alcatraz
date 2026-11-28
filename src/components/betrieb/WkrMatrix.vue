@@ -14,7 +14,7 @@ import { WKR_ANNAHMEN } from '../../wkr/annahmen'
 import { useGeraeteHost } from '../../geraete/host'
 import { geraetAngaben } from '../../geraete/register'
 import { herkunftGilt } from '../../geraete/wkrEingang'
-import { t, tn } from '../../i18n'
+import { locale, t, tn, wertImText } from '../../i18n'
 import WkrListeBedienung from './WkrListeBedienung.vue'
 import { punktText, punktVon, uhrzeitText } from './texte'
 
@@ -139,7 +139,11 @@ const karteInhalt = computed(() => {
     .filter((f) => (werte[f.kennung] ?? '') !== '' || !!kz[f.kennung])
     .map((f) => {
       const h = herkunft ? herkunftGilt(herkunft, state.value.eingaben, start.lauf, start.starter.id, f.kennung) : null
-      const wert = werte[f.kennung] || `${t('betrieb.wkr.zelle.keineZeit')} (${t(`wkr.geraet.keineZeit.grund.${kz[f.kennung]}`)})`
+      // Ein Zellwert („5, J, D“) neben ◆ isoliert (RTL9, Prüfbefund 28.11.2026): unter einer Oberfläche von rechts nach
+      // links stünde er sonst als „J, D ,5“ da. „Keine Zeit (…)“ ist ein Satz der Oberfläche und bleibt, wie er ist.
+      const wert = werte[f.kennung]
+        ? wertImText(locale.value, werte[f.kennung])
+        : `${t('betrieb.wkr.zelle.keineZeit')} (${t(`wkr.geraet.keineZeit.grund.${kz[f.kennung]}`)})`
       return { kennung: f.kennung, label: f.label, wert, herkunft: h ? t('betrieb.wkr.karte.herkunft', { geraet: h.g, zeit: uhrzeitText(h.z, jetzt.value) }) : null }
     })
   return { titel: t('betrieb.wkr.karte.titel', { nr: start.starter.startNr, liste: titelVon(l) }), felder, rueckfrage: l.zellen[k.key]?.zelle === 'rueckfrage' }

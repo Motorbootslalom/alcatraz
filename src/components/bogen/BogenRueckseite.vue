@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { backNeedsFlip, seiteMitBeschreibung, type BogenSeite } from '../../lib/bogen'
-import { t } from '../../i18n'
+import { richtungVon, t } from '../../i18n'
 import { nachweisZeile } from '../../lib/parcoursNachweis'
 import BogenBild from './BogenBild.vue'
 import BogenLegende from './BogenLegende.vue'
@@ -46,6 +46,7 @@ onBeforeUnmount(() => beobachter?.disconnect())
 <template>
   <div
     :class="['bogen', `bogen--${seite.orientation === 'landscape' ? 'quer' : 'hoch'}`, 'bogen--rueck']"
+    :dir="richtungVon(seite.texte.sprache)"
     :data-liste="seite.typeId"
     :data-muster="kennzeichen ? '' : undefined"
   >

@@ -50,7 +50,7 @@ const props = withDefaults(
   { folge: BOJEN_FOLGE_VORGABE },
 )
 const emit = defineEmits<{ boje: [boje: MaskenBoje]; tippe: [feld: string, code: string]; weg: [weg: Weg]; disq: []; disqBoje: [boje: MaskenBoje] }>()
-const { w } = useWkrText()
+const { w, richtung } = useWkrText()
 
 /** Unter „Alles untereinander“ ein Reiter ohne Umschalter (22.11.2026). */
 const umschalter = computed(() => mitUmschalter(props.aufbau, props.folge))
@@ -110,15 +110,18 @@ const druck = useLangdruck<MaskenBoje>({
 </script>
 
 <template>
-  <div class="wkr-bojen" data-teil="bojen" :data-weg="umschalter ? weg : undefined" :data-folge="folge">
-    <div v-if="mitBojenDisq" class="wkr-bojen-disq" data-teil="bojen-disq">
+  <!-- Nie gespiegelt (Scheibe A9, 28.11.2026, RTL2): Die Bojen stehen nach Blick – links, was der WKR links sieht, Hin-
+       und Rückweg in Fahrtfolge –, auch unter einer Maskensprache von rechts nach links. Nur die Schrift dreht sich. -->
+  <div dir="ltr" class="wkr-bojen" data-teil="bojen" :data-weg="umschalter ? weg : undefined" :data-folge="folge">
+    <!-- Texte über die ganze Breite und Codes wieder in der Richtung der Maske (RTL7); die Zeilen der Bojen bleiben ltr. -->
+    <div v-if="mitBojenDisq" class="wkr-bojen-disq" data-teil="bojen-disq" :dir="richtung">
       <button type="button" class="wkr-knopf wkr-knopf--breit" data-ziel="klein" data-action="boje-disq-modus" @click="emit('disq')">
         {{ w('wkr.geraet.bojen.disqModus') }}
       </button>
     </div>
     <WkrWegUmschalter v-if="umschalter" :weg="weg" :zahlen="zahlen" @waehle="(x) => emit('weg', x)" />
     <template v-for="e in eintraege" :key="e.key">
-      <h2 v-if="e.typ === 'weg'" class="wkr-bojen-kopf" data-teil="weg-kopf" :data-weg="e.weg">
+      <h2 v-if="e.typ === 'weg'" class="wkr-bojen-kopf" data-teil="weg-kopf" :data-weg="e.weg" :dir="richtung">
         {{ w(e.weg === 'hin' ? 'wkr.geraet.bojen.hinweg' : 'wkr.geraet.bojen.rueckweg') }}
       </h2>
       <section
@@ -129,7 +132,7 @@ const druck = useLangdruck<MaskenBoje>({
         :data-weg="e.halt.weg"
         :data-durchfahrt="e.halt.durchfahrt"
       >
-        <p v-if="e.halt.durchfahrt" class="wkr-bojen-durchfahrt" data-teil="durchfahrt">{{ w('wkr.geraet.bojen.durchfahrt') }}</p>
+        <p v-if="e.halt.durchfahrt" class="wkr-bojen-durchfahrt" data-teil="durchfahrt" :dir="richtung">{{ w('wkr.geraet.bojen.durchfahrt') }}</p>
         <h3 class="wkr-bojen-titel" data-teil="halt-titel">{{ e.zeile }}</h3>
         <div class="wkr-bojen-knoepfe">
           <button
@@ -158,7 +161,7 @@ const druck = useLangdruck<MaskenBoje>({
           </button>
         </div>
       </section>
-      <WkrKnoepfe v-else :teile="[e.teil]" :entwurf="entwurf" @tippe="(feld, code) => emit('tippe', feld, code)" />
+      <WkrKnoepfe v-else :teile="[e.teil]" :entwurf="entwurf" :dir="richtung" @tippe="(feld, code) => emit('tippe', feld, code)" />
     </template>
   </div>
 </template>

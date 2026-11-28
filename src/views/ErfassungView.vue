@@ -408,7 +408,7 @@ function weiter() {
     <p v-if="state.starters.length === 0" class="empty">{{ t('capture.empty') }}</p>
     <!-- Parallelslalom: Listen gibt es erst, wenn der Plan festgeschrieben ist – sonst stünde in der Erfassung etwas anderes als auf dem Papier. -->
     <p v-else-if="imParallel && alle.length === 0" class="boat-banner warn" role="status" data-hinweis="parallel-plan">
-      {{ t('parallel.lists.needPlan') }} <a :href="adresse('verzahnung', { reiter: 'parallel' })">{{ t('nav.verzahnung') }} → {{ t('parallel.title') }}</a>
+      {{ t('parallel.lists.needPlan') }} <a :href="adresse('verzahnung', { reiter: 'parallel' })">{{ t('nav.verzahnung') }} <span class="pfeil-richtung">→</span> {{ t('parallel.title') }}</a>
     </p>
     <p v-else-if="alle.length === 0" class="boat-banner warn" role="status">
       {{ t('capture.noSheets') }} <a :href="adresse('verzahnung')">{{ t('nav.verzahnung') }}</a>
@@ -474,7 +474,7 @@ function weiter() {
           {{ t(gestapelt ? 'capture.sumStack' : imParallel ? 'capture.sumHeat' : 'capture.sum', { done: summe.erfasst, total: summe.gesamt, sheets: stand.length }) }}
         </p>
         <button type="button" class="btn" data-action="weiter" :disabled="gestapelt ? summe.erfasst >= summe.gesamt : stand.length < 2" @click="weiter">
-          {{ t(gestapelt ? 'capture.nextOpen' : 'capture.next') }} {{ gestapelt ? '↓' : '→' }}
+          {{ t(gestapelt ? 'capture.nextOpen' : 'capture.next') }} <span class="pfeil-richtung">{{ gestapelt ? '↓' : '→' }}</span>
         </button>
       </div>
       <div class="scan-feld">

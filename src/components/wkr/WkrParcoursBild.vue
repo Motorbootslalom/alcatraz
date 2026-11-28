@@ -29,7 +29,8 @@ const drehung = computed(() => (props.bild.drehung === 180 ? 'rotate(180deg)' : 
 <template>
   <figure class="wkr-parcours-bild" data-teil="parcours-bild" :data-datei="bild.datei">
     <figcaption>{{ w('wkr.geraet.parcoursBild', { klasse }) }}</figcaption>
-    <img v-if="src" :src="src" :alt="w('wkr.geraet.parcoursBild', { klasse })" :style="drehung ? { transform: drehung } : undefined" />
+    <!-- Die Zeichnung ist der Parcours: nie gespiegelt (Scheibe A9, RTL2), die Unterschrift steht in der Maskensprache. -->
+    <img v-if="src" dir="ltr" :src="src" :alt="w('wkr.geraet.parcoursBild', { klasse })" :style="drehung ? { transform: drehung } : undefined" />
     <!-- Namensnennung steht unter „Mehr“ (Nutzer 23.11.2026: „Das reicht, dass es bei den Einstellungen steht“). -->
   </figure>
 </template>

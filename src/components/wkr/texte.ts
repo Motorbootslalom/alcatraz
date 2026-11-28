@@ -1,5 +1,5 @@
 import { computed, inject, provide, type ComputedRef, type InjectionKey } from 'vue'
-import { dezimalzeichen, tIn, tnIn, type Locale, type MessageKey } from '../../i18n'
+import { dezimalzeichen, richtungVon, tIn, tnIn, wertImText, type Locale, type MessageKey, type Schreibrichtung } from '../../i18n'
 import { istNichtGestartet, zeitDeutung, zeitUhr, type MaskenAufbau } from '../../wkr/maske'
 import type { KeineZeitGrund } from '../../types'
 import type { ZeilenStufe } from '../../geraete/erfassen'
@@ -21,6 +21,11 @@ export interface WkrText {
    * Maske eigens zwischen Sprachen unterscheidet.
    */
   dezimal: ComputedRef<',' | '.'>
+  /**
+   * Schreibrichtung der Maskensprache (Scheibe A9, RTL1) – für Texte, die in einem Teil stehen, der selbst nie gespiegelt
+   * wird (Bojen nach Blick, Zeichnung, Tabelle: RTL2), damit sie dort wieder in ihrer Richtung stehen.
+   */
+  richtung: ComputedRef<Schreibrichtung>
   w(key: MessageKey, params?: Params): string
   wn(key: MessageKey, n: number, params?: Params): string
 }
@@ -31,6 +36,7 @@ function textFuer(sprache: ComputedRef<Locale>): WkrText {
   return {
     sprache,
     dezimal: computed(() => dezimalzeichen(sprache.value)),
+    richtung: computed(() => richtungVon(sprache.value)),
     w: (key, params) => tIn(sprache.value, key, params),
     wn: (key, n, params) => tnIn(sprache.value, key, n, params),
   }
@@ -107,7 +113,8 @@ export function zellenText(
     const roh = zellen[feld]
     if (!roh) continue
     const c = zeitFelder.has(feld) ? zeitDeutung(roh) : null
-    const wert = c !== null ? zeitUhr(c, komma) : roh
+    // Codes und Zeiten von rechts nach links isoliert (RTL9): „5, J, D“ bleibt, wie es auf dem Bogen steht.
+    const wert = wertImText(t.sprache.value, c !== null ? zeitUhr(c, komma) : roh)
     teile.push(name ? `${name}: ${feld === aufbau?.bemerkung ? `„${wert}“` : wert}` : wert)
   }
   return teile.length > 0 ? teile.join(' · ') : leer

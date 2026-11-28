@@ -8,7 +8,7 @@ import { vollbild } from './lib/router'
 import { folgeBedienfenster } from './lib/anzeigeFenster'
 import { useTafelFenster } from './lib/tafelFenster'
 import { useWachBleiben } from './lib/wachBleiben'
-import { tIn } from './i18n'
+import { spracheDerSeite, tIn } from './i18n'
 import AnzeigeTafel from './components/anzeige/AnzeigeTafel.vue'
 
 /**
@@ -55,11 +55,12 @@ const bereiche = computed(() => {
 
 // Eigener Fenstertitel, in der Sprache der Tafel: Er steht in der Taskleiste des zweiten Bildschirms. Dazu die Sprache
 // der Seite (Plan Sprachen §4 A3, 28.11.2026; wie ZuschauerApp und GeraetApp): Die Tafel spricht die Tafel-Sprache,
-// nicht die der Oberfläche – Vorlesen und Silbentrennung (A-23) richten sich nach `lang`.
+// nicht die der Oberfläche – Vorlesen und Silbentrennung (A-23) richten sich nach `lang`, die Spiegelung einer Sprache
+// von rechts nach links nach `dir` (Scheibe A9, RTL1: i18n/index.ts spracheDerSeite setzt beides).
 watchEffect(() => {
   const name = bereiche.value ? sicht.value.bereiche.find((b) => b.id === bereiche.value![0])?.name : ''
   document.title = [tIn(sicht.value.sprache, 'anzeige.titel'), name, sicht.value.kopf].filter(Boolean).join(' – ')
-  document.documentElement.lang = sicht.value.sprache
+  spracheDerSeite(sicht.value.sprache)
 })
 
 // Taste F / Doppelklick = Vollbild, Mauszeiger weg nach kurzer Ruhe – wie auf einem Gerät mit Lese-Link (E6).

@@ -412,7 +412,7 @@ function print() {
     </div>
     <p class="note" data-hinweis="starter-art">{{ t((starterArt === 'verzahnt' || starterArt === 'parallel') && markierung !== '' ? `lists.starter.hint.${starterArt}.marked` : `lists.starter.hint.${starterArt}`, { origin: t(originLabelKey(state.originMode)) }) }}</p>
     <p v-if="parallelStart && startRunden.length === 0" class="boat-banner warn" role="status" data-hinweis="parallel-plan">
-      {{ t('parallel.lists.needPlan') }} <a :href="adresse('verzahnung', { reiter: 'parallel' })">{{ t('nav.verzahnung') }} → {{ t('parallel.title') }}</a>
+      {{ t('parallel.lists.needPlan') }} <a :href="adresse('verzahnung', { reiter: 'parallel' })">{{ t('nav.verzahnung') }} <span class="pfeil-richtung">→</span> {{ t('parallel.title') }}</a>
     </p>
     <p v-if="ohneHerkunftsArt" class="note" data-hinweis="starter-ohne-herkunftsart">
       {{ t('lists.starter.noOrigin') }} <a :href="adresse('veranstaltung')">{{ t('nav.veranstaltung') }}</a
@@ -464,7 +464,7 @@ function print() {
         >.
       </template>
       <template v-if="stegList">
-        <a :href="adresse('veranstaltung', { ziel: 'besetzung' })">{{ t('nav.veranstaltung') }} → {{ t('crew.title') }}</a
+        <a :href="adresse('veranstaltung', { ziel: 'besetzung' })">{{ t('nav.veranstaltung') }} <span class="pfeil-richtung">→</span> {{ t('crew.title') }}</a
         >.
       </template>
     </p>

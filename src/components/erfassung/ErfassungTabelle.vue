@@ -12,7 +12,7 @@ import { gridNavKeyDown } from '../../lib/gridnav'
 import { veranstaltungsListen } from '../../lib/listen'
 import { scoreRow, summenText, formatDisqs } from '../../lib/scoring'
 import type { WkrBogen } from '../../lib/wkrListen'
-import { locale, t, tn } from '../../i18n'
+import { locale, t, tn, wertImText } from '../../i18n'
 import type { Column, TrennerDesign } from '../../types'
 import { NICHT_GESTARTET } from '../../lib/abmeldung'
 import { adresse } from '../../lib/router'
@@ -380,7 +380,8 @@ function setze(zeile: Zeile, kennung: string, wert: string, zurueck?: () => void
       feld: feld?.label ?? '',
       geraet: r.eintrag.g,
       zeit: uhrzeitText(r.eintrag.z, jetzt?.value ?? Date.now()),
-      wert: r.eintrag.w || t('capture.wkr.ersetzen.leer'),
+      // Der Wert vom Gerät mitten im Satz isoliert (RTL9, Prüfbefund 28.11.2026) – sonst „J, D ,5“ von rechts nach links.
+      wert: r.eintrag.w ? wertImText(locale.value, r.eintrag.w) : t('capture.wkr.ersetzen.leer'),
       ja: () => {
         freigegeben.set(freigabeSchluessel(zeile, kennung), r.eintrag.z)
         if (!zeitFeld) setze(zeile, kennung, wert, zurueck)
@@ -534,13 +535,18 @@ const label = (zeile: Zeile, feld: Feld) => `${zeile.row.nr} – ${feld.label}`
       <p v-if="papierZahl > 0 || rueckfrageZahl > 0" class="erf-wkr-stand" data-teil="wkr-erfassung">
         <span v-if="papierZahl > 0" class="erf-wkr-papier" data-wkr="papier-ansehen"><span aria-hidden="true">▭</span> {{ tn('capture.wkr.kopf', papierZahl) }}</span>
         <span v-if="rueckfrageZahl > 0" class="erf-wkr-rueckfragen" data-wkr="rueckfragen">
-          {{ tn('capture.wkr.rueckfragen', rueckfrageZahl) }} <a :href="zumBetrieb" data-action="zu-betrieb-wkr">{{ t('nav.betrieb') }} → {{ t('betrieb.reiter.wkr') }}</a>
+          {{ tn('capture.wkr.rueckfragen', rueckfrageZahl) }} <a :href="zumBetrieb" data-action="zu-betrieb-wkr">{{ t('nav.betrieb') }} <span class="pfeil-richtung">→</span> {{ t('betrieb.reiter.wkr') }}</a>
         </span>
       </p>
     </header>
 
-    <div class="erf-rahmen">
-      <table class="erf-tabelle">
+    <!-- Der Rollrahmen steht selbst von links nach rechts: In einem Rahmen von rechts nach links begänne eine breite
+         Tabelle an ihrem Ende (Σ) statt bei der Nummer, und scroll-padding-left gälte für die falsche Seite. -->
+    <div class="erf-rahmen" dir="ltr">
+      <!-- Nie gespiegelt (Scheibe A9, 28.11.2026, RTL2): Spalten wie auf dem Papierbogen, Tor für Tor in der Folge des
+           Parcours, Codes („2x6, 20“, „5, J, D“) und Zeiten von links nach rechts – abgetippt wird, was dort steht.
+           Pfeiltasten (lib/gridnav.ts) gehen damit in jeder Sprache dorthin, wohin sie zeigen. -->
+      <table class="erf-tabelle" dir="ltr">
         <thead>
           <tr>
             <th v-if="seite.startForm" class="erf-start" :rowspan="seite.twoRow ? 2 : 1" scope="col">{{ seite.texte.start }}</th>

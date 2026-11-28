@@ -26,7 +26,7 @@
   font-family: Arial, 'Liberation Sans', Helvetica, sans-serif;
   font-size: 10.5pt;
   line-height: 1.2;
-  text-align: left;
+  text-align: start;
 }
 
 .bogen *,
@@ -60,6 +60,8 @@
   --bogen-zoom: var(--bogen-zoom-hoch, 1);
   --bogen-breite: 210mm;
   --bogen-hoehe: 297mm;
+  /* Physisch mit Absicht (Scheibe A9): verkleinert wird zur linken oberen Ecke hin, der Rand rechts gibt den Platz
+     zurück – beides gehört zusammen, gleich in welcher Richtung das Blatt spricht. */
   transform-origin: 0 0;
   transform: scale(var(--bogen-zoom));
   margin-right: calc(var(--bogen-breite) * (var(--bogen-zoom) - 1));
@@ -126,14 +128,14 @@
   border: 1.6px solid var(--blatt-linie);
 }
 
-/* QR-Code der Druckseite oben rechts. Er schwebt über dem Kopf und kostet deshalb keine
+/* QR-Code der Druckseite oben rechts (von rechts nach links oben links – der Kopf spiegelt sich mit, RTL7). Er schwebt über dem Kopf und kostet deshalb keine
    Höhe – die Seitenaufteilung ist dieselbe wie ohne ihn. Ohne transform: Chrome setzt
    transformierte Elemente beim Seitenumbruch im Druck teils auf die Vorseite. Seine Farben
    (immer schwarz auf weiß, auch im Dunklen – sonst liest ihn kein Scanner) stehen im SVG. */
 .bk-qr {
   position: absolute;
   top: 5px;
-  right: 5px;
+  inset-inline-end: 5px;
   width: 62px;
   height: 62px;
   border: 1px solid var(--blatt-blass);
@@ -141,14 +143,14 @@
 
 /* Die Namenslinie endet vor dem Code. */
 .bogen-kopf--qr .bk-wkr {
-  padding-right: 74px;
+  padding-inline-end: 74px;
 }
 
 /* Auch der Name der Veranstaltung weicht dem Code aus – ein langer Name bricht eher um,
    statt unter dem Code zu verschwinden. Links derselbe Abstand, damit er mittig bleibt. */
 .bogen-kopf--qr .bk-leiste {
-  padding-left: 74px;
-  padding-right: 74px;
+  padding-inline-start: 74px;
+  padding-inline-end: 74px;
 }
 
 /* Mit Logos (components/KopfLogos.vue, 16.11.2026): links an den Rand, rechts vor die Aussparung des QR-Codes
@@ -157,7 +159,7 @@
 .bogen-kopf--logos .bk-leiste {
   padding-top: 1mm;
   padding-bottom: 1mm;
-  padding-left: 8px;
+  padding-inline-start: 8px;
 }
 
 .bk-leiste {
@@ -183,7 +185,7 @@
 .bk-links {
   width: 42mm;
   flex: none;
-  border-right: 1.6px solid var(--blatt-linie);
+  border-inline-end: 1.6px solid var(--blatt-linie);
 }
 
 .bk-zelle {
@@ -261,7 +263,7 @@
   border: none;
   padding: 0;
   background: var(--blatt-bg);
-  text-align: left;
+  text-align: start;
   vertical-align: top;
   font-weight: normal;
   font-size: 10.5pt;
@@ -402,7 +404,8 @@
 }
 
 /* Optische Spalten-Trenner am linken Rand einer Spalte, über Kopf und Zellen – z. B.
-   zwischen Hin- und Rückfahrt (`{ typ: trenner, design: … }` in den Aufbauten). */
+   zwischen Hin- und Rückfahrt (`{ typ: trenner, design: … }` in den Aufbauten). Physisch mit Absicht: Die Tabelle
+   steht in jeder Sprache von links nach rechts (BogenSeite.vue, RTL2). */
 .bogen-tabelle > thead > tr > th.sep-fett,
 .bogen-tabelle > tbody > tr > td.sep-fett {
   border-left: 2.5px solid var(--blatt-linie);
@@ -485,7 +488,8 @@
 .bl-errors td,
 .bl-disq td {
   border: none;
-  padding: 1px 6px 1px 0;
+  padding: 1px 0;
+  padding-inline-end: 6px;
   vertical-align: top;
 }
 
@@ -516,12 +520,12 @@
 }
 
 .bl-text {
-  text-align: left;
+  text-align: start;
 }
 
 .bl-pts {
   font-weight: 700;
-  text-align: right;
+  text-align: end;
   width: 30px;
 }
 
@@ -547,8 +551,9 @@
   border: none;
   font-weight: 700;
   text-decoration: underline;
-  text-align: left;
-  padding: 0 6px 2px 0;
+  text-align: start;
+  padding: 0 0 2px;
+  padding-inline-end: 6px;
 }
 
 .bl-grouped .bl-buffer {
@@ -560,7 +565,17 @@
   font-style: italic;
   line-height: 1.4;
   white-space: pre-line;
-  text-align: left;
+  text-align: start;
+}
+
+/* Auf einem Bogen von rechts nach links (Prüfbefund 28.11.2026, SPRACH_ANNAHMEN RTL10): jede Zeile der Hinweise in der
+   Richtung ihrer Sprache – config/build.ts setzt vorn die Marke ihrer Quelle (i18n zeileInRichtung), `plaintext` liest
+   sie je Zeile (pre-line: jeder Umbruch beginnt einen eigenen Absatz der Schreibrichtung) und richtet die Zeile an
+   ihrem Anfang aus. Ohne das stünde eine englische Zeile im Absatz von rechts nach links („:Buoy designation
+   (unique)“). Nur unter rtl: Bögen von links nach rechts bleiben Pixel für Pixel, wie sie waren. */
+.bl-note:dir(rtl),
+.bl-note--2:dir(rtl) > div {
+  unicode-bidi: plaintext;
 }
 
 /* Zweisprachig: links deutsch, rechts englisch (spart Höhe). */
@@ -760,14 +775,14 @@
    Unterschrift – dort ist ohnehin Platz, die Höhe des Bogens ändert sich nicht. */
 .bogen-nachweis {
   position: absolute;
-  left: 0;
+  inset-inline-start: 0;
   bottom: 0;
   max-width: 36%;
   margin: 0;
   font-size: 5pt;
   line-height: 1.2;
   color: var(--blatt-leise);
-  text-align: left;
+  text-align: start;
   overflow-wrap: anywhere;
 }
 
@@ -782,10 +797,11 @@
   height: 23px;
   border: 1px solid var(--blatt-linie);
   border-top-width: 2px;
-  text-align: left;
+  text-align: start;
   font-size: 9.5pt;
   font-weight: 700;
-  padding: 0 0 0 2mm;
+  padding: 0;
+  padding-inline-start: 2mm;
   background: var(--blatt-zwischen);
   -webkit-print-color-adjust: exact;
   print-color-adjust: exact;
@@ -954,7 +970,7 @@
 
 .wkr-vorschau-marke {
   display: inline-block;
-  margin-left: 8px;
+  margin-inline-start: 8px;
   padding: 1px 8px;
   border: 1.5px solid currentColor;
   border-radius: 999px;

@@ -4,9 +4,10 @@
 Sprachen 28.11.2026, docs/plan-sprachen.md, Scheiben A1 und A8; Auslegungen A-x in SPRACH_ANNAHMEN, alle „noch zu
 bestätigen“):
 
-- `sprachen.ts` – rein, ohne Kataloge: SPRACH_CODES (alle zwölf: de, en, cs, et, ga, hr, lv, lt, hu, pl, sk, fi – in
-  der Folge der Sprachwahl, A-20), SprachCode, istSprachCode, SPRACHDATEN je Sprache {endonym, staat, dezimal, datum
-  punkt|iso, plural = Folge der Zahlformen}, sprachDatenVon(id) (unbekannt → Rückfall-Sprache, nie undefined),
+- `sprachen.ts` – rein, ohne Kataloge: SPRACH_CODES (alle dreizehn: de, en, cs, et, ga, hr, lv, lt, hu, pl, sk, fi, ar –
+  in der Folge der Sprachwahl, A-20, Arabisch hinter den lateinischen RTL6), SprachCode, istSprachCode, SPRACHDATEN je
+  Sprache {endonym, staat, dezimal, datum punkt|iso, plural = Folge der Zahlformen, richtung ltr|rtl (Scheibe A9)},
+  sprachDatenVon(id) (unbekannt → Rückfall-Sprache, nie undefined),
   sprachName(sprache) (A-20, Scheibe A3: Eigenname, ein Paar „Čeština + English“ – die EINE Stelle für Sprachnamen),
   dezimalzeichen(sprache) (A-5, die EINE Stelle für Komma/Punkt – hier, damit domain/ es ohne Kataloge nimmt),
   SPRACH_ANNAHMEN (A-1…A-15, A-17…A-20, A-24, SP-06, SP-07, SP-09, SP-10, seit Scheibe A6 `wahlNurWennAngeboten`
@@ -15,7 +16,11 @@ bestätigen“):
   config/sprache.ts und config/validate.ts; seit Scheibe A7 `maskeAufDemGeraet` (A-16, WKR-Gerät nach Weg B, im
   Einzelnen wkr/annahmen.ts SG1–SG6) und `uebungInGeraetesprache` (A-21, wkr/uebung.ts uebungsRegelwerk); seit Scheibe
   A8 `stilDerUebersetzung` (A-22, was unübersetzt bleibt → pruefung.ts) und `silbentrennungMitLang` (A-23) – damit
-  stehen A-1 … A-24 alle da). Hier steht eine Sprache schon, bevor es ihren Katalog gibt.
+  stehen A-1 … A-24 alle da; seit Scheibe A9 RTL1–RTL10, unten „Schreibrichtung“). Hier steht eine Sprache schon, bevor
+  es ihren Katalog gibt. Seit Scheibe A9 (28.11.2026) auch: richtungVon(sprache) (Paar → erster Teil, die EINE Quelle
+  für `dir`), mitRtlTeil, BIDI_ISOLIERT/bidiIsoliert (FSI … PDI), wertImText(sprache, wert) (ein Code/eine Zeit im
+  Satz: rtl isoliert, sonst unverändert – RTL9), RICHTUNGS_MARKE/zeileInRichtung(sprache, zeile) (LRM/RLM vor einer
+  Zeile, gelesen mit `unicode-bidi: plaintext` – Hinweise der Legende, RTL10), intlZahlKennung (`-u-nu-latn`, RTL3).
 - `kern.ts` – rein (kein Vue, kein Speicher): LOCALES = Sprachen MIT Katalog (heute de, en) → Locale ⊂ SprachCode,
   isLocale, catalogOf(id) (unbekannt → englischer Katalog, wirft nie), RUECKFALL_SPRACHE, tIn/tnIn (Kette Sprache → en →
   de → Schlüssel, SPRACH_ANNAHMEN.rueckfall; nehmen seit Scheibe A5 jeden SprachCode, auch ohne Katalog),
@@ -25,8 +30,9 @@ bestätigen“):
   texteIn (Listensprache), MessageKey/Catalog/Params. Wer nicht die Oberfläche ist (betrieb/sicht.ts, meldungen.ts,
   geraete/geraet.ts, config/sprache.ts), importiert von HIER.
 - `index.ts` – nur das Reaktive: locale, setLocale, t()/tn(), formatDate/formatDateTime der Oberfläche, initialLocale
-  (gespeicherte Wahl → Browsersprache mit Katalog, ganzer Sprach-Subtag – „fil-PH“ ist nie fi – → en, SP-09); reicht
-  kern.ts und sprachen.ts weiter (`../i18n`).
+  (gespeicherte Wahl → Browsersprache mit Katalog, ganzer Sprach-Subtag – „fil-PH“ ist nie fi – → en, SP-09),
+  spracheDerSeite(sprache) (seit Scheibe A9 die EINE Stelle für `<html lang dir>`, auch für AnzeigeApp/ZuschauerApp/
+  GeraetApp); reicht kern.ts und sprachen.ts weiter (`../i18n`).
 - `pruefung.ts` (Scheibe A8, 28.11.2026) – rein, ohne Importe außer Typen (läuft auch unter `node`): die Regeln, nach
   denen Übersetzungen geprüft werden, an EINER Stelle – pruefeKatalog (Pflicht), kopien/KOPIEN_HOECHSTENS (5 %),
   GLEICH_IN_ALLEN_SPRACHEN/EINHEITEN (zählen nicht als Kopie), SCHRIFT_AUSNAHMEN (Σ), für den Bericht zuLang/
@@ -52,10 +58,26 @@ bogenTexte – zweisprachig je Teil „Nr. / No.“, Rundennamen über `parallel
   andere Sprache die englischen, Köpfe bleiben deutsch (A-13).
 - Länder (Scheibe A4, 28.11.2026): Erkennung (domain/flaggen.ts staatMap, domain/kuerzel.ts defaultMap) über ALLE
   SPRACH_CODES, nicht LOCALES (A-15) – Namen vom Browser über domain/staaten.ts staatNameVomBrowser (nur Sprachen, die
-  er hat), Eigennamen der zwölf Staaten fest in STAAT_NAMEN. Namen der Staaten (flaggenName): feste nur de/en
+  er hat), Eigennamen der dreizehn Staaten fest in STAAT_NAMEN (die VAE arabisch, RTL5). Namen der Staaten (flaggenName): feste nur de/en
   (STAAT_NAMEN_FEST_STELLE), sonst Browser, sonst SPRACH_ANNAHMEN.rueckfall; Tafel und Listen übersetzen außer in
   `herkunftWieEingetragen` (SP-07, lib/origin.ts). Eine neue Sprache in SPRACH_CODES braucht ihren Eigennamen in
   STAAT_NAMEN (flaggen.test.ts prüft es).
+- Schreibrichtung (Scheibe A9, 28.11.2026, SPRACH_ANNAHMEN RTL1–RTL10, Nutzer: WM 2027 in Fujairah): `dir` nur über
+  richtungVon – an der Seite (spracheDerSeite), an Tafel/Zuschauerliste (`sicht.sprache`), am WKR-Gerät (Maskensprache,
+  WkrGeraet und `.wkr-spalte`), an jeder Seite einer Liste/eines Bogens (Listensprache: ListenDokument, BogenSeite,
+  BogenRueckseite). NIE gespiegelt (fest `dir="ltr"`, Liste in components/richtung.test.ts NIE_GESPIEGELT, RTL2):
+  Parcours-Zeichnungen, Tor-/Bojen-Spalten (Bogen-Tabelle, ErfassungTabelle, WkrTabelle), Maske nach Blick (WkrBojen,
+  WkrWegUmschalter, Bojen-Zeilen der Ortswahl in WkrDisqOrt, Steg-Teile nebeneinander), Racecourse A/B auf der Tafel, Ziffernblöcke, Zeiten, jede Ziffern-Eingabe
+  (`inputmode` decimal/numeric), Startnummern, QR-Codes. Paare mit rtl-Teil („ar+en“): jeder Teil in Bidi-Isolierung
+  (config/sprache.ts paar, lib/parcoursNachweis.ts; RTL4) – Paare von links nach rechts bleiben Zeichen für Zeichen.
+  Ziffern immer 0–9: Intl-Formate nur mit intlZahlKennung (RTL3, Wächter richtung.test.ts). Arabische Staatennamen:
+  domain/flaggen.ts flaggenSchluessel (RTL5).
+  Teil 2 (Sichtprüfung mit Probe-Katalog, 28.11.2026): CSS logisch, `:dir(rtl)` wo es keine logische Form gibt,
+  `.pfeil-richtung` für Pfeile in Vorlagen, nie um ‹ › « » (Unicode spiegelt sie selbst, RTL7); Hand der WKR-Maske
+  physisch (RTL8); Werte im Satz über wertImText – Gerät und Bedienrechner –, hinter einem Bogen-Paar config/sprache.ts
+  wertAnhaengen (RTL9); Hinweise der Legende Zeile für Zeile in der Richtung ihrer Quelle (zeileInRichtung, RTL10).
+  Für Phase B: Pfeile in Katalogtexten („← Back“, „Betrieb → Geräte“, „▶ ◀“) schreibt die arabische Übersetzung in
+  ihrer Leserichtung – Unicode spiegelt sie nicht.
 - Wächter `zweisprachig.test.ts`: durchsucht src/ (ohne Tests) nach `=== 'de'`, `!== 'en'`, `'de' | 'en'`,
   `['de', 'en']` …; erlaubt nur AUSNAHMEN (je Datei die genaue Zeilenzahl und ein Grund). Die Scheiben A3–A7 haben ihre
   Stellen umgestellt und gestrichen, seit A8 gibt es kein `bis` (vorgemerkte Stelle) mehr: eine neue Stelle wird
@@ -90,8 +112,9 @@ bogenTexte – zweisprachig je Teil „Nr. / No.“, Rundennamen über `parallel
   Sprachen (SP-11, A-24), übersetzt nach Glossar und Stilregeln (src/i18n/glossar.yaml, ab B0).
 - Gleiche Platzhalter `{name}` in jeder Sprache; Zahlform in allen oder in keiner (tn(), `{n}`): so viele Formen,
   getrennt durch ` | `, wie SPRACHDATEN[id].plural Einträge hat, in dieser Folge (de/en/hu/et/fi „Einzahl | Mehrzahl“;
-  cs/sk/hr/lt one|few|other, pl one|few|many, lv zero|one|other, ga one|two|few|many|other). Unicode-NFC, nur
-  lateinische Schrift (plus Ziffern, Satzzeichen, Zeichen wie → ✓, Σ).
+  cs/sk/hr/lt one|few|other, pl one|few|many, lv zero|one|other, ga one|two|few|many|other, ar
+  zero|one|two|few|many|other). Unicode-NFC, nur lateinische Schrift (plus Ziffern, Satzzeichen, Zeichen wie → ✓, Σ) –
+  für ar in Phase B erst die Prüfung je Schrift umstellen (Scheibe A9, offen).
 - Englisch nach dem Rulebook (driver, race official, racecourse, attempt, re-run) – es ist die Vorlage jeder weiteren
   Übersetzung; auf Listen texteIn(), nicht t().
   „Display board“, „start release“, „operation“ sind vorläufig (Plan vom 16.11.2026) – das Rulebook hat kein Wort dafür.
@@ -122,6 +145,9 @@ Alle prüfen JEDEN Ordner `<id>/` – über `import.meta.glob` bzw. das Dateisys
 - `pruefung.test.ts` – die Regeln an gebauten Katalogen (angenommenes Tschechisch mit drei Formen, zerlegtes „č“,
   kyrillisches „с“, Kopien knapp über/unter der Grenze, Länge, Glossar).
 - `zweisprachig.test.ts` – Wächter gegen „de oder en“ (oben).
+- `richtung.test.ts` (Scheibe A9) – `<html lang dir>` nur über spracheDerSeite, Ziffern 0–9 (jeder Intl-Aufruf, der
+  Zahlen schreibt, mit intlZahlKennung); `../components/richtung.test.ts` – je Komponente `dir="ltr"` bzw. `:dir` nach
+  der Sprache (Vorlage über vue/compiler-sfc) und gezeichnet (Bogen, Tafel, Zuschauerliste, ListenDokument mit „ar“).
 - `../betrieb/meldungen.test.ts` – Meldungsvorlagen jeder Sprache mit Katalog (LOCALES) und jedes Ordners mit einem
   60 Zeichen langen Veranstaltungsnamen ≤ MELDUNG_MAX (fi, hu, et werden hier zuerst knapp).
 - `../doku.test.ts` – README je Sprache mit Katalog (README.md bzw. README.<id>.md), Sprachleisten (die Sprachen mit
@@ -138,10 +164,13 @@ Alle prüfen JEDEN Ordner `<id>/` – über `import.meta.glob` bzw. das Dateisys
 
 ## Neue Sprache eintragen (Phase B des Plans, docs/plan-sprachen.md B1/B4)
 
-1. Daten: SPRACHDATEN in sprachen.ts hat alle zwölf schon (Eigenname, Flagge, Komma/Punkt, Datum, Folge der
-   Zahlformen). Eine dreizehnte Sprache käme zuerst dorthin (SPRACH_CODES in der Folge der Sprachwahl, i18n.test.ts
-   prüft die Folge gegen Intl.PluralRules) und braucht den Eigennamen ihres Staates in domain/staaten.ts STAAT_NAMEN,
-   ihr „und“ in domain/flaggen.ts BINDEWOERTER (flaggen.test.ts).
+1. Daten: SPRACHDATEN in sprachen.ts hat alle dreizehn schon (Eigenname, Flagge, Komma/Punkt, Datum, Folge der
+   Zahlformen, Schreibrichtung). Eine vierzehnte Sprache käme zuerst dorthin (SPRACH_CODES in der Folge der Sprachwahl,
+   i18n.test.ts prüft die Folge gegen Intl.Collator – lateinische Schrift – und die Zahlformen gegen Intl.PluralRules,
+   die Richtung gegen Intl.Locale) und braucht den Eigennamen ihres Staates in domain/staaten.ts STAAT_NAMEN, ihr „und“
+   in domain/flaggen.ts BINDEWOERTER (flaggen.test.ts) – eine andere Schrift dazu in flaggenSchluessel (wie Arabisch,
+   RTL5). Arabisch (ar) in Phase B: pruefung.ts prüft heute „nur lateinische Schrift“ – vorher je Sprache die Schrift
+   erlauben (offen, Scheibe A9).
 2. Katalog ohne Eintrag: Ordner `<id>/` mit denselben Dateien wie de/, jeder Teil wie en/ (`import type de from
    '../de/<datei>'` … `satisfies Record<keyof typeof de, string>`), Kommentare mit Belegen aus en/ übernehmen; Zahlformen
    in der Folge SPRACHDATEN[id].plural; Datumsmuster `date.pattern` in der Sprache (z. B. cs `DD.MM.RRRR`).

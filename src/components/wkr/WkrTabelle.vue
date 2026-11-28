@@ -40,7 +40,8 @@ const props = defineProps<{
   naechste: { key: string; startNr: string; klasse: string }[]
 }>()
 const emit = defineEmits<{ entwurf: [e: Entwurf]; fehler: [n: number]; abschicken: []; korrigiere: [z: number]; abbrechen: [] }>()
-const { w, wn } = useWkrText()
+/** `richtung` = die der Maskensprache – für die Texte im Rahmen, der selbst von links nach rechts steht (RTL1/RTL2). */
+const { w, wn, richtung } = useWkrText()
 
 const gruppen = computed(() => kopfGruppen(props.spalten))
 const zweiZeilen = computed(() => props.spalten.some((s) => s.unter !== ''))
@@ -167,8 +168,12 @@ const kopfLabel = (s: TabellenSpalte) => [s.titel, s.unter].filter(Boolean).join
 </script>
 
 <template>
-  <div ref="rahmen" class="wkr-tabelle-rahmen" data-teil="tabelle" :data-korrektur="korrektur ?? undefined" :data-fehler="fehlerZahl || undefined">
-    <table class="wkr-tabelle-blatt">
+  <!-- Der Rollrahmen steht selbst von links nach rechts (RTL2): In einem Rahmen von rechts nach links begänne eine breite
+       Tabelle an ihrem Ende statt bei der Nummer. Die Texte darin stehen wieder in der Richtung der Maske. -->
+  <div ref="rahmen" class="wkr-tabelle-rahmen" data-teil="tabelle" :data-korrektur="korrektur ?? undefined" :data-fehler="fehlerZahl || undefined" dir="ltr">
+    <!-- Spalten wie der Bogen (TB1), nie gespiegelt (Scheibe A9, RTL2): Tor für Tor in der Folge des Parcours; Tab und
+         die Pfeile am Rand gehen damit in jeder Sprache in Fahrtrichtung. -->
+    <table class="wkr-tabelle-blatt" dir="ltr">
       <thead>
         <tr>
           <th class="wkr-tabelle-nr" scope="col" :rowspan="zweiZeilen ? 2 : 1">{{ w('wkr.geraet.tabelle.nr') }}</th>
@@ -236,7 +241,7 @@ const kopfLabel = (s: TabellenSpalte) => [s.titel, s.unter].filter(Boolean).join
                 @blur="verlasse(s.feld)"
                 @keydown="taste(i, $event)"
               />
-              <span v-if="fehlerVon(s.feld)" class="wkr-tabelle-fehler" data-teil="tabelle-fehler" role="alert">{{ fehlerText(s.feld) }}</span>
+              <span v-if="fehlerVon(s.feld)" class="wkr-tabelle-fehler" data-teil="tabelle-fehler" role="alert" :dir="richtung">{{ fehlerText(s.feld) }}</span>
             </td>
             <td class="wkr-tabelle-stand"><span class="wkr-tabelle-zeichen" aria-hidden="true">{{ korrektur !== null ? '✎' : '▸' }}</span></td>
           </tr>
@@ -250,7 +255,7 @@ const kopfLabel = (s: TabellenSpalte) => [s.titel, s.unter].filter(Boolean).join
         </template>
       </tbody>
     </table>
-    <p class="wkr-hinweis" data-teil="tabelle-tasten">
+    <p class="wkr-hinweis" data-teil="tabelle-tasten" :dir="richtung">
       {{ korrektur !== null ? w('wkr.geraet.tabelle.tastenKorrektur') : w('wkr.geraet.tabelle.tasten') }}
       <b v-if="fehlerZahl > 0" class="wkr-tabelle-fehlerzahl" data-teil="tabelle-fehlerzahl">{{ wn('wkr.geraet.tabelle.fehlerZahl', fehlerZahl) }}</b>
     </p>

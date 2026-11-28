@@ -8,7 +8,7 @@ import { vollbild } from './lib/router'
 import { folgeBedienfenster } from './lib/anzeigeFenster'
 import { useUhr } from './lib/uhr'
 import { useWachBleiben } from './lib/wachBleiben'
-import { tIn } from './i18n'
+import { spracheDerSeite, tIn } from './i18n'
 import ZuschauerListe from './components/zuschauer/ZuschauerListe.vue'
 
 /**
@@ -58,10 +58,11 @@ const bereiche = computed(() => {
   return b && sicht.value.bereiche.some((x) => x.id === b) ? [b] : undefined
 })
 
-// Fenstertitel in der Sprache der Liste: „Startfolge – Musterpokal 2026“.
+// Fenstertitel in der Sprache der Liste: „Startfolge – Musterpokal 2026“; Sprache und Schreibrichtung der Seite nach
+// ihr (RTL1, i18n/index.ts spracheDerSeite).
 watchEffect(() => {
   document.title = [tIn(sicht.value.sprache, 'zuschauer.titel'), sicht.value.kopf].filter(Boolean).join(' – ')
-  document.documentElement.lang = sicht.value.sprache
+  spracheDerSeite(sicht.value.sprache)
 })
 
 let opener: (() => void) | undefined

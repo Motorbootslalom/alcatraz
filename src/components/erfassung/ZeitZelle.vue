@@ -83,9 +83,11 @@ function onKeydown(e: KeyboardEvent) {
 </script>
 
 <template>
+  <!-- Zeiten immer von links nach rechts (RTL2) – „1:23,45“ steht in jeder Sprache gleich; inputmode bleibt. -->
   <input
     ref="feld"
     :class="['erf-feld', 'erf-feld--zeit', { 'erf-feld--auffaellig': auffaellig }]"
+    dir="ltr"
     inputmode="decimal"
     autocomplete="off"
     :aria-label="label"

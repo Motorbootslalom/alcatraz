@@ -95,7 +95,11 @@ function fertig(): void {
     <template v-if="!ort">
       <h2 class="wkr-katalog-titel" data-teil="disq-ort-titel">{{ w('wkr.geraet.bojen.disqOrt') }}</h2>
       <p class="wkr-disq-ort-text">{{ w('wkr.geraet.bojen.disqOrtText', { nr: startNr }) }}</p>
-      <section v-for="h in halte" :key="`${h.halt}|${h.weg}`" class="wkr-bojen-zeile" data-teil="disq-ort-halt" :data-halt="h.halt" :data-weg="h.weg">
+      <!-- Nie gespiegelt (Prüfbefund 28.11.2026, RTL2): Die Zeilen der Bojen stehen wie in WkrBojen nach dem Blick – links,
+           was der WKR links sieht –, auch unter einer Maskensprache von rechts nach links. Ohne `dir` erbte das Raster
+           die Richtung der `.wkr-spalte`, die Seiten tauschten, und der Buchstabe landete an der Boje der anderen Seite.
+           Überschrift, Satz und „Keine Boje“ stehen außerhalb und bleiben in der Sprache der Maske. -->
+      <section v-for="h in halte" :key="`${h.halt}|${h.weg}`" dir="ltr" class="wkr-bojen-zeile" data-teil="disq-ort-halt" :data-halt="h.halt" :data-weg="h.weg">
         <h3 class="wkr-bojen-titel">{{ zeile(h) }}</h3>
         <div class="wkr-bojen-knoepfe">
           <button

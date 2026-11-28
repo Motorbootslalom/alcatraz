@@ -69,14 +69,17 @@ const aus = (k: string) =>
 <template>
   <div class="wkr-ziffern" data-teil="ziffern" :data-zeit="zeit || undefined">
     <p class="wkr-ziffern-anzeige" :class="{ 'wkr-ziffern-anzeige--unlesbar': !lesbar }" data-teil="ziffern-anzeige" :data-lesbar="lesbar ? 'ja' : 'nein'" aria-live="polite">
-      <span v-if="titel" class="wkr-ziffern-titel">{{ titel }}</span>
-      {{ anzeige }}
+      <!-- Zahl und Uhr von links nach rechts (RTL2): „1:23,45“ steht in jeder Sprache gleich. Titel und Wert auf EINER
+           Zeile, damit das Leerzeichen dazwischen bleibt wie vorher. -->
+      <span v-if="titel" class="wkr-ziffern-titel">{{ titel }}</span> <span dir="ltr">{{ anzeige }}</span>
     </p>
     <p v-if="zeit && modelValue !== ''" class="wkr-ziffern-deutung" :class="{ 'wkr-ziffern-deutung--unlesbar': !lesbar }" data-teil="ziffern-deutung">
       {{ deutung }}
       <span class="wkr-ziffern-getippt" data-teil="ziffern-getippt">{{ w('wkr.geraet.zeit.getippt', { text: modelValue.replace(',', komma) }) }}</span>
     </p>
-    <div class="wkr-ziffern-tasten">
+    <!-- Ziffernblock wie auf jedem Gerät: 1 2 3 von links nach rechts, auch unter einer Sprache von rechts nach links
+         (RTL2) – die Hand sucht die Taste an ihrem Platz. -->
+    <div class="wkr-ziffern-tasten" dir="ltr">
       <button
         v-for="k in tasten"
         :key="k"

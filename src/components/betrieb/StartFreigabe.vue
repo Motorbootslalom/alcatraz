@@ -457,7 +457,7 @@ function meldungLoeschen() {
         ><small v-if="l.wartend" class="wkr-leiste-imgeraet">{{ ' ' }}({{ t('betrieb.freigabe.imGeraet', { n: l.wartend }) }})</small
         ><b v-if="l.rueckfragen" class="wkr-leiste-frage">{{ ' ' }}!</b>
       </span>
-      <button v-if="erfassungOeffnen" type="button" class="btn sm wkr-leiste-knopf" data-action="zur-erfassung">{{ t('betrieb.reiter.wkr') }} →</button>
+      <button v-if="erfassungOeffnen" type="button" class="btn sm wkr-leiste-knopf" data-action="zur-erfassung">{{ t('betrieb.reiter.wkr') }} <span class="pfeil-richtung">→</span></button>
     </div>
     <p v-if="warnende.length" class="note betrieb-warn wkr-rueckstand" role="status" data-teil="wkr-rueckstand">
       {{ t('betrieb.freigabe.rueckstand') }} {{ rueckstandText }}

@@ -422,6 +422,28 @@ Logik in src/lib (CLAUDE.md dort), Zustand nur per dispatch (Actions: src/state/
 
 ## Fallen
 
+- Schreibrichtung (Scheibe A9, 28.11.2026, SPRACH_ANNAHMEN RTL1/RTL2, RTL7–RTL9 in i18n/sprachen.ts): `dir` nie fest auf
+  die Seite, sondern über i18n richtungVon der Sprache, in der ein Teil spricht – AnzeigeTafel/ZuschauerListe
+  `sicht.sprache`, WkrGeraet und jede `.wkr-spalte` die Maskensprache, ListenDokument je Seite und BogenSeite/
+  BogenRueckseite je Blatt die Listensprache (Kopf- und Fußzelle und die Zwischenüberschrift `bt-zwischen` des Bogens
+  wieder nach ihr), LaufzettelBlatt und CodesAushang nach IHRER Sprache (ohne eigenes `dir` erbten sie die der
+  Oberfläche). Was am Parcours hängt oder Zahlen zeigt, trägt FEST `dir="ltr"` mit Kommentar: Bogen-Tabelle, BogenBild,
+  ErfassungTabelle samt Rollrahmen `.erf-rahmen`, ZeitZelle, WkrTabelle samt `.wkr-tabelle-rahmen` (ein Rollrahmen von
+  rechts nach links begänne am Ende der Tabelle), WkrBojen, WkrWegUmschalter, in WkrDisqOrt jede `.wkr-bojen-zeile`
+  (Prüfbefund 28.11.2026; Überschrift, Satz und „Keine Boje“ in der Maskensprache; jedes Raster mit `gridColumn` aus
+  `boje.spalte` gehört in ein `dir="ltr"`, Wächter), in WkrBild nur `figure.wkr-bild-figur`,
+  `nav.wkr-bild-weg` und `.wkr-bild-ersatz` (Disq.-Wahl, Hinweise und Codes stehen in der Maskensprache), WkrParcoursBild
+  (img), Ziffernblock in WkrZiffern/WkrAusweichen, Zeitwert in WkrZeiten/WkrZiffern, Startnummer in WkrStarterKarte/
+  AnzeigeBereich, `.anzeige-paar` nur nebeneinander (Racecourse A/B wie auf dem Wasser; untereinander folgt es der Tafel,
+  jede `.anzeige-bahn` nach der Sprache), WkrGeraet `.wkr-spalten` nur bei Steg-Teilen nebeneinander, QrCode,
+  BlickErklaerung, ZuordnungImBild `.zib-bild`, jede `<input inputmode="decimal|numeric">`. Texte über die ganze Breite
+  in einem solchen Teil bekommen die Maskensprache zurück (useWkrText `richtung`: WkrBojen-Kopf, Codes, Tastenhinweis
+  der Tabelle). Pfeile in Vorlagen (→, ▸) in `<span class="pfeil-richtung">` – nie ‹ › « » (Unicode spiegelt sie selbst,
+  mit der Klasse zeigten sie zurück; „›“ in WkrSeite steht ohne, Prüfbefund 28.11.2026); Wächter für beides in
+  components/richtung.test.ts. Werte im Satz (Codes, Zeiten) über i18n wertImText (zellenText, WkrZuletzt stehtText,
+  WkrEingang, WkrMatrix-Karte, ErfassungTabelle „Ersetzen?“). Hinweise der Legende (BogenLegende `.bl-note`) unter rtl
+  je Zeile in der Richtung ihrer Quelle: Marke aus config/build.ts, `unicode-bidi: plaintext` in styles/bogen.css (RTL10). Der Fuß der WKR-Maske liegt nach der Hand, nicht nach der Sprache (RTL8). Neue
+  Stelle → components/richtung.test.ts NIE_GESPIEGELT bzw. NACH_DER_SPRACHE. Für Deutsch und Englisch steht überall `ltr`.
 - WkrListen/ParallelWkrListen hängen die Bögen schrittweise ein (lib/aufbau.ts useSchrittweise, `aufbau.sichtbar`):
   Bis `fertig` ist der Stapel `no-print` mit `data-aufbau="laeuft"`, `stand.fertig` false sperrt den Druckknopf und
   bindet keine Parallel-Runde (ListsView gedruckteRunden). Balken einhängen mit `!fertig || zeigen` (Mindestdauer

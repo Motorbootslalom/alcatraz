@@ -3,7 +3,7 @@ import { computed, onBeforeUnmount, onMounted, onUpdated, shallowRef } from 'vue
 import { pageHeightMm } from '../lib/paging'
 import { listenSeiten, MESS_TOLERANZ_KOPF_PX, MESS_TOLERANZ_ZEILE_PX, SEITENZAHL_MM, zeilenPlatzPx, type SeitenTeil } from '../lib/seiten'
 import { bogenTexte } from '../config/sprache'
-import type { Locale } from '../i18n'
+import { richtungVon, type Locale } from '../i18n'
 import { DRUCKSEITE, useLeereRueckseite } from '../lib/doppelseitig'
 import LeereRueckseite from './LeereRueckseite.vue'
 
@@ -58,6 +58,12 @@ defineSlots<{
   fuss?(props: { teile: SeitenTeil[]; seite: number; anzahl: number; seitenzahl: string }): unknown
 }>()
 const fussMm = computed(() => props.fussMm ?? SEITENZAHL_MM)
+/**
+ * Jede Seite steht in der Schreibrichtung ihrer Listensprache, nicht der der Oberfläche (Scheibe A9, 28.11.2026, RTL1):
+ * eine arabische Liste gespiegelt auch unter deutscher Oberfläche. Heute stehen Listen unter UIM englisch (SP-01) –
+ * es bleibt `ltr`.
+ */
+const richtung = computed(() => richtungVon(props.sprache))
 const seitenzahl = (i: number) => (seiten.value.length > 1 ? bogenTexte(props.sprache).seite(i + 1, seiten.value.length) : '')
 
 /** Gemessen: Höhe von Kopf und Spaltenköpfen und die Höhe jeder Zeile, in der Reihenfolge der Liste. */
@@ -145,7 +151,7 @@ onBeforeUnmount(() => beobachter?.disconnect())
 </script>
 
 <template>
-  <section v-for="(teile, i) in seiten" :key="i" v-bind="{ ...$attrs, ...druckseite }" class="listen-seite" :data-seite="i + 1" :data-seiten="seiten.length">
+  <section v-for="(teile, i) in seiten" :key="i" v-bind="{ ...$attrs, ...druckseite }" class="listen-seite" :data-seite="i + 1" :data-seiten="seiten.length" :dir="richtung">
     <div :ref="(el) => merke(i, el)" class="listen-seite-inhalt"><slot :teile="teile" :seite="i" :anzahl="seiten.length" /></div>
     <!-- Auf dem Blatt, nicht im Seitenrand: Dort zählte der Browser über den ganzen Druck. -->
     <div v-if="$slots.fuss" class="listen-fuss" :style="{ height: `${fussMm}mm` }">

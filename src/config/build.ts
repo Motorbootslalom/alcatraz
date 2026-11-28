@@ -4,11 +4,11 @@ import type { CellKind, Column, DisqDef, ErrorDef, ErrorGroup, SheetDef, Sprache
 import { STICH_KRITERIEN, type RawAufbauEintrag, type RawConfig, type RawDisq, type RawDisziplin, type RawKatalog, type RawPosition, type RawRegelwerk, type RawRegelwerkTexte, type RawSchritt, type RawSpalte, type RawUebersetzung, type StichKriterium } from './schema'
 import { feldKennungen } from './feld'
 import { findeKombi, kombiReihenfolge } from './kombi'
-import { bietetSprache, bogenText, bogenTexte, GRUNDSPRACHE, INLINE_SPRACHE, teileSprache, uebersetzt, uebersetztBlock, type BogenTexte, type TextTabelle } from './sprache'
+import { bietetSprache, bogenText, bogenTexte, GRUNDSPRACHE, INLINE_SPRACHE, teileSprache, uebersetzt, uebersetztBlock, wertAnhaengen, type BogenTexte, type TextTabelle } from './sprache'
 import { abwandlung, aufbauIds, mitZeiten, nummerierung } from './zeitnahme'
 import { bildVorgabe } from '../lib/parcoursbild'
 import { isLocale, type Locale } from '../i18n/kern'
-import { SPRACH_ANNAHMEN, type SprachCode } from '../i18n/sprachen'
+import { mitRtlTeil, SPRACH_ANNAHMEN, zeileInRichtung, type SprachCode } from '../i18n/sprachen'
 
 /**
  * Woher die Texte einer Konfiguration kommen (Plan Sprachen 28.11.2026, Scheibe A5, A-10): deutsch aus dem YAML selbst,
@@ -524,8 +524,15 @@ export function buildConfig(
       }
       return { quelle: GRUNDSPRACHE, zeilen: [raw.fehlerHinweis] }
     }
-    const [notes1, notes2] = teile.map(hinweisIn)
-    const [codes1, codes2] = teile.map(fehlerHinweisIn)
+    // Hat das Blatt einen Teil von rechts nach links („ar“, „ar+en“), trägt jede Zeile vorn die Marke der Richtung
+    // IHRER Quelle (Prüfbefund 28.11.2026, RTL10): Die Legende setzt die Zeilen mit `unicode-bidi: plaintext`
+    // (styles/bogen.css .bl-note), jede steht dann für sich – eine englische Zeile (Übersetzung oder Rückfall A-6) von
+    // links nach rechts, der Doppelpunkt am Ende; ohne die Marke stünde sie im Absatz von rechts nach links als
+    // „:Buoy designation (unique)“ da. Jedes Blatt von links nach rechts bleibt Zeichen für Zeichen, wie es war.
+    const inRichtung = (h: { quelle: SprachCode; zeilen: string[] }) =>
+      mitRtlTeil(sprache) ? { ...h, zeilen: h.zeilen.map((z) => zeileInRichtung(h.quelle, z)) } : h
+    const [notes1, notes2] = teile.map(hinweisIn).map(inRichtung)
+    const [codes1, codes2] = teile.map(fehlerHinweisIn).map(inRichtung)
     const noteErste = notes1.zeilen
     const noteZweite = notes2 && notes2.quelle !== notes1.quelle ? notes2.zeilen : []
     const codesZweite = codes2 && codes2.quelle !== codes1.quelle ? codes2.zeilen : []
@@ -560,7 +567,8 @@ export function buildConfig(
       errorTableTitle: kat && pos.katalog ? katalogTitel(pos.katalog, kat, l) : undefined,
       errorGroups,
       disqTable,
-      disqTableTitle: `${bogenText(sprache, 'bogen.disq')}${raw.id ? ` (${regelwerk.label})` : ''}:`,
+      // Regelwerk und Doppelpunkt hängen am letzten Teil der Sprache (wertAnhaengen, RTL9).
+      disqTableTitle: wertAnhaengen(bogenText(sprache, 'bogen.disq'), `${raw.id ? ` (${regelwerk.label})` : ''}:`),
       disqZweispaltig: (!!pos.bild || !!pos.bildImBrowser) && Math.abs(pos.bildDrehung ?? 0) !== 90,
       showDisqTable: !!disqTable && disqTable.length > 0,
       legendNote: legendNote || undefined,

@@ -31,7 +31,7 @@
 /* Die Herkunft bricht um, statt abgeschnitten zu werden: Die Zeile wird dann höher. */
 .erg-tabelle td.pokal-herkunft {
   padding: 0.3mm 1.5mm;
-  text-align: left;
+  text-align: start;
   white-space: normal;
   overflow-wrap: anywhere;
 }
@@ -86,11 +86,11 @@
 }
 
 .erg-tabelle.pokal-tabelle--uim tbody td:first-child {
-  border-left: 1.6px solid var(--blatt-linie);
+  border-inline-start: 1.6px solid var(--blatt-linie);
 }
 
 .erg-tabelle.pokal-tabelle--uim tbody td:last-child {
-  border-right: 1.6px solid var(--blatt-linie);
+  border-inline-end: 1.6px solid var(--blatt-linie);
 }
 
 .erg-tabelle.pokal-tabelle--uim tr.pokal-gruppe-titel td {
@@ -101,7 +101,7 @@
   padding: 2.5mm 0.5mm 0.8mm;
   line-height: 1.15;
   vertical-align: bottom;
-  text-align: left;
+  text-align: start;
   white-space: normal;
   font-size: 11pt;
   font-weight: 700;
@@ -138,8 +138,8 @@
 }
 
 .erg-tabelle.pokal-tabelle--uim tr.pokal-gruppe-summe td:first-child {
-  padding-right: 2mm;
-  text-align: right;
+  padding-inline-end: 2mm;
+  text-align: end;
 }
 
 /* Die Spaltenköpfe stehen über jedem Block (unter dessen Titel) und – wenn eine Seite einen
@@ -161,11 +161,11 @@
 }
 
 .erg-tabelle.pokal-tabelle--uim tr.pokal-gruppe-kopf th:first-child {
-  border-left: 1.6px solid var(--blatt-linie);
+  border-inline-start: 1.6px solid var(--blatt-linie);
 }
 
 .erg-tabelle.pokal-tabelle--uim tr.pokal-gruppe-kopf th:last-child {
-  border-right: 1.6px solid var(--blatt-linie);
+  border-inline-end: 1.6px solid var(--blatt-linie);
 }
 
 /* Auf der Fortsetzungsseite schließt die Zeile oben den Block ab, wie sonst die Linie unter dem Titel. */
@@ -183,7 +183,7 @@
   font-size: 8pt;
   font-weight: 600;
   line-height: 1.15;
-  text-align: left;
+  text-align: start;
   vertical-align: top;
 }
 
@@ -194,7 +194,7 @@
 
 .pokal-fortsetzung {
   position: absolute;
-  left: 0.5mm;
+  inset-inline-start: 0.5mm;
   bottom: 0.2mm;
   font-size: 6.5pt;
   font-weight: 400;

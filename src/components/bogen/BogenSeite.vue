@@ -2,7 +2,7 @@
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { seiteMitBeschreibung, type BogenBlattSpalte, type BogenSeite } from '../../lib/bogen'
 import { PRINT_MARGIN_MM, PX_PER_MM, overflowRows, pageHeightMm as pageHeightOf } from '../../lib/paging'
-import { tn } from '../../i18n'
+import { richtungVon, tn } from '../../i18n'
 import { nachweisZeile } from '../../lib/parcoursNachweis'
 import type { Column, TrennerDesign } from '../../types'
 import BogenBild from './BogenBild.vue'
@@ -41,6 +41,11 @@ const klasseBreit = computed(() => props.seite.klassen.some((k) => props.seite.t
 // Die Zeichnungen stehen unter CC BY-NC-SA: Wo ein Bild gedruckt wird, steht auch die Namensnennung.
 // In der Sprache des Bogens, nicht der Oberfläche (23.11.2026, lib/parcoursNachweis.ts).
 const nachweis = computed(() => (props.seite.bild && !props.rueckseite ? nachweisZeile(props.seite.texte.sprache) : undefined))
+/**
+ * Schreibrichtung des Bogens nach SEINER Sprache (Scheibe A9, 28.11.2026, RTL1; „ar+en“ → die der Landessprache): Kopf,
+ * Legende und Fuß spiegeln sich unter einer Sprache von rechts nach links. Die Tabelle selbst nie (RTL2, unten).
+ */
+const richtung = computed(() => richtungVon(props.seite.texte.sprache))
 const bildAlt = computed(() => `${props.seite.titel} – ${props.seite.klassenText}`)
 
 const trennerClass = (trenner?: TrennerDesign) => (trenner ? ` sep-${trenner}` : '')
@@ -118,6 +123,7 @@ onBeforeUnmount(() => beobachter?.disconnect())
 <template>
   <div
     ref="blattEl"
+    :dir="richtung"
     :data-seite="seite.pageIndex + 1"
     :data-liste="seite.typeId"
     :data-muster="kennzeichen ? '' : undefined"
@@ -139,8 +145,10 @@ onBeforeUnmount(() => beobachter?.disconnect())
       <div class="bogen-seitenende" :style="{ top: `${pageHeightMm - PRINT_MARGIN_MM}mm` }" />
     </template>
     <!-- Der Bogen ist EINE Tabelle: <thead>/<tfoot> wiederholen sich beim Druck auf jeder
-         Seite, falls eine Seite doch noch umbricht. -->
-    <table class="bogen-tabelle">
+         Seite, falls eine Seite doch noch umbricht. Nie gespiegelt (RTL2): Die Spalten der Tore und Bojen stehen in der
+         Folge, in der der WKR sie am Parcours sieht und abhakt – Nr. links, dann Tor für Tor; nur die Schrift einzelner
+         Texte läuft in ihrer Richtung. Kopf und Fuß stehen wieder in der Richtung des Bogens. -->
+    <table class="bogen-tabelle" dir="ltr">
       <colgroup>
         <col v-if="seite.startForm" class="bt-cg-start" />
         <col class="bt-cg-nr" />
@@ -150,7 +158,7 @@ onBeforeUnmount(() => beobachter?.disconnect())
       </colgroup>
       <thead>
         <tr>
-          <th class="bt-kopfzelle" :colspan="totalCols">
+          <th class="bt-kopfzelle" :colspan="totalCols" :dir="richtung">
             <BogenKopf :seite="seite" />
           </th>
         </tr>
@@ -174,7 +182,7 @@ onBeforeUnmount(() => beobachter?.disconnect())
       </thead>
       <tfoot>
         <tr>
-          <td class="bt-fusszelle" :colspan="totalCols">
+          <td class="bt-fusszelle" :colspan="totalCols" :dir="richtung">
             <div class="bogen-fuss">
               <template v-if="!rueckseite">
                 <BogenLegende :def="def" />
@@ -205,9 +213,10 @@ onBeforeUnmount(() => beobachter?.disconnect())
       </tfoot>
       <tbody>
         <template v-for="row in seite.rows" :key="row.key">
-        <!-- Zwischenüberschrift einer Klasse auf einer gemeinsamen Liste (Clubmeisterschaft). -->
+        <!-- Zwischenüberschrift einer Klasse auf einer gemeinsamen Liste (Clubmeisterschaft); über die ganze Breite und
+             darum wieder in der Richtung des Bogens (RTL1) – an ihrem Anfang, wie Kopf und Fuß. -->
         <tr v-if="row.zwischen !== undefined" class="bt-zwischen" :data-klasse="row.klasse">
-          <th :colspan="totalCols" scope="rowgroup">{{ row.zwischen }}</th>
+          <th :colspan="totalCols" scope="rowgroup" :dir="richtung">{{ row.zwischen }}</th>
         </tr>
         <tr v-else :class="zeilenClass(row)" :data-zeile="row.key" :data-ohne="row.dummy ? 'dummy' : row.entfaellt ? 'entfaellt' : undefined">
           <td v-if="seite.startForm" class="bt-nr bt-start">{{ row.start }}</td>

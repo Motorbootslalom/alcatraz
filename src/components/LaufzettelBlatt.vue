@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, ref, watch } from 'vue'
-import { locale, texteIn, type Locale } from '../i18n'
+import { locale, richtungVon, texteIn, type Locale } from '../i18n'
 import type { LaufzettelLayout } from '../types'
 import QrCode from './QrCode.vue'
 import KopfLogos from './KopfLogos.vue'
@@ -48,6 +48,11 @@ const emit = defineEmits<{
   zuviel: [zuviel: boolean]
 }>()
 const { t } = texteIn(() => props.sprache ?? locale.value)
+/**
+ * Richtung des Zettels nach SEINER Sprache (Scheibe A9, RTL1) – ohne sie erbte er die der Seite, und ein englischer
+ * Zettel stünde unter einer Oberfläche von rechts nach links gespiegelt da.
+ */
+const richtung = computed(() => richtungVon(props.sprache ?? locale.value))
 
 // Lange Angaben auf dem Rücken (viele Klassen einer Clubmeisterschaft) stehen kleiner.
 const ruecken = computed(() => {
@@ -115,7 +120,7 @@ watch(zuViel, (z) => emit('zuviel', z))
 </script>
 
 <template>
-  <div class="laufzettel" :data-layout="jeSeite ? 'seite' : 'liste'">
+  <div class="laufzettel" :dir="richtung" :data-layout="jeSeite ? 'seite' : 'liste'">
     <div class="lz-blatt">
       <div class="lz-haelfte lz-rueck" />
       <div class="lz-haelfte lz-vorn">

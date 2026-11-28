@@ -173,9 +173,11 @@ function weiter(e: Event) {
                 />
               </td>
               <td class="besetzung-kg" :data-titel="t('crew.weight')">
+                <!-- Gewicht von links nach rechts, auch unter einer Sprache von rechts nach links (Scheibe A9, RTL2). -->
                 <input
                   :class="['cell-input', coPilotVorgesehen(state.regelwerk, c.id) ? '' : 'besetzung-ohne']"
                   autocomplete="off"
+                  dir="ltr"
                   inputmode="decimal"
                   :data-spalte="r.kg"
                   :data-feld="`${r.kg}|${c.id}`"

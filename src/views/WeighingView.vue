@@ -120,8 +120,10 @@ function next(e: Event) {
           <td>{{ p.vorname }}</td>
           <td class="right">{{ gewichtText(soll(p), locale) }} kg</td>
           <td>
+            <!-- Ziffern-Eingabe von links nach rechts, auch unter einer Sprache von rechts nach links (Scheibe A9, RTL2). -->
             <input
               class="cell-input weight-input"
+              dir="ltr"
               inputmode="decimal"
               :value="p.gewicht === undefined ? '' : String(p.gewicht).replace('.', ',')"
               :aria-label="t('weigh.weightFor', { name: `${p.vorname} ${p.nachname}` })"

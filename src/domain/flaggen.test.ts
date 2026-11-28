@@ -178,14 +178,14 @@ describe('Flaggen: Zuordnung der Herkunft', () => {
 })
 
 // Plan Sprachen (28.11.2026, docs/plan-sprachen.md §1.8, Scheibe A4; SPRACH_ANNAHMEN A-15, SP-07): Staaten werden an
-// ihren Namen in allen zwölf Sprachen der App erkannt – auch in denen ohne Katalog.
+// ihren Namen in allen dreizehn Sprachen der App erkannt – auch in denen ohne Katalog, seit Scheibe A9 auch arabisch (RTL5).
 describe('Flaggen: Staaten in allen Sprachen der App', () => {
   afterEach(() => {
     vi.restoreAllMocks()
     vi.resetModules()
   })
 
-  it('jeder Name, den der Browser in einer der zwölf Sprachen kennt, führt zu seinem Staat – keine zwei fallen zusammen', () => {
+  it('jeder Name, den der Browser in einer der dreizehn Sprachen kennt, führt zu seinem Staat – keine zwei fallen zusammen', () => {
     let zahl = 0
     for (const sprache of SPRACH_CODES) {
       const namen = new Intl.DisplayNames([sprache], { type: 'region' })
@@ -213,6 +213,10 @@ describe('Flaggen: Staaten in allen Sprachen der App', () => {
       ['Łotwa', 'LV'], ['Lotwa', 'LV'], ['Włochy', 'IT'], ['Wlochy', 'IT'], ['Mađarska', 'HU'], ['Madarska', 'HU'],
       // „und“ in den Sprachen der App ist ein Bindewort wie „and“/„und“.
       ['Bosna i Hercegovina', 'BA'], ['Bosna & Hercegovina', 'BA'], ['Trinidad a Tobago', 'TT'],
+      // Arabisch (Scheibe A9, 28.11.2026, RTL5): Deutschland und der Gastgeber der WM 2027, auch wie man es von Hand
+      // schreibt – Alif ohne Hamza, mit Vokalzeichen oder Tatweel, die kurze Form; „و“ (und) mit Leerzeichen.
+      ['ألمانيا', 'DE'], ['المانيا', 'DE'], ['الإمارات العربية المتحدة', 'AE'], ['الامارات العربية المتحدة', 'AE'],
+      ['الإمارات', 'AE'], ['الإِمَارَات', 'AE'], ['الإمـــارات', 'AE'], ['البوسنة والهرسك', 'BA'], ['البوسنة و الهرسك', 'BA'],
     ]
     for (const [text, code] of faelle) expect(staatVon(text), text).toBe(code)
     // Ein einzelnes Wort bleibt auch hier, was es ist.

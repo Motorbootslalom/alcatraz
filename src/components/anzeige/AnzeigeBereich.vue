@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import type { OeffentlicheSicht, SichtBereich, SichtKlasse, SichtStart, SichtStarter } from '../../types'
-import { tIn, type MessageKey } from '../../i18n'
+import { richtungVon, tIn, type MessageKey } from '../../i18n'
 import { vFit, vFitBlock, vFitZeilen } from '../../lib/fit'
 import HerkunftText from '../HerkunftText.vue'
 
@@ -29,6 +29,8 @@ const props = defineProps<{
 }>()
 
 const tx = (key: MessageKey, params?: Record<string, string | number>) => tIn(props.sicht.sprache, key, params)
+/** Schreibrichtung der Tafel-Sprache – für die Teile, die innerhalb eines `dir="ltr"` wieder in ihr stehen (RTL2). */
+const richtung = computed(() => richtungVon(props.sicht.sprache))
 
 interface Gezeigt {
   startNr: string
@@ -153,10 +155,15 @@ const HINWEIS_ZEILEN = 2
         <div class="anzeige-rumpf">
           <!-- Die Seiten liegen, wie die Racecourses vom Publikum aus liegen (Einstellung): nebeneinander mit senkrechter,
                untereinander mit waagerechter Trennlinie (styles/anzeige.css). Die Folge im DOM ist die auf der Tafel. -->
-          <div class="anzeige-paar" :class="{ untereinander, flach: untereinander && paarFlach }" :data-lage="lage">
-            <div v-for="x in paar.seiten" :key="x.rc" class="anzeige-bahn" :class="{ leer: !x.startNr }" :data-racecourse="x.rc">
+          <!-- Nebeneinander nie gespiegelt (Scheibe A9, RTL2): Die Lage von A und B ist die auf dem Wasser, auch unter einer
+               Tafel-Sprache von rechts nach links; jede Bahn steht innen wieder in der Sprache der Tafel. Untereinander gibt
+               es kein Links und Rechts der Racecourses – dann folgt das Paar der Tafel (RTL7), und das Raster „flach“
+               (Nummer neben Racecourse, Name, Herkunft) spiegelt sich als Ganzes mit seinen Seiten. -->
+          <div class="anzeige-paar" :class="{ untereinander, flach: untereinander && paarFlach }" :data-lage="lage" :dir="untereinander ? richtung : 'ltr'">
+            <div v-for="x in paar.seiten" :key="x.rc" class="anzeige-bahn" :class="{ leer: !x.startNr }" :data-racecourse="x.rc" :dir="richtung">
               <div v-fit class="anzeige-zeile anzeige-racecourse" data-teil="racecourse">{{ tx('anzeige.racecourse', { rc: x.rc }) }}</div>
-              <div v-fit class="anzeige-zeile anzeige-startnr" data-startnr>{{ x.startNr ?? '–' }}</div>
+              <!-- Startnummer wie geschrieben, von links nach rechts (RTL2: „E 12“ dreht sich nie). -->
+              <div v-fit class="anzeige-zeile anzeige-startnr" data-startnr dir="ltr">{{ x.startNr ?? '–' }}</div>
               <div v-if="x.name" v-fit class="anzeige-zeile anzeige-name" data-name>{{ x.name }}</div>
               <div v-if="x.herkunft" v-fit class="anzeige-zeile anzeige-herkunft" data-herkunft><HerkunftText :anzeige="x.herkunft" /></div>
             </div>
@@ -180,7 +187,7 @@ const HINWEIS_ZEILEN = 2
 
         <div class="anzeige-rumpf">
           <div class="anzeige-haupt">
-            <div v-fit class="anzeige-zeile anzeige-startnr" data-startnr>{{ aktuell.startNr }}</div>
+            <div v-fit class="anzeige-zeile anzeige-startnr" data-startnr dir="ltr">{{ aktuell.startNr }}</div>
             <div class="anzeige-angaben">
               <div v-if="aktuell.name" v-fit class="anzeige-zeile anzeige-name" data-name>{{ aktuell.name }}</div>
               <div v-if="aktuell.herkunft" v-fit class="anzeige-zeile anzeige-herkunft" data-herkunft><HerkunftText :anzeige="aktuell.herkunft" /></div>

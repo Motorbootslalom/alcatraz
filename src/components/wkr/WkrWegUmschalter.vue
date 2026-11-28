@@ -15,7 +15,8 @@ const WEGE: Weg[] = ['hin', 'rueck']
 </script>
 
 <template>
-  <nav class="wkr-bojen-weg" role="tablist" :aria-label="w('wkr.geraet.bojen.weg')" data-teil="weg-umschalter">
+  <!-- Hin, Rück, Rück 2 in Fahrtfolge, nie gespiegelt (RTL2) – wie die Bojen darunter. -->
+  <nav dir="ltr" class="wkr-bojen-weg" role="tablist" :aria-label="w('wkr.geraet.bojen.weg')" data-teil="weg-umschalter">
     <button
       v-for="x in WEGE"
       :key="x"

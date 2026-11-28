@@ -3,6 +3,8 @@ import { computed } from 'vue'
 import KopfLogos from './KopfLogos.vue'
 import { useStore } from '../state/store'
 import { useKonfig } from '../lib/konfig'
+import { useListenSprache } from '../lib/listensprache'
+import { richtungVon } from '../i18n'
 
 /**
  * Aushang aller Fehler- und Disqualifikations-Codes des Regelwerks als A4-Blatt: zum
@@ -20,10 +22,13 @@ const legende = computed(() => konfig.value.getLegende())
 const eventName = computed(() => [state.value.eventName, state.value.eventJahr].filter(Boolean).join(' '))
 // Ohne genannte Quelle steht wenigstens da, nach welchem Regelwerk die Codes gelten.
 const quelle = computed(() => legende.value.quelle ?? konfig.value.getRegelwerk().label)
+// Richtung nach der Sprache des Aushangs, nicht der Oberfläche (Scheibe A9, RTL1): Er erbte sonst die der Seite.
+const { listenLocale } = useListenSprache()
+const richtung = computed(() => richtungVon(listenLocale.value))
 </script>
 
 <template>
-  <div class="sheet lg-blatt" :data-regelwerk="konfig.getRegelwerk().id">
+  <div class="sheet lg-blatt" :data-regelwerk="konfig.getRegelwerk().id" :dir="richtung">
     <section class="sheet-section">
       <!-- Kopf wie auf allen Listen: links der Name der Liste, rechts die Veranstaltung. -->
       <KopfLogos>

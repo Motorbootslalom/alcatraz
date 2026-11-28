@@ -92,6 +92,8 @@ und hört auf den Handscanner. Ansichten lesen `state.value`, ändern nur per di
   die andere schon beim Aufbau (sonst TDZ-Fehler). Die gewählte Herkunft bleibt in der Adresse (`#/listen/gewicht/…`).
 - Unter DM gibt es keinen Parallelslalom – auch nicht in Texten und Hinweisen (config/catalog.ts hasParallel).
 - Dateinamen und Titel von Downloads folgen der Oberflächensprache (englisch: „backup“, Datum yyyy-mm-dd).
+- Ziffern-Eingaben (`inputmode` decimal/numeric, z. B. Gewicht in WeighingView, eigene Abstufung in SettingsView)
+  tragen fest `dir="ltr"` (Scheibe A9, 28.11.2026, SPRACH_ANNAHMEN RTL2; Wächter components/richtung.test.ts).
 - Testdaten nur erfunden (Muster views/Laufzettel.test.ts: `Vor${klasse}${i}`, `Nach…`, 'Musterclub').
 
 ## Tests

@@ -16,7 +16,8 @@ const code = computed(() => qrPfad(props.inhalt))
 </script>
 
 <template>
-  <svg class="qr-code" :viewBox="`0 0 ${code.groesse} ${code.groesse}`" shape-rendering="crispEdges" role="img" :aria-label="inhalt" :data-qr="inhalt">
+  <!-- Ein QR-Code ist ein Bild seiner Daten: nie gespiegelt (Scheibe A9, RTL2), auch auf einer Seite von rechts nach links. -->
+  <svg dir="ltr" class="qr-code" :viewBox="`0 0 ${code.groesse} ${code.groesse}`" shape-rendering="crispEdges" role="img" :aria-label="inhalt" :data-qr="inhalt">
     <title>{{ inhalt }}</title>
     <rect :width="code.groesse" :height="code.groesse" fill="#fff" />
     <path :d="code.pfad" fill="#000" />

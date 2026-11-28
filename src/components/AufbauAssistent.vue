@@ -433,7 +433,7 @@ function speichern() {
                   :aria-label="t('assist.expand', { name: zeilenName(z) })"
                   @click="aufklappen(z.id)"
                 >
-                  {{ offen.has(z.id) ? '▾' : '▸' }}
+                  <span class="pfeil-richtung">{{ offen.has(z.id) ? '▾' : '▸' }}</span>
                 </button>
                 {{ zeilenName(z) }}
                 <small v-if="ZEILEN_KLASSEN[z.id]">{{ t(ZEILEN_KLASSEN[z.id]) }}</small>

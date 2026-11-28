@@ -38,8 +38,8 @@ clipboard, scanner, logoBild.
   buildLaufzettel, zettelSchritte), `laufzettelText.ts` (SCHRITTE; schrittIn nimmt seit 28.11.2026 jede Locale – Wortlaut
   des Regelwerks in seiner Inline-Sprache, sonst Katalog, sonst Kette A-6), `starterlisten.ts`, `druckdatei.ts`, `namen.ts`,
   `origin.ts` (Herkunft, Kürzel, Flagge; ein erkannter Staat steht in der Sprache der Liste/Sicht, nur in
-  SPRACH_ANNAHMEN.herkunftWieEingetragen (de) wie eingetragen – SP-07, 28.11.2026; Erkennung und Namen in allen zwölf
-  Sprachen: domain/flaggen.ts, kuerzel.ts, staaten.ts staatNameVomBrowser), `ausgleich.ts`, `besetzung.ts`, `qr.ts`, `einteilung.ts` (WKR-Namen UND
+  SPRACH_ANNAHMEN.herkunftWieEingetragen (de) wie eingetragen – SP-07, 28.11.2026; Erkennung und Namen in allen dreizehn
+  Sprachen (seit Scheibe A9 auch arabisch, RTL5): domain/flaggen.ts, kuerzel.ts, staaten.ts staatNameVomBrowser), `ausgleich.ts`, `besetzung.ts`, `qr.ts`, `einteilung.ts` (WKR-Namen UND
   Sprache je Parcours und Liste: setzeSprache, normalisiereSprachen; einteilungsZellen = gedruckte Zellen).
 - Aufbau (21.11.2026, mit Vue): `aufbau.ts` useSchrittweise – lange Listen Stück für Stück einhängen (Ladebalken,
   AUFBAU, setzeSchrittweise; Tests: aus). Teuer war das Zeichnen/Messen, nicht die Berechnung (Kopfkommentar).
@@ -70,7 +70,8 @@ clipboard, scanner, logoBild.
   `reihenfolge.ts` (je Klasse nach Spalte, stabil, fehlende hinten; mische; 21.11.2026 Stufen naechsteSortierung ↓ ↑ keine,
   SortierWahl = Stufe + Folge je Klasse, gleicheFolge statt istGeordnet – mit Startnummern-Bereichen sortiert der Reducer je Größengruppe); `saat.ts` neueSaat – nur Oberfläche.
 - Parcours, Assistent: parcoursQuelle, parcoursVertrag (auch Node), parcoursbild, parcoursNachweis (nachweisZeile(sprache) =
-  Zeile im Fuß gedruckter Bögen, Sprache des Bogens aus BogenTexte.sprache über config/sprache.ts bogenText, nie t()),
+  Zeile im Fuß gedruckter Bögen, Sprache des Bogens aus BogenTexte.sprache über config/sprache.ts bogenText, nie t();
+  seit Scheibe A9 bei einem Teil von rechts nach links jedes Stück in Bidi-Isolierung, auch Adresse und Lizenz – RTL4),
   assistent(Texte).
   Parallelslalom-Zeichnung (R8-19, 22.11.2026; seit 23.11.2026 eine Bahn, R9-05…07, WKR_ANNAHMEN BD8–BD10):
   parcoursVertrag.ts PARALLEL_QUELLE (`dist/parallel/alcatraz_Parcours/ParallelSlalom.svg` = Eine-Bahn-Ausgabe des

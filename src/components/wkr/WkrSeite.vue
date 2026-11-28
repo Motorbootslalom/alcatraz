@@ -40,6 +40,8 @@ const { w } = useWkrText()
       <h2 class="wkr-seite-titel">{{ w('wkr.geraet.seite.schlange') }}</h2>
       <ol class="wkr-seite-liste">
         <li v-if="aktuell" class="wkr-seite-zeile wkr-seite-zeile--aktiv" data-teil="seite-aktiv" :data-start="aktuell.key">
+          <!-- „›“ ohne .pfeil-richtung (Prüfbefund 28.11.2026, RTL7): Unicode spiegelt das Zeichen von rechts nach links
+               selbst (Bidi_Mirrored) – mit der Klasse dazu zeigte es wieder vom Start weg. -->
           <span class="wkr-seite-nr">› {{ aktuell.startNr }}</span>
           <span>{{ aktuellKlasse }}</span>
           <b>{{ w('wkr.geraet.seite.aktiv') }}</b>

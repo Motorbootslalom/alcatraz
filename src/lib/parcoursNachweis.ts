@@ -1,5 +1,6 @@
 import { PARCOURS_HERKUNFT as herkunft } from './parcoursQuelle'
 import type { MessageKey } from '../i18n'
+import { bidiIsoliert, mitRtlTeil } from '../i18n/sprachen'
 import { bogenText } from '../config/sprache'
 import type { Sprache } from '../types'
 
@@ -15,7 +16,12 @@ import type { Sprache } from '../types'
  * (config/sprache.ts bogenText, seit 28.11.2026 für jedes Paar „X+en“); Adresse und Lizenzname stehen nur einmal.
  */
 export function nachweisZeile(sprache: Sprache): string {
-  const text = (key: MessageKey, params?: object) => bogenText(sprache, key, params)
-  const quelle = herkunft.repo.replace(/^https?:\/\//, '')
-  return `${text('parcours.credit', { author: herkunft.urheber })} ${text('parcours.creditSource')} ${quelle} (${text('parcours.creditRevision', { commit: herkunft.commit.slice(0, 7) })}) · ${text('parcours.creditLicense')} ${herkunft.lizenz}`
+  // Steht ein Teil der Sprache von rechts nach links, kommt jedes Stück in Bidi-Isolierung (Scheibe A9, 28.11.2026,
+  // RTL4): Adresse, Stand und Lizenzname sind lateinisch und stießen sonst mit Klammern und Punkten an die arabischen
+  // Stücke – die Klammer um den Stand spränge auf die falsche Seite. Für jede Sprache von links nach rechts bleibt die
+  // Zeile Zeichen für Zeichen, wie sie war.
+  const stueck = mitRtlTeil(sprache) ? bidiIsoliert : (t: string) => t
+  const text = (key: MessageKey, params?: object) => stueck(bogenText(sprache, key, params))
+  const quelle = stueck(herkunft.repo.replace(/^https?:\/\//, ''))
+  return `${text('parcours.credit', { author: herkunft.urheber })} ${text('parcours.creditSource')} ${quelle} (${text('parcours.creditRevision', { commit: herkunft.commit.slice(0, 7) })}) · ${text('parcours.creditLicense')} ${stueck(herkunft.lizenz)}`
 }
