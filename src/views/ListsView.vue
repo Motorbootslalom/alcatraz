@@ -18,6 +18,7 @@ import LaufzettelListen from '../components/LaufzettelListen.vue'
 import ParallelWkrListen from '../components/ParallelWkrListen.vue'
 import ParallelLaufzettel from '../components/ParallelLaufzettel.vue'
 import CodesAushang from '../components/CodesAushang.vue'
+import ListenSpracheWahl from '../components/ListenSpracheWahl.vue'
 import StarterBlaetter from '../components/StarterBlaetter.vue'
 import DruckdateiListen from '../components/DruckdateiListen.vue'
 import AusgleichListen from '../components/AusgleichListen.vue'
@@ -350,6 +351,10 @@ function print() {
         </button>
       </div>
       <span style="flex: 1" />
+      <!-- Sprache des Aushangs bzw. der Laufzettel gleich hier, wo man die Liste druckt (29.11.2026) – derselbe Wert wie
+           unter Einstellungen; nur, wo das Regelwerk mehr als eine Sprache anbietet. -->
+      <ListenSpracheWahl v-if="codeList" art="codes" />
+      <ListenSpracheWahl v-else-if="runSheets" art="laufzettel" />
       <label v-if="doppelseitigArt" class="boat-check doppelseitig-wahl" :title="t('lists.duplex.hint')">
         <input type="checkbox" data-feld="doppelseitig" :checked="doppelseitig" @change="setzeDoppelseitig" />
         {{ t('lists.duplex') }}

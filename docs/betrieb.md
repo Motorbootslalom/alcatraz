@@ -85,6 +85,12 @@ Ob er zugesagt hat, steht dort.
 Der eigentliche Schutz bleibt die **Sicherungsdatei** –
 auch die Zusage schützt nicht davor, dass jemand die Browserdaten löscht.
 
+**Neue Adresse (29.11.2026):** Die App läuft jetzt unter <https://alcatraz.boats/>; die alte Adresse
+`motorbootslalom.github.io/alcatraz/` leitet dorthin weiter. Der Browser hält Daten je Adresse getrennt: Was unter der
+alten Adresse gespeichert ist, sieht die neue nicht. Wer dort noch eine Veranstaltung hat, öffnet die alte Adresse (sie
+lädt meist noch aus dem Offline-Speicher), lädt unter Einstellungen → Dateien eine Sicherung herunter und liest sie unter
+der neuen Adresse wieder ein.
+
 ## Zwei Speicher gegen den harten Abbruch
 
 Der Browser schreibt den `localStorage` gebündelt und mit Verzögerung auf die Platte.
@@ -633,7 +639,7 @@ gemeinsames Rundenband, wenn beide denselben Start als Nächsten haben; derselbe
 ### Übung ohne Verbindung
 
 „Üben ohne Verbindung“ im Koppel-Formular des Geräts oder die Adresse `#/uebung`
-([Übung öffnen](https://motorbootslalom.github.io/alcatraz/#/uebung)): Regelwerk (DM-Reglement oder UIM
+([Übung öffnen](https://alcatraz.boats/#/uebung)): Regelwerk (DM-Reglement oder UIM
 Regel 960) und Liste wählen – Steg (ganz, nur Ablegen, nur Anlegen), Tor 5, Mann-über-Bord, Vorsteg, Tor 1/3/5,
 Tor 2/4/5, Parcours mit Start/Ziel, unter UIM Parallelslalom Racecourse A, Knoten (am Tisch), Zeit (Zeitnahme); dazu
 die Maske („Bild“ bei Bojen-Listen, auf dem Pad „Tabelle“ außer bei Knoten und Zeit). Dann dieselbe Maske mit 20

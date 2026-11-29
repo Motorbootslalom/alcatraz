@@ -21,11 +21,11 @@ juose būna, pavyzdžiui, vairuotojų starto numeris, vardas, atstovavimas ir kl
 vardai, taip pat įvesti duomenys, bet niekada gimimo data ar lytis
 ([įrenginių režimas](docs/en/betrieb.md#device-operation), anglų kalba).
 
-- **Programa:** <https://motorbootslalom.github.io/alcatraz/> – teikiama per GitHub Pages,
+- **Programa:** <https://alcatraz.boats/> – teikiama per GitHub Pages,
   po pirmojo apsilankymo veikia ir be interneto.
-- **Vieno failo versija:** [`alcatraz.html`](https://motorbootslalom.github.io/alcatraz/alcatraz.html) –
+- **Vieno failo versija:** [`alcatraz.html`](https://alcatraz.boats/alcatraz.html) –
   vienas HTML failas, kuris dukart spustelėjus veikia ir be interneto.
-- **Pratybos teisėjams:** <https://motorbootslalom.github.io/alcatraz/#/uebung> –
+- **Pratybos teisėjams:** <https://alcatraz.boats/#/uebung> –
   išbandykite duomenų įvedimą telefone ar planšetėje be ryšio: pasirinkite taisykles ir sąrašą, tada atsiras pratybų
   startai. Niekas nesiunčiama. Nuorodą geriausia atidaryti tame įrenginyje, kuriuo vėliau bus įvedami duomenys.
 
@@ -59,7 +59,7 @@ vardai, taip pat įvesti duomenys, bet niekada gimimo data ar lytis
   jei norima, ir kituose įrenginiuose per nuorodą su QR kodu; starto leidimas ir susietame telefone.
 - **Teisėjų įrenginiai:** teisėjai savo sąrašo duomenis įveda telefone ar planšetėje, o ne popieriuje –
   mygtukais, trasos schemoje („Paveikslėlis“) arba lentelėje; popierių ir įrenginius galima derinti.
-  Pratybos veikia be ryšio: [atidaryti pratybas](https://motorbootslalom.github.io/alcatraz/#/uebung).
+  Pratybos veikia be ryšio: [atidaryti pratybas](https://alcatraz.boats/#/uebung).
 - Naudotojo sąsaja – 13 kalbų (juosta pačiame viršuje), arabų kalba – iš dešinės į kairę. Sąrašai pateikiami taisyklių
   kalba; pagal UIM teisėjų protokolai, teisėjų įrenginiai ir švieslentė būna kiekviena iš šių kalbų, protokolai – ir
   dviem kalbomis su anglų.

@@ -21,11 +21,11 @@ primjerice startni broj, ime, pripadnost i klasu vozača, imena suvozača za ure
 i unesene vrijednosti, nikad datum rođenja ni spol
 ([rad s uređajima](docs/en/betrieb.md#device-operation)).
 
-- **Aplikacija:** <https://motorbootslalom.github.io/alcatraz/> – poslužuje se preko GitHub Pages,
+- **Aplikacija:** <https://alcatraz.boats/> – poslužuje se preko GitHub Pages,
   nakon prvog posjeta i bez interneta.
-- **Verzija u jednoj datoteci:** [`alcatraz.html`](https://motorbootslalom.github.io/alcatraz/alcatraz.html) –
+- **Verzija u jednoj datoteci:** [`alcatraz.html`](https://alcatraz.boats/alcatraz.html) –
   jedna HTML datoteka koja se dvoklikom pokreće i bez interneta.
-- **Vježba za suce:** <https://motorbootslalom.github.io/alcatraz/#/uebung> –
+- **Vježba za suce:** <https://alcatraz.boats/#/uebung> –
   isprobajte unos na mobitelu ili tabletu izvan mreže: odaberite pravilnik i listu, zatim se pojavljuju startovi za
   vježbu. Ništa se ne šalje. Poveznicu najbolje otvorite na uređaju na kojem ćete poslije unositi podatke.
 
@@ -58,7 +58,7 @@ i unesene vrijednosti, nikad datum rođenja ni spol
   gledatelje – po želji i na drugim uređajima preko poveznice s QR kôdom; odobrenje starta i na uparenom mobitelu.
 - **Uređaji sudaca:** suci unose svoju listu na mobitelu ili tabletu umjesto na papiru –
   gumbima, na skici staze („Slika”) ili kao tablicu; papir i uređaji mogu se kombinirati.
-  Vježba radi izvan mreže: [otvori vježbu](https://motorbootslalom.github.io/alcatraz/#/uebung).
+  Vježba radi izvan mreže: [otvori vježbu](https://alcatraz.boats/#/uebung).
 - Sučelje na 13 jezika (traka na samom vrhu), arapski zdesna nalijevo. Liste su na jeziku pravilnika; prema UIM-u
   sudački zapisnici, uređaji sudaca i semafor dolaze na svakom od tih jezika, zapisnici i dvojezično s engleskim.
 - Radi bez interneta, s drugom pohranom za slučaj naglih prekida i s poviješću iz koje se može vratiti stanje.

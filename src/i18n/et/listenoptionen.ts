@@ -43,6 +43,7 @@ export default {
   'preview.rows': 'Näidisread',
   'preview.sprache': 'Keel',
   'preview.sprache.eingeteilt': 'jaotuse järgi',
+  'preview.uebung': 'Kohtunikud saavad sisestamist harjutada telefonis või tahvelarvutis – skannige QR-kood oma seadmega:',
   // „N“ wie „näidis“ (Muster): ein Buchstabe vor den Muster-Startnummern, kein Code.
   'preview.numberPrefix': 'N',
   'preview.count': '{n} protokoll | {n} protokolli',

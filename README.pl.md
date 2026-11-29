@@ -21,11 +21,11 @@ na przykład numer startowy, nazwisko, przynależność i klasę zawodników, na
 na pomoście i wpisane wartości, nigdy datę urodzenia ani płeć
 ([obsługa urządzeń](docs/en/betrieb.md#device-operation)).
 
-- **Aplikacja:** <https://motorbootslalom.github.io/alcatraz/> – udostępniana przez GitHub Pages,
+- **Aplikacja:** <https://alcatraz.boats/> – udostępniana przez GitHub Pages,
   po pierwszej wizycie także bez internetu.
-- **Wersja w jednym pliku:** [`alcatraz.html`](https://motorbootslalom.github.io/alcatraz/alcatraz.html) –
+- **Wersja w jednym pliku:** [`alcatraz.html`](https://alcatraz.boats/alcatraz.html) –
   pojedynczy plik HTML, który po dwukrotnym kliknięciu działa bez internetu.
-- **Trening dla sędziów:** <https://motorbootslalom.github.io/alcatraz/#/uebung> –
+- **Trening dla sędziów:** <https://alcatraz.boats/#/uebung> –
   wypróbowanie wpisywania na telefonie lub tablecie bez połączenia: po wybraniu regulaminu i listy pojawiają się
   starty treningowe. Nic nie jest wysyłane. Link najlepiej otworzyć na urządzeniu, na którym później będą wpisywane
   wartości.
@@ -61,7 +61,7 @@ na pomoście i wpisane wartości, nigdy datę urodzenia ani płeć
   start także na sparowanym telefonie.
 - **Urządzenia sędziów:** sędziowie wpisują swoją listę na telefonie lub tablecie zamiast na papierze –
   przyciskami, na rysunku toru („Rysunek”) albo jako tabelę; papier i urządzenia można łączyć.
-  Trening działa bez połączenia: [otwórz trening](https://motorbootslalom.github.io/alcatraz/#/uebung).
+  Trening działa bez połączenia: [otwórz trening](https://alcatraz.boats/#/uebung).
 - Interfejs w 13 językach (pasek na samej górze), arabski od prawej do lewej. Listy są w języku regulaminu;
   według UIM arkusze sędziów, urządzenia sędziów i tablica informacyjna są dostępne w każdym z tych języków, arkusze
   także dwujęzycznie z angielskim.

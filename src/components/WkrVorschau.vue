@@ -16,6 +16,9 @@ import { RACECOURSES, type Racecourse } from '../lib/parallelSchluessel'
 import { useBogenZoom } from '../lib/bogenZoom'
 import { t, tn } from '../i18n'
 import { adresse } from '../lib/router'
+import { uebungUrl } from '../lib/adressen'
+import { PAGES_URL } from '../lib/build'
+import QrCode from './QrCode.vue'
 import type { Konfig } from '../config/konfig'
 import type { ClassId, Starter } from '../types'
 import BogenBlatt from './bogen/BogenBlatt.vue'
@@ -63,6 +66,11 @@ const bogenKonfig = useBogenKonfig()
 // in der WKR-Einteilung, Vorgabe „wie eingeteilt“. Bedienauswahl – sie ändert die Einteilung nicht (lib/merken.ts, nicht
 // AppState). Eine gemerkte Sprache, die das Regelwerk nicht anbietet, gilt als „wie eingeteilt“.
 const sprachKonfig = useSprachKonfig()
+// Übung der WKR-Eingabe (29.11.2026): hier, wo man die Bögen sieht – Link und QR-Code, damit die Wettkampfrichter sie auf
+// dem eigenen Handy öffnen. Nur am Bedienrechner, nicht im Assistenten; die ganze Ansicht wird nie gedruckt.
+const uebung = computed(() =>
+  props.konfig ? null : uebungUrl({ protocol: location.protocol, origin: location.origin, pathname: location.pathname }, PAGES_URL),
+)
 const spracheWahl = merke<Sprache | ''>('vorschau.sprache', '', { ueberNeuladen: true, gueltig: (w) => typeof w === 'string' })
 const sprachenWaehlbar = computed(() => !props.konfig && waehlbar(state.value.regelwerk))
 const SPRACHEN = computed(() => angeboteneSprachen(state.value.regelwerk))
@@ -205,6 +213,13 @@ const { zoom } = useBogenZoom(stapel)
       {{ t('preview.names') }} <a :href="adresse('veranstaltung', { ziel: 'wkr' })">{{ t('wkr.title') }}</a
       >.
     </p>
+    <div v-if="uebung" class="wkr-vorschau-uebung" data-hinweis="vorschau-uebung">
+      <QrCode :inhalt="uebung" />
+      <p class="note">
+        {{ t('preview.uebung') }}
+        <a class="btn" :href="uebung" target="_blank" rel="noopener" data-action="uebung-oeffnen">{{ t('wkr.geraet.uebung.link') }}</a>
+      </p>
+    </div>
     <div class="row wkr-vorschau-leiste">
       <div class="field">
         <label :for="`${id}-klasse`">{{ t('preview.class') }}</label>

@@ -934,6 +934,25 @@
   border-top: 1px solid var(--border);
 }
 
+/* Übung der WKR-Eingabe neben der Beispielansicht: kleiner QR-Code zum Abscannen mit dem Handy, daneben Satz und Link. */
+.wkr-vorschau-uebung {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 8px 0 12px;
+}
+.wkr-vorschau-uebung .qr-code {
+  width: 96px;
+  height: 96px;
+  flex: none;
+}
+.wkr-vorschau-uebung .note {
+  margin: 0;
+}
+.wkr-vorschau-uebung .btn {
+  margin-inline-start: 6px;
+}
+
 .wkr-vorschau-leiste {
   align-items: flex-end;
   margin: 12px 0;

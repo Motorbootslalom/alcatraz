@@ -37,6 +37,7 @@ export default {
   'preview.rows': 'Esimerkkirivit',
   'preview.sprache': 'Kieli',
   'preview.sprache.eingeteilt': 'jaon mukaan',
+  'preview.uebung': 'Tuomarit voivat harjoitella syöttämistä puhelimella tai tabletilla – skannaa QR-koodi omalla laitteella:',
   // „M“ wie „malli“ (Muster): „E“ läge zu nahe an den Startnummern der Klasse Dolphin (E01).
   'preview.numberPrefix': 'M',
   'preview.count': '{n} lista | {n} listaa',

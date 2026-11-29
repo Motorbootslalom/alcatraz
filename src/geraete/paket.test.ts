@@ -38,7 +38,7 @@ describe('Lese-Link packen und lesen', () => {
   it('kurz genug für einen QR-Code (Version 10, Fehlerkorrektur M, mit der Adresse der Seite)', () => {
     expect(packeLesePaket(lesePaket(neuerRaum(NTFY_VORGABE), 'a')).length).toBeLessThanOrEqual(156)
     expect(packeLesePaket(lesePaket(neuerRaum('https://ntfy.example.org'), 'z')).length).toBeLessThanOrEqual(156)
-    // So lang wie die Adresse auf Pages (motorbootslalom.github.io/alcatraz/).
+    // So lang wie die Adresse auf Pages (alcatraz.boats/).
     const adresse = `https://muster12345678901.example.org/alcatraz/${sehenAdresse(packeLesePaket(lesePaket(neuerRaum(NTFY_VORGABE), 'a')))}`
     expect(adresse.length).toBeLessThanOrEqual(213)
   })

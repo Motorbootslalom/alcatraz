@@ -9,9 +9,10 @@ export const BUILD_COMMIT_TIME = typeof __BUILD_COMMIT_TIME__ === 'string' ? __B
 /**
  * Die Adresse der App auf GitHub Pages (README.md). Lese-Links für Anzeigetafel und Zuschauer (E6) zeigen auf sie,
  * wenn der Bedienrechner die Ein-Datei-Fassung von `file://` öffnet: Eine Datei auf dem Stick erreicht kein Handy.
- * Fest im Code statt als Build-Variable – die Adresse ist öffentlich und dieselbe für beide Builds (16.11.2026).
+ * Fest im Code statt als Build-Variable – die Adresse ist öffentlich und dieselbe für beide Builds (16.11.2026); seit
+ * 29.11.2026 die eigene Domain alcatraz.boats (GitHub Pages, die alte github.io-Adresse leitet weiter).
  */
-export const PAGES_URL = 'https://motorbootslalom.github.io/alcatraz/'
+export const PAGES_URL = 'https://alcatraz.boats/'
 
 /**
  * Das Repository auf GitHub mit Anleitung (README) und Lizenz. Wunsch des Nutzers vom 24.11.2026: Die App verweist

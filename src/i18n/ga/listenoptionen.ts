@@ -46,6 +46,7 @@ export default {
   'preview.rows': 'Rónna samplacha',
   'preview.sprache': 'Teanga',
   'preview.sprache.eingeteilt': 'de réir an leithdháilte',
+  'preview.uebung': 'Is féidir le hoifigigh rása iontráil a chleachtadh ar fhón nó ar thaibléad – scan an cód QR le do ghléas féin:',
   'preview.numberPrefix': 'S',
   // Nach einer Zahl die Einzahl; „liosta“ (l) zeigt keine geschriebene Mutation – alle fünf Formen gleich.
   'preview.count': '{n} liosta | {n} liosta | {n} liosta | {n} liosta | {n} liosta',

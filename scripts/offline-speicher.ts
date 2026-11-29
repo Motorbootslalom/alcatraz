@@ -18,13 +18,14 @@ import { fileURLToPath } from 'node:url'
 export const SW_DATEI = 'sw.js'
 
 /**
- * Dateien, die der Speicher kennt, aber nicht vorab lädt (SP-16, Entscheidung Claude 29.11.2026, noch zu bestätigen):
+ * Dateien, die der Speicher kennt, aber nicht vorab lädt (SP-16, Entscheidung Claude 29.11.2026, bestätigt R15-12):
  * die Ein-Datei-Fassung. Sie enthält das ganze Programm mit allen dreizehn Sprachen ein zweites Mal – vorab geladen
  * hätte jedes Gerät, auch ein Handy mit Lese-Link, alles doppelt geholt. Das Programm selbst (index.html, assets/)
  * bleibt vollständig vorab, also auch jede Sprache ohne Netz. Die Ein-Datei-Fassung kommt beim ersten Öffnen oder
  * Herunterladen aus dem Netz und liegt danach im Cache der Fassung (scripts/offline-sw.js nachgeladen).
+ * Ebenso das Vorschaubild für Link-Vorschauen (29.11.2026): Es lesen nur Messenger aus dem Netz, nie die App.
  */
-export const NICHT_VORAB: readonly string[] = ['alcatraz.html']
+export const NICHT_VORAB: readonly string[] = ['alcatraz.html', 'vorschau.jpg']
 
 const VORLAGE = join(dirname(fileURLToPath(import.meta.url)), 'offline-sw.js')
 

@@ -265,6 +265,17 @@ describe('WKR-Einteilung: Beispielansicht der Listen', () => {
     wrapper.unmount()
   })
 
+  // Übung der WKR-Eingabe neben der Beispielansicht (29.11.2026): Link und QR-Code auf die Übung dieser Seite.
+  it('zeigt den Übungslink mit QR-Code auf die Übung', () => {
+    const wrapper = ansicht(store)
+    const block = wrapper.find('[data-hinweis="vorschau-uebung"]')
+    expect(block.exists()).toBe(true)
+    const href = block.find('a[data-action="uebung-oeffnen"]').attributes('href')
+    expect(href).toMatch(/#\/uebung$/)
+    expect(block.find('svg.qr-code').attributes('data-qr')).toBe(href)
+    wrapper.unmount()
+  })
+
   it('eine Klasse ohne Parcours: Hinweis, im Kopf die leere Linie', async () => {
     const wrapper = ansicht(store)
     for (const p of store.state.value.parcoursList) store.dispatch({ type: 'REMOVE_PARCOURS', id: p.id })

@@ -21,11 +21,11 @@ näiteks sõitjate stardinumbrit, nime, kuuluvust ja klassi, pontooni seadmetele
 ning sisestatud andmeid, kuid mitte kunagi sünniaega ega sugu
 ([seadmerežiim](docs/en/betrieb.md#device-operation)).
 
-- **Rakendus:** <https://motorbootslalom.github.io/alcatraz/> – GitHub Pagesi kaudu,
+- **Rakendus:** <https://alcatraz.boats/> – GitHub Pagesi kaudu,
   pärast esimest külastust ka ilma internetita.
-- **Ühe faili versioon:** [`alcatraz.html`](https://motorbootslalom.github.io/alcatraz/alcatraz.html) –
+- **Ühe faili versioon:** [`alcatraz.html`](https://alcatraz.boats/alcatraz.html) –
   üksainus HTML-fail, mis käivitub topeltklõpsuga ka ilma internetita.
-- **Harjutus kohtunikele:** <https://motorbootslalom.github.io/alcatraz/#/uebung> –
+- **Harjutus kohtunikele:** <https://alcatraz.boats/#/uebung> –
   proovige sisestamist telefonis või tahvelarvutis ilma ühenduseta: valige reeglistik ja protokoll, seejärel ilmuvad
   harjutusstardid. Midagi ei saadeta. Kõige parem on avada link seadmes, millega hiljem sisestatakse.
 
@@ -58,7 +58,7 @@ ning sisestatud andmeid, kuid mitte kunagi sünniaega ega sugu
   soovi korral ka teistes seadmetes QR-koodiga lingi kaudu; stardiluba ka seotud telefonis.
 - **Kohtunike seadmed:** kohtunikud sisestavad oma protokolli paberi asemel telefonis või tahvelarvutis –
   nuppudega, parkuuri joonisel („Pilt“) või tabelina; paberit ja seadmeid saab kombineerida.
-  Harjutus töötab ilma ühenduseta: [ava harjutus](https://motorbootslalom.github.io/alcatraz/#/uebung).
+  Harjutus töötab ilma ühenduseta: [ava harjutus](https://alcatraz.boats/#/uebung).
 - Kasutajaliides 13 keeles (riba päris üleval), araabia keel paremalt vasakule. Nimekirjad on reeglistiku keeles;
   UIM-i järgi on kohtunikuprotokollid, kohtunike seadmed ja tabloo saadaval igas neist keeltest, protokollid ka
   kakskeelsena koos inglise keelega.

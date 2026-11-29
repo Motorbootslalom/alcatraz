@@ -392,6 +392,16 @@ export function liesVollbild(buch: Adressbuch, hash: string): Vollbild | null {
 /** Die Übung der WKR-Maske (W3.4, G13): fest, in jeder Sprache gleich – GeraetApp ohne Store und ohne Netz. */
 export const UEBUNG_ADRESSE = '#/uebung'
 
+/**
+ * Ganze Adresse der Übung für Link und QR-Code am Bedienrechner (Beispielansicht der Listen, 29.11.2026): die Seite selbst
+ * ohne Anfrage und Anker; läuft der Bedienrechner von `file://` (Ein-Datei-Fassung), die App im Netz (`pages`,
+ * lib/build.ts PAGES_URL) – eine Datei auf dem Stick erreicht kein Handy. Wie geraete/paket.ts leseLinkUrl.
+ */
+export function uebungUrl(seite: { protocol: string; origin: string; pathname: string }, pages: string): string {
+  const basis = seite.protocol === 'https:' || seite.protocol === 'http:' ? `${seite.origin}${seite.pathname}` : pages
+  return `${basis}${UEBUNG_ADRESSE}`
+}
+
 /** Schreibt die Adresse eines solchen Fensters in einer Sprache; der Bereich bleibt, wie er ist (kodiert). */
 export function schreibeVollbild(buch: Adressbuch, sprache: string, v: Vollbild, fallback: string = ADRESS_FALLBACK): string {
   const wort = buch.vollbild.schreibe[sprache]?.[v.art] ?? buch.vollbild.schreibe[fallback]?.[v.art] ?? v.art

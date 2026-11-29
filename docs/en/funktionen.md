@@ -807,7 +807,7 @@ For the few lists without a form, assigning shows “Form to follow – paper”
 ### Practice
 
 “Practise offline” in the pairing form or the address `#/uebung`
-([open the practice](https://motorbootslalom.github.io/alcatraz/#/uebung); `src/components/wkr/WkrUebung.vue`):
+([open the practice](https://alcatraz.boats/#/uebung); `src/components/wkr/WkrUebung.vue`):
 choose rulebook (DM-Reglement or UIM rule 960), list and form, then the same form with made-up starts 1–20
 without names. No network, no operating computer, no store; only the display settings are saved.
 

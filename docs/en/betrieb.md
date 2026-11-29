@@ -85,6 +85,11 @@ Whether it has agreed is shown there.
 The real protection remains the **backup file** –
 the browser's promise does not protect against someone deleting the browser data either.
 
+**New address (29.11.2026):** The app now runs at <https://alcatraz.boats/>; the old address
+`motorbootslalom.github.io/alcatraz/` redirects there. The browser keeps data separate per address: what is stored under
+the old address is not visible at the new one. Anyone who still has an event there opens the old address (it usually
+still loads from the offline store), downloads a backup under Settings → Files and reads it in again at the new address.
+
 ## Two stores against a hard interruption
 
 The browser writes the `localStorage` to disk in batches and with a delay.
@@ -645,7 +650,7 @@ is shown above racecourse A and B when both have the same start next; the same d
 ### Practice offline
 
 “Practise offline” in the pairing form of the device or the address `#/uebung`
-([open the practice](https://motorbootslalom.github.io/alcatraz/#/uebung)): choose rulebook (DM rules or UIM
+([open the practice](https://alcatraz.boats/#/uebung)): choose rulebook (DM rules or UIM
 Rule 960) and list – pontoon (whole, leaving only, mooring only), gate 5, man-over-board, pontoon entry, gate 1/3/5,
 gate 2/4/5, racecourse with start/finish, under UIM parallel slalom racecourse A, knots (at the table), time
 (timekeeping); also the form (“Picture” for buoy lists, on the tablet “Table” except for knots and time). Then the

@@ -18,11 +18,11 @@ etwa Startnummer, Name, Herkunft und Klasse der Starter, an die Steg-Geräte die
 und die erfassten Werte, nie Geburtsdatum oder Geschlecht
 ([Gerätebetrieb](docs/betrieb.md#gerätebetrieb)).
 
-- **App:** <https://motorbootslalom.github.io/alcatraz/> – ausgeliefert über GitHub Pages,
+- **App:** <https://alcatraz.boats/> – ausgeliefert über GitHub Pages,
   nach dem ersten Aufruf auch ohne Internet.
-- **Ein-Datei-Fassung:** [`alcatraz.html`](https://motorbootslalom.github.io/alcatraz/alcatraz.html) –
+- **Ein-Datei-Fassung:** [`alcatraz.html`](https://alcatraz.boats/alcatraz.html) –
   eine einzelne HTML-Datei, die ohne Internet per Doppelklick läuft.
-- **Üben für Wettkampfrichter:** <https://motorbootslalom.github.io/alcatraz/#/uebung> –
+- **Üben für Wettkampfrichter:** <https://alcatraz.boats/#/uebung> –
   die Eingabe auf Handy oder Pad ohne Verbindung ausprobieren: Regelwerk und Liste wählen, dann kommen Übungsstarts.
   Gesendet wird nichts. Den Link am besten auf dem Gerät öffnen, mit dem später erfasst wird.
 
@@ -52,7 +52,7 @@ und die erfassten Werte, nie Geburtsdatum oder Geschlecht
   auf Wunsch auch auf anderen Geräten über einen Link mit QR-Code; die Start-Freigabe auch auf einem gekoppelten Handy.
 - **WKR-Geräte:** Wettkampfrichter erfassen ihre Liste auf Handy oder Pad statt auf Papier –
   mit Knöpfen, auf der Parcours-Zeichnung („Bild“) oder als Tabelle; Papier und Gerät lassen sich mischen.
-  Üben geht ohne Verbindung: [Übung öffnen](https://motorbootslalom.github.io/alcatraz/#/uebung).
+  Üben geht ohne Verbindung: [Übung öffnen](https://alcatraz.boats/#/uebung).
 - Oberfläche in 13 Sprachen (Leiste ganz oben), Arabisch von rechts nach links. Die Listen stehen in der Sprache
   des Regelwerks; unter UIM gibt es Wettkampfrichter-Bögen, WKR-Geräte und Anzeigetafel in jeder dieser Sprachen,
   die Bögen auch zweisprachig mit Englisch.

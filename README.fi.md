@@ -20,11 +20,11 @@ esimerkiksi kuljettajien kilpailunumero, nimi, edustus ja luokka, apukuljettajie
 sekä kirjatut arvot, ei koskaan syntymäaikaa eikä sukupuolta
 ([laitekäyttö](docs/en/betrieb.md#device-operation)).
 
-- **Sovellus:** <https://motorbootslalom.github.io/alcatraz/> – tarjotaan GitHub Pagesin kautta,
+- **Sovellus:** <https://alcatraz.boats/> – tarjotaan GitHub Pagesin kautta,
   ensimmäisen käyntikerran jälkeen myös ilman internetiä.
-- **Yhden tiedoston versio:** [`alcatraz.html`](https://motorbootslalom.github.io/alcatraz/alcatraz.html) –
+- **Yhden tiedoston versio:** [`alcatraz.html`](https://alcatraz.boats/alcatraz.html) –
   yksi HTML-tiedosto, joka toimii ilman internetiä kaksoisnapsautuksella.
-- **Harjoitus tuomareille:** <https://motorbootslalom.github.io/alcatraz/#/uebung> –
+- **Harjoitus tuomareille:** <https://alcatraz.boats/#/uebung> –
   kokeile kirjaamista puhelimella tai tabletilla ilman yhteyttä: valitse säännöt ja lista, sitten harjoituslähdöt
   ilmestyvät. Mitään ei lähetetä. Avaa linkki parhaiten laitteella, jolla kirjaat myöhemmin.
 
@@ -56,7 +56,7 @@ sekä kirjatut arvot, ei koskaan syntymäaikaa eikä sukupuolta
   – halutessa myös muilla laitteilla QR-koodilinkin kautta; lähtölupa myös pariliitetyllä puhelimella.
 - **Tuomarilaitteet:** tuomarit kirjaavat listansa puhelimella tai tabletilla paperin sijaan –
   painikkeilla, ratapiirroksessa (”Kuva”) tai taulukkona; paperia ja laitteita voi yhdistellä.
-  Harjoitus toimii ilman yhteyttä: [avaa harjoitus](https://motorbootslalom.github.io/alcatraz/#/uebung).
+  Harjoitus toimii ilman yhteyttä: [avaa harjoitus](https://alcatraz.boats/#/uebung).
 - Käyttöliittymä 13 kielellä (palkki aivan ylhäällä), arabia oikealta vasemmalle. Listat ovat sääntöjen kielellä;
   UIM-sääntöjen mukaan tuomarilomakkeet, tuomarilaitteet ja näyttötaulu tulevat kullakin näistä kielistä,
   lomakkeet myös kaksikielisinä englannin kanssa.

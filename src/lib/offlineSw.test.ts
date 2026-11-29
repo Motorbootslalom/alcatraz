@@ -99,7 +99,7 @@ function starteSw(stand: OfflineStand, server: Record<string, string>) {
 
 describe('Offline-Speicher: die Ein-Datei-Fassung nicht vorab (SP-16)', () => {
   it('die Liste trennt vorab und nachzuladen; die Kennung hängt an allen Dateien', () => {
-    expect(NICHT_VORAB).toEqual(['alcatraz.html'])
+    expect(NICHT_VORAB).toEqual(['alcatraz.html', 'vorschau.jpg'])
     const stand = offlineStand(bauOrdner(GEBAUT), FASSUNG)
     expect(stand.dateien.map(([p]) => p)).toEqual(['assets/app.js', 'index.html'])
     expect(stand.nachladen.map(([p]) => p)).toEqual(['alcatraz.html'])

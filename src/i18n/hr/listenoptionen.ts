@@ -42,6 +42,7 @@ export default {
   'preview.rows': 'Ogledni retci',
   'preview.sprache': 'Jezik',
   'preview.sprache.eingeteilt': 'prema rasporedu',
+  'preview.uebung': 'Suci mogu uvježbati unos na mobitelu ili tabletu – skenirajte QR kod vlastitim uređajem:',
   // „P“ wie „primjer“ (Beispiel); nicht „O“, das neben der 0 einer Startnummer verwechselt würde.
   'preview.numberPrefix': 'P',
   'preview.count': '{n} lista | {n} liste | {n} lista',

@@ -790,7 +790,7 @@ Für die wenigen Listen ohne Maske steht beim Zuweisen „Maske folgt – Papier
 ### Übung
 
 „Üben ohne Verbindung“ im Koppel-Formular oder die Adresse `#/uebung`
-([Übung öffnen](https://motorbootslalom.github.io/alcatraz/#/uebung); `src/components/wkr/WkrUebung.vue`):
+([Übung öffnen](https://alcatraz.boats/#/uebung); `src/components/wkr/WkrUebung.vue`):
 Regelwerk (DM-Reglement oder UIM Regel 960), Liste und Maske wählen, dann dieselbe Maske mit erfundenen Starts 1–20
 ohne Namen. Kein Netz, kein Bedienrechner, kein Store; gespeichert wird nur die Ansicht.
 

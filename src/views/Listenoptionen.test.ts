@@ -176,6 +176,18 @@ describe('Listen: Aushang der Codes in einer Landessprache (SP-01, Nutzer 28.11.
     }
   })
 
+  // Die Sprache lässt sich auch gleich über der Liste wählen (29.11.2026) – derselbe Wert wie unter Einstellungen.
+  it('Auswahl der Sprache direkt über dem Aushang: nur unter UIM, setzt den Aushang um', async () => {
+    const dm = await codes({ regelwerk: 'dm-2026' })
+    expect(dm.find('select[data-feld="codes-sprache"]').exists()).toBe(false)
+    const wrapper = await codes({ regelwerk: 'uim-2026' })
+    const wahl = wrapper.find('select[data-feld="codes-sprache"]')
+    expect(wahl.exists()).toBe(true)
+    await wahl.setValue('cs+en')
+    expect(store.state.value.codesSprache).toBe('cs+en')
+    expect(blatt(wrapper).attributes('data-sprache')).toBe('cs+en')
+  })
+
   it('Tschechisch allein: Überschriften, Codes, Disq. und Hinweise tschechisch – die übrigen Listen bleiben englisch', async () => {
     const wrapper = await codes({ regelwerk: 'uim-2026', codesSprache: 'cs' })
     expect(blatt(wrapper).attributes('data-sprache')).toBe('cs')

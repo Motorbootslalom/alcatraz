@@ -19,11 +19,11 @@ such as race number, name, origin and class of the drivers, the names of the co-
 and the entered values, never date of birth or gender
 ([device operation](docs/en/betrieb.md#device-operation)).
 
-- **App:** <https://motorbootslalom.github.io/alcatraz/> – served via GitHub Pages,
+- **App:** <https://alcatraz.boats/> – served via GitHub Pages,
   after the first visit also without internet.
-- **Single-file version:** [`alcatraz.html`](https://motorbootslalom.github.io/alcatraz/alcatraz.html) –
+- **Single-file version:** [`alcatraz.html`](https://alcatraz.boats/alcatraz.html) –
   a single HTML file that runs without internet on a double-click.
-- **Practice for race officials:** <https://motorbootslalom.github.io/alcatraz/#/uebung> –
+- **Practice for race officials:** <https://alcatraz.boats/#/uebung> –
   try out data entry on a phone or tablet without a connection: choose a rulebook and a list, then practice starts
   appear. Nothing is sent. Best open the link on the device that will be used for entry later.
 
@@ -55,7 +55,7 @@ and the entered values, never date of birth or gender
   list – if desired also on other devices via a link with QR code; the start release also on a paired phone.
 - **Race official devices:** race officials enter their list on a phone or tablet instead of on paper –
   with buttons, on the course drawing (“Picture”) or as a table; paper and devices can be mixed.
-  Practice works without a connection: [open the practice](https://motorbootslalom.github.io/alcatraz/#/uebung).
+  Practice works without a connection: [open the practice](https://alcatraz.boats/#/uebung).
 - User interface in 13 languages (bar at the very top), Arabic right to left. The lists are in the language of the
   rulebook; under UIM the race officials’ sheets, the race official devices and the scoreboard come in each of these
   languages, the sheets also bilingual with English.

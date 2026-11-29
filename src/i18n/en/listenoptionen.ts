@@ -35,6 +35,7 @@ export default {
   'preview.rows': 'Sample rows',
   'preview.sprache': 'Language',
   'preview.sprache.eingeteilt': 'as assigned',
+  'preview.uebung': 'Race officials can practise data entry on a phone or tablet – scan the QR code with their own device:',
   'preview.numberPrefix': 'S',
   'preview.count': '{n} list | {n} lists',
   'preview.countParallel': '{n} parallel slalom list | {n} parallel slalom lists',

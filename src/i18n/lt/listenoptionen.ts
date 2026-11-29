@@ -37,6 +37,7 @@ export default {
   'preview.rows': 'Pavyzdinės eilutės',
   'preview.sprache': 'Kalba',
   'preview.sprache.eingeteilt': 'pagal paskirstymą',
+  'preview.uebung': 'Teisėjai gali pasipraktikuoti įvedimą telefone ar planšetėje – nuskaitykite QR kodą savo įrenginiu:',
   // Vorsilbe der Muster-Startnummern: „P“ wie „pavyzdys“ (en „S“ wie „sample“, de „M“ wie „Muster“).
   'preview.numberPrefix': 'P',
   'preview.count': '{n} sąrašas | {n} sąrašai | {n} sąrašų',

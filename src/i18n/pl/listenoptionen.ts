@@ -42,6 +42,7 @@ export default {
   'preview.rows': 'Przykładowe wiersze',
   'preview.sprache': 'Język',
   'preview.sprache.eingeteilt': 'zgodnie z przydziałem',
+  'preview.uebung': 'Sędziowie mogą przećwiczyć wprowadzanie na telefonie lub tablecie – zeskanuj kod QR własnym urządzeniem:',
   // „P“ wie „przykładowy“ (deutsch „M“ wie Muster, englisch „S“ wie sample).
   'preview.numberPrefix': 'P',
   'preview.count': '{n} lista | {n} listy | {n} list',

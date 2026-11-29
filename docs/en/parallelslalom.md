@@ -617,7 +617,7 @@ The race officials can also enter data on their own device in the parallel slalo
 - Printing by mode: “Lists” prints the sheets of a list that is entered only on the device (mode “Device”) only with
   “Print anyway (fallback to paper)”, in the parallel slalom per sheet and racecourse; a heat then counts as printed
   only if something of it was printed (confirmed 22.11.2026).
-- Practice (`#/uebung`, [open the practice](https://motorbootslalom.github.io/alcatraz/#/uebung)): the parallel slalom
+- Practice (`#/uebung`, [open the practice](https://alcatraz.boats/#/uebung)): the parallel slalom
   exists there only under UIM – racecourse A as a form with ordinary practice starts, without pair and change of
   attempt (confirmed 21.11.2026).
 - **“Picture” form** (one lane since 23.11.2026, confirmed 24.11.2026, R10-01 to R10-04; `WKR_ANNAHMEN` BD8–BD10):

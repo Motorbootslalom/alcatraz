@@ -42,6 +42,7 @@ export default {
   'preview.rows': 'Parauga rindas',
   'preview.sprache': 'Valoda',
   'preview.sprache.eingeteilt': 'pēc sadalījuma',
+  'preview.uebung': 'Tiesneši var izmēģināt ievadi tālrunī vai planšetē – noskenējiet QR kodu ar savu ierīci:',
   // „P“ wie „paraugs“ (de „M“ wie Muster, en „S“ wie sample).
   'preview.numberPrefix': 'P',
   'preview.count': '{n} sarakstu | {n} saraksts | {n} saraksti',

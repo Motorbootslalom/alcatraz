@@ -21,11 +21,11 @@ például a versenyzők rajtszámát, nevét, hovatartozását és kategóriáj�
 eszközöknek, valamint a rögzített értékeket, de soha nem a születési időt vagy a nemet
 ([eszközös lebonyolítás](docs/en/betrieb.md#device-operation)).
 
-- **Alkalmazás:** <https://motorbootslalom.github.io/alcatraz/> – a GitHub Pages szolgálja ki,
+- **Alkalmazás:** <https://alcatraz.boats/> – a GitHub Pages szolgálja ki,
   az első látogatás után internet nélkül is.
-- **Egyfájlos változat:** [`alcatraz.html`](https://motorbootslalom.github.io/alcatraz/alcatraz.html) –
+- **Egyfájlos változat:** [`alcatraz.html`](https://alcatraz.boats/alcatraz.html) –
   egyetlen HTML-fájl, amely dupla kattintásra internet nélkül is fut.
-- **Gyakorlás versenybíróknak:** <https://motorbootslalom.github.io/alcatraz/#/uebung> –
+- **Gyakorlás versenybíróknak:** <https://alcatraz.boats/#/uebung> –
   próbálja ki a rögzítést telefonon vagy táblagépen, kapcsolat nélkül: válasszon szabályzatot és listát, ezután
   gyakorló rajtok jelennek meg. Az alkalmazás semmit sem küld el. A linket legjobb azon az eszközön megnyitni,
   amelyen később rögzíteni fog.
@@ -61,7 +61,7 @@ eszközöknek, valamint a rögzített értékeket, de soha nem a születési id�
   igény szerint más eszközökön is, QR-kódos linken keresztül; a rajtengedély párosított telefonon is.
 - **Versenybírói eszközök:** a versenybírók papír helyett telefonon vagy táblagépen rögzítik a listájukat –
   gombokkal, a pályarajzon („Kép”) vagy táblázatként; papír és eszközök vegyesen is használhatók.
-  A gyakorlás kapcsolat nélkül működik: [a gyakorlás megnyitása](https://motorbootslalom.github.io/alcatraz/#/uebung).
+  A gyakorlás kapcsolat nélkül működik: [a gyakorlás megnyitása](https://alcatraz.boats/#/uebung).
 - Kezelőfelület 13 nyelven (sáv a legtetején), az arab jobbról balra. A listák a szabályzat nyelvén készülnek; UIM
   szerint a versenybírói lapok, a versenybírói eszközök és a kijelzőtábla e nyelvek mindegyikén elérhetők, a lapok
   angollal kétnyelvűen is.

@@ -105,7 +105,7 @@ field tests.
   Timing lists have a numeric keypad, the knots a checklist at the table.
   A pad shows several lists side by side (in landscape up to four depending on the width, in portrait up to two).
   The trial run sends nothing, the practice needs no network
-  (`#/uebung`, [open the practice](https://motorbootslalom.github.io/alcatraz/#/uebung)).
+  (`#/uebung`, [open the practice](https://alcatraz.boats/#/uebung)).
   At the operating computer: a matrix of lists × starts, “Incoming” for queries and proposals, ◆ and “Check paper”
   in data entry, the racecourse light with auto mode in the start release.
   Values from the device take the same path as typing in; a cell that already holds a value is never silently

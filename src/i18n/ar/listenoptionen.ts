@@ -39,6 +39,7 @@ export default {
   'preview.rows': 'أسطر تجريبية',
   'preview.sprache': 'اللغة',
   'preview.sprache.eingeteilt': 'حسب التوزيع',
+  'preview.uebung': 'يمكن لحكام السباق التدرب على الإدخال على الهاتف أو الجهاز اللوحي – امسح رمز QR بجهازك:',
   'preview.numberPrefix': 'S',
   'preview.count': '{n} قائمة | قائمة واحدة | قائمتان | {n} قوائم | {n} قائمةً | {n} قائمة',
   'preview.countParallel':

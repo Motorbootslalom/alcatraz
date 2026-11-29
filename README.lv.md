@@ -21,11 +21,11 @@ piemēram, ar braucēju starta numuru, vārdu, piederību un klasi, līdzbraucē
 un ievadītajām vērtībām, nekad ar dzimšanas datumu vai dzimumu
 ([darbs ar ierīcēm](docs/en/betrieb.md#device-operation)).
 
-- **Lietotne:** <https://motorbootslalom.github.io/alcatraz/> – darbojas caur GitHub Pages,
+- **Lietotne:** <https://alcatraz.boats/> – darbojas caur GitHub Pages,
   pēc pirmā apmeklējuma arī bez interneta.
-- **Viena faila versija:** [`alcatraz.html`](https://motorbootslalom.github.io/alcatraz/alcatraz.html) –
+- **Viena faila versija:** [`alcatraz.html`](https://alcatraz.boats/alcatraz.html) –
   viens HTML fails, kas ar dubultklikšķi darbojas bez interneta.
-- **Treniņš tiesnešiem:** <https://motorbootslalom.github.io/alcatraz/#/uebung> –
+- **Treniņš tiesnešiem:** <https://alcatraz.boats/#/uebung> –
   izmēģiniet datu ievadi tālrunī vai planšetdatorā bez savienojuma: izvēlieties noteikumus un sarakstu, tad parādās
   treniņa starti. Nekas netiek sūtīts. Saiti vislabāk atvērt tajā ierīcē, kuru vēlāk izmantosiet datu ievadei.
 
@@ -58,7 +58,7 @@ un ievadītajām vērtībām, nekad ar dzimšanas datumu vai dzimumu
   pēc vajadzības arī citās ierīcēs, izmantojot saiti ar QR kodu; starta atļauja arī pārī savienotā tālrunī.
 - **Tiesnešu ierīces:** tiesneši ievada savu sarakstu tālrunī vai planšetdatorā, nevis uz papīra –
   ar pogām, trases shēmā (“Attēls”) vai kā tabulu; papīru un ierīces var kombinēt.
-  Treniņš darbojas bez savienojuma: [atvērt treniņu](https://motorbootslalom.github.io/alcatraz/#/uebung).
+  Treniņš darbojas bez savienojuma: [atvērt treniņu](https://alcatraz.boats/#/uebung).
 - Lietotāja saskarne 13 valodās (josla pašā augšā), arābu valoda – no labās uz kreiso. Saraksti ir noteikumu valodā;
   pēc UIM noteikumiem tiesnešu protokoli, tiesnešu ierīces un tablo ir pieejami katrā no šīm valodām, protokoli arī
   divās valodās kopā ar angļu.

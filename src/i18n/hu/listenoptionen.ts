@@ -39,6 +39,7 @@ export default {
   'preview.rows': 'Mintasorok',
   'preview.sprache': 'Nyelv',
   'preview.sprache.eingeteilt': 'a beosztás szerint',
+  'preview.uebung': 'A versenybírók telefonon vagy táblagépen gyakorolhatják a rögzítést – olvassák be a QR-kódot a saját eszközükkel:',
   // „M“ wie „minta“ (Muster).
   'preview.numberPrefix': 'M',
   // Nach einer Zahl steht das Nomen in der Einzahl – beide Formen gleich (glossar/hu.yaml stil.zahlformen).

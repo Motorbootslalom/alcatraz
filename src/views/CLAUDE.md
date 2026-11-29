@@ -41,6 +41,7 @@ und hört auf den Handscanner. Ansichten lesen `state.value`, ändern nur per di
   `co-pilot-ausgleich` (SET_CO_PILOT_AUSGLEICH, R11-07; Namen und Gewichte im Block „Besetzung“ der Veranstaltung).
   Gemeinsame WKR-Bögen (R11-03, 26.11.2026; lib/wkrListen.ts gemeinsameBoegen): Meisterschaft `wkr-meisterschaft-gemeinsam`
   (aus ↔ gleich) und `wkr-meisterschaft-papier` (gleich ↔ alle), Club `wkr-club-gemeinsam`; `wkr-gemeinsam-folge` für beide.
+  Sprache des Code-Aushangs und der Laufzettel: components/ListenSpracheWahl.vue (art codes|laufzettel, auch in ListsView).
   Sprache des Code-Aushangs (Nutzer 28.11.2026, SP-01): `codes-sprache` unter dem Hinweis `listen-sprache` (Panel
   „Listen“), nur bei `spracheWaehlbar` (unter der DM nie) → SET_CODES_SPRACHE; Wahlen „wie das Regelwerk“ +
   lib/listensprache.ts codesSprachen (je Landessprache „L + English“, „L“, Eigennamen über sprachName), eine gemerkte,
@@ -84,7 +85,9 @@ und hört auf den Handscanner. Ansichten lesen `state.value`, ändern nur per di
 
 ## Fallen
 
-- Neue Einstellungen gehören hierher, nicht in die Fachansichten (Entscheidung des Nutzers). Bedienauswahl (Listenart,
+- Neue Einstellungen gehören hierher, nicht in die Fachansichten (Entscheidung des Nutzers). Ausnahme (29.11.2026): die
+  Sprache des Code-Aushangs und der Laufzettel steht zusätzlich im Reiter „Listen“ neben „Drucken“ – dieselbe Komponente
+  components/ListenSpracheWahl.vue, derselbe Wert. Bedienauswahl (Listenart,
   Parcours, Klasse, Lauf, Fassung, aufgeklappt) nicht in den AppState, sondern lib/merken.ts merke(key, vorgabe,
   { ueberNeuladen, gueltig }); die Listenart steht auch in der Adresse.
 - ListsView sperrt den Druck bei fehlenden/doppelten Startnummern – außer Gewichtsliste je Herkunft, Codes,

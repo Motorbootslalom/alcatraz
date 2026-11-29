@@ -101,7 +101,7 @@ die Feldtests.
   Zeit-Listen haben einen Ziffernblock, die Knoten eine Prüfliste am Tisch.
   Ein Pad zeigt mehrere Listen nebeneinander (quer je nach Breite bis zu vier, hochkant bis zu zwei).
   Die Probe sendet nichts, die Übung braucht kein Netz
-  (`#/uebung`, [Übung öffnen](https://motorbootslalom.github.io/alcatraz/#/uebung)).
+  (`#/uebung`, [Übung öffnen](https://alcatraz.boats/#/uebung)).
   Am Bedienrechner: Matrix Listen × Starts, Eingang für Rückfragen und Vorschläge, ◆ und „Papier ansehen“ in der
   Erfassung, Parcours-Ampel mit Auto-Modus in der Start-Freigabe.
   Werte vom Gerät gehen denselben Weg wie das Abtippen; eine belegte Zelle wird nie still überschrieben.

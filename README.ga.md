@@ -21,11 +21,11 @@ mar shampla uimhir rása, ainm, bunús agus aicme na dtiománaithe, ainmneacha n
 agus na luachanna a iontráladh, ach riamh dáta breithe ná gnéas
 ([reáchtáil na ngléasanna](docs/en/betrieb.md#device-operation)).
 
-- **Aip:** <https://motorbootslalom.github.io/alcatraz/> – ar fáil trí GitHub Pages,
+- **Aip:** <https://alcatraz.boats/> – ar fáil trí GitHub Pages,
   tar éis na chéad chuairte gan idirlíon freisin.
-- **Leagan i gcomhad amháin:** [`alcatraz.html`](https://motorbootslalom.github.io/alcatraz/alcatraz.html) –
+- **Leagan i gcomhad amháin:** [`alcatraz.html`](https://alcatraz.boats/alcatraz.html) –
   comhad HTML amháin a ritheann gan idirlíon le cliceáil dhúbailte.
-- **Cleachtadh d’oifigigh rása:** <https://motorbootslalom.github.io/alcatraz/#/uebung> –
+- **Cleachtadh d’oifigigh rása:** <https://alcatraz.boats/#/uebung> –
   bain triail as an iontráil ar fhón nó ar tháibléad gan cheangal: roghnaigh rialacha agus liosta, agus tagann
   tosuithe cleachtaidh ansin. Ní sheoltar aon rud. Is fearr an nasc a oscailt ar an ngléas a úsáidfear don iontráil
   níos déanaí.
@@ -58,7 +58,7 @@ agus na luachanna a iontráladh, ach riamh dáta breithe ná gnéas
   lucht féachana – más mian leat ar ghléasanna eile freisin trí nasc le cód QR; an cead tosaithe ar fhón péireáilte freisin.
 - **Gléasanna na n-oifigeach rása:** iontrálann na hoifigigh rása a liosta ar fhón nó ar tháibléad in áit páipéir –
   le cnaipí, ar léaráid an chúrsa (“Pictiúr”) nó mar thábla; is féidir páipéar agus gléasanna a mheascadh.
-  Oibríonn an cleachtadh gan cheangal: [oscail an cleachtadh](https://motorbootslalom.github.io/alcatraz/#/uebung).
+  Oibríonn an cleachtadh gan cheangal: [oscail an cleachtadh](https://alcatraz.boats/#/uebung).
 - Comhéadan i 13 theanga (an barra ar fad thuas), Araibis ó dheis go clé. Bíonn na liostaí i dteanga na
   rialacha; faoi UIM bíonn bileoga na n-oifigeach rása, a ngléasanna agus an clár taispeána ar fáil i ngach ceann de
   na teangacha sin, na bileoga dátheangach le Béarla freisin.

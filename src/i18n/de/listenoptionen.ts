@@ -35,6 +35,7 @@ export default {
   'preview.rows': 'Muster-Zeilen',
   'preview.sprache': 'Sprache',
   'preview.sprache.eingeteilt': 'wie eingeteilt',
+  'preview.uebung': 'Die Wettkampfrichter können die Eingabe auf Handy oder Pad üben – QR-Code mit dem eigenen Gerät scannen:',
   'preview.numberPrefix': 'M',
   'preview.count': '{n} Liste | {n} Listen',
   'preview.countParallel': '{n} Liste des Parallel-Slaloms | {n} Listen des Parallel-Slaloms',

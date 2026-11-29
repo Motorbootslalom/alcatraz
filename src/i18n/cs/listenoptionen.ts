@@ -36,6 +36,7 @@ export default {
   'preview.rows': 'Ukázkové řádky',
   'preview.sprache': 'Jazyk',
   'preview.sprache.eingeteilt': 'podle rozdělení',
+  'preview.uebung': 'Rozhodčí si mohou zadávání vyzkoušet na telefonu nebo tabletu – naskenujte QR kód vlastním zařízením:',
   'preview.numberPrefix': 'U',
   'preview.count': '{n} seznam | {n} seznamy | {n} seznamů',
   'preview.countParallel': '{n} seznam paralelního slalomu | {n} seznamy paralelního slalomu | {n} seznamů paralelního slalomu',

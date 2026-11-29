@@ -21,11 +21,11 @@ napríklad štartové číslo, meno, príslušnosť a triedu jazdcov, mená spol
 a zadané hodnoty, nikdy dátum narodenia ani pohlavie
 ([prevádzka zariadení](docs/en/betrieb.md#device-operation)).
 
-- **Aplikácia:** <https://motorbootslalom.github.io/alcatraz/> – beží na GitHub Pages,
+- **Aplikácia:** <https://alcatraz.boats/> – beží na GitHub Pages,
   po prvej návšteve aj bez internetu.
-- **Verzia v jednom súbore:** [`alcatraz.html`](https://motorbootslalom.github.io/alcatraz/alcatraz.html) –
+- **Verzia v jednom súbore:** [`alcatraz.html`](https://alcatraz.boats/alcatraz.html) –
   jediný súbor HTML, ktorý sa dvojklikom spustí aj bez internetu.
-- **Cvičenie pre rozhodcov:** <https://motorbootslalom.github.io/alcatraz/#/uebung> –
+- **Cvičenie pre rozhodcov:** <https://alcatraz.boats/#/uebung> –
   vyskúšajte si zadávanie na telefóne alebo tablete bez pripojenia: zvoľte pravidlá a zoznam, potom sa objavia cvičné
   štarty. Nič sa neodosiela. Odkaz najlepšie otvorte na zariadení, na ktorom budete neskôr zadávať.
 
@@ -59,7 +59,7 @@ a zadané hodnoty, nikdy dátum narodenia ani pohlavie
   telefóne.
 - **Zariadenia rozhodcov:** rozhodcovia zadávajú svoj zoznam na telefóne alebo tablete namiesto na papier –
   tlačidlami, na nákrese trate („Obrázok“) alebo ako tabuľku; papier a zariadenia sa dajú kombinovať.
-  Cvičenie funguje bez pripojenia: [otvoriť cvičenie](https://motorbootslalom.github.io/alcatraz/#/uebung).
+  Cvičenie funguje bez pripojenia: [otvoriť cvičenie](https://alcatraz.boats/#/uebung).
 - Používateľské rozhranie v 13 jazykoch (lišta úplne hore), arabčina sprava doľava. Zoznamy sú v jazyku pravidiel;
   podľa UIM sú hárky rozhodcov, zariadenia rozhodcov a informačná tabuľa v každom z týchto jazykov, hárky aj
   dvojjazyčne s angličtinou.

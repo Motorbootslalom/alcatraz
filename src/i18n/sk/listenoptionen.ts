@@ -39,6 +39,7 @@ export default {
   'preview.rows': 'Ukážkové riadky',
   'preview.sprache': 'Jazyk',
   'preview.sprache.eingeteilt': 'podľa rozdelenia',
+  'preview.uebung': 'Rozhodcovia si môžu zadávanie vyskúšať na telefóne alebo tablete – naskenujte QR kód vlastným zariadením:',
   // Wie M (Muster) bzw. S (Sample): U wie „ukážka“.
   'preview.numberPrefix': 'U',
   'preview.count': '{n} zoznam | {n} zoznamy | {n} zoznamov',
