@@ -20,6 +20,8 @@
 # „Sn. chearnach“ (Glossar reef_knot) und „Pion.“ (Glossar penalty).
 # Die Wörter hin, rueck, seiteA, seiteB, seiteAlang, seiteBlang und iahinweis im Hinweis
 # `blickrichtung` sind Tokens (config/build.ts resolveTokens) und bleiben stehen.
+# Die Legende nennt die Spalte, wie ihr Kopf heißt: „Start = …“, nicht „Tosú = …“ (Kopf bleibt
+# „Start“, A-22; Sichtprüfung der Bilder 29.11.2026).
 uebersetzungen:
   ga:
     hinweise:
@@ -28,7 +30,7 @@ uebersetzungen:
         1ú carachtar = treo: hin = amach, rueck = ar ais
         2ú carachtar = taobh: seiteA = seiteAlang, seiteB = seiteBlang
         iahinweis
-        Tosú = teagmháil le baoithe an gheata isteach · Ceann scríbe = teagmháil le baoithe an gheata amach (taobh amháin)
+        Start = teagmháil le baoithe an gheata isteach · Ceann scríbe = teagmháil le baoithe an gheata amach (taobh amháin)
         Pionós: in aghaidh gach baoi a mbuailtear leis (lasmuigh den ainliú freisin) = 5
       knoten: "Pionós: 5 in aghaidh gach snaidhme nach ndearnadh i gceart"
       parcours: "Ní bhreathnaítear ach ar an ráschúrsa féin – gan teagmháil le baoithe!"

@@ -78,6 +78,11 @@ Es fehlen die Urkunden-Daten (gedacht als CSV/XLSX für Serienbriefe, Entscheidu
 
 ## Stand
 
+**Sprachen (29.11.2026):** dreizehn – Deutsch, English, Čeština, Slovenčina, Polski, Hrvatski, Magyar, Lietuvių, Latviešu,
+Eesti, Suomi, Gaeilge und Arabisch (von rechts nach links; Parcours, Zeiten und Codes bleiben ungespiegelt). Der
+Code-Aushang gibt es in English + Landessprache und nur in der Landessprache, die Beispielansicht der WKR-Listen in
+jeder Sprache der Einteilung; README mit eigenen Bildern je Sprache.
+
 Stand 27.11.2026. Gebaut und mit Tests geprüft ist, was die Etappen E1–E8 und W1–W5 vorsahen; offen sind vor allem
 die Feldtests.
 
@@ -116,6 +121,9 @@ die Feldtests.
 
 ## Was offen ist
 
+- **Sprachen:** Dreizehn Sprachen (Stand 29.11.2026). Die elf neuen Übersetzungen und die README in diesen Sprachen
+  sind maschinell erstellt, ohne Muttersprachler geprüft und vorläufig; die Auslegungen dazu (`SPRACH_ANNAHMEN`,
+  `SG1`–`SG6`) sind vom Nutzer zu bestätigen, die Fragen stehen in Runde 15.
 - **Feldtests** ([feldtest.md](feldtest.md)): der Gerätebetrieb mit echten Handys und dem echten ntfy-Server
   (Lese-Links, Koppeln, Start-Freigabe vom Handy, Hintergrund, Wake Lock, iPhone, Kontingent) und die WKR-Masken auf
   Handy und Pad (Handschuhe, Sonne, Trefferkreise im Bild, Knoten am Tisch, Zeitnahme, Tabelle).

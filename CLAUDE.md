@@ -276,10 +276,10 @@ Laden: persistenz/storage.ts bzw. backup.ts → state/migrate.ts migrate() → L
   Fixtures, Doku, Bildern (Ausnahme: einzelne Vornamen in der Doku, 16.11.2026); keine Pfade zu privaten Dateien
   außerhalb des Repos. Tests mit erfundenen Daten (data/names.ts, data/clubs.ts, Muster `Vor1`/`Nach1`/'Musterclub'),
   Hilfen in src/testHilfen.ts.
-- Doku (24.11.2026; Sprachen 28.11.2026, SP-03, noch zu bestätigen): README je Sprache mit Katalog – README.md (deutsch,
-  Startseite), README.<id>.md für jede weitere – mit eigenen Bildern docs/bilder/<id>/; die übrige Doku bleibt
-  zweisprachig: docs/<name>.md + docs/en/<name>.md (außer entscheidungen, plan-*, vorschlag-*); Änderungen immer in
-  allen Sprachen der Datei. Ganz oben je Datei die Sprachleiste (`Deutsch · [English](en/<name>.md)`; in den READMEs
+- Doku (24.11.2026; Sprachen 28./29.11.2026, SP-03, noch zu bestätigen): README in dreizehn Sprachen – README.md (deutsch,
+  Startseite), README.<id>.md für jede weitere – mit eigenen Bildern docs/bilder/<id>/; Änderungen an der README in
+  allen dreizehn; docs/ bleibt zweisprachig: docs/<name>.md + docs/en/<name>.md (außer entscheidungen, plan-*,
+  vorschlag-*); Änderungen dort immer in beiden Sprachen. Ganz oben je Datei die Sprachleiste (`Deutsch · [English](en/<name>.md)`; in den READMEs
   alle Sprachen mit Katalog in der Folge der Sprachwahl, die eigene ohne Link). Geprüft von src/doku.test.ts; Regeln für
   Doku und Bilder: docs/technik.md „Doku und Bilder“.
 - Stil: keine Semikolons, einfache Anführungszeichen, 2 Leerzeichen, Kommentare auf Deutsch und mit dem Warum.

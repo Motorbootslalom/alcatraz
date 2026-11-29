@@ -80,6 +80,11 @@ Still missing are the certificate data (intended as CSV/XLSX for mail merge, dec
 
 ## Current status
 
+**Languages (29.11.2026):** thirteen – Deutsch, English, Čeština, Slovenčina, Polski, Hrvatski, Magyar, Lietuvių,
+Latviešu, Eesti, Suomi, Gaeilge and Arabic (right to left; course, times and codes are not mirrored). The code notice
+exists in English + national language and in the national language only, the sample view of the race officials' lists
+in every language of the assignment; README with its own images per language.
+
 As of 27.11.2026. Built and checked by tests is what stages E1–E8 and W1–W5 provided for; what is open is mainly the
 field tests.
 
@@ -124,6 +129,9 @@ field tests.
 
 ## What is still open
 
+- **Languages:** Thirteen languages (as of 29.11.2026). The eleven new translations and the README in these languages
+  are machine-made, not checked by native speakers and provisional; the interpretations (`SPRACH_ANNAHMEN`,
+  `SG1`–`SG6`) are for the user to confirm, the questions are in round 15.
 - **Field tests** ([feldtest.md](feldtest.md)): device operation with real phones and the real ntfy server
   (read-only links, pairing, start release from the phone, background, Wake Lock, iPhone, quota) and the race
   officials' forms on phone and pad (gloves, sun, hit circles in the picture, knots at the table, timing, table).

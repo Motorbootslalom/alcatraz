@@ -71,19 +71,19 @@
 
 تعرض جميع الصور بيانات تجريبية وهمية من التطبيق (فعالية UIM «Harbour Cup»، والانتماء: الدولة؛
 والسلالوم المتوازي موجود تحت UIM فقط).
-النقر يفتح الصورة بالحجم الكامل؛ جميع الصور: <span dir="ltr">[docs/bilder/en/](docs/bilder/en/)</span>.
+النقر يفتح الصورة بالحجم الكامل؛ جميع الصور: <span dir="ltr">[docs/bilder/ar/](docs/bilder/ar/)</span>.
 
 **قبل المسابقة**
 
 <table>
 <tr>
-<td valign="top" width="260"><a href="docs/bilder/en/starter.png"><img src="docs/bilder/en/starter.png"
+<td valign="top" width="260"><a href="docs/bilder/ar/starter.png"><img src="docs/bilder/ar/starter.png"
 width="260" alt="تبويب المتسابقين: الفئات مع أرقام المتسابقين والأسماء والدولة مع العلم"></a>
 <br>المتسابقون حسب الفئة، مع أرقام المتسابقين والانتماء</td>
-<td valign="top" width="260"><a href="docs/bilder/en/verzahnung.png"><img src="docs/bilder/en/verzahnung.png"
+<td valign="top" width="260"><a href="docs/bilder/ar/verzahnung.png"><img src="docs/bilder/ar/verzahnung.png"
 width="260" alt="التناوب: الفئات على حارات مضمار، مقفل"></a>
 <br>التناوب بين الفئات، مقفل</td>
-<td valign="top" width="220"><a href="docs/bilder/en/wkr-bogen.png"><img src="docs/bilder/en/wkr-bogen.png"
+<td valign="top" width="220"><a href="docs/bilder/ar/wkr-bogen.png"><img src="docs/bilder/ar/wkr-bogen.png"
 width="220" alt="استمارة حكم السباق لقائمة بوابات مع رمز QR ومفتاح حالات الاستبعاد ومخطط المسار"></a>
 <br>استمارة حكم السباق مع رمز QR ومخطط المسار</td>
 </tr>
@@ -93,26 +93,26 @@ width="220" alt="استمارة حكم السباق لقائمة بوابات م
 
 <table>
 <tr>
-<td valign="top" width="260"><a href="docs/bilder/en/start-freigabe.png"><img src="docs/bilder/en/start-freigabe.png"
+<td valign="top" width="260"><a href="docs/bilder/ar/start-freigabe.png"><img src="docs/bilder/ar/start-freigabe.png"
 width="260" alt="التشغيل، إذن الانطلاق على حاسوب التشغيل مع انطلاقة جارية"></a>
 <br>إذن الانطلاق على حاسوب التشغيل</td>
-<td valign="top" width="260"><a href="docs/bilder/en/anzeigetafel.png"><img src="docs/bilder/en/anzeigetafel.png"
+<td valign="top" width="260"><a href="docs/bilder/ar/anzeigetafel.png"><img src="docs/bilder/ar/anzeigetafel.png"
 width="260" alt="لوحة العرض في النافذة الثانية، بالعرض، نص أبيض على أسود"></a>
 <br>لوحة العرض في النافذة الثانية</td>
-<td valign="top" width="180"><a href="docs/bilder/en/zuschauer.png"><img src="docs/bilder/en/zuschauer.png"
+<td valign="top" width="180"><a href="docs/bilder/ar/zuschauer.png"><img src="docs/bilder/ar/zuschauer.png"
 width="180" alt="قائمة المتفرجين بعرض الهاتف"></a>
 <br>قائمة المتفرجين على الهاتف</td>
 </tr>
 </table>
 <table>
 <tr>
-<td valign="top" width="180"><a href="docs/bilder/en/wkr-handy.png"><img src="docs/bilder/en/wkr-handy.png"
+<td valign="top" width="180"><a href="docs/bilder/ar/wkr-handy.png"><img src="docs/bilder/ar/wkr-handy.png"
 width="180" alt="واجهة إدخال حكم السباق على الهاتف، بالطول"></a>
 <br>واجهة إدخال حكم السباق على الهاتف</td>
-<td valign="top" width="300"><a href="docs/bilder/en/wkr-pad-bild.png"><img src="docs/bilder/en/wkr-pad-bild.png"
+<td valign="top" width="300"><a href="docs/bilder/ar/wkr-pad-bild.png"><img src="docs/bilder/ar/wkr-pad-bild.png"
 width="300" alt="واجهة «الصورة» لحكم السباق على الجهاز اللوحي، بالعرض، مع مخطط المسار"></a>
 <br>واجهة «الصورة» لحكم السباق على الجهاز اللوحي</td>
-<td valign="top" width="260"><a href="docs/bilder/en/erfassung.png"><img src="docs/bilder/en/erfassung.png"
+<td valign="top" width="260"><a href="docs/bilder/ar/erfassung.png"><img src="docs/bilder/ar/erfassung.png"
 width="260" alt="إدخال البيانات: استمارة حكم السباق كجدول إدخال مع القيم"></a>
 <br>إدخال البيانات: الاستمارة كجدول إدخال</td>
 </tr>

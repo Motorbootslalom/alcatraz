@@ -907,8 +907,13 @@
   gap: var(--wkr-abstand);
 }
 
+/* Seitlich knapper als .wkr-knopf (Sichtprüfung der Bilder 29.11.2026): „TAGASISÕIT · 0“ (Estnisch, Glossar return_run –
+   kürzer geht es nicht, „TAGASI“ hieße „zurück“) passte auf 390 px nicht und brach die Zahl allein in die zweite Zeile.
+   Der Text steht mittig, was schon passte (Deutsch, Englisch), bleibt also, wo es war. */
 .wkr-bojen-weg-knopf {
   font-weight: 800;
+  padding-left: 6px;
+  padding-right: 6px;
 }
 
 .wkr-bojen-kopf {

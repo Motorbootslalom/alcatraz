@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import type { OeffentlicheSicht, SichtBereich, SichtKlasse, SichtStart, SichtStarter } from '../../types'
-import { richtungVon, tIn, type MessageKey } from '../../i18n'
+import { bidiIsoliert, mitRtlTeil, richtungVon, tIn, type MessageKey } from '../../i18n'
 import { vFit, vFitBlock, vFitZeilen } from '../../lib/fit'
 import HerkunftText from '../HerkunftText.vue'
 
@@ -96,7 +96,11 @@ function davorText(s: SichtStart | null): string {
     return [paar.seiten.map((x) => x.startNr ?? '–').join(' / '), paar.klassen.map((k) => k.titel).join(' / ')].filter(Boolean).join(' · ')
   }
   const d = beschreibe(s)
-  return d ? [d.startNr, d.klasse?.titel, d.name].filter(Boolean).join(' · ') : ''
+  // Von rechts nach links jedes Stück in Bidi-Isolierung (RTL4; Sichtprüfung der Bilder 29.11.2026): Sonst verschmölzen
+  // „الفئة Dolphin · Fiete Stein“ die lateinischen Teile samt Punkt zu einem Lauf, und „Dolphin“ stünde am anderen Ende
+  // der Zeile, fern von „الفئة“. Für jede Sprache von links nach rechts Zeichen für Zeichen wie vorher.
+  const stueck = mitRtlTeil(props.sicht.sprache) ? bidiIsoliert : (x: string) => x
+  return d ? [d.startNr, d.klasse?.titel, d.name].filter((x): x is string => !!x).map(stueck).join(' · ') : ''
 }
 
 // Ein Paar, von dem keine Seite mehr in der Sicht steht (beide gelöscht), zeigt „bereit“ – wie ein gelöschter Starter.

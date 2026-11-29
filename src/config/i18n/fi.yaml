@@ -20,6 +20,8 @@
 # (hin, rueck, seiteA, seiteB, seiteAlang, seiteBlang, iahinweis) bleiben stehen – config/build.ts
 # resolveTokens ersetzt sie als ganze Wörter. Spaltenköpfe sind Kurztexte: höchstens
 # max(1,5 × en, en + 6) Zeichen (scripts/sprachen-bericht.ts).
+# Die Legende nennt die Spalte, wie ihr Kopf heißt: „Start = …“, nicht „Lähtö = …“ (Kopf bleibt
+# „Start“, A-22; Sichtprüfung der Bilder 29.11.2026).
 uebersetzungen:
   fi:
     hinweise:
@@ -28,7 +30,7 @@ uebersetzungen:
         1. merkki = ajosuunta: hin = menomatka, rueck = paluumatka
         2. merkki = puoli: seiteA = seiteAlang, seiteB = seiteBlang
         iahinweis
-        Lähtö = lähtöportin poijun kosketus · Maali = maaliportin poijun kosketus (vain puoli)
+        Start = lähtöportin poijun kosketus · Maali = maaliportin poijun kosketus (vain puoli)
         Virhepisteet: jokaisesta kosketetusta poijusta (myös liikkeen ulkopuolella) = 5
       knoten: "Virhepisteet: 5 jokaisesta väärin tehdystä solmusta"
       parcours: "Tarkkaillaan vain varsinaista kilparataa – ei poijujen kosketuksia!"

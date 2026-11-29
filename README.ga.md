@@ -70,19 +70,19 @@ Na sonraí go léir (i mBéarla): [docs/en/funktionen.md](docs/en/funktionen.md)
 
 Taispeánann na híomhánna go léir sonraí samplacha cumtha ón aip (imeacht UIM “Harbour Cup”, bunús de réir tíre;
 níl an slalom comhthreomhar ann ach faoi UIM), go fóill sa leagan Béarla.
-Osclaíonn cliceáil an íomhá ina méid iomlán; na híomhánna go léir: [docs/bilder/en/](docs/bilder/en/).
+Osclaíonn cliceáil an íomhá ina méid iomlán; na híomhánna go léir: [docs/bilder/ga/](docs/bilder/ga/).
 
 **Roimh an gcomórtas**
 
 <table>
 <tr>
-<td valign="top" width="260"><a href="docs/bilder/en/starter.png"><img src="docs/bilder/en/starter.png"
+<td valign="top" width="260"><a href="docs/bilder/ga/starter.png"><img src="docs/bilder/ga/starter.png"
 width="260" alt="Cluaisín Tiománaithe: aicmí le huimhreacha rása, ainmneacha agus tír le bratach"></a>
 <br>Tiománaithe de réir aicme, le huimhreacha rása agus bunús</td>
-<td valign="top" width="260"><a href="docs/bilder/en/verzahnung.png"><img src="docs/bilder/en/verzahnung.png"
+<td valign="top" width="260"><a href="docs/bilder/ga/verzahnung.png"><img src="docs/bilder/ga/verzahnung.png"
 width="260" alt="Idirfhí: aicmí ar lánaí ráschúrsa, faoi ghlas"></a>
 <br>Idirfhí na n-aicmí, faoi ghlas</td>
-<td valign="top" width="220"><a href="docs/bilder/en/wkr-bogen.png"><img src="docs/bilder/en/wkr-bogen.png"
+<td valign="top" width="220"><a href="docs/bilder/ga/wkr-bogen.png"><img src="docs/bilder/ga/wkr-bogen.png"
 width="220" alt="Bileog oifigigh rása do liosta geata le cód QR, eochair na litreacha dícháilithe agus léaráid an chúrsa"></a>
 <br>Bileog oifigigh rása le cód QR agus léaráid an chúrsa</td>
 </tr>
@@ -92,26 +92,26 @@ width="220" alt="Bileog oifigigh rása do liosta geata le cód QR, eochair na li
 
 <table>
 <tr>
-<td valign="top" width="260"><a href="docs/bilder/en/start-freigabe.png"><img src="docs/bilder/en/start-freigabe.png"
+<td valign="top" width="260"><a href="docs/bilder/ga/start-freigabe.png"><img src="docs/bilder/ga/start-freigabe.png"
 width="260" alt="Reáchtáil, cead tosaithe ar an ríomhaire rialaithe le tosú ar siúl"></a>
 <br>Cead tosaithe ar an ríomhaire rialaithe</td>
-<td valign="top" width="260"><a href="docs/bilder/en/anzeigetafel.png"><img src="docs/bilder/en/anzeigetafel.png"
+<td valign="top" width="260"><a href="docs/bilder/ga/anzeigetafel.png"><img src="docs/bilder/ga/anzeigetafel.png"
 width="260" alt="Clár taispeána sa dara fuinneog, tírdhreach, téacs bán ar dhubh"></a>
 <br>Clár taispeána sa dara fuinneog</td>
-<td valign="top" width="180"><a href="docs/bilder/en/zuschauer.png"><img src="docs/bilder/en/zuschauer.png"
+<td valign="top" width="180"><a href="docs/bilder/ga/zuschauer.png"><img src="docs/bilder/ga/zuschauer.png"
 width="180" alt="Liosta don lucht féachana ar leithead fóin"></a>
 <br>Liosta don lucht féachana ar an bhfón</td>
 </tr>
 </table>
 <table>
 <tr>
-<td valign="top" width="180"><a href="docs/bilder/en/wkr-handy.png"><img src="docs/bilder/en/wkr-handy.png"
+<td valign="top" width="180"><a href="docs/bilder/ga/wkr-handy.png"><img src="docs/bilder/ga/wkr-handy.png"
 width="180" alt="Foirm oifigigh rása ar an bhfón, portráid"></a>
 <br>Foirm oifigigh rása ar an bhfón</td>
-<td valign="top" width="300"><a href="docs/bilder/en/wkr-pad-bild.png"><img src="docs/bilder/en/wkr-pad-bild.png"
+<td valign="top" width="300"><a href="docs/bilder/ga/wkr-pad-bild.png"><img src="docs/bilder/ga/wkr-pad-bild.png"
 width="300" alt="Foirm oifigigh rása Pictiúr ar an táibléad, tírdhreach, le léaráid an chúrsa"></a>
 <br>Foirm oifigigh rása “Pictiúr” ar an táibléad</td>
-<td valign="top" width="260"><a href="docs/bilder/en/erfassung.png"><img src="docs/bilder/en/erfassung.png"
+<td valign="top" width="260"><a href="docs/bilder/ga/erfassung.png"><img src="docs/bilder/ga/erfassung.png"
 width="260" alt="Iontráil sonraí: bileog oifigigh rása mar thábla iontrála le luachanna"></a>
 <br>Iontráil sonraí: an bhileog mar thábla iontrála</td>
 </tr>

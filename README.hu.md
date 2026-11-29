@@ -73,19 +73,19 @@ Minden részlet (angolul): [docs/en/funktionen.md](docs/en/funktionen.md).
 
 Minden kép az alkalmazás kitalált mintaadatait mutatja („Harbour Cup” UIM-rendezvény, hovatartozás: ország;
 a párhuzamos szlalom csak UIM szerint létezik), egyelőre angol változatban.
-Kattintásra a kép teljes méretben nyílik meg; az összes kép: [docs/bilder/en/](docs/bilder/en/).
+Kattintásra a kép teljes méretben nyílik meg; az összes kép: [docs/bilder/hu/](docs/bilder/hu/).
 
 **A verseny előtt**
 
 <table>
 <tr>
-<td valign="top" width="260"><a href="docs/bilder/en/starter.png"><img src="docs/bilder/en/starter.png"
+<td valign="top" width="260"><a href="docs/bilder/hu/starter.png"><img src="docs/bilder/hu/starter.png"
 width="260" alt="Versenyzők fül: kategóriák rajtszámokkal, nevekkel és országgal, zászlóval"></a>
 <br>Versenyzők kategóriánként, rajtszámmal és hovatartozással</td>
-<td valign="top" width="260"><a href="docs/bilder/en/verzahnung.png"><img src="docs/bilder/en/verzahnung.png"
+<td valign="top" width="260"><a href="docs/bilder/hu/verzahnung.png"><img src="docs/bilder/hu/verzahnung.png"
 width="260" alt="Összefésülés: kategóriák egy pálya sávjain, zárolva"></a>
 <br>A kategóriák összefésülése, zárolva</td>
-<td valign="top" width="220"><a href="docs/bilder/en/wkr-bogen.png"><img src="docs/bilder/en/wkr-bogen.png"
+<td valign="top" width="220"><a href="docs/bilder/hu/wkr-bogen.png"><img src="docs/bilder/hu/wkr-bogen.png"
 width="220" alt="Egy kapulista versenybírói lapja QR-kóddal, a kizárások jelmagyarázatával és pályarajzzal"></a>
 <br>Versenybírói lap QR-kóddal és pályarajzzal</td>
 </tr>
@@ -95,26 +95,26 @@ width="220" alt="Egy kapulista versenybírói lapja QR-kóddal, a kizárások je
 
 <table>
 <tr>
-<td valign="top" width="260"><a href="docs/bilder/en/start-freigabe.png"><img src="docs/bilder/en/start-freigabe.png"
+<td valign="top" width="260"><a href="docs/bilder/hu/start-freigabe.png"><img src="docs/bilder/hu/start-freigabe.png"
 width="260" alt="Lebonyolítás, rajtengedély a központi számítógépen egy folyamatban lévő rajttal"></a>
 <br>Rajtengedély a központi számítógépen</td>
-<td valign="top" width="260"><a href="docs/bilder/en/anzeigetafel.png"><img src="docs/bilder/en/anzeigetafel.png"
+<td valign="top" width="260"><a href="docs/bilder/hu/anzeigetafel.png"><img src="docs/bilder/hu/anzeigetafel.png"
 width="260" alt="Kijelzőtábla a második ablakban, fekvő helyzetben, fekete alapon fehér betűkkel"></a>
 <br>Kijelzőtábla a második ablakban</td>
-<td valign="top" width="180"><a href="docs/bilder/en/zuschauer.png"><img src="docs/bilder/en/zuschauer.png"
+<td valign="top" width="180"><a href="docs/bilder/hu/zuschauer.png"><img src="docs/bilder/hu/zuschauer.png"
 width="180" alt="Nézői lista telefonszélességben"></a>
 <br>Nézői lista a telefonon</td>
 </tr>
 </table>
 <table>
 <tr>
-<td valign="top" width="180"><a href="docs/bilder/en/wkr-handy.png"><img src="docs/bilder/en/wkr-handy.png"
+<td valign="top" width="180"><a href="docs/bilder/hu/wkr-handy.png"><img src="docs/bilder/hu/wkr-handy.png"
 width="180" alt="Versenybírói beviteli felület a telefonon, álló helyzetben"></a>
 <br>Versenybírói beviteli felület a telefonon</td>
-<td valign="top" width="300"><a href="docs/bilder/en/wkr-pad-bild.png"><img src="docs/bilder/en/wkr-pad-bild.png"
+<td valign="top" width="300"><a href="docs/bilder/hu/wkr-pad-bild.png"><img src="docs/bilder/hu/wkr-pad-bild.png"
 width="300" alt="A Kép nevű versenybírói felület a táblagépen, fekvő helyzetben, pályarajzzal"></a>
 <br>A „Kép” versenybírói felület a táblagépen</td>
-<td valign="top" width="260"><a href="docs/bilder/en/erfassung.png"><img src="docs/bilder/en/erfassung.png"
+<td valign="top" width="260"><a href="docs/bilder/hu/erfassung.png"><img src="docs/bilder/hu/erfassung.png"
 width="260" alt="Adatrögzítés: egy versenybírói lap rögzítési táblázatként, értékekkel"></a>
 <br>Adatrögzítés: a lap rögzítési táblázatként</td>
 </tr>

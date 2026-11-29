@@ -24,6 +24,9 @@ const BILDER = join(DOCS, 'bilder')
 const BILD_HOECHSTENS = 250_000
 
 /** Die Doku in docs/ selbst ist deutsch (Projektkarte); jede weitere Doku-Sprache hat einen Ordner docs/<id>/. */
+/** Englische Bilder, die alle READMEs teilen (Listen unter UIM sind englisch). */
+const GETEILTE_BILDER = ['wertungsliste.png', 'mannschaftswertung.png', 'parallel-results.png', 'laufzettel.png']
+
 const DOKU_GRUND: SprachCode = 'de'
 
 /** Nur deutsch, ohne Sprachleiste: Arbeitsprotokolle mit Zitaten (Projektkarte „Doku zweisprachig“). */
@@ -188,6 +191,10 @@ describe('Bilder und Verweise (docs/technik.md „Doku und Bilder“)', () => {
     for (const id of weitere) expect(namen(id), `docs/bilder/${id}/`).toEqual(namen(grund))
     const readme = sortiert(bilderVon(join(WURZEL, 'README.md')))
     expect(namen(grund)).toEqual(expect.arrayContaining(readme))
-    for (const id of ordnerIn(BILDER)) if (!dokuSprachen().includes(id as SprachCode)) expect(namen(id), `docs/bilder/${id}/`).toEqual(readme)
+    // Die übrigen Sprachen haben genau die neun eigenen Bilder; die Wertungslisten und Laufzettel zeigt ihre README aus
+    // docs/bilder/en/ (englisch, geteilt – Nachtrag Plan Sprachen 29.11.2026).
+    const eigene = readme.filter((n) => !GETEILTE_BILDER.includes(n))
+    expect(eigene).toHaveLength(9)
+    for (const id of ordnerIn(BILDER)) if (!dokuSprachen().includes(id as SprachCode)) expect(namen(id), `docs/bilder/${id}/`).toEqual(eigene)
   })
 })

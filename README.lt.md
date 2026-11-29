@@ -71,19 +71,19 @@ Visos smulkmenos (anglų kalba): [docs/en/funktionen.md](docs/en/funktionen.md).
 
 Visuose paveikslėliuose – išgalvoti programos pavyzdiniai duomenys (UIM varžybos „Harbour Cup“, atstovavimas – šalis;
 lygiagretusis slalomas yra tik pagal UIM), kol kas angliškoje versijoje.
-Spustelėjus paveikslėlis atsidaro visu dydžiu; visi paveikslėliai: [docs/bilder/en/](docs/bilder/en/).
+Spustelėjus paveikslėlis atsidaro visu dydžiu; visi paveikslėliai: [docs/bilder/lt/](docs/bilder/lt/).
 
 **Prieš varžybas**
 
 <table>
 <tr>
-<td valign="top" width="260"><a href="docs/bilder/en/starter.png"><img src="docs/bilder/en/starter.png"
+<td valign="top" width="260"><a href="docs/bilder/lt/starter.png"><img src="docs/bilder/lt/starter.png"
 width="260" alt="Skirtukas Vairuotojai: klasės su starto numeriais, vardais ir šalimi su vėliava"></a>
 <br>Vairuotojai pagal klases, su starto numeriais ir atstovavimu</td>
-<td valign="top" width="260"><a href="docs/bilder/en/verzahnung.png"><img src="docs/bilder/en/verzahnung.png"
+<td valign="top" width="260"><a href="docs/bilder/lt/verzahnung.png"><img src="docs/bilder/lt/verzahnung.png"
 width="260" alt="Kaitaliojimas: klasės distancijos srautuose, užfiksuota"></a>
 <br>Klasių kaitaliojimas, užfiksuotas</td>
-<td valign="top" width="220"><a href="docs/bilder/en/wkr-bogen.png"><img src="docs/bilder/en/wkr-bogen.png"
+<td valign="top" width="220"><a href="docs/bilder/lt/wkr-bogen.png"><img src="docs/bilder/lt/wkr-bogen.png"
 width="220" alt="Vartų sąrašo teisėjo protokolas su QR kodu, diskvalifikacijų legenda ir trasos schema"></a>
 <br>Teisėjo protokolas su QR kodu ir trasos schema</td>
 </tr>
@@ -93,26 +93,26 @@ width="220" alt="Vartų sąrašo teisėjo protokolas su QR kodu, diskvalifikacij
 
 <table>
 <tr>
-<td valign="top" width="260"><a href="docs/bilder/en/start-freigabe.png"><img src="docs/bilder/en/start-freigabe.png"
+<td valign="top" width="260"><a href="docs/bilder/lt/start-freigabe.png"><img src="docs/bilder/lt/start-freigabe.png"
 width="260" alt="Eiga: starto leidimas valdymo kompiuteryje, vyksta startas"></a>
 <br>Starto leidimas valdymo kompiuteryje</td>
-<td valign="top" width="260"><a href="docs/bilder/en/anzeigetafel.png"><img src="docs/bilder/en/anzeigetafel.png"
+<td valign="top" width="260"><a href="docs/bilder/lt/anzeigetafel.png"><img src="docs/bilder/lt/anzeigetafel.png"
 width="260" alt="Švieslentė antrame lange, gulsčia, balti rašmenys juodame fone"></a>
 <br>Švieslentė antrame lange</td>
-<td valign="top" width="180"><a href="docs/bilder/en/zuschauer.png"><img src="docs/bilder/en/zuschauer.png"
+<td valign="top" width="180"><a href="docs/bilder/lt/zuschauer.png"><img src="docs/bilder/lt/zuschauer.png"
 width="180" alt="Žiūrovų sąrašas telefono pločio ekrane"></a>
 <br>Žiūrovų sąrašas telefone</td>
 </tr>
 </table>
 <table>
 <tr>
-<td valign="top" width="180"><a href="docs/bilder/en/wkr-handy.png"><img src="docs/bilder/en/wkr-handy.png"
+<td valign="top" width="180"><a href="docs/bilder/lt/wkr-handy.png"><img src="docs/bilder/lt/wkr-handy.png"
 width="180" alt="Teisėjo forma telefone, stačia"></a>
 <br>Teisėjo forma telefone</td>
-<td valign="top" width="300"><a href="docs/bilder/en/wkr-pad-bild.png"><img src="docs/bilder/en/wkr-pad-bild.png"
+<td valign="top" width="300"><a href="docs/bilder/lt/wkr-pad-bild.png"><img src="docs/bilder/lt/wkr-pad-bild.png"
 width="300" alt="Teisėjo forma Paveikslėlis planšetėje, gulsčia, su trasos schema"></a>
 <br>Teisėjo forma „Paveikslėlis“ planšetėje</td>
-<td valign="top" width="260"><a href="docs/bilder/en/erfassung.png"><img src="docs/bilder/en/erfassung.png"
+<td valign="top" width="260"><a href="docs/bilder/lt/erfassung.png"><img src="docs/bilder/lt/erfassung.png"
 width="260" alt="Duomenų įvedimas: teisėjo protokolas kaip įvedimo lentelė su duomenimis"></a>
 <br>Duomenų įvedimas: protokolas kaip įvedimo lentelė</td>
 </tr>

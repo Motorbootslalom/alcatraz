@@ -221,9 +221,11 @@ im Parcours-Repository; `src/lib/parcoursQuelle.test.ts` prüft die eingecheckte
 
 ## Doku und Bilder
 
-**Zweisprachig** (24.11.2026): `README.md` und `README.en.md`, `docs/<name>.md` und `docs/en/<name>.md` mit demselben
-Namen. Jede Datei verweist in der ersten Zeile auf die andere Sprache (`Deutsch · [English](en/<name>.md)`, in der
-README `Deutsch · [English](README.en.md)`, englisch umgekehrt). Änderungen immer in beiden Sprachen.
+**README in dreizehn Sprachen, docs/ deutsch und englisch** (24.11./29.11.2026): `README.md` (deutsch), `README.en.md` und
+`README.<id>.md` für cs, sk, pl, hr, hu, lt, lv, et, fi, ga, ar – die elf neuen maschinell übersetzt, vorläufig, bis
+Muttersprachler sie prüfen (Issue-Vorlage „Übersetzung“). Eine Änderung an der README gilt in allen dreizehn.
+`docs/<name>.md` und `docs/en/<name>.md` mit demselben Namen bleiben zweisprachig. Jede Datei verweist in der ersten Zeile auf die andere Sprache (`Deutsch · [English](en/<name>.md)`, in der
+README `Deutsch · [English](README.en.md)`, englisch umgekehrt). Änderungen an `docs/` immer in beiden Sprachen.
 Nur deutsch bleiben die Arbeitsprotokolle mit Zitaten: `docs/entscheidungen.md`, `docs/plan-*.md`,
 `docs/vorschlag-wkr-erfassung.md`.
 
@@ -231,12 +233,19 @@ Nur deutsch bleiben die Arbeitsprotokolle mit Zitaten: `docs/entscheidungen.md`,
 beschreiben, was im Code steht; Entfallenes streichen. Keine echten Namen, keine E-Mail-Adressen, keine Pfade
 außerhalb des Repos. Die README bleibt kurz; Einzelheiten gehören nach `docs/`.
 
-**Bilder** liegen in zwei Ordnern mit denselben Dateinamen:
+**Bilder** liegen je Sprache in einem Ordner `docs/bilder/<id>/`. `de` und `en` haben alle dreizehn Dateinamen, die elf
+übrigen Sprachen genau die neun eigenen (Oberfläche, Beschriftung, Tafel, Maske in ihrer Sprache); die Wertungslisten
+sind englisch und werden geteilt, ihre README zeigt `docs/bilder/en/`:
 
 | Ordner | Oberfläche | Veranstaltung | Herkunft | Listen |
 |---|---|---|---|---|
 | `docs/bilder/de/` | deutsch | DM, „Hafenpokal“ | Bundesland | deutsch |
 | `docs/bilder/en/` | englisch | UIM, „Harbour Cup“ | Land (Country) | englisch |
+| `docs/bilder/<id>/` | Sprache `<id>` | UIM, „Harbour Cup“ | Land | englisch (geteilt) |
+
+Eigene Bilder je Sprache: `starter`, `verzahnung`, `wkr-bogen`, `start-freigabe`, `anzeigetafel`, `zuschauer`,
+`wkr-handy`, `wkr-pad-bild`, `erfassung`. Geteilt aus `docs/bilder/en/`: `wertungsliste`, `mannschaftswertung`,
+`parallel-results`, `laufzettel`. Aufnahme mit `npm run bilder [ids…]` (`scripts/bilder.ts`), ohne Ids alle Sprachen.
 
 Den Parallelslalom gibt es nur unter UIM: `parallel-results.png` zeigt auch im deutschen Ordner englische Listen.
 
@@ -255,6 +264,12 @@ Den Parallelslalom gibt es nur unter UIM: `parallel-results.png` zeigt auch im d
 | `zuschauer.png` | Zuschauerliste (`#/zuschauer`, englisch `#/spectators`) in Handybreite |
 | `wkr-handy.png` | WKR-Maske „Knöpfe“ bzw. Bojen auf dem Handy (Übung `#/uebung`, etwa 390 px breit, hochkant) |
 | `wkr-pad-bild.png` | WKR-Maske „Bild“ mit Parcours-Zeichnung auf dem Pad (Übung `#/uebung`, etwa 1180 × 820, quer) |
+
+`npm run bilder` (29.11.2026; `-- cs sk` nur diese Sprachen, `-- cs --nur starter` nur dieses Bild; ohne Ids jede
+Sprache mit Katalog außer de und en) startet selbst Vite (Port 5199) und einen headless Chromium (Port 9359; braucht
+`chromium`, `magick` und `oxipng`), erzeugt den UIM-Stand „Harbour Cup“ über die Beispieldaten der App und nimmt ihn je
+Sprache mit übersetztem Namen, Tafel-Sprache, WKR-Bogen und Oberfläche in dieser Sprache auf – Inhalt und Zuschnitt
+wie `docs/bilder/en/`, bei jedem Lauf dieselben Bilder. Den Gerätebetrieb öffnet es nie.
 
 Regeln für alle Bilder:
 
@@ -300,3 +315,9 @@ der Zeile in `ci.yml` passt (ohne Haken `0` = aus) und dass `deploy.yml` die Var
 - Deploy (`deploy.yml`): setzt die Variable nie, die beiden Tests bleiben dort immer aus.
 - Lokal so prüfen wie auf GitHub: `CI=true npx vitest run src/GeraetWkr.test.ts -t "Probe"` (die zwei: übersprungen),
   mit `ALCATRAZ_WACKELTESTS=1` davor laufen sie mit.
+
+## Sprachen
+
+Dreizehn Sprachen (de, en, cs, sk, pl, hr, hu, lt, lv, et, fi, ga, ar; Arabisch von rechts nach links). Glossar der
+Fachbegriffe je Sprache: `src/i18n/glossar/`. Prüfskript: `scripts/sprachen-bericht.ts` (`npm run sprachen:bericht`).
+Vorgehen „Neue Sprache“: `src/i18n/CLAUDE.md`. Auslegungen: `SPRACH_ANNAHMEN` (`src/i18n/sprachen.ts`).

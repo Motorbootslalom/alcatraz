@@ -1832,6 +1832,28 @@ Vorgabe geben, welche Boote wiederholen (WHP2)? Und zur Entscheidung (WH11): Die
 Starter begonnener Läufe den ganzen Tag in der Sicht der Tafel-Links. Nicht gefragt und weiter offen: die Sonderfälle
 der Startfolge an der Start-Freigabe (für Runde 14 vorgesehen) und einzelne ältere Kleinigkeiten (unter „Offen“).
 
+## Sprachen (28./29.11.2026)
+
+Plan: `docs/plan-sprachen.md` (Nachträge oben). Dreizehn Sprachen: Deutsch, English und elf neue (cs, sk, pl, hr, hu, lt,
+lv, et, fi, ga, ar).
+
+- **Länder der WM 2025, nur UIM:** Nutzer: „Die Länder der WM 2025 hinzufügen, auch mit der README und den Bildern.
+  Übersetzt werden soll nur das UIM-Regelwerk.“ Entschieden: eine Sprache je Land; README mit eigenen Bildern je Sprache
+  (`docs/bilder/<id>/`, neun eigene, vier englische geteilt); unter DM bleibt alles deutsch.
+- **Irisch:** Nutzer: „Bei Irland nimm bitte auch Irisch.“ Entschieden: ga (Gaeilge) kommt dazu, fünf Zahlformen.
+- **Paare nur Landessprache/Englisch:** Nutzer: „Wir haben hin und wieder die Kombination Deutsch/Englisch. Das soll es
+  mit den anderen Landessprachen auch geben. Jeweils immer Landessprache/Englisch. Nicht Landessprache A mit
+  Landessprache B.“ Entschieden: Paare nur „X + English“ (X zuerst), nie zwei Landessprachen (SP-02).
+- **Arabisch:** Nutzer: „Warum sollte Arabisch nicht dazu kommen? Hier findet nächstes Jahr die WM statt. Daher wäre das
+  auch eine wichtige Sprache.“ (WM 2027 in Fujairah, VAE.) Entschieden: ar kommt dazu, Oberfläche von rechts nach links;
+  Parcours, Bojenseiten, Zeiten, Startnummern, Codes und QR-Codes werden nicht gespiegelt.
+- **Code-Aushang:** Nutzer: „Der Code Aushang sollte möglichst auch in anderen Sprachen verfügbar sein. Also Englisch +
+  Landesprache und nur in Landesprachen.“ Entschieden: Einstellung „Sprache des Code-Aushangs“ (nur wo das Regelwerk mehr
+  als eine Sprache anbietet), „L + English“ und „L“; weiter ein A4-Blatt. Die übrigen Listen bleiben unter UIM englisch.
+- **Beispielansicht der WKR-Listen** gibt es in jeder Sprache der Einteilung.
+- **Tokenverbrauch:** Nutzer (29.11.2026): Token sparen; Ausgaben kürzen, große Dateien nicht ganz lesen, Bilder nur
+  ansehen, wo nötig. Gilt für die Arbeit an den Sprachen.
+
 ## Entschieden, noch nicht umgesetzt (Stand 2026-11-21)
 
 Der Code weicht hier noch ab. Vor dem Umsetzen kurz mit dem Nutzer bestätigen, danach den Eintrag oben einsortieren.
@@ -1864,6 +1886,11 @@ Der Code weicht hier noch ab. Vor dem Umsetzen kurz mit dem Nutzer bestätigen, 
   Abschnitt oben), der Parcours-Commit a9c4275 ist gepusht. Nichts mehr offen.
 
 ## Offen
+
+- **Sprachen: zu bestätigende Auslegungen** (28./29.11.2026). Beim Bau ausgelegt, vom Nutzer zu bestätigen:
+  `SPRACH_ANNAHMEN` (`src/i18n/sprachen.ts`, u. a. SP-01 Aushang, SP-03 Doku, SP-04 Datum, SP-05 Maske, SP-06 Tafel) und
+  SG1–SG6 (`src/wkr/annahmen.ts`, Sprache am Gerät). Die Übersetzungen sind maschinell, ohne Muttersprachler.
+  **Fragen in Runde 15.**
 
 - **Wiederholung nach Ausfall – Umbau nach Runde 13** (27.11.2026, R13-01, R13-02, R13-06; Abschnitt „Betrieb und
   Offline“). Beim Bau ausgelegt bzw. nach den Prüfbefunden nachgezogen, vom Nutzer zu bestätigen:

@@ -70,19 +70,19 @@ Kõik üksikasjad (inglise keeles): [docs/en/funktionen.md](docs/en/funktionen.m
 
 Kõik pildid näitavad rakenduse väljamõeldud näidisandmeid (UIM-i võistlus „Harbour Cup“, kuuluvus riigi järgi;
 paralleelslaalom on olemas ainult UIM-i järgi), praegu ingliskeelses versioonis.
-Klõps avab pildi täissuuruses; kõik pildid: [docs/bilder/en/](docs/bilder/en/).
+Klõps avab pildi täissuuruses; kõik pildid: [docs/bilder/et/](docs/bilder/et/).
 
 **Enne võistlust**
 
 <table>
 <tr>
-<td valign="top" width="260"><a href="docs/bilder/en/starter.png"><img src="docs/bilder/en/starter.png"
+<td valign="top" width="260"><a href="docs/bilder/et/starter.png"><img src="docs/bilder/et/starter.png"
 width="260" alt="Vahekaart Sõitjad: klassid stardinumbrite, nimede ja riigiga koos lipuga"></a>
 <br>Sõitjad klasside kaupa, stardinumbrite ja kuuluvusega</td>
-<td valign="top" width="260"><a href="docs/bilder/en/verzahnung.png"><img src="docs/bilder/en/verzahnung.png"
+<td valign="top" width="260"><a href="docs/bilder/et/verzahnung.png"><img src="docs/bilder/et/verzahnung.png"
 width="260" alt="Põimimine: klassid trassi rivides, lukustatud"></a>
 <br>Klasside põimimine, lukustatud</td>
-<td valign="top" width="220"><a href="docs/bilder/en/wkr-bogen.png"><img src="docs/bilder/en/wkr-bogen.png"
+<td valign="top" width="220"><a href="docs/bilder/et/wkr-bogen.png"><img src="docs/bilder/et/wkr-bogen.png"
 width="220" alt="Väravapositsiooni kohtunikuprotokoll QR-koodi, diskvalifikatsioonide legendi ja parkuuri joonisega"></a>
 <br>Kohtunikuprotokoll QR-koodi ja parkuuri joonisega</td>
 </tr>
@@ -92,26 +92,26 @@ width="220" alt="Väravapositsiooni kohtunikuprotokoll QR-koodi, diskvalifikatsi
 
 <table>
 <tr>
-<td valign="top" width="260"><a href="docs/bilder/en/start-freigabe.png"><img src="docs/bilder/en/start-freigabe.png"
+<td valign="top" width="260"><a href="docs/bilder/et/start-freigabe.png"><img src="docs/bilder/et/start-freigabe.png"
 width="260" alt="Võistluspäev, stardiluba juhtarvutis käimasoleva stardiga"></a>
 <br>Stardiluba juhtarvutis</td>
-<td valign="top" width="260"><a href="docs/bilder/en/anzeigetafel.png"><img src="docs/bilder/en/anzeigetafel.png"
+<td valign="top" width="260"><a href="docs/bilder/et/anzeigetafel.png"><img src="docs/bilder/et/anzeigetafel.png"
 width="260" alt="Tabloo teises aknas, rõhtpaigutus, valge kiri mustal"></a>
 <br>Tabloo teises aknas</td>
-<td valign="top" width="180"><a href="docs/bilder/en/zuschauer.png"><img src="docs/bilder/en/zuschauer.png"
+<td valign="top" width="180"><a href="docs/bilder/et/zuschauer.png"><img src="docs/bilder/et/zuschauer.png"
 width="180" alt="Pealtvaatajate nimekiri telefoni laiuses"></a>
 <br>Pealtvaatajate nimekiri telefonis</td>
 </tr>
 </table>
 <table>
 <tr>
-<td valign="top" width="180"><a href="docs/bilder/en/wkr-handy.png"><img src="docs/bilder/en/wkr-handy.png"
+<td valign="top" width="180"><a href="docs/bilder/et/wkr-handy.png"><img src="docs/bilder/et/wkr-handy.png"
 width="180" alt="Kohtuniku vorm telefonis, püstpaigutus"></a>
 <br>Kohtuniku vorm telefonis</td>
-<td valign="top" width="300"><a href="docs/bilder/en/wkr-pad-bild.png"><img src="docs/bilder/en/wkr-pad-bild.png"
+<td valign="top" width="300"><a href="docs/bilder/et/wkr-pad-bild.png"><img src="docs/bilder/et/wkr-pad-bild.png"
 width="300" alt="Kohtuniku vorm Pilt tahvelarvutis, rõhtpaigutus, parkuuri joonisega"></a>
 <br>Kohtuniku vorm „Pilt“ tahvelarvutis</td>
-<td valign="top" width="260"><a href="docs/bilder/en/erfassung.png"><img src="docs/bilder/en/erfassung.png"
+<td valign="top" width="260"><a href="docs/bilder/et/erfassung.png"><img src="docs/bilder/et/erfassung.png"
 width="260" alt="Sisestus: kohtunikuprotokoll sisestustabelina koos väärtustega"></a>
 <br>Sisestus: protokoll sisestustabelina</td>
 </tr>

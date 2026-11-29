@@ -225,9 +225,11 @@ in the Parcours repository; `src/lib/parcoursQuelle.test.ts` checks the checked-
 
 ## Documentation and images
 
-**Bilingual** (24.11.2026): `README.md` and `README.en.md`, `docs/<name>.md` and `docs/en/<name>.md` with the same
-name. Every file links to the other language in its first line (`Deutsch · [English](en/<name>.md)`, in the README
-`Deutsch · [English](README.en.md)`, in the English files the other way round). Changes always in both languages.
+**README in thirteen languages, docs/ German and English** (24.11./29.11.2026): `README.md` (German), `README.en.md` and
+`README.<id>.md` for cs, sk, pl, hr, hu, lt, lv, et, fi, ga, ar – the eleven new ones machine-translated, provisional
+until native speakers check them (issue template “Translation”). A change to the README applies to all thirteen.
+`docs/<name>.md` and `docs/en/<name>.md` with the same name stay bilingual. Every file links to the other language in its first line (`Deutsch · [English](en/<name>.md)`, in the README
+`Deutsch · [English](README.en.md)`, in the English files the other way round). Changes to `docs/` always in both languages.
 Only the work logs with quotations stay German-only: `docs/entscheidungen.md`, `docs/plan-*.md`,
 `docs/vorschlag-wkr-erfassung.md`.
 
@@ -235,12 +237,19 @@ Only the work logs with quotations stay German-only: `docs/entscheidungen.md`, `
 what is in the code; delete what no longer applies. No real names, no e-mail addresses, no paths outside the repo.
 The README stays short; details belong in `docs/`.
 
-**Images** are kept in two folders with the same file names:
+**Images** are kept in one folder per language, `docs/bilder/<id>/`. `de` and `en` have all thirteen file names, the
+eleven other languages exactly their nine own ones (interface, labels, board, mask in their language); the scoring lists
+are English and shared, their README shows `docs/bilder/en/`:
 
 | Folder | User interface | Event | Origin | Lists |
 |---|---|---|---|---|
 | `docs/bilder/de/` | German | DM (German championship rules), “Hafenpokal” | federal state (Bundesland) | German |
 | `docs/bilder/en/` | English | UIM, “Harbour Cup” | country | English |
+| `docs/bilder/<id>/` | language `<id>` | UIM, “Harbour Cup” | country | English (shared) |
+
+Own images per language: `starter`, `verzahnung`, `wkr-bogen`, `start-freigabe`, `anzeigetafel`, `zuschauer`,
+`wkr-handy`, `wkr-pad-bild`, `erfassung`. Shared from `docs/bilder/en/`: `wertungsliste`, `mannschaftswertung`,
+`parallel-results`, `laufzettel`. Recorded with `npm run bilder [ids…]` (`scripts/bilder.ts`); without ids all languages.
 
 The parallel slalom exists only under UIM: `parallel-results.png` shows English lists in the German folder, too.
 
@@ -259,6 +268,12 @@ The parallel slalom exists only under UIM: `parallel-results.png` shows English 
 | `zuschauer.png` | Spectator list (`#/spectators`, German `#/zuschauer`) at phone width |
 | `wkr-handy.png` | Race official form “Buttons” or the buoy form on the phone (practice `#/uebung`, about 390 px wide, portrait) |
 | `wkr-pad-bild.png` | Race official form “Picture” with course drawing on the tablet (practice `#/uebung`, about 1180 × 820, landscape) |
+
+`npm run bilder` (2026-11-29; `-- cs sk` only these languages, `-- cs --nur starter` only this image; without ids every
+language with a catalogue except de and en) starts Vite (port 5199) and a headless Chromium (port 9359; needs
+`chromium`, `magick` and `oxipng`) by itself, builds the UIM state “Harbour Cup” from the app’s sample data and takes it
+per language with the translated name and with display board, race official sheet and interface in that language –
+content and crop as in `docs/bilder/en/`, the same images on every run. It never opens device operation.
 
 Rules for all images:
 
@@ -306,3 +321,10 @@ variable.
 - Deploy (`deploy.yml`): never sets the variable; the two tests are always off there.
 - To check locally as on GitHub: `CI=true npx vitest run src/GeraetWkr.test.ts -t "Probe"` (the two: skipped);
   with `ALCATRAZ_WACKELTESTS=1` in front they run too.
+
+## Languages
+
+Thirteen languages (de, en, cs, sk, pl, hr, hu, lt, lv, et, fi, ga, ar; Arabic is written right to left). Glossary of
+the technical terms per language: `src/i18n/glossar/`. Check script: `scripts/sprachen-bericht.ts`
+(`npm run sprachen:bericht`). Procedure “new language”: `src/i18n/CLAUDE.md`. Interpretations: `SPRACH_ANNAHMEN`
+(`src/i18n/sprachen.ts`).

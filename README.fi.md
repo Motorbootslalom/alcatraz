@@ -68,19 +68,19 @@ Kaikki yksityiskohdat (englanniksi): [docs/en/funktionen.md](docs/en/funktionen.
 
 Kaikki kuvat näyttävät sovelluksen keksittyjä esimerkkitietoja (UIM-kilpailu ”Harbour Cup”, edustuksena maa;
 rinnakkaispujottelu on vain UIM-säännöissä).
-Napsautus avaa kuvan täysikokoisena; kaikki kuvat: [docs/bilder/en/](docs/bilder/en/).
+Napsautus avaa kuvan täysikokoisena; kaikki kuvat: [docs/bilder/fi/](docs/bilder/fi/).
 
 **Ennen kilpailua**
 
 <table>
 <tr>
-<td valign="top" width="260"><a href="docs/bilder/en/starter.png"><img src="docs/bilder/en/starter.png"
+<td valign="top" width="260"><a href="docs/bilder/fi/starter.png"><img src="docs/bilder/fi/starter.png"
 width="260" alt="Välilehti Kuljettajat: luokat kilpailunumeroineen, nimineen ja lippuineen"></a>
 <br>Kuljettajat luokittain, kilpailunumeroineen ja edustuksineen</td>
-<td valign="top" width="260"><a href="docs/bilder/en/verzahnung.png"><img src="docs/bilder/en/verzahnung.png"
+<td valign="top" width="260"><a href="docs/bilder/fi/verzahnung.png"><img src="docs/bilder/fi/verzahnung.png"
 width="260" alt="Lomitus: luokat kilparadan kaistoilla, lukittu"></a>
 <br>Luokkien lomitus, lukittu</td>
-<td valign="top" width="220"><a href="docs/bilder/en/wkr-bogen.png"><img src="docs/bilder/en/wkr-bogen.png"
+<td valign="top" width="220"><a href="docs/bilder/fi/wkr-bogen.png"><img src="docs/bilder/fi/wkr-bogen.png"
 width="220" alt="Porttilistan tuomarilomake QR-koodin, hylkäysten selitteen ja ratapiirroksen kera"></a>
 <br>Tuomarilomake QR-koodin ja ratapiirroksen kera</td>
 </tr>
@@ -90,26 +90,26 @@ width="220" alt="Porttilistan tuomarilomake QR-koodin, hylkäysten selitteen ja 
 
 <table>
 <tr>
-<td valign="top" width="260"><a href="docs/bilder/en/start-freigabe.png"><img src="docs/bilder/en/start-freigabe.png"
+<td valign="top" width="260"><a href="docs/bilder/fi/start-freigabe.png"><img src="docs/bilder/fi/start-freigabe.png"
 width="260" alt="Kilpailupäivä, lähtölupa ohjaustietokoneella, lähtö käynnissä"></a>
 <br>Lähtölupa ohjaustietokoneella</td>
-<td valign="top" width="260"><a href="docs/bilder/en/anzeigetafel.png"><img src="docs/bilder/en/anzeigetafel.png"
+<td valign="top" width="260"><a href="docs/bilder/fi/anzeigetafel.png"><img src="docs/bilder/fi/anzeigetafel.png"
 width="260" alt="Näyttötaulu toisessa ikkunassa, vaakasuunta, valkoinen teksti mustalla"></a>
 <br>Näyttötaulu toisessa ikkunassa</td>
-<td valign="top" width="180"><a href="docs/bilder/en/zuschauer.png"><img src="docs/bilder/en/zuschauer.png"
+<td valign="top" width="180"><a href="docs/bilder/fi/zuschauer.png"><img src="docs/bilder/fi/zuschauer.png"
 width="180" alt="Katsojalista puhelimen leveydellä"></a>
 <br>Katsojalista puhelimella</td>
 </tr>
 </table>
 <table>
 <tr>
-<td valign="top" width="180"><a href="docs/bilder/en/wkr-handy.png"><img src="docs/bilder/en/wkr-handy.png"
+<td valign="top" width="180"><a href="docs/bilder/fi/wkr-handy.png"><img src="docs/bilder/fi/wkr-handy.png"
 width="180" alt="Tuomarin syöttönäkymä puhelimella, pystysuunta"></a>
 <br>Tuomarin syöttönäkymä puhelimella</td>
-<td valign="top" width="300"><a href="docs/bilder/en/wkr-pad-bild.png"><img src="docs/bilder/en/wkr-pad-bild.png"
+<td valign="top" width="300"><a href="docs/bilder/fi/wkr-pad-bild.png"><img src="docs/bilder/fi/wkr-pad-bild.png"
 width="300" alt="Tuomarin syöttönäkymä Kuva tabletilla, vaakasuunta, ratapiirroksen kera"></a>
 <br>Tuomarin syöttönäkymä ”Kuva” tabletilla</td>
-<td valign="top" width="260"><a href="docs/bilder/en/erfassung.png"><img src="docs/bilder/en/erfassung.png"
+<td valign="top" width="260"><a href="docs/bilder/fi/erfassung.png"><img src="docs/bilder/fi/erfassung.png"
 width="260" alt="Kirjaus: tuomarilomake syöttötaulukkona arvoineen"></a>
 <br>Kirjaus: lomake syöttötaulukkona</td>
 </tr>

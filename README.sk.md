@@ -71,19 +71,19 @@ Všetky podrobnosti (v angličtine): [docs/en/funktionen.md](docs/en/funktionen.
 
 Všetky obrázky ukazujú vymyslené ukážkové údaje z aplikácie (podujatie UIM „Harbour Cup“, príslušnosť podľa krajiny;
 paralelný slalom existuje len podľa UIM), zatiaľ v anglickej verzii.
-Kliknutím sa obrázok otvorí v plnej veľkosti; všetky obrázky: [docs/bilder/en/](docs/bilder/en/).
+Kliknutím sa obrázok otvorí v plnej veľkosti; všetky obrázky: [docs/bilder/sk/](docs/bilder/sk/).
 
 **Pred pretekmi**
 
 <table>
 <tr>
-<td valign="top" width="260"><a href="docs/bilder/en/starter.png"><img src="docs/bilder/en/starter.png"
+<td valign="top" width="260"><a href="docs/bilder/sk/starter.png"><img src="docs/bilder/sk/starter.png"
 width="260" alt="Karta Jazdci: triedy so štartovými číslami, menami a krajinou s vlajkou"></a>
 <br>Jazdci podľa tried, so štartovými číslami a príslušnosťou</td>
-<td valign="top" width="260"><a href="docs/bilder/en/verzahnung.png"><img src="docs/bilder/en/verzahnung.png"
+<td valign="top" width="260"><a href="docs/bilder/sk/verzahnung.png"><img src="docs/bilder/sk/verzahnung.png"
 width="260" alt="Prepletenie: triedy v pruhoch trate, uzamknuté"></a>
 <br>Prepletenie tried, uzamknuté</td>
-<td valign="top" width="220"><a href="docs/bilder/en/wkr-bogen.png"><img src="docs/bilder/en/wkr-bogen.png"
+<td valign="top" width="220"><a href="docs/bilder/sk/wkr-bogen.png"><img src="docs/bilder/sk/wkr-bogen.png"
 width="220" alt="Hárok rozhodcu pre zoznam bránky s QR kódom, legendou diskvalifikácií a nákresom trate"></a>
 <br>Hárok rozhodcu s QR kódom a nákresom trate</td>
 </tr>
@@ -93,26 +93,26 @@ width="220" alt="Hárok rozhodcu pre zoznam bránky s QR kódom, legendou diskva
 
 <table>
 <tr>
-<td valign="top" width="260"><a href="docs/bilder/en/start-freigabe.png"><img src="docs/bilder/en/start-freigabe.png"
+<td valign="top" width="260"><a href="docs/bilder/sk/start-freigabe.png"><img src="docs/bilder/sk/start-freigabe.png"
 width="260" alt="Riadenie, povolenie štartu na riadiacom počítači s prebiehajúcim štartom"></a>
 <br>Povolenie štartu na riadiacom počítači</td>
-<td valign="top" width="260"><a href="docs/bilder/en/anzeigetafel.png"><img src="docs/bilder/en/anzeigetafel.png"
+<td valign="top" width="260"><a href="docs/bilder/sk/anzeigetafel.png"><img src="docs/bilder/sk/anzeigetafel.png"
 width="260" alt="Informačná tabuľa v druhom okne, na šírku, biele písmo na čiernom"></a>
 <br>Informačná tabuľa v druhom okne</td>
-<td valign="top" width="180"><a href="docs/bilder/en/zuschauer.png"><img src="docs/bilder/en/zuschauer.png"
+<td valign="top" width="180"><a href="docs/bilder/sk/zuschauer.png"><img src="docs/bilder/sk/zuschauer.png"
 width="180" alt="Zoznam pre divákov v šírke telefónu"></a>
 <br>Zoznam pre divákov na telefóne</td>
 </tr>
 </table>
 <table>
 <tr>
-<td valign="top" width="180"><a href="docs/bilder/en/wkr-handy.png"><img src="docs/bilder/en/wkr-handy.png"
+<td valign="top" width="180"><a href="docs/bilder/sk/wkr-handy.png"><img src="docs/bilder/sk/wkr-handy.png"
 width="180" alt="Formulár rozhodcu na telefóne, na výšku"></a>
 <br>Formulár rozhodcu na telefóne</td>
-<td valign="top" width="300"><a href="docs/bilder/en/wkr-pad-bild.png"><img src="docs/bilder/en/wkr-pad-bild.png"
+<td valign="top" width="300"><a href="docs/bilder/sk/wkr-pad-bild.png"><img src="docs/bilder/sk/wkr-pad-bild.png"
 width="300" alt="Formulár rozhodcu Obrázok na tablete, na šírku, s nákresom trate"></a>
 <br>Formulár rozhodcu „Obrázok“ na tablete</td>
-<td valign="top" width="260"><a href="docs/bilder/en/erfassung.png"><img src="docs/bilder/en/erfassung.png"
+<td valign="top" width="260"><a href="docs/bilder/sk/erfassung.png"><img src="docs/bilder/sk/erfassung.png"
 width="260" alt="Zadávanie údajov: hárok rozhodcu ako tabuľka na zadávanie s hodnotami"></a>
 <br>Zadávanie údajov: hárok ako tabuľka na zadávanie</td>
 </tr>

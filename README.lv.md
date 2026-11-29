@@ -70,19 +70,19 @@ Visas detaļas (angliski): [docs/en/funktionen.md](docs/en/funktionen.md).
 
 Visos attēlos ir izdomāti lietotnes parauga dati (UIM sacensības “Harbour Cup”, piederība – valsts;
 paralēlais slaloms ir tikai pēc UIM noteikumiem), pagaidām angļu valodā.
-Ar klikšķi attēls atveras pilnā izmērā; visi attēli: [docs/bilder/en/](docs/bilder/en/).
+Ar klikšķi attēls atveras pilnā izmērā; visi attēli: [docs/bilder/lv/](docs/bilder/lv/).
 
 **Pirms sacensībām**
 
 <table>
 <tr>
-<td valign="top" width="260"><a href="docs/bilder/en/starter.png"><img src="docs/bilder/en/starter.png"
+<td valign="top" width="260"><a href="docs/bilder/lv/starter.png"><img src="docs/bilder/lv/starter.png"
 width="260" alt="Cilne Braucēji: klases ar starta numuriem, vārdiem un valsti ar karogu"></a>
 <br>Braucēji pa klasēm ar starta numuriem un piederību</td>
-<td valign="top" width="260"><a href="docs/bilder/en/verzahnung.png"><img src="docs/bilder/en/verzahnung.png"
+<td valign="top" width="260"><a href="docs/bilder/lv/verzahnung.png"><img src="docs/bilder/lv/verzahnung.png"
 width="260" alt="Mijkārtojums: klases trases joslās, fiksēts"></a>
 <br>Klašu mijkārtojums, fiksēts</td>
-<td valign="top" width="220"><a href="docs/bilder/en/wkr-bogen.png"><img src="docs/bilder/en/wkr-bogen.png"
+<td valign="top" width="220"><a href="docs/bilder/lv/wkr-bogen.png"><img src="docs/bilder/lv/wkr-bogen.png"
 width="220" alt="Vārtu saraksta tiesneša protokols ar QR kodu, diskvalifikāciju leģendu un trases shēmu"></a>
 <br>Tiesneša protokols ar QR kodu un trases shēmu</td>
 </tr>
@@ -92,26 +92,26 @@ width="220" alt="Vārtu saraksta tiesneša protokols ar QR kodu, diskvalifikāci
 
 <table>
 <tr>
-<td valign="top" width="260"><a href="docs/bilder/en/start-freigabe.png"><img src="docs/bilder/en/start-freigabe.png"
+<td valign="top" width="260"><a href="docs/bilder/lv/start-freigabe.png"><img src="docs/bilder/lv/start-freigabe.png"
 width="260" alt="Norise, starta atļauja vadības datorā ar notiekošu startu"></a>
 <br>Starta atļauja vadības datorā</td>
-<td valign="top" width="260"><a href="docs/bilder/en/anzeigetafel.png"><img src="docs/bilder/en/anzeigetafel.png"
+<td valign="top" width="260"><a href="docs/bilder/lv/anzeigetafel.png"><img src="docs/bilder/lv/anzeigetafel.png"
 width="260" alt="Tablo otrā logā, ainavas orientācijā, balts teksts uz melna"></a>
 <br>Tablo otrā logā</td>
-<td valign="top" width="180"><a href="docs/bilder/en/zuschauer.png"><img src="docs/bilder/en/zuschauer.png"
+<td valign="top" width="180"><a href="docs/bilder/lv/zuschauer.png"><img src="docs/bilder/lv/zuschauer.png"
 width="180" alt="Skatītāju saraksts tālruņa platumā"></a>
 <br>Skatītāju saraksts tālrunī</td>
 </tr>
 </table>
 <table>
 <tr>
-<td valign="top" width="180"><a href="docs/bilder/en/wkr-handy.png"><img src="docs/bilder/en/wkr-handy.png"
+<td valign="top" width="180"><a href="docs/bilder/lv/wkr-handy.png"><img src="docs/bilder/lv/wkr-handy.png"
 width="180" alt="Tiesneša veidlapa tālrunī, portreta orientācijā"></a>
 <br>Tiesneša veidlapa tālrunī</td>
-<td valign="top" width="300"><a href="docs/bilder/en/wkr-pad-bild.png"><img src="docs/bilder/en/wkr-pad-bild.png"
+<td valign="top" width="300"><a href="docs/bilder/lv/wkr-pad-bild.png"><img src="docs/bilder/lv/wkr-pad-bild.png"
 width="300" alt="Tiesneša veidlapa Attēls planšetdatorā, ainavas orientācijā, ar trases shēmu"></a>
 <br>Tiesneša veidlapa “Attēls” planšetdatorā</td>
-<td valign="top" width="260"><a href="docs/bilder/en/erfassung.png"><img src="docs/bilder/en/erfassung.png"
+<td valign="top" width="260"><a href="docs/bilder/lv/erfassung.png"><img src="docs/bilder/lv/erfassung.png"
 width="260" alt="Datu ievade: tiesneša protokols kā ievades tabula ar vērtībām"></a>
 <br>Datu ievade: protokols kā ievades tabula</td>
 </tr>

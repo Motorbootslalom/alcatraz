@@ -69,19 +69,19 @@ Sve pojedinosti (na engleskom): [docs/en/funktionen.md](docs/en/funktionen.md).
 
 Sve slike prikazuju izmišljene ogledne podatke iz aplikacije (UIM natjecanje „Harbour Cup”, pripadnost po državi;
 paralelni slalom postoji samo prema UIM-u), zasad u engleskoj verziji.
-Klik otvara sliku u punoj veličini; sve slike: [docs/bilder/en/](docs/bilder/en/).
+Klik otvara sliku u punoj veličini; sve slike: [docs/bilder/hr/](docs/bilder/hr/).
 
 **Prije natjecanja**
 
 <table>
 <tr>
-<td valign="top" width="260"><a href="docs/bilder/en/starter.png"><img src="docs/bilder/en/starter.png"
+<td valign="top" width="260"><a href="docs/bilder/hr/starter.png"><img src="docs/bilder/hr/starter.png"
 width="260" alt="Kartica Vozači: klase sa startnim brojevima, imenima i državom sa zastavom"></a>
 <br>Vozači po klasama, sa startnim brojevima i pripadnošću</td>
-<td valign="top" width="260"><a href="docs/bilder/en/verzahnung.png"><img src="docs/bilder/en/verzahnung.png"
+<td valign="top" width="260"><a href="docs/bilder/hr/verzahnung.png"><img src="docs/bilder/hr/verzahnung.png"
 width="260" alt="Preplitanje: klase na linijama poligona, zaključano"></a>
 <br>Preplitanje klasa, zaključano</td>
-<td valign="top" width="220"><a href="docs/bilder/en/wkr-bogen.png"><img src="docs/bilder/en/wkr-bogen.png"
+<td valign="top" width="220"><a href="docs/bilder/hr/wkr-bogen.png"><img src="docs/bilder/hr/wkr-bogen.png"
 width="220" alt="Sudački zapisnik liste vrata s QR kôdom, opisom diskvalifikacija i skicom staze"></a>
 <br>Sudački zapisnik s QR kôdom i skicom staze</td>
 </tr>
@@ -91,26 +91,26 @@ width="220" alt="Sudački zapisnik liste vrata s QR kôdom, opisom diskvalifikac
 
 <table>
 <tr>
-<td valign="top" width="260"><a href="docs/bilder/en/start-freigabe.png"><img src="docs/bilder/en/start-freigabe.png"
+<td valign="top" width="260"><a href="docs/bilder/hr/start-freigabe.png"><img src="docs/bilder/hr/start-freigabe.png"
 width="260" alt="Provedba, odobrenje starta na upravljačkom računalu sa startom u tijeku"></a>
 <br>Odobrenje starta na upravljačkom računalu</td>
-<td valign="top" width="260"><a href="docs/bilder/en/anzeigetafel.png"><img src="docs/bilder/en/anzeigetafel.png"
+<td valign="top" width="260"><a href="docs/bilder/hr/anzeigetafel.png"><img src="docs/bilder/hr/anzeigetafel.png"
 width="260" alt="Semafor u drugom prozoru, vodoravno, bijeli tekst na crnoj podlozi"></a>
 <br>Semafor u drugom prozoru</td>
-<td valign="top" width="180"><a href="docs/bilder/en/zuschauer.png"><img src="docs/bilder/en/zuschauer.png"
+<td valign="top" width="180"><a href="docs/bilder/hr/zuschauer.png"><img src="docs/bilder/hr/zuschauer.png"
 width="180" alt="Lista za gledatelje u širini mobitela"></a>
 <br>Lista za gledatelje na mobitelu</td>
 </tr>
 </table>
 <table>
 <tr>
-<td valign="top" width="180"><a href="docs/bilder/en/wkr-handy.png"><img src="docs/bilder/en/wkr-handy.png"
+<td valign="top" width="180"><a href="docs/bilder/hr/wkr-handy.png"><img src="docs/bilder/hr/wkr-handy.png"
 width="180" alt="Maska suca na mobitelu, uspravno"></a>
 <br>Maska suca na mobitelu</td>
-<td valign="top" width="300"><a href="docs/bilder/en/wkr-pad-bild.png"><img src="docs/bilder/en/wkr-pad-bild.png"
+<td valign="top" width="300"><a href="docs/bilder/hr/wkr-pad-bild.png"><img src="docs/bilder/hr/wkr-pad-bild.png"
 width="300" alt="Maska suca Slika na tabletu, vodoravno, sa skicom staze"></a>
 <br>Maska suca „Slika” na tabletu</td>
-<td valign="top" width="260"><a href="docs/bilder/en/erfassung.png"><img src="docs/bilder/en/erfassung.png"
+<td valign="top" width="260"><a href="docs/bilder/hr/erfassung.png"><img src="docs/bilder/hr/erfassung.png"
 width="260" alt="Unos podataka: sudački zapisnik kao tablica za unos s vrijednostima"></a>
 <br>Unos podataka: zapisnik kao tablica za unos</td>
 </tr>

@@ -73,19 +73,19 @@ Wszystkie szczegóły (po angielsku): [docs/en/funktionen.md](docs/en/funktionen
 
 Wszystkie obrazy pokazują zmyślone przykładowe dane z aplikacji (zawody UIM „Harbour Cup”, przynależność: kraj;
 slalom równoległy istnieje tylko według UIM), na razie w wersji angielskiej.
-Kliknięcie otwiera obraz w pełnym rozmiarze; wszystkie obrazy: [docs/bilder/en/](docs/bilder/en/).
+Kliknięcie otwiera obraz w pełnym rozmiarze; wszystkie obrazy: [docs/bilder/pl/](docs/bilder/pl/).
 
 **Przed zawodami**
 
 <table>
 <tr>
-<td valign="top" width="260"><a href="docs/bilder/en/starter.png"><img src="docs/bilder/en/starter.png"
+<td valign="top" width="260"><a href="docs/bilder/pl/starter.png"><img src="docs/bilder/pl/starter.png"
 width="260" alt="Zakładka Zawodnicy: klasy z numerami startowymi, nazwiskami i krajem z flagą"></a>
 <br>Zawodnicy według klas, z numerami startowymi i przynależnością</td>
-<td valign="top" width="260"><a href="docs/bilder/en/verzahnung.png"><img src="docs/bilder/en/verzahnung.png"
+<td valign="top" width="260"><a href="docs/bilder/pl/verzahnung.png"><img src="docs/bilder/pl/verzahnung.png"
 width="260" alt="Przeplot: klasy na ścieżkach toru, zablokowany"></a>
 <br>Przeplot klas, zablokowany</td>
-<td valign="top" width="220"><a href="docs/bilder/en/wkr-bogen.png"><img src="docs/bilder/en/wkr-bogen.png"
+<td valign="top" width="220"><a href="docs/bilder/pl/wkr-bogen.png"><img src="docs/bilder/pl/wkr-bogen.png"
 width="220" alt="Arkusz sędziego dla listy bramki z kodem QR, legendą dyskwalifikacji i rysunkiem toru"></a>
 <br>Arkusz sędziego z kodem QR i rysunkiem toru</td>
 </tr>
@@ -95,26 +95,26 @@ width="220" alt="Arkusz sędziego dla listy bramki z kodem QR, legendą dyskwali
 
 <table>
 <tr>
-<td valign="top" width="260"><a href="docs/bilder/en/start-freigabe.png"><img src="docs/bilder/en/start-freigabe.png"
+<td valign="top" width="260"><a href="docs/bilder/pl/start-freigabe.png"><img src="docs/bilder/pl/start-freigabe.png"
 width="260" alt="Obsługa, zezwolenie na start na komputerze sterującym z trwającym startem"></a>
 <br>Zezwolenie na start na komputerze sterującym</td>
-<td valign="top" width="260"><a href="docs/bilder/en/anzeigetafel.png"><img src="docs/bilder/en/anzeigetafel.png"
+<td valign="top" width="260"><a href="docs/bilder/pl/anzeigetafel.png"><img src="docs/bilder/pl/anzeigetafel.png"
 width="260" alt="Tablica informacyjna w drugim oknie, poziomo, biały tekst na czarnym tle"></a>
 <br>Tablica informacyjna w drugim oknie</td>
-<td valign="top" width="180"><a href="docs/bilder/en/zuschauer.png"><img src="docs/bilder/en/zuschauer.png"
+<td valign="top" width="180"><a href="docs/bilder/pl/zuschauer.png"><img src="docs/bilder/pl/zuschauer.png"
 width="180" alt="Lista dla widzów o szerokości telefonu"></a>
 <br>Lista dla widzów na telefonie</td>
 </tr>
 </table>
 <table>
 <tr>
-<td valign="top" width="180"><a href="docs/bilder/en/wkr-handy.png"><img src="docs/bilder/en/wkr-handy.png"
+<td valign="top" width="180"><a href="docs/bilder/pl/wkr-handy.png"><img src="docs/bilder/pl/wkr-handy.png"
 width="180" alt="Formularz sędziego na telefonie, pionowo"></a>
 <br>Formularz sędziego na telefonie</td>
-<td valign="top" width="300"><a href="docs/bilder/en/wkr-pad-bild.png"><img src="docs/bilder/en/wkr-pad-bild.png"
+<td valign="top" width="300"><a href="docs/bilder/pl/wkr-pad-bild.png"><img src="docs/bilder/pl/wkr-pad-bild.png"
 width="300" alt="Formularz sędziego Rysunek na tablecie, poziomo, z rysunkiem toru"></a>
 <br>Formularz sędziego „Rysunek” na tablecie</td>
-<td valign="top" width="260"><a href="docs/bilder/en/erfassung.png"><img src="docs/bilder/en/erfassung.png"
+<td valign="top" width="260"><a href="docs/bilder/pl/erfassung.png"><img src="docs/bilder/pl/erfassung.png"
 width="260" alt="Wprowadzanie danych: arkusz sędziego jako tabela do wpisywania z wartościami"></a>
 <br>Wprowadzanie danych: arkusz jako tabela do wpisywania</td>
 </tr>
