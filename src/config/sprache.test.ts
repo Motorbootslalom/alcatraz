@@ -77,9 +77,12 @@ describe('Zusammensetzen je Teil (A-6, A-11)', () => {
     // 'xx' bekommt nie einen Katalog (mit 'cs' bräche der Test beim Eintragen, B1).
     expect(bogenTexte('xx' as Sprache).nr).toBe('No.')
     expect(bogenTexte('xx+en' as Sprache).klasse('E')).toBe('Class E')
-    expect(bogenTexte('ga+en', { E: 'Dolphin' }).lauf(2)).toBe('Attempt 2')
-    expect(parcoursName('Parcours 3', 'lv')).toBe('Course 3')
-    expect(parcoursName('Hafenbecken', 'lv+en')).toBe('Hafenbecken')
+    // Seit Scheibe B4 (29.11.2026) haben auch ga und lv einen Katalog – darum auch hier 'xx'.
+    expect(bogenTexte('xx+en' as Sprache, { E: 'Dolphin' }).lauf(2)).toBe('Attempt 2')
+    expect(parcoursName('Parcours 3', 'xx' as Sprache)).toBe('Course 3')
+    expect(parcoursName('Hafenbecken', 'xx+en' as Sprache)).toBe('Hafenbecken')
+    expect(bogenTexte('ga+en').lauf(2)).toBe('Iarracht 2 / Attempt 2')
+    expect(parcoursName('Parcours 3', 'lv')).toBe('Maršruts 3')
   })
 })
 

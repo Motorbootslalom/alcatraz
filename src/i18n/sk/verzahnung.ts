@@ -1,0 +1,110 @@
+import type de from '../de/verzahnung'
+
+/** Slowakisch zu de/verzahnung.ts – genau dieselben Schlüssel. */
+export default {
+  'numbers.dolphinPrefix': 'Písmeno štartových čísel Dolphin',
+  'numbers.ePrefix': 'Písmeno triedy E',
+  'numbers.dolphinPrefix.hint': 'E01 alebo D01. Platí pre čísla, ktoré sa prideľujú nanovo; existujúce zostanú, kým ich nenahradí „Znova prideliť štartové čísla“. Rozsahy podľa veľkosti vesty sa riadia písmenom (z E01–E30 bude D01–D30); E a D sa čítajú rovnako. V oboch prípadoch sa radia ako s 0 na začiatku – teda pred ostatné triedy.',
+
+  'numbers.title': 'Štartové čísla',
+  'numbers.abweichung': 'Skontrolovať ručne ({n} jazdec): | Skontrolovať ručne ({n} jazdci): | Skontrolovať ručne ({n} jazdcov):',
+  'numbers.abweichung.fehlend': 'chýba vesta',
+  'numbers.abweichung.fremd': 'rozsah inej veľkosti',
+  'numbers.abweichung.ausserhalb': 'mimo rozsahov',
+  'numbers.abweichung.ohneGroesse': 'bez veľkosti',
+  'numbers.abweichung.voll': 'bez čísla – rozsah pre túto veľkosť je plný, prideľte, prosím, ručne',
+  'numbers.abweichung.keinBereich': 'bez čísla – pre túto veľkosť nie je rozsah, prideľte, prosím, ručne',
+  'numbers.abweichung.keineGroesse': 'bez čísla – bez veľkosti, zadajte, prosím, veľkosť alebo prideľte ručne',
+  'numbers.mode.klasse': 'Podľa tried',
+  'numbers.mode.klassisch': 'Priebežne',
+  'numbers.hint.klasse':
+    'Každá trieda má vlastné čísla. Ak má trieda rozsahy podľa veľkosti vesty (Nastavenia, „Štartové čísla podľa veľkosti vesty“), dostane každý jazdec v aktuálnom poradí ďalšie voľné číslo z rozsahu svojej veľkosti (napr. 501, 511, 529); chýbajúce vesty sa preskočia. Bez rozsahov očísluje „Prideliť automaticky“ každú triedu priebežne od 01. Jednotlivé čísla možno nastaviť ručne cez „Upraviť“.',
+  'numbers.hint.klassisch':
+    'Všetci jazdci zdieľajú jeden priebežný rad čísel (1, 2, 3 …). „Prideliť automaticky“ čísluje v poradí prepletenia. Jednotlivé čísla možno nastaviť ručne cez „Upraviť“.',
+  'numbers.assign': 'Prideliť automaticky',
+  'numbers.confirm.klasse':
+    'Znova prideliť všetky štartové čísla?\n\nV každej triede v aktuálnom poradí: s rozsahmi podľa veľkosti vesty z rozsahu veľkosti, chýbajúce vesty sa preskočia; bez rozsahov priebežne od 01. Doterajšie čísla sa prepíšu.',
+  'numbers.confirm.klassisch':
+    'Znova prideliť všetky štartové čísla?\n\nPriebežne v poradí prepletenia. Doterajšie čísla sa prepíšu.',
+
+  'running.source': 'Poradie podľa',
+  'running.source.manoever': 'Manévrovanie',
+  'running.source.parallel': 'Paralelný slalom',
+  'running.start': 'Prvé číslo',
+  'running.skip': 'Preskočiť chýbajúce čísla',
+  'running.skipPlaceholder': 'napr. 7, 13, 20',
+
+  // Parcours der Verzahnung = „trať“, Racecourse A/B = „dráha“ (glossar/sk.yaml course, racecourse).
+  'vz.title': 'Prepletenie tratí',
+  'vz.hint':
+    'Triedy sa podľa počtu jazdcov rozdelia do pruhov čo najrovnomernejšie, aby sa po každom štarte striedal čln. Bloky tried možno presúvať medzi pruhmi a meniť ich poradie. Pauza nechá pruh vynechať zadaný počet štartov – ďalšia trieda potom nastúpi neskôr.',
+  'vz.open': 'Prepletenie je ešte otvorené.',
+  'vz.openNote': 'Určuje štartové čísla a s nimi všetky zoznamy. Len čo je hotové – zvyčajne po uzávierke prihlášok –, uzamknite ho, prosím.',
+  'vz.lock': 'Uzamknúť prepletenie',
+  'vz.locked': 'Prepletenie uzamknuté.',
+  'vz.numbers.stale': 'Štartové čísla nezodpovedajú prepleteniu.',
+  'vz.numbers.ok': 'Štartové čísla zodpovedajú prepleteniu.',
+  'vz.numbers.note': 'Priebežné štartové čísla idú v poradí prepletenia. Znova sa prideľujú len stlačením tlačidla, nikdy samy.',
+  'vz.numbers.assign': 'Znova prideliť štartové čísla',
+  'vz.lockedNote': 'Trate, pruhy a člny sú uzamknuté, aby štartové čísla a zoznamy zostali platné.',
+  'vz.lockedNote.parallel': 'Trate, pruhy, člny a štartové poradie paralelného slalomu sú uzamknuté, aby štartové čísla a zoznamy zostali platné.',
+  'vz.unlock': 'Znova odomknúť …',
+  'vz.unlockConfirm': 'Znova odomknúť prepletenie?\n\nKaždá zmena môže zneplatniť štartové čísla a s nimi všetky už vytlačené zoznamy.',
+  'vz.presets': 'Rýchly výber:',
+  'vz.preset.all': '1 trať (všetky)',
+  'vz.preset.split': '2 trate ({e}–3 · 4–7)',
+  'vz.presetActive': 'Toto rozdelenie je už aktívne',
+  'vz.presetApply': 'Nastaviť trate na toto rozdelenie (nahradí súčasné)',
+  'vz.unassigned': 'Nepriradené (nejazdia na žiadnej trati): {classes}',
+  'vz.addParcours': '+ Pridať trať',
+
+  'boats.title': 'Člny',
+  'boats.small': 'Malé člny ({e}–3)',
+  'boats.large': 'Veľké člny (4–7)',
+  'boats.class4Small': 'Trieda 4 jazdí malým člnom',
+  'boats.demand': '{klein}× malý · {gross}× veľký',
+  'boats.available': 'k dispozícii {klein}/{gross}',
+  // {missing} = boats.extra.* (mit common.and verbunden) nach „o … viac“ im Akkusativ: o 1 malý čln, o 2 malé člny,
+  // o 5 malých člnov – der Akkusativ gleicht hier den Formen der Zahl, darum ohne eigene Fallformen.
+  'boats.short':
+    'Prepletenie je obmedzené dostupnými člnmi. Zobrazené: {demand} ({available}). Keby bolo o {missing} viac, bolo by možné lepšie prepletenie (optimálne {optimal}).',
+  'boats.ok': '✓ Člny stačia na najlepšie prepletenie. Potreba: {demand} ({available}).',
+  'boats.extra.klein': '{n} malý čln | {n} malé člny | {n} malých člnov',
+  'boats.extra.gross': '{n} veľký čln | {n} veľké člny | {n} veľkých člnov',
+
+  'parcours.factor': '×{n}',
+  'parcours.factorHint.1': 'Bez prepletenia – triedy jazdia po blokoch za sebou.',
+  'parcours.factorHint.2': 'Dva pruhy striedavo: A, B, A, B …',
+  'parcours.factorHint.3': 'Tri pruhy striedavo: A, B, C, A, B, C …',
+  'parcours.factorHint.4': 'Štyri pruhy striedavo: A, B, C, D, A, B, C, D …',
+  'parcours.auto': '↺ Automaticky',
+  'parcours.autoTitle': 'Obnoviť automatické rozdelenie (odstráni aj pauzy)',
+  'parcours.removeConfirm': 'Odstrániť trať „{name}“?',
+  'parcours.classesHead': 'Triedy na tejto trati · striedanie ×{n}',
+  'parcours.demand': 'Potreba člnov: {demand}',
+  'parcours.reduced': 'kvôli člnom znížené na {n} pruh | kvôli člnom znížené na {n} pruhy | kvôli člnom znížené na {n} pruhov',
+  'parcours.tracksHead': 'Pruhy (presúvajte triedy a pauzy)',
+  'parcours.noStarters': 'Žiadni jazdci – vyberte vyššie triedy alebo pridajte jazdcov.',
+  // {count} = app.starters („12 jazdcov“).
+  'parcours.seqHead': 'Prepletené štartové poradie · {count}',
+  'parcours.seqEmpty': 'Na tejto trati zatiaľ nie sú žiadni jazdci.',
+  'parcours.track': 'Pruh {letter}',
+  'parcours.addPause': '+ Pauza',
+  'parcours.addPauseTitle': 'Pridať pauzu do tohto pruhu',
+  'parcours.dropHere': 'Sem presuňte triedu …',
+  'parcours.pause': '⏸ Pauza',
+  'parcours.pauseMove': 'Presunúť pauzu',
+  // „pauza“ ist weiblich.
+  'parcours.pauseShorter': 'Kratšia',
+  'parcours.pauseLonger': 'Dlhšia',
+  'parcours.pauseBeats': 'Štarty, ktoré pruh vynechá',
+  'parcours.pauseRemove': 'Odstrániť pauzu',
+  'parcours.flow': 'Náhľad striedania',
+  'parcours.flowTruncated': 'Náhľad striedania (prvých 50 a posledných 50)',
+  // Ohne Zahlform im Deutschen: „a ešte {n}“ braucht keine Endung.
+  'parcours.flowMore': '… a ešte {n} …',
+  'parcours.credit': 'Nákres trate: {author}, upravené pre Alcatraz.',
+  'parcours.creditSource': 'Zdroj:',
+  'parcours.creditRevision': 'revízia {commit}',
+  'parcours.creditLicense': 'Licencia:',
+} satisfies Record<keyof typeof de, string>

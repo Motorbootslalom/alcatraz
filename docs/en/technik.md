@@ -87,7 +87,12 @@ it is switched on (see below).
 What scorers see of this and have to do is described in [betrieb.md](betrieb.md).
 
 - `scripts/offline-sw.js` is the service worker, written by hand, without Workbox.
-  One strategy: everything in advance, with a checksum per file, one cache per version.
+  One strategy: the program in advance, with a checksum per file, one cache per version.
+  The only exception (SP-16, 29.11.2026, to be confirmed): the single-file version `alcatraz.html` is in the list
+  `nachladen` instead of `dateien` (`NICHT_VORAB` in `scripts/offline-speicher.ts`) – it contains the whole program
+  with all languages a second time. The service worker fetches it from the network on first request and puts it into
+  the cache of the valid version if its checksum matches the list; otherwise it only delivers it.
+  Tested in `src/lib/offlineSw.test.ts`.
 - Which version is served is decided by a pointer “valid version” in storage.
   Only “Update” changes it – or, with no data yet, the start –, not the service worker currently running.
   The file must therefore stay compatible across versions, see its header;
@@ -101,7 +106,8 @@ What scorers see of this and have to do is described in [betrieb.md](betrieb.md)
   (or the next time it is opened, if work has already been done in the window).
 - A device in device operation (`GeraetApp.vue`) fetches a new version by itself when the operating computer is
   newer or “Reload all devices” arrives (`holeNeueFassung` in `src/lib/offline.ts`).
-- `scripts/offline-speicher.ts` writes the service worker at build time, with the list of all files, as `dist/sw.js`.
+- `scripts/offline-speicher.ts` writes the service worker at build time, with the list of all files, as `dist/sw.js`
+  (in advance and on demand kept apart).
   The deployment runs the script once more after copying `alcatraz.html`.
   The development server has no offline storage: under `sw.js` it only serves the service worker’s unregistration.
 - The page side: `src/lib/offline.ts`, `src/lib/update.ts`, `src/components/OfflinePanel.vue`.

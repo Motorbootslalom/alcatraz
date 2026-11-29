@@ -34,10 +34,13 @@ Alcatraz lädt im Betrieb nichts nach; die Daten liegen im Browser.
 Die einzige Ausnahme ist der [Gerätebetrieb](#gerätebetrieb) – und auch der erst, wenn ihn jemand einschaltet.
 Damit auch **Neuladen, ein neuer Tab und ein Neustart des Browsers** ohne Netz gehen,
 legt die Pages-Fassung beim ersten Aufruf einen Offline-Speicher für das Programm an (Service Worker).
-Alle Dateien – Seite, Programm, Gestaltung, Bilder und die Ein-Datei-Fassung – liegen danach auf dem Gerät.
+Das ganze Programm – Seite, Programm mit allen Sprachen, Gestaltung, Bilder – liegt danach auf dem Gerät.
+Die Ein-Datei-Fassung lädt er nicht vorab (seit 29.11.2026, noch zu bestätigen): Sie enthält das Programm ein
+zweites Mal und verdoppelte sonst, was jedes Gerät lädt. Wer sie öffnet oder herunterlädt, holt sie einmal aus dem
+Netz; danach liegt sie ebenfalls im Speicher.
 
 **Was ohne Netz geht:** alles am Bedienrechner – jede Ansicht, Drucken, Sicherung herunter- und einspielen,
-auch das Herunterladen der Ein-Datei-Fassung, die Start-Freigabe, die Anzeigetafel und die Zuschauerliste im zweiten
+das Herunterladen der Ein-Datei-Fassung, wenn sie einmal mit Netz geholt wurde, die Start-Freigabe, die Anzeigetafel und die Zuschauerliste im zweiten
 Fenster. Netz brauchen nur die Suche nach einer neuen Fassung und der Gerätebetrieb: Anzeigetafel und Zuschauerliste
 auf anderen Geräten, die Start-Freigabe vom Handy und die WKR-Erfassung auf Handy und Pad.
 
@@ -150,7 +153,8 @@ Der Entwicklungsserver (`npm run dev`) legt keinen an.
 
 ## Die Ein-Datei-Fassung
 
-Die Ein-Datei-Fassung (`alcatraz.html`) gibt es unter „Ohne Internet“ zum Herunterladen,
+Die Ein-Datei-Fassung (`alcatraz.html`) gibt es unter „Ohne Internet“ zum Herunterladen – am besten vor dem
+Wettkampf, mit Netz: Der Offline-Speicher hält sie erst bereit, wenn sie einmal geholt wurde –,
 oder man baut sie mit `npm run build:single`.
 Sie läuft per Doppelklick vom Stick, braucht nie ein Netz und bekommt keine neue Fassung,
 solange niemand die Datei ersetzt.

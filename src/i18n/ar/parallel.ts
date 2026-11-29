@@ -19,8 +19,9 @@ export default {
   'parallel.round.rerunOf': '{round} – جولة فاصلة',
   'parallel.round.rerunOfN': '{round} – الجولة الفاصلة {n}',
   'parallel.startlist.title': 'ترتيب الانطلاق',
-  // „Start“ bleibt lateinisch wie der Spaltenkopf der Bögen (Glossar start, kurz).
-  'parallel.startlist.start': 'Start',
+  // „Start“ arabisch wie der Spaltenkopf der Bögen (Glossar start, kurz „الانطلاق“; A-22 „Start bleibt Start“ gilt nur
+  // für lateinische Schriften – Entscheidung Claude 28.11.2026, noch zu bestätigen).
+  'parallel.startlist.start': 'الانطلاق',
   'parallel.startlist.cancelled': 'ملغاة',
   'parallel.rounds.title': 'نصف النهائي والنهائي الصغير والنهائي والجولة الفاصلة',
   'parallel.rounds.hint':
@@ -103,7 +104,7 @@ export default {
   'parallel.lists.needPlan': 'لا توجد استمارات السلالوم المتوازي إلا بعد قفل ترتيب الانطلاق الخاص به («قفل التناوب») – وإلا لظهر على الورق ترتيب غير الذي يُخاض لاحقًا:',
   'parallel.lists.round': 'الجولة',
   'parallel.lists.racecourse': 'المسار',
-  'parallel.lists.pages': 'تُقسم كل استمارة بمفردها على أقل عدد ممكن من الصفحات، مع توزيع الانطلاقات عليها بالتساوي (بلا صفحة أخيرة شبه فارغة): تتسع استمارة الزمن لانطلاقات في الصفحة أكثر من استمارتي الرصيف وخط السير. لا تنتهي الصفحة إلا عند نهاية كتلة. يبين العمود «Start» الأسطر التي تنتمي إلى بعضها. لا توجد أسطر فارغة – فالتسجيل المتأخر يدخل عبر ترتيب الانطلاق بعد تجديده.',
+  'parallel.lists.pages': 'تُقسم كل استمارة بمفردها على أقل عدد ممكن من الصفحات، مع توزيع الانطلاقات عليها بالتساوي (بلا صفحة أخيرة شبه فارغة): تتسع استمارة الزمن لانطلاقات في الصفحة أكثر من استمارتي الرصيف وخط السير. لا تنتهي الصفحة إلا عند نهاية كتلة. يبين العمود «الانطلاق» الأسطر التي تنتمي إلى بعضها. لا توجد أسطر فارغة – فالتسجيل المتأخر يدخل عبر ترتيب الانطلاق بعد تجديده.',
   'parallel.runsheet.hint': 'ورقتا متابعة لكل جولة، واحدة لكل مسار، فيها مربع لكل ورقة تمت طباعتها من استماراته الثلاث – وتفيد في جمع الأوراق الصحيحة وإبقائها معًا. يفتح رمز QR الخاص بها في إدخال البيانات استمارات هذا المسار فقط. خطوات التقييم موجودة فقط في ورقة متابعة المسار A. تذهب الرزم إلى التقييم بعد الجولة.',
   'parallel.attempt.1': 'المحاولة الأولى',
   'parallel.attempt.2': 'المحاولة الثانية',

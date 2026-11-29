@@ -34,7 +34,8 @@ jobs:
       # heruntergeladen und ohne Internet genutzt werden kann.
       - run: npm run build:single
       - run: cp dist-single/index.html dist/alcatraz.html
-      # Offline-Speicher neu schreiben: Seine Dateiliste muss auch alcatraz.html nennen.
+      # Offline-Speicher neu schreiben: Seine Dateiliste muss auch alcatraz.html nennen (nicht vorab geladen,
+      # erst beim ersten Öffnen – SP-16, scripts/offline-speicher.ts NICHT_VORAB).
       - run: node scripts/offline-speicher.ts dist
       - uses: actions/upload-pages-artifact@v5
         with:

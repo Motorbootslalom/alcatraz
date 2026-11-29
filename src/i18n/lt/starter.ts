@@ -1,0 +1,206 @@
+import type de from '../de/starter'
+
+/** Litauisch zu de/starter.ts – genau dieselben Schlüssel. */
+export default {
+  // {origin} ist der Spaltenkopf der Herkunft („Klubas“, „Šalis“ …) im Nominativ – darum in Klammern (glossar/lt.yaml
+  // stil.platzhalter).
+  'starters.spellings': 'Skirtingi to paties atstovavimo ({origin}) užrašymai: {list}. Jie turi tą pačią vėliavą ir santrumpą, o komandinėje įskaitoje laikomi viena komanda.',
+  'starters.noFlag': 'Be vėliavos, nes neatpažinta kaip {origin}: {list}. Sąrašuose šie duomenys rodomi kaip tekstas.',
+
+  'starters.title': 'Vairuotojų tvarkymas',
+  'starters.hint':
+    'Starto numeriai lieka tokie, kokie yra – ir importuoti. Perkėlimas, „Keisti rikiavimą“ ir „Atsitiktinai“ pertvarko vairuotojus ir tik perskirsto esamus numerius; visi trys veikia tik tol, kol kaitaliojimas neužfiksuotas. Vairuotojas, kurio numeris pakeistas ranka, lieka savo vietoje, kol sąrašas iš naujo surikiuojamas mygtuku „Rikiuoti“.',
+  'starters.birthdateMissing': 'nėra',
+  // {class} bringt sein Nomen im Nominativ mit („3 klasė“, „Dolphin“): darum als Subjekt bzw. hinter einem
+  // Gedankenstrich, nie mit Präposition, die einen anderen Fall verlangte (glossar/lt.yaml stil.probebilder (4)).
+  'starters.birthOutOfRange': 'Nepriimta: {class} netinka gimimo metams {year} – ten startuoja gimę {from}–{to} m. (lemia varžybų metai).',
+  'starters.birthOutOfRangeFor': 'Nepriimta ({name}): {class} netinka gimimo metams {year} – ten startuoja gimę {from}–{to} m. (lemia varžybų metai).',
+  'starters.dateNotTaken': 'Nepriimta ({name}) – {reason}',
+  'starters.birthNoClass': 'Šie gimimo metai netinka jokiai klasei: startuoja gimę {years} m.',
+  'starters.addInClass': 'Pridėti – {class}',
+  'starters.addInClassTitle': '{class}: prideda vairuotoją {name} su visais duomenimis – ten startuoja gimę {from}–{to} m.',
+  'starters.addedIn': '{name} pridėtas – {class}.',
+  'starters.moveToClass': 'Perkelti – {class}',
+  'starters.moveToClassTitle': 'Perima gimimo datą ir perkelia vairuotoją {name} – {class}; ten startuoja gimę {from}–{to} m.',
+  'starters.moveToClassNumber': 'Starto numeris ten bus suteiktas iš naujo (kitas laisvas klasės numeris).',
+  'starters.movedTo': '{name} perkeltas: dabar {class}.',
+  'starters.movedToNr': '{name} perkeltas: dabar {class}, starto numeris {nr}.',
+  'starters.moveLockedResults': 'Perkelti nebegalima: rezultatai jau įvesti.',
+  'starters.classFixed': 'Vairuotojo klasės nebegalima pakeisti: užfiksuotas kaitaliojimas arba starto planas.',
+  'starters.sex': 'Lytis',
+  // Kürzel M/F/D/n/a bleiben englisch (A-13): litauisch hieße „M“ moteris (Frau), der Import kippte.
+  'starters.sexHint': 'Lytis komandų sąrašui (960 taisyklės 3.7 p.): M vyriška, F moteriška, D kita, n/a nenurodyta; tuščia = neįvesta. Sąsajoje vokiečių kalba – M, W, D, k. A.',
+  // Adjektive zu „lytis“ (weiblich).
+  'starters.sex.M': 'vyriška',
+  'starters.sex.F': 'moteriška',
+  'starters.sex.D': 'kita',
+  'starters.sex.nA': 'nenurodyta',
+  // Zahlformen one | few | other (SPRACHDATEN.lt.plural): Nominativ Einzahl, Nominativ Mehrzahl, Genitiv Mehrzahl.
+  'starters.birthdateMissingCount': '{n} vairuotojas be gimimo datos | {n} vairuotojai be gimimo datos | {n} vairuotojų be gimimo datos',
+  // Nach „patikrinti“ der Akkusativ: gimtadienį, gimtadienius, ab 10 der Genitiv gimtadienių.
+  'starters.geburtstag.badge': 'Patikrinti {n} gimtadienį | Patikrinti {n} gimtadienius | Patikrinti {n} gimtadienių',
+  'starters.geburtstag.badgeWarnung': '{n} gimtadienis: įspėjimas | {n} gimtadieniai: įspėjimas | {n} gimtadienių: įspėjimas',
+  // „gesperrt“ heißt hier: nichts verbietet den Start („nedraudžiama“) – nicht das Festschreiben (užfiksuoti).
+  'starters.geburtstag.titel': 'Leidimas startuoti pagal gimtadienį – tik pastaba, nieko nedraudžiama:',
+  'starters.geburtstag.titelWarnung': 'Dėmesio, leidimas startuoti pagal gimtadienį – prašome patikrinti, nieko nedraudžiama:',
+  // Das Alter als „{grenze} m.“ (metai/metų abgekürzt): So hängt die Form nicht an der Zahl (6 metai, 10 metų, 21 metai)
+  // und braucht keine Ordnungszahl mit Endung (glossar/lt.yaml stil.ordnungszahlen).
+  'starters.geburtstag.zuJung': '{name}: {grenze} m. sukaks tik {geburtstag} – {class}: leidžiama startuoti nuo {grenze} m.',
+  'starters.geburtstag.zuAlt': '{name}: {grenze} m. sukaks jau {geburtstag} – {class}: leidžiama startuoti tik kol nesukanka {grenze} m.',
+  'starters.geburtstag.knappAb': '{name} {geburtstag} sukaks {grenze} m. ({abstand}) – {class}: leidžiama startuoti tik nuo tos dienos.',
+  'starters.geburtstag.knappBis': '{name} {geburtstag} sukaks {grenze} m. ({abstand}) – {class}: leidžiama startuoti tik iki {letzterTag} imtinai.',
+  'starters.geburtstag.knappAbNochZuJung': '{name} {geburtstag} sukaks {grenze} m. ({abstand}) – {class}: leidžiama startuoti tik nuo tos dienos, taigi pirmąją varžybų dieną dar ne.',
+  'starters.geburtstag.knappBisSchonZuAlt': '{name} {geburtstag} sukaks {grenze} m. ({abstand}) – {class}: leidžiama startuoti tik iki {letzterTag} imtinai, taigi pirmąją varžybų dieną jau ne.',
+  'starters.geburtstag.nahAb': 'Gimtadienis arti varžybų dienos: {name} {geburtstag} sukaks {grenze} m. ({abstand}) – {class}: leidžiama startuoti nuo {grenze} m., prašome patikrinti.',
+  'starters.geburtstag.nahBis': 'Gimtadienis arti varžybų dienos: {name} {geburtstag} sukaks {grenze} m. ({abstand}) – {class}: leidžiama startuoti tik kol nesukanka {grenze} m., prašome patikrinti.',
+  'starters.geburtstag.pruefenAb': '{name}: {grenze} m. sukaks {geburtstag} – prieš varžybų dieną? {class}: leidžiama startuoti nuo {grenze} m.',
+  'starters.geburtstag.pruefenBis': '{name}: {grenze} m. sukaks {geburtstag} – po varžybų dienos? {class}: leidžiama startuoti tik kol nesukanka {grenze} m.',
+  'starters.geburtstag.abstand.vor': '{n} diena prieš pirmąją varžybų dieną | {n} dienos prieš pirmąją varžybų dieną | {n} dienų prieš pirmąją varžybų dieną',
+  'starters.geburtstag.abstand.am': 'pirmąją varžybų dieną',
+  'starters.geburtstag.abstand.nach': '{n} diena po pirmosios varžybų dienos | {n} dienos po pirmosios varžybų dienos | {n} dienų po pirmosios varžybų dienos',
+  // Steht in tag/ohneTag hinter „ne daugiau kaip“ – dort bleibt der Nominativ (2 dienos, 14 dienų) richtig.
+  'starters.geburtstag.tage': '{n} diena | {n} dienos | {n} dienų',
+  'starters.geburtstag.tag':
+    'Skaičiuojama pagal {tag} – pirmąją varžybų dieną: aiškus įspėjimas rodomas, jei tą dieną kas nors yra per jaunas ar per senas arba gimtadienis yra ne daugiau kaip {warnung} prieš ją ar po jos; jei varžybos trunka kelias dienas, skaičiuojama diena, kurią vairuotojas startuoja. Jei tą dieną vairuotojui leidžiama startuoti, bet gimtadienis nuo jos nutolęs ne daugiau kaip {hinweis}, rodoma pastaba. Vairuotojai lieka tokie, kokie yra – ar kas nors startuoja, sprendžia varžybų organizatoriai.',
+  'starters.geburtstag.ohneTag': 'Be varžybų datos skaičiuojami tik metai: ar gimtadienis yra prieš varžybų dieną, ar po jos? Įvedus datą skiltyje „Varžybos“, tikrinama dienos tikslumu ir nurodomi tik tie, kurie tą dieną yra per jauni ar per seni arba kurių gimtadienis yra ne daugiau kaip {hinweis} prieš ją ar po jos.',
+  'starters.classLine': '{count} · amžius {min}–{max} · gimimo metai {from}–{to}',
+  'starters.manual': 'Pridėti vairuotoją',
+  'starters.editNumbers': 'Redaguoti',
+  'starters.editNumbersTitle': 'Redaguoti starto numerius ir duomenis, keisti tvarką',
+  'starters.order.change': 'Keisti rikiavimą',
+  'starters.order.changeTitle':
+    'Įjungti rikiavimą pagal stulpelių antraštes: pirmas spustelėjimas rikiuoja didėjančia tvarka A→Z (↑), antras – mažėjančia Z→A (↓), trečias panaikina žymėjimą – tada tvarka lieka tokia, kokia yra. Esant vienodoms reikšmėms, išlieka ankstesnė tvarka – surikiavus pirma pagal vardą, paskui pagal pavardę, gaunama tvarka pagal pavardę ir vardą. Esami starto numeriai tik perskirstomi.',
+  // „pagal“ verlangt den Akkusativ – der Spaltenname bleibt darum in Anführungszeichen hinter „stulpelį“.
+  'starters.order.by': 'Rikiuoti pagal stulpelį „{column}“ – didėjančia tvarka (A→Z)',
+  'starters.order.byDesc': 'Surikiuota mažėjančia tvarka (Z→A) pagal stulpelį „{column}“ – spustelėjus žymėjimas panaikinamas, tvarka lieka',
+  'starters.order.byAsc': 'Surikiuota didėjančia tvarka (A→Z) pagal stulpelį „{column}“ – spustelėjus bus rikiuojama mažėjančia tvarka (Z→A)',
+  'starters.order.random': 'Atsitiktinai',
+  'starters.order.randomTitle': 'Sumaišyti atsitiktinai – kiekvienas spustelėjimas sumaišo iš naujo. Esami starto numeriai tik perskirstomi.',
+  'starters.order.locked': 'Rikiuoti ir perkelti negalima: kaitaliojimas užfiksuotas – starto numeriai lieka tokie, kokie yra.',
+  'starters.order.unsorted': 'Pirma „Rikiuoti“: sąrašas nesurikiuotas pagal starto numerius.',
+  'starters.order.all': 'Visos klasės',
+  'starters.order.allHint': 'Kiekviena klasė rikiuojama atskirai; klasių tvarka lieka.',
+  'starters.clear': 'Išvalyti',
+  'starters.clearConfirm': '{name}: pašalinti visus vairuotojus (iš viso {n})?',
+  'starters.withdraw.title': 'Pašalinti nebegalima – vietoj to įvesti kaip nestartavusį …',
+  'starters.withdraw.heading': '{who}: pašalinti nebegalima',
+  'starters.withdraw.why':
+    'Varžybos jau prasidėjo: rezultatai įvesti, o atspausdintuose teisėjų protokoluose yra šio vairuotojo eilutė. Jei jos trūktų duomenų įvedime, popierius ir ekranas nebesutaptų.',
+  'starters.withdraw.offer':
+    'Vietoj to vairuotoją galima įvesti kaip nestartavusį: bandyme jis gauna X („{dns}“) protokolo „{list}“ stulpelyje „{column}“. Tada jo eilutė visuose duomenų įvedimo protokoluose bus užbrūkšniuota, o rezultatuose jis bus paskutinėje vietoje. Jei vėliau bus pridėta bandymų, X jis gaus ir ten. | Vietoj to vairuotoją galima įvesti kaip nestartavusį: kiekviename bandyme (nuo 1 iki {n}, taip pat ir būsimuose) jis gauna X („{dns}“) protokolo „{list}“ stulpelyje „{column}“. Tada jo eilutės visuose duomenų įvedimo protokoluose bus užbrūkšniuotos, o rezultatuose jis bus paskutinėje vietoje. Jei vėliau bandymų skaičius bus padidintas, X jis gaus ir ten. | Vietoj to vairuotoją galima įvesti kaip nestartavusį: kiekviename bandyme (nuo 1 iki {n}, taip pat ir būsimuose) jis gauna X („{dns}“) protokolo „{list}“ stulpelyje „{column}“. Tada jo eilutės visuose duomenų įvedimo protokoluose bus užbrūkšniuotos, o rezultatuose jis bus paskutinėje vietoje. Jei vėliau bandymų skaičius bus padidintas, X jis gaus ir ten.',
+  // {runs} ist eine Liste („1, 2“) ohne Zahl davor: few und other gleich (Nominativ Mehrzahl, „Bandymai 1, 2“).
+  'starters.withdraw.free': 'Bandymas {runs} gauna X. | Bandymai {runs} gauna X. | Bandymai {runs} gauna X.',
+  'starters.withdraw.already': 'Bandyme {runs} X jau yra. | Bandymuose {runs} X jau yra. | Bandymuose {runs} X jau yra.',
+  'starters.withdraw.kept': 'Bandyme {runs} jau yra įvestų reikšmių, jis lieka toks, koks yra. | Bandymuose {runs} jau yra įvestų reikšmių, jie lieka tokie, kokie yra. | Bandymuose {runs} jau yra įvestų reikšmių, jie lieka tokie, kokie yra.',
+  'starters.withdraw.parallel': 'Lygiagretusis slalomas: ir ten X įvedamas kiekviename bandyme, kuriame dar nieko neįvesta – {rounds}.',
+  'starters.withdraw.keptNote': 'Niekas neperrašoma ir netrinama. Jei vairuotojas nestartavo ir ten, įveskite X duomenų įvedime ranka.',
+  'starters.withdraw.undo': 'Kaip anuliuoti: jei vairuotojas vis dėlto startuoja, pašalinkite to bandymo X duomenų įvedime. ↺ vairuotojo eilutėje atšaukia visą išregistravimą.',
+  'starters.withdraw.none': 'Šios klasės išdėstyme nėra protokolo su stulpeliu „Diskv.“ – X čia negalima įvesti automatiškai.',
+  'starters.withdraw.confirm': 'Įvesti kaip nestartavusį',
+  'starters.withdraw.mark': 'nestartavo',
+  'starters.reinstate.heading': 'Atšaukti išregistravimą: {who}?',
+  'starters.reinstate.text': 'X („{dns}“) pašalinamas bandyme {runs}. | X („{dns}“) pašalinamas bandymuose {runs}. | X („{dns}“) pašalinamas bandymuose {runs}.',
+  'starters.reinstate.nothing': 'Nė viename bandyme šis vairuotojas neturi vien tik X („{dns}“) – įvestos reikšmės nesikeičia.',
+  'starters.reinstate.parallel': 'Lygiagretusis slalomas: ir ten X pašalinamas, kur nieko kito neįvesta – {rounds}.',
+  'starters.reinstate.note': 'Bandymai, kuriuose be X įvesta dar kas nors, lieka tokie, kokie yra. Būsimi bandymai X automatiškai nebegaus.',
+  'starters.reinstate.confirm': 'Atšaukti išregistravimą',
+  'starters.empty': 'Šioje klasėje dar nėra vairuotojų.',
+  'starters.duplicate': 'Starto numeris panaudotas du kartus',
+  'starters.move.first': 'Į pradžią',
+  'starters.move.up': 'Viena vieta aukštyn',
+  'starters.move.down': 'Viena vieta žemyn',
+  'starters.move.last': 'Į pabaigą',
+  'starters.birthLabel': 'Gimimo data (gimę {from}–{to} m.)',
+
+  'starters.sort': 'Rikiuoti',
+  'starters.sortTitle': 'Vėl surikiuoti sąrašą pagal starto numerius',
+  'starters.editDone': 'Baigta',
+  'starters.duplicateBlock':
+    'Bent vienas starto numeris panaudotas du kartus. Pirma jį ištaisykite – iki tol redagavimas lieka atidarytas.',
+
+  'import.toggle': 'Mainai su Excel (importas / eksportas)',
+  'import.hint':
+    'Nukopijuokite langelius iš Excel ir įklijuokite juos žemiau, kad perimtumėte vairuotojų sąrašą. Mygtukai dešinėje nukopijuoja vairuotojų sąrašą arba sukaitaliotą starto tvarką atgal į Excel.',
+  'import.label': 'Įklijuoti vairuotojų sąrašą (iš Excel nukopijuoti langeliai)',
+  // Die Köpfe Klasse, Nachname … bleiben deutsch: Sie sind die Namen, die der Import erkennt (A-13, import/tsv.ts).
+  'import.placeholder':
+    'Čia įklijuokite langelius iš Excel …\n\nSu antraštės eilute (bet kokia tvarka): Klasse, Nachname, Vorname, Größe, Verein, Geburtsdatum, Startnummer\nBe antraštės eilutės (nustatyta tvarka): starto numeris · klasė · pavardė · vardas · klubas · federalinė žemė · gimimo data · dydis',
+  // Datumsmuster wie date.pattern (MMMM-MM-DD: metai, mėnuo, diena; allgemein.ts).
+  'import.columns':
+    'Atpažįstami stulpeliai (su antraštės eilute, bet kokia tvarka): Klasse/Class (klasė), Nachname/Surname (pavardė), Vorname/First name (vardas), Verein/Club (klubas), Bundesland/State (federalinė žemė), Geburtsdatum/Birthdate (gimimo data: MMMM-MM-DD, DD.MM.MMMM arba DD/MM/MMMM – su pasviruoju brūkšniu visada pirma diena), Größe/Size (dydis), Startnummer (taip pat „S-Nr.“). Esami starto numeriai lieka nepakeisti; papildomi tik trūkstami.',
+  'import.preview': 'Peržiūra – vairuotojų: {n}',
+  'import.header': 'atpažinta antraštės eilutė',
+  'import.fixed': 'nustatyta stulpelių tvarka',
+  'import.skipped': '{n} eilutė praleista | {n} eilutės praleistos | {n} eilučių praleista',
+  'import.replace': 'Pakeisti sąrašą',
+  'import.replaceTitle':
+    'Tada įklijuotas sąrašas galioja kaip visuma. Atpažinti vairuotojai išlaiko savo priskyrimus.',
+  'import.merge': 'Papildyti sąrašą',
+  'import.mergeTitle': 'Prideda tik naujus vairuotojus; vienodi vardai toje pačioje klasėje praleidžiami.',
+  'import.done': '✓ Perimta vairuotojų: {n}.',
+  'import.classErrors': '{n} vairuotojas įrašytas į klasę, kuri neatitinka gimimo metų: | {n} vairuotojai įrašyti į klasę, kuri neatitinka gimimo metų: | {n} vairuotojų įrašyta į klasę, kuri neatitinka gimimo metų:',
+  'import.classError': '{name}: {class}, gimęs {year} m. – {class} skirta gimusiems {from}–{to} m. Šie gimimo metai tinka: {fits}.',
+  'import.classErrorNone': '{name}: {class}, gimęs {year} m. – {class} skirta gimusiems {from}–{to} m. Šie gimimo metai netinka jokiai taisyklių klasei – startuoja gimę {years} m.',
+  'import.classErrorsFix': 'Ištaisykite sąrašą (klasę arba gimimo datą) ir įklijuokite jį iš naujo – arba, jei gimimo metai tinka kitai klasei, perimkite vairuotoją ten, o jei netinka jokiai, praleiskite jį („Ištaisyti viską“ padaro abu). Iki tol niekas neperimama. Lemia varžybų metai ({year}).',
+  'import.takeInClass': 'Perimti – {class}',
+  'import.takeInClassTitle': 'Įklijuojant perima vairuotoją {name} į kitą klasę – {class}, o ne {listed}. Pats sąrašas lieka toks, koks yra – kitą kartą įklijavus eilutė vėl išryškės.',
+  'import.moved': '{n} vairuotojas bus perimtas į kitą klasę nei sąraše: | {n} vairuotojai bus perimti į kitą klasę nei sąraše: | {n} vairuotojų bus perimta į kitą klasę nei sąraše:',
+  'import.movedItem': '{name}: {listed} → {class}',
+  'import.movedUndo': 'anuliuoti',
+  'import.movedUndoTitle': '{name} vėl kaip sąraše: {listed} – tada eilutė sustabdo importą.',
+  'import.fixAll': 'Ištaisyti viską',
+  'import.fixAllTitle': 'Perima kiekvieną čia nurodytą vairuotoją į jo gimimo metus atitinkančią klasę; netinkantys jokiai klasei neperimami. Lemia varžybų metai ({year}) – kiekvienas pakeitimas nurodytas žemiau su nuoroda „anuliuoti“.',
+  'import.leaveOut': 'Neperimti',
+  'import.leaveOutTitle': 'Įklijuojant praleisti vairuotoją {name} – gimimo metai netinka jokiai klasei. Pats sąrašas lieka toks, koks yra.',
+  'import.left': '{n} vairuotojas nebus perimtas – gimimo metai netinka jokiai klasei: | {n} vairuotojai nebus perimti – gimimo metai netinka jokiai klasei: | {n} vairuotojų nebus perimta – gimimo metai netinka jokiai klasei:',
+  'import.leftItem': '{name} (gimęs {year} m.)',
+  'import.leftUndoTitle': 'Vėl įtraukti vairuotoją {name} – tada eilutė sustabdo importą.',
+  'import.dateUnreadable': '{n} gimimo data neatpažinta ({values}) – laukas lieka tuščias; atpažįstama MMMM-MM-DD, DD.MM.MMMM, DD/MM/MMMM (pirma diena), vien metai ir Excel serijos numeriai. | {n} gimimo datos neatpažintos ({values}) – laukai lieka tušti; atpažįstama MMMM-MM-DD, DD.MM.MMMM, DD/MM/MMMM (pirma diena), vien metai ir Excel serijos numeriai. | {n} gimimo datų neatpažinta ({values}) – laukai lieka tušti; atpažįstama MMMM-MM-DD, DD.MM.MMMM, DD/MM/MMMM (pirma diena), vien metai ir Excel serijos numeriai.',
+  'import.noBirthdate': '{n} vairuotojas be gimimo datos – jo klasės patikrinti negalima. | {n} vairuotojai be gimimo datos – jų klasės patikrinti negalima. | {n} vairuotojų be gimimo datos – jų klasės patikrinti negalima.',
+  'import.none': 'Vairuotojų neatpažinta – patikrinkite formatą.',
+  'import.line': 'Eilutė {line}: {reason}',
+  'import.more': '… ir dar {n}',
+  'import.skip.unknownClass': 'nežinoma klasė „{value}“',
+  'import.skip.noName': 'nėra vardo',
+  // Die erkannten Schreibweisen bleiben wörtlich: Der Import kennt keine litauischen (A-13, domain/geschlecht.ts).
+  'import.sexUnknown': '{n} lyties reikšmė neatpažinta ({values}) – laukas lieka tuščias; atpažįstama M, male, männlich; F, W, female, weiblich; D, diverse, divers; n/a, not specified, k. A., keine Angabe. | {n} lyties reikšmės neatpažintos ({values}) – laukai lieka tušti; atpažįstama M, male, männlich; F, W, female, weiblich; D, diverse, divers; n/a, not specified, k. A., keine Angabe. | {n} lyties reikšmių neatpažinta ({values}) – laukai lieka tušti; atpažįstama M, male, männlich; F, W, female, weiblich; D, diverse, divers; n/a, not specified, k. A., keine Angabe.',
+  'import.duplicates': '{n} vairuotojas jau buvo savo klasėje ir buvo praleistas. | {n} vairuotojai jau buvo savo klasėje ir buvo praleisti. | {n} vairuotojų jau buvo savo klasėje ir buvo praleista.',
+  'import.numbers.unchanged': 'starto numeriai perimti nepakeisti',
+  'import.numbers.kept':
+    '{n} vairuotojas be starto numerio atpažintas pagal klasę ir vardą – paliktas ankstesnis numeris | {n} vairuotojai be starto numerio atpažinti pagal klasę ir vardą – palikti ankstesni numeriai | {n} vairuotojų be starto numerio atpažinta pagal klasę ir vardą – palikti ankstesni numeriai',
+  'import.numbers.allAssigned': 'starto numerių nerasta – suteikti kiekvienoje klasėje pagal dydį',
+  'import.numbers.someAssigned': 'vairuotojai be starto numerio: {n} – numeriai papildyti, visi kiti nepakeisti',
+  // Nach „išskyrus“ der Akkusativ: numerį, numerius, ab 10 der Genitiv numerių.
+  'import.numbers.moved': 'išskyrus {n} nurodytos klasės starto numerį ({values}) – perimtas kitoje klasėje ir ten suteiktas iš naujo | išskyrus {n} nurodytų klasių starto numerius ({values}) – perimti kitoje klasėje ir ten suteikti iš naujo | išskyrus {n} nurodytų klasių starto numerių ({values}) – perimti kitoje klasėje ir ten suteikti iš naujo',
+  'import.copyStarters': 'Kopijuoti vairuotojų sąrašą',
+  'import.copyStartersTitle': 'Nukopijuoti vairuotojų sąrašą į mainų sritį, skirtą Excel',
+  'import.copyStartlist': 'Kopijuoti starto tvarką (sukaitaliotą)',
+  'import.copyStartlistTitle': 'Nukopijuoti sukaitaliotą starto tvarką į mainų sritį, skirtą Excel',
+
+  'lock.text': 'Rezultatai jau įvesti – todėl vairuotojų sąrašas užfiksuotas: vairuotojų nebegalima importuoti, pridėti ar pašalinti, ir negalima sukurti pavyzdinio vairuotojų sąrašo. Vairuotojo duomenis (vardą, starto numerį, gimimo datą …) vis dar galima keisti. Jei vairuotojas nebedalyvauja: × prie vairuotojo pasiūlo kiekviename bandyme įvesti „nestartavo“.',
+  'lock.fix': 'Fiksavimą galima panaikinti tik pašalinus įvestas reikšmes:',
+  'lock.clear': '„Ištrinti visas įvestas reikšmes“ (Varžybos → Pavyzdiniai duomenys)',
+  'lock.or': 'arba',
+  'lock.reset': '„Išvalyti viską“ (Nustatymai → Failai)',
+  'lock.short': 'Užfiksuota: rezultatai jau įvesti.',
+
+  'weigh.title': 'Svėrimas',
+  'weigh.hint': 'Svorių sąrašai (skiltyje „Sąrašai“) registracijos metu atiduodami komandoms. Čia svoriai įvedami ta pačia tvarka; klavišu Enter pereinama į kitą lauką. Kas lengvesnis už savo klasės vidutinį svorį, skirtumą gauna kaip balastą.',
+  'weigh.progress': 'Pasverta: {done} iš {total}',
+  'weigh.all': 'Visi',
+  'weigh.printLists': 'Spausdinti svorių sąrašus',
+  // Ohne Schlusspunkt: Vereinsnamen enden oft auf „e.V.“ (sonst „e.V..“).
+  'weigh.printListsTitle': 'Atveria „Sąrašai“ → svorių sąrašai: {origin}',
+  'weigh.printListsTitleAll': 'Atveria „Sąrašai“ → visi svorių sąrašai',
+  'weigh.noOrigin': 'Be atstovavimo',
+  'weigh.standard': 'Vidutinis svoris',
+  'weigh.weight': 'Svoris (kg)',
+  'weigh.weightFor': 'Vairuotojo {name} svoris kg',
+  'weigh.ballast': 'Balastas',
+  'weigh.standards': 'Vidutiniai svoriai',
+  'weigh.standardsHint': 'Statistinis kiekvienos klasės vidutinis svoris kg. Reikšmės paimtos iš taisyklių {rulebook}, šioms varžyboms jas galima pakeisti. Jos spausdinamos svorių sąrašuose ir lemia balastą.',
+  'weigh.preset': 'Numatyta pagal {rulebook}: {kg} kg',
+  'weigh.ownNote': 'Paryškintos reikšmės skiriasi nuo taisyklių {rulebook}.',
+  'weigh.reset': 'Atkurti pagal {rulebook}',
+  'weigh.standardFor': 'Vidutinis svoris kg – {name}',
+} satisfies Record<keyof typeof de, string>

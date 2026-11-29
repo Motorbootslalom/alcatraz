@@ -144,6 +144,8 @@ clipboard, scanner, logoBild.
   (Herkunft der Gewichtslisten, 16.11.2026); das wird schon beim Aufbau gelesen.
 - Offline: Cache-Namen, Merk-Cache und Nachrichten von scripts/offline-sw.js teilen alte und neue Fassung –
   ihre Bedeutung nie ändern. Fassung wechselt nur per „Update“ oder bei leerem Stand.
+  Die Ein-Datei-Fassung alcatraz.html steht in `STAND.nachladen` (scripts/offline-speicher.ts NICHT_VORAB, SP-16,
+  29.11.2026): nicht vorab, beim ersten Abruf gemerkt, wenn die Prüfsumme passt; Test offlineSw.test.ts.
 
 ## Tests
 

@@ -24,7 +24,7 @@ bestätigen“):
   für `dir`), mitRtlTeil, BIDI_ISOLIERT/bidiIsoliert (FSI … PDI), wertImText(sprache, wert) (ein Code/eine Zeit im
   Satz: rtl isoliert, sonst unverändert – RTL9), RICHTUNGS_MARKE/zeileInRichtung(sprache, zeile) (LRM/RLM vor einer
   Zeile, gelesen mit `unicode-bidi: plaintext` – Hinweise der Legende, RTL10), intlZahlKennung (`-u-nu-latn`, RTL3).
-- `kern.ts` – rein (kein Vue, kein Speicher): LOCALES = Sprachen MIT Katalog (seit Scheibe B1 de, en, cs, ar) → Locale ⊂ SprachCode,
+- `kern.ts` – rein (kein Vue, kein Speicher): LOCALES = Sprachen MIT Katalog (seit Scheibe B4 alle dreizehn) → Locale ⊂ SprachCode,
   isLocale, catalogOf(id) (unbekannt → englischer Katalog, wirft nie), RUECKFALL_SPRACHE, tIn/tnIn (Kette Sprache → en →
   de → Schlüssel, SPRACH_ANNAHMEN.rueckfall; nehmen seit Scheibe A5 jeden SprachCode, auch ohne Katalog),
   waehleForm(folge, intlId, n) (Intl.PluralRules, Bruch → letzte Form, ohne Intl oder ohne die Sprache darin –
@@ -117,7 +117,7 @@ bogenTexte – zweisprachig je Teil „Nr. / No.“, Rundennamen über `parallel
 ## Text ergänzen (in JEDEM Katalog)
 
 - Schlüssel `<präfix>.<name>` in `<id>/<datei>.ts` JEDES Sprachordners unter src/i18n/ (Datei laut Tabelle), am besten
-  an derselben Stelle – eingetragen (= LOCALES) seit B1 de/, en/, cs/, ar/, dazu jeder noch nicht eingetragene Ordner. Fehlt er
+  an derselben Stelle – eingetragen (= LOCALES) seit B4 alle dreizehn Ordner (eine künftige Sprache zählt schon vor dem Eintrag mit). Fehlt er
   in einem Teil, meldet es vue-tsc (`satisfies Record<keyof typeof de, string>`); jeder neue Text kommt in alle
   Sprachen (SP-11, A-24), übersetzt nach Glossar und Stilregeln (src/i18n/glossar/begriffe.yaml und <id>.yaml).
 - Gleiche Platzhalter `{name}` in jeder Sprache; Zahlform in allen oder in keiner (tn(), `{n}`): so viele Formen,

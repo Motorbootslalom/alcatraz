@@ -1,6 +1,15 @@
 import de from './de'
 import en from './en'
 import cs from './cs'
+import et from './et'
+import ga from './ga'
+import hr from './hr'
+import lv from './lv'
+import lt from './lt'
+import hu from './hu'
+import pl from './pl'
+import sk from './sk'
+import fi from './fi'
 import ar from './ar'
 import { sprachDatenVon, SPRACH_ANNAHMEN, SPRACHDATEN, type PluralKategorie, type SprachCode } from './sprachen'
 
@@ -27,6 +36,16 @@ export const LOCALES = [
   // Scheibe B1 (28.11.2026): die Pilotsprache Tschechisch und Arabisch (WM 2027 in Fujairah, von rechts nach links).
   // Folge wie SPRACH_CODES (A-20).
   { id: 'cs', catalog: cs },
+  // Scheibe B4 (29.11.2026): die übrigen neun Sprachen des Plans.
+  { id: 'et', catalog: et },
+  { id: 'ga', catalog: ga },
+  { id: 'hr', catalog: hr },
+  { id: 'lv', catalog: lv },
+  { id: 'lt', catalog: lt },
+  { id: 'hu', catalog: hu },
+  { id: 'pl', catalog: pl },
+  { id: 'sk', catalog: sk },
+  { id: 'fi', catalog: fi },
   { id: 'ar', catalog: ar },
 ] as const satisfies readonly { id: SprachCode; catalog: Catalog }[]
 

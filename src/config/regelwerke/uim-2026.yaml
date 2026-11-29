@@ -21,8 +21,9 @@ version: 2026
 # Listen und Fehlertexte wahlweise deutsch, englisch oder zweisprachig; seit Scheibe B1 des Plans
 # Sprachen (28.11.2026) auch tschechisch und arabisch, je mit Englisch als Paar „X + English“ (A-9,
 # Nutzer 28.11.2026: „Jeweils immer Landessprache/Englisch“). Texte der weiteren Sprachen nach Code
-# in i18n/<id>.yaml (A-10). Die DM bleibt deutsch.
-sprachen: [de, en, cs, ar]
+# in i18n/<id>.yaml (A-10). Seit Scheibe B4 (29.11.2026) dazu estnisch, irisch, kroatisch, lettisch,
+# litauisch, ungarisch, polnisch, slowakisch und finnisch (Folge wie SPRACH_CODES). Die DM bleibt deutsch.
+sprachen: [de, en, cs, et, ga, hr, lv, lt, hu, pl, sk, fi, ar]
 # Die UIM schreibt englisch aus: Alle Listen außer den Wettkampfrichter-Bögen (Starter-,
 # Gewichts-, Vorsteg- und Wertungslisten, Laufzettel, Aushang der Codes) stehen englisch,
 # gleich in welcher Sprache die Oberfläche bedient wird. Für die Bögen ist es die Vorgabe;

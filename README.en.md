@@ -1,4 +1,4 @@
-[Deutsch](README.md) · English · [Čeština](README.cs.md) · Eesti · Gaeilge · Hrvatski · Latviešu · Lietuvių · Magyar · Polski · Slovenčina · Suomi · [العربية](README.ar.md)
+[Deutsch](README.md) · **English** · [Čeština](README.cs.md) · [Eesti](README.et.md) · [Gaeilge](README.ga.md) · [Hrvatski](README.hr.md) · [Latviešu](README.lv.md) · [Lietuvių](README.lt.md) · [Magyar](README.hu.md) · [Polski](README.pl.md) · [Slovenčina](README.sk.md) · [Suomi](README.fi.md) · [العربية](README.ar.md)
 
 # Alcatraz
 
@@ -56,7 +56,7 @@ and the entered values, never date of birth or gender
 - **Race official devices:** race officials enter their list on a phone or tablet instead of on paper –
   with buttons, on the course drawing (“Picture”) or as a table; paper and devices can be mixed.
   Practice works without a connection: [open the practice](https://motorbootslalom.github.io/alcatraz/#/uebung).
-- User interface in German, English, Czech and Arabic (right to left). The lists are in the language of the
+- User interface in 13 languages (bar at the very top), Arabic right to left. The lists are in the language of the
   rulebook; under UIM the race officials’ sheets, the race official devices and the scoreboard come in each of these
   languages, the sheets also bilingual with English.
 - Runs without internet, with a second store against hard interruptions and a history to restore from.

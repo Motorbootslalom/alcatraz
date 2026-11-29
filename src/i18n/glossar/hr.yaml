@@ -157,7 +157,10 @@ begriffe:
     hinweis: >-
       Einer der aufgebauten Parcours der Verzahnung („Poligon 1“, „Poligon 2“) – im Kroatischen das Wort für eine
       abgesteckte Übungs- und Geschicklichkeitsstrecke (Fahrschule: „vožnja na poligonu“). Unsicher, Alternative
-      „teren“; nie „staza“ (das ist racecourse).
+      „teren“; nie „staza“ (das ist racecourse). Meint en „course“ die Strecke selbst, steht
+      „staza“: die Parcoursüberwachung („nadzor staze“, wie das Menü in config/i18n/hr.yaml), die Kursvariante des
+      Orts im Assistenten („Varijanta staze“), der Blick auf den Kurs; der Fahrweg im Parallelslalom heißt „prolaz“
+      (Review B3, 29.11.2026 – der Bericht meldet diese Stellen zu Unrecht).
   attempt:
     text: pokušaj
     kurz: Pokuš.

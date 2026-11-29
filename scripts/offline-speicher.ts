@@ -5,7 +5,8 @@ import { fileURLToPath } from 'node:url'
 
 /**
  * Schreibt den Offline-Speicher (`sw.js`) in einen fertig gebauten Ordner: die Vorlage
- * scripts/offline-sw.js, davor die Liste ALLER Dateien des Ordners mit Prüfsumme.
+ * scripts/offline-sw.js, davor die Liste ALLER Dateien des Ordners mit Prüfsumme – vorab zu laden
+ * (`dateien`) oder erst bei Bedarf (`nachladen`, NICHT_VORAB).
  *
  * Bewusst über den Ordner statt über das Bündel von Vite: So stehen auch Dateien in der Liste,
  * die erst nach dem Build dazukommen – die Ein-Datei-Fassung `alcatraz.html`, die
@@ -15,6 +16,15 @@ import { fileURLToPath } from 'node:url'
  *   node scripts/offline-speicher.ts dist
  */
 export const SW_DATEI = 'sw.js'
+
+/**
+ * Dateien, die der Speicher kennt, aber nicht vorab lädt (SP-16, Entscheidung Claude 29.11.2026, noch zu bestätigen):
+ * die Ein-Datei-Fassung. Sie enthält das ganze Programm mit allen dreizehn Sprachen ein zweites Mal – vorab geladen
+ * hätte jedes Gerät, auch ein Handy mit Lese-Link, alles doppelt geholt. Das Programm selbst (index.html, assets/)
+ * bleibt vollständig vorab, also auch jede Sprache ohne Netz. Die Ein-Datei-Fassung kommt beim ersten Öffnen oder
+ * Herunterladen aus dem Netz und liegt danach im Cache der Fassung (scripts/offline-sw.js nachgeladen).
+ */
+export const NICHT_VORAB: readonly string[] = ['alcatraz.html']
 
 const VORLAGE = join(dirname(fileURLToPath(import.meta.url)), 'offline-sw.js')
 
@@ -38,18 +48,28 @@ export interface OfflineFassung {
 export interface OfflineStand extends OfflineFassung {
   /** Prüfsumme über die Liste: Name des Caches. Jede geänderte Datei ergibt eine neue Kennung. */
   kennung: string
-  /** Pfad relativ zum Ordner und SHA-256 des Inhalts. */
+  /** Vorab geladen: Pfad relativ zum Ordner und SHA-256 des Inhalts. */
   dateien: [pfad: string, summe: string][]
+  /** Erst bei Bedarf geladen (NICHT_VORAB), ebenso mit Prüfsumme – gemerkt wird nur, was zur Liste passt. */
+  nachladen: [pfad: string, summe: string][]
 }
 
 export function offlineStand(ordner: string, fassung: OfflineFassung): OfflineStand {
   const liste = dateien(ordner)
     .filter((pfad) => pfad !== SW_DATEI)
     .map((pfad): [string, string] => [pfad, sha256(readFileSync(join(ordner, pfad)))])
-  // Die Kennung hängt allein am Inhalt der Dateien. Weil die Bauzeit im Bundle steht (lib/build.ts,
-  // Fuß der Seite), ist aber jeder Neubau eine neue Fassung – auch bei gleichem Code; nur dieselben
+  // Die Kennung hängt allein am Inhalt der Dateien – aller, auch der nachzuladenden. Weil die Bauzeit im Bundle steht
+  // (lib/build.ts, Fuß der Seite), ist aber jeder Neubau eine neue Fassung – auch bei gleichem Code; nur dieselben
   // Dateien (etwa zweimal dieselbe `dist` verarbeitet) ergeben dieselbe Kennung.
-  return { fassung: fassung.fassung, commitZeit: fassung.commitZeit, zeit: fassung.zeit, kennung: sha256(JSON.stringify(liste)).slice(0, 16), dateien: liste }
+  const spaeter = ([pfad]: [string, string]) => NICHT_VORAB.includes(pfad)
+  return {
+    fassung: fassung.fassung,
+    commitZeit: fassung.commitZeit,
+    zeit: fassung.zeit,
+    kennung: sha256(JSON.stringify(liste)).slice(0, 16),
+    dateien: liste.filter((d) => !spaeter(d)),
+    nachladen: liste.filter(spaeter),
+  }
 }
 
 /**

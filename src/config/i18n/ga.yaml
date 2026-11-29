@@ -1,0 +1,208 @@
+# =====================================================================
+# Irische Texte der Positionen und des UIM-Regelwerks (ga, Gaeilge)
+# =====================================================================
+# Format wie i18n/en.yaml (Kopf dort; Plan Sprachen 28.11.2026, A-10): `uebersetzungen.ga` mit
+# texte, hinweise, bezeichnungen nach deutschem Wortlaut und `menue` (SP-08, noch zu bestätigen),
+# dazu `regelwerke.uim-2026` mit den Texten des Regelwerks nach Code. Nur das UIM-Regelwerk – die
+# DM bleibt deutsch (Nutzer 28.11.2026: „Bitte übersetze nur das UIM Regelwerk“).
+# Eingelesen erst, wenn `ga` in aufbauten.yaml `sprachen` und in regelwerke/uim-2026.yaml
+# `sprachen` steht (Phase B, B1/B4); geprüft von config/validate.ts (MISSING_TEXT, UNKNOWN_TEXT).
+#
+# Wörter nach dem Glossar src/i18n/glossar/ga.yaml (Begriffe der Regel 960 auf Irisch:
+# ráschúrsa = racecourse, cúrsa = course, geata = gate, baoi = buoy, pontún = pontoon, iarracht =
+# attempt, pionós = penalty, fágáil/feistiú = leaving/mooring, fear thar bord = man-over-board,
+# Kürzel FTB wie englisch MOB; Knotennamen nach dem Glossar: snaidhm chearnach, bóilín, lúb
+# dhúbailte, leathlúb, snaidhm scóid). Eine irische Fassung der Regel 960 gibt es nicht; Entwurf
+# ohne Muttersprachler (SP-12), noch zu bestätigen.
+# Die Bojen-Kürzel (H/R, R/L, I/A …) und die Codes bleiben in allen Sprachen gleich, damit die
+# Listen zur Auswertung passen; die Hinweise erklären sie auf Irisch. Spaltenköpfe sind
+# Kurztexte: höchstens max(1,5 × en, en + 6) Zeichen (scripts/sprachen-bericht.ts) – darum
+# „Sn. chearnach“ (Glossar reef_knot) und „Pion.“ (Glossar penalty).
+# Die Wörter hin, rueck, seiteA, seiteB, seiteAlang, seiteBlang und iahinweis im Hinweis
+# `blickrichtung` sind Tokens (config/build.ts resolveTokens) und bleiben stehen.
+uebersetzungen:
+  ga:
+    hinweise:
+      blickrichtung: |-
+        Ainmniú na mbaoithe (uathúil):
+        1ú carachtar = treo: hin = amach, rueck = ar ais
+        2ú carachtar = taobh: seiteA = seiteAlang, seiteB = seiteBlang
+        iahinweis
+        Tosú = teagmháil le baoithe an gheata isteach · Ceann scríbe = teagmháil le baoithe an gheata amach (taobh amháin)
+        Pionós: in aghaidh gach baoi a mbuailtear leis (lasmuigh den ainliú freisin) = 5
+      knoten: "Pionós: 5 in aghaidh gach snaidhme nach ndearnadh i gceart"
+      parcours: "Ní bhreathnaítear ach ar an ráschúrsa féin – gan teagmháil le baoithe!"
+    # Langnamen der Bojen-Seiten je Bezeichnungs-Schema (siehe beschriftungen). Sie stehen nur im
+    # Hinweis hinter „=“ („2ú carachtar = taobh: R = ar dheis“), darum klein wie im irischen Satz.
+    # „Land“ ist das Ufer (Glossar country: Landseite des Parcours „talamh“), „See“ die Wasserseite
+    # „uisce“ wie bei „Wasser 1“.
+    bezeichnungen:
+      rl: { seiteAlang: "ar dheis", seiteBlang: "ar chlé" }
+      ls: { seiteAlang: "talamh", seiteBlang: "uisce" }
+      sl: { seiteAlang: "uisce", seiteBlang: "talamh" }
+      kh: { seiteAlang: "cé", seiteBlang: "cuan" }
+      pfeile: { seiteAlang: "ar dheis", seiteBlang: "ar chlé" }
+      ia:
+        seiteAlang: "ar dheis"
+        seiteBlang: "ar chlé"
+        iahinweis: "Geataí 1–4: I = taobh istigh, A = taobh amuigh (in ionad R/L; fanann geata 5/tosú/ceann scríbe R/L)"
+    # Titel und Spaltennamen. Gleiche Schreibweise wie im Deutschen (Start, Σ ...) ergibt
+    # zweisprachig keine Dopplung.
+    texte:
+      "Zeit": "Am"
+      "Zeit 1": "Am 1"
+      "Zeit 2": "Am 2"
+      "Zeit 3": "Am 3"
+      # Glossar timing: „coimeád ama“ (Zeitnahme).
+      "Elektronische Zeiterfassung": "Coimeád ama leictreonach"
+      "Elektronisch": "Leictreonach"
+      "Stoppuhr": "Stopuaireadóir"
+      "Stoppuhr 1": "Stopuaireadóir 1"
+      "Stoppuhr 2": "Stopuaireadóir 2"
+      "Stoppuhr 3": "Stopuaireadóir 3"
+      "Steg": "Pontún"
+      # Glossar pontoon_entry: „réamhphontún“ (eigene Bildung nach réamh- wie in réamhbhabhta).
+      "Vorsteg": "Réamhphontún"
+      "Tor 1": "Geata 1"
+      "Tor 2": "Geata 2"
+      "Tor 3": "Geata 3"
+      "Tor 4": "Geata 4"
+      "Tor 5": "Geata 5"
+      "Tor 5 + Parcours": "Geata 5 + ráschúrsa"
+      "Tor 5 tief": "Geata 5 domhain"
+      "Tor 1 / 3 / 5": "Geata 1 / 3 / 5"
+      "Tor 2 / 4 / 5": "Geata 2 / 4 / 5"
+      "Mann-über-Bord": "Fear thar bord"
+      # Glossar man_over_board: Kurzform „FTB“ wie englisch MOB.
+      "MüB": "FTB"
+      # Fehlercodes und ihre Punkte (config/kurzform.ts: allein „Fehler“/„Fehlerpunkte“, neben Bojen
+      # „Fehler Tor 5“/„F-Pkt.“): die Code-Spalte „cóid“ wie am Steg („Fágáil: cóid“), die Punkte
+      # „pionóis“/„pion.“ – Englisch nennt beide „penalty“, auf Irisch stünden sonst „Pionós“ und
+      # „Pionóis“ nebeneinander.
+      "Fehler Tor 5": "Geata 5: cóid"
+      "Fehler MüB": "FTB: cóid"
+      "MüB Fehler": "FTB: cóid"
+      "F-Pkt.": "Pion."
+      "MüB Punkte": "FTB: pion."
+      "Parcours": "Ráschúrsa"
+      "Parallelslalom": "Slalom comhthreomhar"
+      "Start": "Start"
+      "Ziel": "Ceann scríbe"
+      "Start/Ziel": "Start/ceann scríbe"
+      "Rechts": "Ar dheis"
+      "Links": "Ar chlé"
+      "Land 1": "Talamh 1"
+      "Land 2": "Talamh 2"
+      "Wasser 1": "Uisce 1"
+      "Wasser 2": "Uisce 2"
+      "Boje 1": "Baoi 1"
+      "Boje 2": "Baoi 2"
+      "Boje 3": "Baoi 3"
+      "Boje 4": "Baoi 4"
+      "Boje 5": "Baoi 5"
+      "Speed 1": "Luas 1"
+      "Speed 2": "Luas 2"
+      "Sp. 1": "Luas 1"
+      "Sp. 2": "Luas 2"
+      "Fehler": "Cóid phionóis"
+      "Tor 5 Fehler": "Geata 5: cóid"
+      # Regel 960 Pkt. 4.1 „leaving the starting pontoon“ und Pkt. 4.1.1 „Mooring“ (wie en.yaml);
+      # „cóid“ nimmt die Codes der Legende auf, „pion.“ deren Strafsekunden (Pkt. 5.3 „Penalties“).
+      "Fehler AB": "Fágáil: cóid"
+      "Fehler AN": "Feistiú: cóid"
+      "F-Pkt. AB": "Fágáil: pion."
+      "F-Pkt. AN": "Feistiú: pion."
+      "Fehlerpunkte": "Pionóis"
+      "Bemerkung": "Nótaí"
+      "Disq.": "Dích."
+      "Σ": "Σ"
+      # Knoten nach Regel 960 Pkt. 4.3.1 (Reef knot, Bowline, Half-hitch, Clove-hitch), Namen nach
+      # dem Glossar (reef_knot, bowline, clove_hitch, half_hitch, sheet_bend); Klampe = Half-hitch.
+      "Knoten": "Snaidhmeanna"
+      "Kreuzknoten": "Sn. chearnach"
+      "Palstek": "Bóilín"
+      "Schotstek": "Snaidhm scóid"
+      "Webleinstek": "Lúb dhúbailte"
+      "Klampe": "Leathlúb"
+    # Menünamen der Positionen (SP-08, noch zu bestätigen). Eigennamen der Aufbauten (Möwe) bleiben.
+    # „frontal“ = „ón tosach“ (von vorn), „Schikane“ = „sicéan“.
+    menue:
+      "Zeitnahme": "Coimeád ama"
+      "Steg (Ablegen / Anlegen)": "Pontún (fágáil / feistiú)"
+      "Vorsteg": "Réamhphontún"
+      "Tor 5 (Einfahrt)": "Geata 5 (dul isteach)"
+      "Tor 5 (Einfahrt + Parcoursüberwachung)": "Geata 5 (dul isteach + monatóireacht ar an ráschúrsa)"
+      "Tor 5 (Einfahrt + Parcoursüberwachung mit Start und Ziel)": "Geata 5 (dul isteach + monatóireacht ar an ráschúrsa le tosú agus ceann scríbe)"
+      "Mann-über-Bord / Schikane": "Fear thar bord / sicéan"
+      "Parcours einfach (nur Fahrweg)": "Ráschúrsa simplí (an cúrsa amháin)"
+      "Parcours einfach mit Start und Ziel": "Ráschúrsa simplí le tosú agus ceann scríbe"
+      "Knoten": "Snaidhmeanna"
+      "Elektronische Zeiterfassung mit Start und Ziel": "Coimeád ama leictreonach le tosú agus ceann scríbe"
+      "Tore 1 / 3 / 5 mit Fehler Tor 5 (Möwe)": "Geataí 1 / 3 / 5 le pionós geata 5 (Möwe)"
+      "Tore 2 / 4 / 5 von links (Möwe)": "Geataí 2 / 4 / 5 ón taobh clé (Möwe)"
+      "Start/Ziel (Zeitnahme + Start-/Zieltor-Bojen)": "Tosú/ceann scríbe (coimeád ama + baoithe an tosaithe agus an chinn scríbe)"
+      "Rechts (Tor 1 / 3 + Mann-über-Bord)": "Ar dheis (geataí 1 / 3 + fear thar bord)"
+      "Links (Tor 2 / 4 / 5 + Speedbojen)": "Ar chlé (geataí 2 / 4 / 5 + baoithe luais)"
+      "Tore 1 / 3 / 5": "Geataí 1 / 3 / 5"
+      "Tore 1 / 3 / 5 ohne Start/Ziel": "Geataí 1 / 3 / 5 gan tosú/ceann scríbe"
+      "Tore 2 / 4 / 5": "Geataí 2 / 4 / 5"
+      "Tore 2 / 4 / 5 ohne Start/Ziel": "Geataí 2 / 4 / 5 gan tosú/ceann scríbe"
+      "Tore 1 / 3 / 5 (frontal)": "Geataí 1 / 3 / 5 (ón tosach)"
+      "Tore 2 / 4 / 5 (frontal)": "Geataí 2 / 4 / 5 (ón tosach)"
+      "Parallelslalom (nur Fahrweg)": "Slalom comhthreomhar (an cúrsa amháin)"
+    # Texte des UIM-Regelwerks nach Code (A-10) – die Vorlage ist der englische Wortlaut nach
+    # Regel 960 Pkt. 5.3 in regelwerke/uim-2026.yaml (`en`, `titelEn` …). Die Codes 6, 7, 19, 20
+    # („2nd and 3rd attempt each element“) meinen einen neuen Anlauf an EINEM Element: auch das
+    # heißt im Glossar „iarracht“ (wie im Rulebook), mit „eilimint“ (Glossar element). „safety
+    # belt“ ist der Rettungsring (Pkt. 5.3, auch „lifebuoy“) = „fáinne tarrthála“ (Glossar
+    # safety_belt; nicht „baoi tarrthála“, „baoi“ sind die Bojen des Parcours).
+    regelwerke:
+      uim-2026:
+        quelle: "UIM Circuit Rulebook 2026, riail 960 Formula Future, pointe 5.3 Penalties"
+        einheit: "soicindí"
+        fehlerHinweis: "Is féidir pionóis a chur le chéile: áirítear gach cód a iontráiltear ar leith agus suimítear na soicindí (2ú agus 3ú iarracht: is féidir an cód a iontráil faoi dhó, m.sh. 2x6)."
+        legendeHinweise:
+          - "Cuirtear na soicindí pionóis leis an am a tiomáineadh."
+          - "Ní dhéanann ach aicmí 4 agus 5 an t-ainliú fear thar bord."
+        disqualifikationen:
+          # Wie der englische Wortlaut „4th attempt of the racecourse“; die Codes 6/7/19/20 darüber
+          # nennen das Element.
+          D: "4ú iarracht ar an ráschúrsa"
+          E: "Suí ar thaobh an bháid inséidte, nó claonadh amach"
+          # „Standing during manoeuvring or parallel slalom“ – in Klammern, damit kein Genitiv
+          # („an tslalóim chomhthreomhair“) nötig ist.
+          F: "Seasamh sa bhád (ainliú nó slalom comhthreomhar)"
+          J: "Earráid ar an ráschúrsa (seachas na cinn thuasluaite)"
+          Q: "Téann an bád ar gcúl le linn an ainlithe fear thar bord"
+          X: "Níor thosaigh"
+        direktpunkte:
+          Bojen: { titel: "Baoithe", text: "Teagmháil le baoi" }
+          Knoten: { titel: "Snaidhmeanna", text: "Snaidhm nach ndearnadh i gceart, gach ceann (60 soicind ar a mhéad in aghaidh na snaidhme)" }
+        kataloge:
+          stegAblegen:
+            titel: "Fágáil an phontúin tosaithe"
+            fehler:
+              "3": "Teagmháil bhreise leis an bpontún tosaithe"
+              "6": "2ú agus 3ú iarracht ag gach eilimint den ráschúrsa (in aghaidh gach iarrachta)"
+          stegAnlegen:
+            titel: "Feistiú"
+            fehler:
+              "7": "2ú agus 3ú iarracht ag gach eilimint den ráschúrsa (in aghaidh gach iarrachta)"
+              "9": "Bualadh in aghaidh an phontúin feistithe (preabann siar níos mó ná 300 mm laistigh de 1 soicind, pointe 4.1.1)"
+              "11": "Tiomáint ar gcúl agus an bád ag druidim leis an bpontún"
+              "12": "Níor stop an bád ag an bpontún feistithe nuair a chuir an tiománaí a lámha amach as an mbád"
+          tor5:
+            titel: "Dul isteach i ngeata 5:"
+            fehler:
+              "1": "Ní dheachaigh an bád tríd an ngeata lena fhad iomlán"
+              "20": "2ú agus 3ú iarracht ag gach eilimint den ráschúrsa (in aghaidh gach iarrachta)"
+          mueb:
+            titel: "Pionóis (fear thar bord):"
+            fehler:
+              "14": "An fáinne tarrthála a ardú le lámh amháin"
+              "15": "An fáinne tarrthála a leagan síos le lámh amháin"
+              "17": "Níor stop an bád ag an marc le linn an ainlithe fear thar bord"
+              "18": "Níor ardaíodh an fáinne tarrthála os cionn an chinn (is é sin, níos ísle ná ceann an tiománaí)"
+              "19": "2ú agus 3ú iarracht ag gach eilimint den ráschúrsa (in aghaidh gach iarrachta)"
+              "21": "An fáinne tarrthála a ligean ar lár nó a chaitheamh ag an marc"
+              "22": "Dara hiarracht an fáinne tarrthála a ardú"

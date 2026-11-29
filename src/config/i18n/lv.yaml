@@ -1,0 +1,207 @@
+# =====================================================================
+# Lettische Texte der Positionen und des UIM-Regelwerks (lv, Latviešu)
+# =====================================================================
+# Format wie i18n/en.yaml (Kopf dort; Plan Sprachen 28.11.2026, A-10): `uebersetzungen.lv` mit
+# texte, hinweise, bezeichnungen nach deutschem Wortlaut und `menue` (SP-08, noch zu bestätigen),
+# dazu `regelwerke.uim-2026` mit den Texten des Regelwerks nach Code. Nur das UIM-Regelwerk – die
+# DM bleibt deutsch (Nutzer 28.11.2026: „Bitte übersetze nur das UIM Regelwerk“).
+# Eingelesen erst, wenn `lv` in aufbauten.yaml `sprachen` und in regelwerke/uim-2026.yaml
+# `sprachen` steht (Phase B, B4); geprüft von config/validate.ts (MISSING_TEXT, UNKNOWN_TEXT).
+#
+# Wörter nach dem Glossar src/i18n/glossar/lv.yaml (Begriffe der Regel 960 auf Lettisch:
+# trase = racecourse, maršruts = course, vārti = gate (nur Plural), boja = buoy, pontons =
+# pontoon, mēģinājums = attempt, sods = penalty, kods = code, atiešana/piestāšana =
+# leaving/mooring, cilvēks aiz borta = man-over-board (kurz MOB), glābšanas riņķis = safety belt,
+# Knotennamen nach dem Glossar: taisnais mezgls, buliņš, vantu mezgls, pusmezgls, škota mezgls).
+# Eine lettische Fassung der Regel 960 gibt es nicht; Entwurf ohne Muttersprachler (SP-12), noch
+# zu bestätigen.
+# Die Bojen-Kürzel (H/R, R/L, I/A …) und die Codes bleiben in allen Sprachen gleich, damit die
+# Listen zur Auswertung passen; die Hinweise erklären sie auf Lettisch. Spaltenköpfe sind
+# Kurztexte: höchstens max(1,5 × en, en + 6) Zeichen (scripts/sprachen-bericht.ts) – darum
+# „Sods“ (Glossar penalty, statt „Pen.“) und „Ātr. 1“ (statt „Sp. 1“).
+uebersetzungen:
+  lv:
+    hinweise:
+      blickrichtung: |-
+        Bojas apzīmējums (viennozīmīgs):
+        1. rakstzīme = virziens: hin = turp, rueck = atpakaļ
+        2. rakstzīme = puse: seiteA = seiteAlang, seiteB = seiteBlang
+        iahinweis
+        Starts = pieskāriens ieejas vārtu bojām · Finišs = pieskāriens izejas vārtu bojām (tikai puse)
+        Sods: par katru aizskarto boju (arī ārpus manevra) = 5
+      knoten: "Sods: 5 par katru nepareizi sasietu mezglu"
+      parcours: "Jāvēro tikai pats brauciens pa trasi – bez boju pieskārieniem!"
+    # Langnamen der Bojen-Seiten je Bezeichnungs-Schema (siehe beschriftungen). Sie stehen nur im
+    # Hinweis hinter „=“ („2. rakstzīme = puse: R = pa labi“), darum klein wie im lettischen Satz.
+    # „Land“ ist das Ufer (Glossar country: „Land 1“ der Bojen = „krasts“, nie „valsts“), „See“ die
+    # Wasserseite („ūdens“ wie „Wasser 1“); „Kai“ = „krastmala“, „Hafen“ = „osta“.
+    bezeichnungen:
+      rl: { seiteAlang: "pa labi", seiteBlang: "pa kreisi" }
+      ls: { seiteAlang: "krasts", seiteBlang: "ūdens" }
+      sl: { seiteAlang: "ūdens", seiteBlang: "krasts" }
+      kh: { seiteAlang: "krastmala", seiteBlang: "osta" }
+      pfeile: { seiteAlang: "pa labi", seiteBlang: "pa kreisi" }
+      ia:
+        seiteAlang: "pa labi"
+        seiteBlang: "pa kreisi"
+        iahinweis: "Vārti 1–4: I = iekšējā, A = ārējā (R/L vietā; vārti 5/starts/finišs paliek R/L)"
+    # Titel und Spaltennamen. Gleiche Schreibweise wie im Deutschen (Start, Σ ...) ergibt
+    # zweisprachig keine Dopplung. „Vārti“ gibt es nur im Plural (Glossar gate): „Vārti 1“ ist
+    # Tor 1, „Vārti 1 / 3 / 5“ die Tore 1, 3 und 5.
+    texte:
+      "Zeit": "Laiks"
+      "Zeit 1": "Laiks 1"
+      "Zeit 2": "Laiks 2"
+      "Zeit 3": "Laiks 3"
+      "Elektronische Zeiterfassung": "Elektroniskā hronometrāža"
+      # Spaltenkopf neben „Hronometrs 1“: Adjektiv zu „hronometrāža“ (Glossar timing).
+      "Elektronisch": "Elektroniskā"
+      # Glossar timing: Stoppuhr = „hronometrs“ (Stopwatch 1 = „Hronometrs 1“).
+      "Stoppuhr": "Hronometrs"
+      "Stoppuhr 1": "Hronometrs 1"
+      "Stoppuhr 2": "Hronometrs 2"
+      "Stoppuhr 3": "Hronometrs 3"
+      "Steg": "Pontons"
+      "Vorsteg": "Pontona ieeja"
+      "Tor 1": "Vārti 1"
+      "Tor 2": "Vārti 2"
+      "Tor 3": "Vārti 3"
+      "Tor 4": "Vārti 4"
+      "Tor 5": "Vārti 5"
+      "Tor 5 + Parcours": "Vārti 5 + trase"
+      "Tor 5 tief": "Vārti 5 dziļi"
+      "Tor 1 / 3 / 5": "Vārti 1 / 3 / 5"
+      "Tor 2 / 4 / 5": "Vārti 2 / 4 / 5"
+      "Mann-über-Bord": "Cilvēks aiz borta"
+      # Glossar man_over_board: „MOB“ wie im Segeln (MOB-Taste, „MOB manevrs“), nicht „CAB“.
+      "MüB": "MOB"
+      # Fehlercodes und ihre Punkte (config/kurzform.ts: allein „Fehler“/„Fehlerpunkte“, neben Bojen
+      # „Fehler Tor 5“/„F-Pkt.“): die Code-Spalte „soda kodi“ bzw. am Steg „kodi“ („Atiešana: kodi“),
+      # die Punkte „sods“/„sodi“ – Englisch nennt beide „penalty“, auf Lettisch stünde sonst zweimal
+      # „Sods“ nebeneinander.
+      "Fehler Tor 5": "Vārti 5: soda kodi"
+      "Fehler MüB": "MOB: soda kodi"
+      "MüB Fehler": "MOB: soda kodi"
+      "F-Pkt.": "Sods"
+      "MüB Punkte": "MOB: sods"
+      "Parcours": "Trase"
+      "Parallelslalom": "Paralēlais slaloms"
+      "Start": "Start"
+      "Ziel": "Finišs"
+      "Start/Ziel": "Starts/finišs"
+      "Rechts": "Pa labi"
+      "Links": "Pa kreisi"
+      "Land 1": "Krasts 1"
+      "Land 2": "Krasts 2"
+      "Wasser 1": "Ūdens 1"
+      "Wasser 2": "Ūdens 2"
+      "Boje 1": "Boja 1"
+      "Boje 2": "Boja 2"
+      "Boje 3": "Boja 3"
+      "Boje 4": "Boja 4"
+      "Boje 5": "Boja 5"
+      "Speed 1": "Ātrums 1"
+      "Speed 2": "Ātrums 2"
+      "Sp. 1": "Ātr. 1"
+      "Sp. 2": "Ātr. 2"
+      "Fehler": "Soda kodi"
+      "Tor 5 Fehler": "Vārti 5: soda kodi"
+      # Regel 960 Pkt. 4.1 „leaving the starting pontoon“ und Pkt. 4.1.1 „Mooring“ (wie en.yaml);
+      # „kodi“ nimmt die Codes der Legende auf, „sods“ deren Strafsekunden (Pkt. 5.3 „Penalties“).
+      "Fehler AB": "Atiešana: kodi"
+      "Fehler AN": "Piestāšana: kodi"
+      "F-Pkt. AB": "Atiešana: sods"
+      "F-Pkt. AN": "Piestāšana: sods"
+      "Fehlerpunkte": "Sodi"
+      "Bemerkung": "Piezīmes"
+      "Disq.": "Diskv."
+      "Σ": "Σ"
+      # Knoten nach Regel 960 Pkt. 4.3.1 (Reef knot, Bowline, Half-hitch, Clove-hitch), Namen nach
+      # dem Glossar (reef_knot, bowline, half_hitch, clove_hitch, sheet_bend – teils unsicher).
+      "Knoten": "Mezgli"
+      "Kreuzknoten": "Taisnais mezgls"
+      "Palstek": "Buliņš"
+      "Schotstek": "Škota mezgls"
+      "Webleinstek": "Vantu mezgls"
+      "Klampe": "Pusmezgls"
+    # Menünamen der Positionen (SP-08, noch zu bestätigen). Eigennamen der Aufbauten (Möwe) bleiben.
+    # „Fahrweg“ = course = „maršruts“, „Schikane“ = „šikāna“, „frontal“ = „frontāli“.
+    menue:
+      "Zeitnahme": "Hronometrāža"
+      "Steg (Ablegen / Anlegen)": "Pontons (atiešana / piestāšana)"
+      "Vorsteg": "Pontona ieeja"
+      "Tor 5 (Einfahrt)": "Vārti 5 (iebraukšana)"
+      "Tor 5 (Einfahrt + Parcoursüberwachung)": "Vārti 5 (iebraukšana + trases uzraudzība)"
+      "Tor 5 (Einfahrt + Parcoursüberwachung mit Start und Ziel)": "Vārti 5 (iebraukšana + trases uzraudzība ar startu un finišu)"
+      "Mann-über-Bord / Schikane": "Cilvēks aiz borta / šikāna"
+      "Parcours einfach (nur Fahrweg)": "Vienkārša trase (tikai maršruts)"
+      "Parcours einfach mit Start und Ziel": "Vienkārša trase ar startu un finišu"
+      "Knoten": "Mezgli"
+      "Elektronische Zeiterfassung mit Start und Ziel": "Elektroniskā hronometrāža ar startu un finišu"
+      "Tore 1 / 3 / 5 mit Fehler Tor 5 (Möwe)": "Vārti 1 / 3 / 5 ar 5. vārtu sodu (Möwe)"
+      "Tore 2 / 4 / 5 von links (Möwe)": "Vārti 2 / 4 / 5 no kreisās puses (Möwe)"
+      "Start/Ziel (Zeitnahme + Start-/Zieltor-Bojen)": "Starts/finišs (hronometrāža + starta/finiša vārtu bojas)"
+      "Rechts (Tor 1 / 3 + Mann-über-Bord)": "Pa labi (vārti 1 / 3 + cilvēks aiz borta)"
+      "Links (Tor 2 / 4 / 5 + Speedbojen)": "Pa kreisi (vārti 2 / 4 / 5 + ātruma bojas)"
+      "Tore 1 / 3 / 5": "Vārti 1 / 3 / 5"
+      "Tore 1 / 3 / 5 ohne Start/Ziel": "Vārti 1 / 3 / 5 bez starta/finiša"
+      "Tore 2 / 4 / 5": "Vārti 2 / 4 / 5"
+      "Tore 2 / 4 / 5 ohne Start/Ziel": "Vārti 2 / 4 / 5 bez starta/finiša"
+      "Tore 1 / 3 / 5 (frontal)": "Vārti 1 / 3 / 5 (frontāli)"
+      "Tore 2 / 4 / 5 (frontal)": "Vārti 2 / 4 / 5 (frontāli)"
+      "Parallelslalom (nur Fahrweg)": "Paralēlais slaloms (tikai maršruts)"
+    # Texte des UIM-Regelwerks nach Code (A-10) – die Vorlage ist der englische Wortlaut nach
+    # Regel 960 Pkt. 5.3 in regelwerke/uim-2026.yaml (`en`, `titelEn` …). Die Codes 6, 7, 19, 20
+    # („2nd and 3rd attempt each element“) meinen einen neuen Anlauf an EINEM Element – dasselbe
+    # Wort „mēģinājums“ wie im Rulebook (Glossar attempt), mit dem Element dazu. „safety belt“ ist
+    # der Rettungsring (Pkt. 5.3, auch „lifebuoy“) = „glābšanas riņķis“, nie „drošības josta“
+    # (Glossar safety_belt); „mark“ = „zīme“.
+    regelwerke:
+      uim-2026:
+        quelle: "UIM Circuit Rulebook 2026, 960. noteikums Formula Future, 5.3. punkts Penalties"
+        einheit: "sekundes"
+        fehlerHinweis: "Sodus var kombinēt: katrs ievadītais kods tiek skaitīts atsevišķi, un sekundes tiek saskaitītas (2. un 3. mēģinājums: kodu var ievadīt divreiz, piem., 2x6)."
+        legendeHinweise:
+          - "Soda sekundes tiek pieskaitītas nobrauktajam laikam."
+          - "Manevru “Cilvēks aiz borta” izpilda tikai 4. un 5. klase."
+        disqualifikationen:
+          # Wie der englische Wortlaut „4th attempt of the racecourse“ (Rulebook-Nähe wie cs);
+          # die Codes 6/7/19/20 darüber nennen das Element.
+          D: "4. mēģinājums trasē"
+          E: "Sēdēšana uz piepūšamās laivas borta vai noliekšanās"
+          F: "Stāvēšana manevrēšanas vai paralēlā slaloma laikā"
+          J: "Kļūda, braucot pa trasi (izņemot iepriekš minētās)"
+          Q: "Laiva brauc atpakaļgaitā manevra “Cilvēks aiz borta” laikā"
+          # Glossar did_not_start: „Nestartēja“ wie in lettischen Protokollen, für beide Geschlechter.
+          X: "Nestartēja"
+        direktpunkte:
+          Bojen: { titel: "Bojas", text: "Pieskāriens bojai" }
+          Knoten: { titel: "Mezgli", text: "Nepareizi sasiets mezgls, katrs (ne vairāk kā 60 sekundes par mezglu)" }
+        kataloge:
+          stegAblegen:
+            titel: "Atiešana no starta pontona"
+            fehler:
+              "3": "Atkārtots pieskāriens starta pontonam"
+              "6": "2. un 3. mēģinājums katrā trases elementā (par katru mēģinājumu)"
+          stegAnlegen:
+            titel: "Piestāšana"
+            fehler:
+              "7": "2. un 3. mēģinājums katrā trases elementā (par katru mēģinājumu)"
+              "9": "Atsitiens pret piestāšanas pontonu (atlec vairāk nekā 300 mm 1 sekundes laikā, 4.1.1. punkts)"
+              "11": "Braukšana atpakaļgaitā, tuvojoties pontonam"
+              "12": "Laiva neapstājās pie piestāšanas pontona, kad braucējs izlika rokas ārpus laivas"
+          tor5:
+            titel: "Iebraukšana 5. vārtos:"
+            fehler:
+              "1": "Laiva neizbrauc cauri vārtiem visā savā garumā"
+              "20": "2. un 3. mēģinājums katrā trases elementā (par katru mēģinājumu)"
+          mueb:
+            titel: "Sodi (cilvēks aiz borta):"
+            fehler:
+              "14": "Glābšanas riņķa pacelšana ar vienu roku"
+              "15": "Glābšanas riņķa nolikšana ar vienu roku"
+              "17": "Laiva neapstājās pie zīmes manevra “Cilvēks aiz borta” laikā"
+              "18": "Glābšanas riņķis nav pacelts virs galvas (t. i., zemāk par braucēja galvu)"
+              "19": "2. un 3. mēģinājums katrā trases elementā (par katru mēģinājumu)"
+              "21": "Glābšanas riņķa nomešana vai mešana pie zīmes"
+              "22": "Otrs mēģinājums pacelt glābšanas riņķi"

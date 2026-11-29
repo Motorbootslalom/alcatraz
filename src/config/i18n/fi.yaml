@@ -1,0 +1,210 @@
+# =====================================================================
+# Finnische Texte der Positionen und des UIM-Regelwerks (fi, Suomi)
+# =====================================================================
+# Format wie i18n/en.yaml (Kopf dort; Plan Sprachen 28.11.2026, A-10): `uebersetzungen.fi` mit
+# texte, hinweise, bezeichnungen nach deutschem Wortlaut und `menue` (SP-08, noch zu bestätigen),
+# dazu `regelwerke.uim-2026` mit den Texten des Regelwerks nach Code. Nur das UIM-Regelwerk – die
+# DM bleibt deutsch (Nutzer 28.11.2026: „Bitte übersetze nur das UIM Regelwerk“).
+# Eingelesen erst, wenn `fi` in aufbauten.yaml `sprachen` und in regelwerke/uim-2026.yaml
+# `sprachen` steht (Phase B, B4); geprüft von config/validate.ts (MISSING_TEXT, UNKNOWN_TEXT).
+#
+# Wörter nach dem Glossar src/i18n/glossar/fi.yaml (Begriffe der Regel 960 auf Finnisch:
+# kilparata = racecourse, rata = course, portti = gate, poiju = buoy, laituri = pontoon,
+# suoritus = attempt, virhepiste/vp = penalty, hylkäys/hyl. = disqualification,
+# irtautuminen/kiinnittyminen = leaving/mooring, Knotennamen nach Pfadfinder- und
+# Segelgebrauch: merimiessolmu, paalusolmu, siansorkka, puolivaltikka, lippusolmu). Eine
+# finnische Fassung der Regel 960 gibt es nicht; Entwurf ohne Muttersprachler (SP-12), noch zu
+# bestätigen.
+# Die Bojen-Kürzel (H/R, R/L, I/A …) und die Codes bleiben in allen Sprachen gleich, damit die
+# Listen zur Auswertung passen; die Hinweise erklären sie auf Finnisch. Die Tokens der Hinweise
+# (hin, rueck, seiteA, seiteB, seiteAlang, seiteBlang, iahinweis) bleiben stehen – config/build.ts
+# resolveTokens ersetzt sie als ganze Wörter. Spaltenköpfe sind Kurztexte: höchstens
+# max(1,5 × en, en + 6) Zeichen (scripts/sprachen-bericht.ts).
+uebersetzungen:
+  fi:
+    hinweise:
+      blickrichtung: |-
+        Poijun merkintä (yksiselitteinen):
+        1. merkki = ajosuunta: hin = menomatka, rueck = paluumatka
+        2. merkki = puoli: seiteA = seiteAlang, seiteB = seiteBlang
+        iahinweis
+        Lähtö = lähtöportin poijun kosketus · Maali = maaliportin poijun kosketus (vain puoli)
+        Virhepisteet: jokaisesta kosketetusta poijusta (myös liikkeen ulkopuolella) = 5
+      knoten: "Virhepisteet: 5 jokaisesta väärin tehdystä solmusta"
+      parcours: "Tarkkaillaan vain varsinaista kilparataa – ei poijujen kosketuksia!"
+    # Langnamen der Bojen-Seiten je Bezeichnungs-Schema (siehe beschriftungen). Sie stehen nur im
+    # Hinweis hinter „=“ („2. merkki = puoli: R = oikea“), darum klein wie im finnischen Satz.
+    # „Land“ ist das Ufer („ranta“, wie die Listen „Ranta 1“ unten), „See“ die Wasserseite („vesi“);
+    # „Kai“ die Seite zur Kaimauer („laituri“), „Hafen“ die zum Hafenbecken („satama“).
+    bezeichnungen:
+      rl: { seiteAlang: "oikea", seiteBlang: "vasen" }
+      ls: { seiteAlang: "ranta", seiteBlang: "vesi" }
+      sl: { seiteAlang: "vesi", seiteBlang: "ranta" }
+      kh: { seiteAlang: "laituri", seiteBlang: "satama" }
+      pfeile: { seiteAlang: "oikea", seiteBlang: "vasen" }
+      ia:
+        seiteAlang: "oikea"
+        seiteBlang: "vasen"
+        iahinweis: "Portit 1–4: I = sisäpuoli, A = ulkopuoli (R/L:n sijaan; portti 5, lähtö ja maali pysyvät R/L)"
+    # Titel und Spaltennamen. Gleiche Schreibweise wie im Deutschen (Start, Σ ...) ergibt
+    # zweisprachig keine Dopplung.
+    texte:
+      "Zeit": "Aika"
+      "Zeit 1": "Aika 1"
+      "Zeit 2": "Aika 2"
+      "Zeit 3": "Aika 3"
+      "Elektronische Zeiterfassung": "Sähköinen ajanotto"
+      # Spaltenkopf neben „Sekuntikello 1“: Adjektiv zu „ajanotto“ (Glossar timing).
+      "Elektronisch": "Sähköinen"
+      "Stoppuhr": "Sekuntikello"
+      "Stoppuhr 1": "Sekuntikello 1"
+      "Stoppuhr 2": "Sekuntikello 2"
+      "Stoppuhr 3": "Sekuntikello 3"
+      "Steg": "Laituri"
+      "Vorsteg": "Esilaituri"
+      "Tor 1": "Portti 1"
+      "Tor 2": "Portti 2"
+      "Tor 3": "Portti 3"
+      "Tor 4": "Portti 4"
+      "Tor 5": "Portti 5"
+      "Tor 5 + Parcours": "Portti 5 + kilparata"
+      "Tor 5 tief": "Portti 5 syvä"
+      "Tor 1 / 3 / 5": "Portit 1 / 3 / 5"
+      "Tor 2 / 4 / 5": "Portit 2 / 4 / 5"
+      "Mann-über-Bord": "Mies yli laidan"
+      # Glossar man_over_board: „MOB“ wie in der finnischen Bootsfahrt (MOB-painike).
+      "MüB": "MOB"
+      # Fehlercodes und ihre Punkte (config/kurzform.ts: allein „Fehler“/„Fehlerpunkte“, neben Bojen
+      # „Fehler Tor 5“/„F-Pkt.“): die Code-Spalte „virheet“, die Punkte „virhepisteet“/„vp“
+      # (Glossar penalty) – Englisch nennt beide „penalty“, auf Finnisch stünde sonst zweimal
+      # „Virhepisteet“ nebeneinander.
+      "Fehler Tor 5": "Portti 5: virheet"
+      "Fehler MüB": "MOB: virheet"
+      "MüB Fehler": "MOB: virheet"
+      "F-Pkt.": "vp"
+      "MüB Punkte": "MOB: vp"
+      "Parcours": "Kilparata"
+      "Parallelslalom": "Rinnakkaispujottelu"
+      # Spaltenkopf der Bögen bleibt „Start“ (Glossar start, A-22); das Paar heißt „Lähtö/maali“.
+      "Start": "Start"
+      "Ziel": "Maali"
+      "Start/Ziel": "Lähtö/maali"
+      "Rechts": "Oikea"
+      "Links": "Vasen"
+      "Land 1": "Ranta 1"
+      "Land 2": "Ranta 2"
+      "Wasser 1": "Vesi 1"
+      "Wasser 2": "Vesi 2"
+      "Boje 1": "Poiju 1"
+      "Boje 2": "Poiju 2"
+      "Boje 3": "Poiju 3"
+      "Boje 4": "Poiju 4"
+      "Boje 5": "Poiju 5"
+      # Speedbojen = nopeuspoijut (menue unten); „Nop.“ als Kurzform wie „Sp.“.
+      "Speed 1": "Nopeus 1"
+      "Speed 2": "Nopeus 2"
+      "Sp. 1": "Nop. 1"
+      "Sp. 2": "Nop. 2"
+      "Fehler": "Virheet"
+      "Tor 5 Fehler": "Portti 5: virheet"
+      # Regel 960 Pkt. 4.1 „leaving the starting pontoon“ und Pkt. 4.1.1 „Mooring“ (wie en.yaml);
+      # „koodit“ nimmt die Codes der Legende auf, „vp“ deren Strafsekunden (Pkt. 5.3 „Penalties“).
+      # Anlegen als „Kiinnitys“ (Glossar mooring: „Kiinnittyminen“ ist für den Kopf zu lang).
+      "Fehler AB": "Irtautuminen: koodit"
+      "Fehler AN": "Kiinnitys: koodit"
+      "F-Pkt. AB": "Irtautuminen: vp"
+      "F-Pkt. AN": "Kiinnitys: vp"
+      "Fehlerpunkte": "Virhepisteet"
+      "Bemerkung": "Huomautukset"
+      "Disq.": "Hyl."
+      "Σ": "Σ"
+      # Knoten nach Regel 960 Pkt. 4.3.1 (Reef knot, Bowline, Half-hitch, Clove-hitch), Namen nach
+      # Pfadfinder- und Segelgebrauch (Glossar reef_knot … sheet_bend); Klampe = Half-hitch =
+      # „puolivaltikka“ (Glossar half_hitch, unsicher nur wegen der Zeichnung an der Klampe).
+      "Knoten": "Solmut"
+      "Kreuzknoten": "Merimiessolmu"
+      "Palstek": "Paalusolmu"
+      "Schotstek": "Lippusolmu"
+      "Webleinstek": "Siansorkka"
+      "Klampe": "Puolivaltikka"
+    # Menünamen der Positionen (SP-08, noch zu bestätigen). Eigennamen der Aufbauten (Möwe) bleiben.
+    # „Fahrweg“ = „ajoreitti“ wie event.parallelSetup in i18n/fi/veranstaltung.ts, „Schikane“ =
+    # „shikaani“ (Motorsport), „frontal“ = „edestä“.
+    menue:
+      "Zeitnahme": "Ajanotto"
+      "Steg (Ablegen / Anlegen)": "Laituri (irtautuminen / kiinnittyminen)"
+      "Vorsteg": "Esilaituri"
+      "Tor 5 (Einfahrt)": "Portti 5 (sisäänajo)"
+      "Tor 5 (Einfahrt + Parcoursüberwachung)": "Portti 5 (sisäänajo + kilparadan valvonta)"
+      "Tor 5 (Einfahrt + Parcoursüberwachung mit Start und Ziel)": "Portti 5 (sisäänajo + kilparadan valvonta, myös lähtö ja maali)"
+      "Mann-über-Bord / Schikane": "Mies yli laidan / shikaani"
+      "Parcours einfach (nur Fahrweg)": "Kilparata, yksinkertainen (vain ajoreitti)"
+      "Parcours einfach mit Start und Ziel": "Kilparata, yksinkertainen (myös lähtö ja maali)"
+      "Knoten": "Solmut"
+      "Elektronische Zeiterfassung mit Start und Ziel": "Sähköinen ajanotto lähdössä ja maalissa"
+      "Tore 1 / 3 / 5 mit Fehler Tor 5 (Möwe)": "Portit 1 / 3 / 5 ja portin 5 virheet (Möwe)"
+      "Tore 2 / 4 / 5 von links (Möwe)": "Portit 2 / 4 / 5 vasemmalta (Möwe)"
+      "Start/Ziel (Zeitnahme + Start-/Zieltor-Bojen)": "Lähtö/maali (ajanotto + lähtö- ja maaliportin poijut)"
+      "Rechts (Tor 1 / 3 + Mann-über-Bord)": "Oikea (portit 1 / 3 + mies yli laidan)"
+      "Links (Tor 2 / 4 / 5 + Speedbojen)": "Vasen (portit 2 / 4 / 5 + nopeuspoijut)"
+      "Tore 1 / 3 / 5": "Portit 1 / 3 / 5"
+      "Tore 1 / 3 / 5 ohne Start/Ziel": "Portit 1 / 3 / 5 ilman lähtöä ja maalia"
+      "Tore 2 / 4 / 5": "Portit 2 / 4 / 5"
+      "Tore 2 / 4 / 5 ohne Start/Ziel": "Portit 2 / 4 / 5 ilman lähtöä ja maalia"
+      "Tore 1 / 3 / 5 (frontal)": "Portit 1 / 3 / 5 (edestä)"
+      "Tore 2 / 4 / 5 (frontal)": "Portit 2 / 4 / 5 (edestä)"
+      "Parallelslalom (nur Fahrweg)": "Rinnakkaispujottelu (vain ajoreitti)"
+    # Texte des UIM-Regelwerks nach Code (A-10) – die Vorlage ist der englische Wortlaut nach
+    # Regel 960 Pkt. 5.3 in regelwerke/uim-2026.yaml (`en`, `titelEn` …). Die Codes 6, 7, 19, 20
+    # („2nd and 3rd attempt each element“) meinen einen neuen Anlauf an EINEM Element: „yritys“,
+    # nicht „suoritus“ (das ist attempt = ganze Fahrt; Glossar attempt). „safety belt“ ist der
+    # Rettungsring (Pkt. 5.3, auch „lifebuoy“) = „pelastusrengas“ (Glossar safety_belt).
+    regelwerke:
+      uim-2026:
+        quelle: "UIM Circuit Rulebook 2026, sääntö 960 Formula Future, kohta 5.3 Penalties"
+        # Steht nur in der Klammer der Legende: „Virhekoodit (sekunteina)“ (config/build.ts), darum im Essiv.
+        einheit: "sekunteina"
+        fehlerHinweis: "Virheitä voi yhdistää: jokainen kirjattu koodi lasketaan erikseen ja sekunnit lasketaan yhteen (2. ja 3. yritys: koodin voi kirjata kahdesti, esim. 2x6)."
+        legendeHinweise:
+          - "Virhesekunnit lisätään ajettuun aikaan."
+          - "Mies yli laidan -liikkeen ajavat vain luokat 4 ja 5."
+        disqualifikationen:
+          # Wie der englische Wortlaut „4th attempt of the racecourse“; die Codes 6/7/19/20 darüber
+          # nennen das Element.
+          D: "4. yritys kilparadalla"
+          E: "Istuminen kumiveneen laidalla tai nojaaminen ulos"
+          F: "Seisominen ohjailun tai rinnakkaispujottelun aikana"
+          J: "Virhe kilparadan suorittamisessa (muut kuin edellä mainitut)"
+          Q: "Vene ajaa taaksepäin mies yli laidan -liikkeen aikana"
+          X: "Ei lähtenyt"
+        direktpunkte:
+          Bojen: { titel: "Poijut", text: "Poijun kosketus" }
+          Knoten: { titel: "Solmut", text: "Väärin tehty solmu, kukin (enintään 60 sekuntia solmua kohti)" }
+        kataloge:
+          stegAblegen:
+            titel: "Irtautuminen lähtölaiturista"
+            fehler:
+              "3": "Lähtölaiturin uusi kosketus"
+              "6": "2. ja 3. yritys samassa radan elementissä (jokaisesta yrityksestä)"
+          stegAnlegen:
+            titel: "Kiinnittyminen"
+            fehler:
+              "7": "2. ja 3. yritys samassa radan elementissä (jokaisesta yrityksestä)"
+              "9": "Törmäys kiinnityslaituriin (kimpoaa yli 300 mm 1 sekunnin aikana, kohta 4.1.1)"
+              "11": "Taaksepäin ajaminen laituria lähestyttäessä"
+              "12": "Vene ei pysähtynyt kiinnityslaiturille, kun kuljettaja vei kädet veneen ulkopuolelle"
+          tor5:
+            titel: "Porttiin 5 ajaminen:"
+            fehler:
+              "1": "Vene ei ajanut portin läpi koko pituudeltaan"
+              "20": "2. ja 3. yritys samassa radan elementissä (jokaisesta yrityksestä)"
+          mueb:
+            titel: "Virhepisteet (mies yli laidan):"
+            fehler:
+              "14": "Pelastusrenkaan nostaminen yhdellä kädellä"
+              "15": "Pelastusrenkaan laskeminen yhdellä kädellä"
+              "17": "Vene ei pysähtynyt merkin kohdalle mies yli laidan -liikkeen aikana"
+              "18": "Pelastusrengasta ei nostettu pään yläpuolelle (eli alempana kuin kuljettajan pää)"
+              "19": "2. ja 3. yritys samassa radan elementissä (jokaisesta yrityksestä)"
+              "21": "Pelastusrenkaan pudottaminen tai heittäminen merkin kohdalla"
+              "22": "Toinen yritys nostaa pelastusrengas"

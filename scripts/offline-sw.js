@@ -5,8 +5,12 @@
  * die Liste ALLER ausgelieferten Dateien mit ihrer Prüfsumme. Ändert sich eine Datei, ändert
  * sich die Liste und damit diese Datei; daran erkennt der Browser eine neue Fassung.
  *
- * Bewusst von Hand statt mit Workbox: vier Dateien, eine Strategie (alles vorab, nichts
- * nachladen), und das Verhalten bei einer neuen Fassung soll hier nachlesbar sein.
+ * Bewusst von Hand statt mit Workbox: wenige Dateien, eine Strategie (das Programm vorab, nichts
+ * nachladen), und das Verhalten bei einer neuen Fassung soll hier nachlesbar sein. Einzige
+ * Ausnahme (SP-16, 29.11.2026, noch zu bestätigen): Die Ein-Datei-Fassung `alcatraz.html` steht
+ * in `STAND.nachladen` statt in `STAND.dateien` – sie enthält das ganze Programm mit allen
+ * Sprachen ein zweites Mal und verdoppelte sonst, was jedes Gerät vorab lädt. Wer sie öffnet oder
+ * herunterlädt, holt sie aus dem Netz; passt sie zur Liste, liegt sie danach im Cache der Fassung.
  *
  * WELCHE FASSUNG AUSGELIEFERT WIRD, hängt NICHT daran, welcher Service Worker gerade läuft:
  *
@@ -27,7 +31,7 @@
  * kurz umgekehrt). Was beide teilen, ändert seine Bedeutung nicht von einer Fassung zur nächsten:
  * - Namen der Caches und Aufbau des Merk-Caches (`gueltig`, `stand/<Kennung>`);
  * - Nachrichten: `{ typ: 'stand' }` → `{ typ: 'stand', gueltig, eigen }` (je `{ kennung, fassung,
- *   commitZeit, zeit, dateien, fehlend, eindatei }`); `{ typ: 'uebernehmen' }` →
+ *   commitZeit, zeit, dateien, fehlend, eindatei }`; `nachladen` einer gemerkten Liste darf fehlen); `{ typ: 'uebernehmen' }` →
  *   `{ typ: 'uebernommen', ok, kennung }` und an alle Fenster `{ typ: 'gewechselt', kennung }`.
  * Einen Übergang von Fassungen vor dem Zeiger gibt es nicht (Entscheidung des Nutzers vom
  * 15.11.2026: Die Anwendung ist noch in Entwicklung).
@@ -96,15 +100,19 @@ async function fuellen(s) {
       if (!antwort.ok) throw new Error(`${pfad}: ${antwort.status}`)
       const inhalt = await antwort.arrayBuffer()
       if ((await hex(inhalt)) !== summe) throw new Error(`${pfad}: anderer Stand als die Liste`)
-      // Neu verpackt: Eine umgeleitete Antwort dürfte der Browser nicht als Seite ausliefern.
-      const kopf = new Headers()
-      for (const name of ['content-type', 'last-modified']) {
-        const wert = antwort.headers.get(name)
-        if (wert) kopf.set(name, wert)
-      }
-      await cache.put(adr(pfad), new Response(inhalt, { headers: kopf }))
+      await cache.put(adr(pfad), verpackt(inhalt, antwort))
     }),
   )
+}
+
+/** Neu verpackt: Eine umgeleitete Antwort dürfte der Browser nicht als Seite ausliefern. */
+function verpackt(inhalt, antwort) {
+  const kopf = new Headers()
+  for (const name of ['content-type', 'last-modified']) {
+    const wert = antwort.headers.get(name)
+    if (wert) kopf.set(name, wert)
+  }
+  return new Response(inhalt, { headers: kopf })
 }
 
 /** Läuft schon ein Füllen derselben Fassung, wird darauf gewartet statt dieselben Dateien ein zweites Mal zu holen. */
@@ -135,8 +143,9 @@ async function beschreibe(s) {
     zeit: s.zeit ?? '',
     dateien: s.dateien.length,
     fehlend: (await fehlende(s)).length,
-    // Liegt die Ein-Datei-Fassung daneben (Pages), kann die Seite sie auch ohne Netz anbieten.
-    eindatei: s.dateien.some(([pfad]) => pfad === 'alcatraz.html'),
+    // Liegt die Ein-Datei-Fassung daneben (Pages), bietet die Seite sie zum Herunterladen an. Seit
+    // SP-16 (29.11.2026) nicht mehr vorab geladen: ohne Netz erst, wenn sie einmal geholt wurde.
+    eindatei: [...s.dateien, ...(s.nachladen ?? [])].some(([pfad]) => pfad === 'alcatraz.html'),
   }
 }
 
@@ -262,14 +271,40 @@ self.addEventListener('message', (ereignis) => {
   }
 })
 
-async function antwort(anfrage, pfad) {
+async function antwort(ereignis, pfad) {
   // Bei jeder Anfrage nachgelesen statt gemerkt: Nach `uebernehmen` gilt der neue Zeiger sofort,
   // gleich welcher Service Worker gerade antwortet.
   const kennung = (await zeiger()) ?? STAND.kennung
   const cache = await caches.open(PREFIX + kennung)
   const treffer = await cache.match(adr(pfad))
+  if (treffer) return treffer
+  const spaeter = ((await standVon(kennung))?.nachladen ?? []).find(([p]) => p === pfad)
+  if (spaeter) return nachgeladen(ereignis, cache, pfad, spaeter[1])
   // Was nicht zur Liste gehört (oder verworfen wurde), kommt aus dem Netz – wie ohne Speicher.
-  return treffer ?? fetch(anfrage)
+  return fetch(ereignis.request)
+}
+
+/**
+ * Eine Datei aus `nachladen` (SP-16): aus dem Netz wie ohne Speicher, und passt sie zur Liste der
+ * gültigen Fassung, kommt sie danach in deren Cache – beim nächsten Mal auch ohne Netz. Passt sie
+ * nicht (der Server liefert schon eine neuere), wird sie nur ausgeliefert, nicht gemerkt: kein
+ * Gemisch aus zwei Ständen im Cache. Das Merken läuft neben der Antwort her (`waitUntil`).
+ */
+async function nachgeladen(ereignis, cache, pfad, summe) {
+  const antwort = await fetch(ereignis.request)
+  if (!antwort.ok) return antwort
+  const kopie = antwort.clone()
+  ereignis.waitUntil(
+    (async () => {
+      try {
+        const inhalt = await kopie.arrayBuffer()
+        if ((await hex(inhalt)) === summe) await cache.put(adr(pfad), verpackt(inhalt, kopie))
+      } catch {
+        // Nicht gemerkt ist kein Fehler: Beim nächsten Öffnen kommt sie wieder aus dem Netz.
+      }
+    })(),
+  )
+  return antwort
 }
 
 self.addEventListener('fetch', (ereignis) => {
@@ -277,5 +312,5 @@ self.addEventListener('fetch', (ereignis) => {
   if (anfrage.method !== 'GET' || !anfrage.url.startsWith(BASIS)) return
   // Ohne Abfrageteil und Sprungmarke; der Ordner selbst ist die Startseite.
   const pfad = new URL(anfrage.url).pathname.slice(PFAD.length) || 'index.html'
-  ereignis.respondWith(antwort(anfrage, pfad))
+  ereignis.respondWith(antwort(ereignis, pfad))
 })

@@ -1,4 +1,4 @@
-Deutsch · [English](README.en.md) · [Čeština](README.cs.md) · Eesti · Gaeilge · Hrvatski · Latviešu · Lietuvių · Magyar · Polski · Slovenčina · Suomi · [العربية](README.ar.md)
+**Deutsch** · [English](README.en.md) · [Čeština](README.cs.md) · [Eesti](README.et.md) · [Gaeilge](README.ga.md) · [Hrvatski](README.hr.md) · [Latviešu](README.lv.md) · [Lietuvių](README.lt.md) · [Magyar](README.hu.md) · [Polski](README.pl.md) · [Slovenčina](README.sk.md) · [Suomi](README.fi.md) · [العربية](README.ar.md)
 
 # Alcatraz
 
@@ -53,7 +53,7 @@ und die erfassten Werte, nie Geburtsdatum oder Geschlecht
 - **WKR-Geräte:** Wettkampfrichter erfassen ihre Liste auf Handy oder Pad statt auf Papier –
   mit Knöpfen, auf der Parcours-Zeichnung („Bild“) oder als Tabelle; Papier und Gerät lassen sich mischen.
   Üben geht ohne Verbindung: [Übung öffnen](https://motorbootslalom.github.io/alcatraz/#/uebung).
-- Oberfläche auf Deutsch, Englisch, Tschechisch und Arabisch (von rechts nach links). Die Listen stehen in der Sprache
+- Oberfläche in 13 Sprachen (Leiste ganz oben), Arabisch von rechts nach links. Die Listen stehen in der Sprache
   des Regelwerks; unter UIM gibt es Wettkampfrichter-Bögen, WKR-Geräte und Anzeigetafel in jeder dieser Sprachen,
   die Bögen auch zweisprachig mit Englisch.
 - Läuft ohne Internet, mit zweitem Speicher gegen harte Abbrüche und einem Verlauf zum Zurückholen.

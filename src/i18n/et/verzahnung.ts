@@ -1,0 +1,108 @@
+import type de from '../de/verzahnung'
+
+/** Estnisch zu de/verzahnung.ts – genau dieselben Schlüssel. */
+export default {
+  // „Dolphini“ mit estnischer Endung ohne Bindestrich (glossar/et.yaml stil.beugung).
+  'numbers.dolphinPrefix': 'Dolphini numbrite täht',
+  'numbers.ePrefix': 'Klassi E täht',
+  'numbers.dolphinPrefix.hint': 'E01 või D01. Kehtib uuesti määratavatele numbritele; olemasolevad jäävad, kuni „Määra stardinumbrid uuesti“ need asendab. Vestisuuruse järgi vahemikud järgivad tähte (E01–E30 asemel D01–D30); E ja D loetakse võrdseks. Mõlemal juhul sorditakse need nagu eesoleva 0-ga – enne teisi klasse.',
+
+  'numbers.title': 'Stardinumbrid',
+  'numbers.abweichung': 'Kontrollige käsitsi ({n} sõitja): | Kontrollige käsitsi ({n} sõitjat):',
+  'numbers.abweichung.fehlend': 'vest puudub',
+  'numbers.abweichung.fremd': 'teise suuruse vahemik',
+  'numbers.abweichung.ausserhalb': 'väljaspool vahemikke',
+  'numbers.abweichung.ohneGroesse': 'suurus puudub',
+  'numbers.abweichung.voll': 'numbrit pole – selle suuruse vahemik on täis, määrake palun käsitsi',
+  'numbers.abweichung.keinBereich': 'numbrit pole – selle suuruse jaoks pole vahemikku, määrake palun käsitsi',
+  'numbers.abweichung.keineGroesse': 'numbrit pole – suurus puudub, sisestage palun suurus või määrake number käsitsi',
+  'numbers.mode.klasse': 'Klassipõhine',
+  'numbers.mode.klassisch': 'Järjestikune',
+  'numbers.hint.klasse':
+    'Igal klassil on oma numbrid. Kui klassil on vestisuuruse järgi vahemikud (Sätted, „Stardinumbrid vestisuuruse järgi“), saab iga sõitja praeguses järjekorras järgmise vaba numbri oma suuruse vahemikust (nt 501, 511, 529); puuduvad vestid jäetakse vahele. Vahemiketa nummerdab „Määra automaatselt“ iga klassi järjest alates 01-st. Üksikuid numbreid saab käsitsi määrata nupuga „Redigeeri“.',
+  'numbers.hint.klassisch':
+    'Kõigil sõitjatel on üks ühine järjestikune numeratsioon (1, 2, 3 …). „Määra automaatselt“ nummerdab nad põimimise järjekorras. Üksikuid numbreid saab käsitsi määrata nupuga „Redigeeri“.',
+  'numbers.assign': 'Määra automaatselt',
+  'numbers.confirm.klasse':
+    'Kas määrata kõik stardinumbrid uuesti?\n\nIga klassi sees praeguses järjekorras: vestisuuruse vahemikega oma suuruse vahemikust, puuduvad vestid vahele jäetud; vahemiketa järjest alates 01-st. Senised numbrid kirjutatakse üle.',
+  'numbers.confirm.klassisch':
+    'Kas määrata kõik stardinumbrid uuesti?\n\nJärjest põimimise järjekorras. Senised numbrid kirjutatakse üle.',
+
+  'running.source': 'Järjekorra alus',
+  'running.source.manoever': 'Manööverdamine',
+  'running.source.parallel': 'Paralleelslaalom',
+  'running.start': 'Esimene number',
+  'running.skip': 'Jäta puuduvad numbrid vahele',
+  'running.skipPlaceholder': 'nt 7, 13, 20',
+
+  'vz.title': 'Parkuuride põimimine',
+  'vz.hint':
+    'Klassid jaotatakse sõitjate arvu järgi võimalikult ühtlaselt rivide vahel, nii et paat vahetub pärast iga starti. Klassiplokke saab rivide vahel lohistada ja ümber järjestada. Paus jätab rivi määratud arvu starte vahele – järgmine klass alustab siis hiljem.',
+  'vz.open': 'Põimimine on veel avatud.',
+  'vz.openNote': 'See määrab stardinumbrid ja nendega kõik nimekirjad. Kui see on paigas – tavaliselt pärast registreerimise lõppu –, lukustage see palun.',
+  'vz.lock': 'Lukusta põimimine',
+  'vz.locked': 'Põimimine lukustatud.',
+  'vz.numbers.stale': 'Stardinumbrid ei vasta põimimisele.',
+  'vz.numbers.ok': 'Stardinumbrid järgivad põimimist.',
+  'vz.numbers.note': 'Järjestikused stardinumbrid jooksevad põimimise järjekorras. Need määratakse uuesti ainult nupuvajutusel, mitte kunagi iseenesest.',
+  'vz.numbers.assign': 'Määra stardinumbrid uuesti',
+  'vz.lockedNote': 'Parkuurid, rivid ja paadid on lukustatud, et stardinumbrid ja nimekirjad jääksid kehtivaks.',
+  'vz.lockedNote.parallel': 'Parkuurid, rivid, paadid ja paralleelslaalomi stardijärjekord on lukustatud, et stardinumbrid ja nimekirjad jääksid kehtivaks.',
+  'vz.unlock': 'Vabasta uuesti …',
+  'vz.unlockConfirm': 'Kas vabastada põimimine uuesti?\n\nIga muudatus võib muuta kehtetuks stardinumbrid ja nendega kõik juba prinditud nimekirjad.',
+  'vz.presets': 'Kiirvalik:',
+  'vz.preset.all': '1 parkuur (kõik)',
+  'vz.preset.split': '2 parkuuri ({e}–3 · 4–7)',
+  'vz.presetActive': 'See jaotus on juba kasutusel',
+  'vz.presetApply': 'Sea parkuurid sellele jaotusele (asendab praeguse)',
+  'vz.unassigned': 'Määramata klassid (ei sõida ühelgi parkuuril): {classes}',
+  'vz.addParcours': '+ Lisa parkuur',
+
+  'boats.title': 'Paadid',
+  'boats.small': 'Väikesed paadid ({e}–3)',
+  'boats.large': 'Suured paadid (4–7)',
+  'boats.class4Small': 'Klass 4 sõidab väikese paadiga',
+  'boats.demand': '{klein}× väike · {gross}× suur',
+  'boats.available': 'olemas {klein}/{gross}',
+  // {missing} = boats.extra.* (mit common.and verbunden) nach „veel“ als Subjekt: veel 1 väike paat, veel 2 väikest
+  // paati – nach einer Zahl ab 2 der Partitiv Singular (glossar/et.yaml stil.zahlformen).
+  'boats.short':
+    'Põimimist piirab olemasolevate paatide arv. Näidatud: {demand} ({available}). Kui oleks veel {missing}, oleks võimalik parem põimimine (parim {optimal}).',
+  'boats.ok': '✓ Paatidest piisab parimaks põimimiseks. Vajadus: {demand} ({available}).',
+  'boats.extra.klein': '{n} väike paat | {n} väikest paati',
+  'boats.extra.gross': '{n} suur paat | {n} suurt paati',
+
+  'parcours.factor': '×{n}',
+  'parcours.factorHint.1': 'Põimimiseta – klassid sõidavad plokkidena üksteise järel.',
+  'parcours.factorHint.2': 'Kaks rivi vaheldumisi: A, B, A, B …',
+  'parcours.factorHint.3': 'Kolm rivi vaheldumisi: A, B, C, A, B, C …',
+  'parcours.factorHint.4': 'Neli rivi vaheldumisi: A, B, C, D, A, B, C, D …',
+  'parcours.auto': '↺ Automaatne',
+  'parcours.autoTitle': 'Taasta automaatne jaotus (eemaldab ka pausid)',
+  'parcours.removeConfirm': 'Kas eemaldada parkuur „{name}“?',
+  'parcours.classesHead': 'Klassid sellel parkuuril · vaheldus ×{n}',
+  'parcours.demand': 'Paatide vajadus: {demand}',
+  // Terminativ Einzahl nach der Zahl – in beiden Formen gleich („1 rivini“, „3 rivini“).
+  'parcours.reduced': 'paatide tõttu vähendatud {n} rivini | paatide tõttu vähendatud {n} rivini',
+  'parcours.tracksHead': 'Rivid (lohistage klasse ja pause)',
+  'parcours.noStarters': 'Sõitjaid pole – valige ülal klassid või lisage sõitjaid.',
+  'parcours.seqHead': 'Põimitud stardijärjekord · {count}',
+  'parcours.seqEmpty': 'Sellel parkuuril pole veel sõitjaid.',
+  'parcours.track': 'Rivi {letter}',
+  'parcours.addPause': '+ Paus',
+  'parcours.addPauseTitle': 'Lisa sellele rivile paus',
+  'parcours.dropHere': 'Lohistage klass siia …',
+  'parcours.pause': '⏸ Paus',
+  'parcours.pauseMove': 'Liiguta pausi',
+  'parcours.pauseShorter': 'Lühem',
+  'parcours.pauseLonger': 'Pikem',
+  'parcours.pauseBeats': 'Startide arv, mille rivi vahele jätab',
+  'parcours.pauseRemove': 'Eemalda paus',
+  'parcours.flow': 'Vahelduse eelvaade',
+  'parcours.flowTruncated': 'Vahelduse eelvaade (esimesed 50 ja viimased 50)',
+  'parcours.flowMore': '… veel {n} …',
+  'parcours.credit': 'Parkuuri joonis: {author}, kohandatud Alcatrazi jaoks.',
+  'parcours.creditSource': 'Allikas:',
+  'parcours.creditRevision': 'versioon {commit}',
+  'parcours.creditLicense': 'Litsents:',
+} satisfies Record<keyof typeof de, string>

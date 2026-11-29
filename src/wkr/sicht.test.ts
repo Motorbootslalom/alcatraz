@@ -507,16 +507,17 @@ describe('Sicht der Liste – Ausgleichsgewicht am Steg (Nutzer 24.11.2026, WKR_
 })
 
 describe('Fassungen: `lv` zählt nie ohne `sv` (Prüfbefund 27.11.2026, WKR_ANNAHMEN CP9)', () => {
-  it('Listen-Sicht 15 gehört zu sv 11 – wer `lv` anhebt, hebt `sv` mit an (zuletzt Plan Sprachen, B1, 28.11.2026)', () => {
+  it('Listen-Sicht 15 gehört zu sv 12 – wer `lv` anhebt, hebt `sv` mit an (zuletzt Plan Sprachen, B4, 29.11.2026)', () => {
     // `lv` steht nur innen: Ein Gerät mit altem Programm verwirft eine Sicht anderer `lv` still (geraete/erfassen.ts
     // istListenSicht) und bleibt bei seiner abgelegten stehen – ohne Meldung, ohne Neuladen. F7 („neu laden“ bzw.
     // „Bedienrechner aktualisieren“) löst nur `sv` aus, außen an jeder Nachricht (transport.ts, geraet.test.ts
     // „gekoppeltes Gerät …“). Deshalb stehen beide Zahlen HIER zusammen fest: Wer `lv` anhebt, muss diese Zeile ändern
     // und hebt dabei betrieb/sicht.ts SICHT_FASSUNG (samt types/betrieb.ts `sv`) mit an. `sv` darf auch allein steigen:
-    // 11 seit Scheibe B1 (28.11.2026) – neue Werte von `sicht.sprache` (cs, ar), die Listen-Sicht blieb gleich.
-    expect({ lv: LISTEN_SICHT_FASSUNG, sv: SICHT_FASSUNG }).toEqual({ lv: 15, sv: 11 })
+    // 11 seit Scheibe B1 (28.11.2026) – neue Werte von `sicht.sprache` (cs, ar), die Listen-Sicht blieb gleich; 12 seit
+    // Scheibe B4 (29.11.2026) ebenso mit neun weiteren Sprachen.
+    expect({ lv: LISTEN_SICHT_FASSUNG, sv: SICHT_FASSUNG }).toEqual({ lv: 15, sv: 12 })
     const { s } = bereit('steg')
-    expect([sichtListe(s, DM, L('steg'), EXTRA).lv, sichtOeffentlich(s).sv]).toEqual([15, 11])
+    expect([sichtListe(s, DM, L('steg'), EXTRA).lv, sichtOeffentlich(s).sv]).toEqual([15, 12])
   })
 })
 
@@ -691,7 +692,7 @@ describe('Parcours-Ampel (P-03, AM8, AM9; 21.11.2026)', () => {
     const rot = reducer(s, { type: 'BETRIEB_DURCHFAHRT', bereich: P1, ref: key, an: true, zeit: 1200 })
     expect(rot).not.toBe(s)
     expect(sichtOeffentlich(rot)).toEqual(sichtOeffentlich(s))
-    expect(sichtOeffentlich(rot).sv).toBe(11)
+    expect(sichtOeffentlich(rot).sv).toBe(12)
     expect(sichtZuschauer(sichtOeffentlich(rot))).toEqual(sichtZuschauer(sichtOeffentlich(s)))
     const text = JSON.stringify(sichtOeffentlich(rot))
     for (const wort of ['durchfahrt', 'ampel', 'wkrAuto']) expect(text).not.toContain(wort)

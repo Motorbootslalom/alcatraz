@@ -56,8 +56,10 @@ import { freieFolge, klasseNachStarter, klassenMessungen, messungenIn, startabst
  * Zuschauerliste) und die Sprache der Maske haben neue Werte – Tschechisch und Arabisch. Ein Gerät mit älterem
  * Programm fiele für sie still auf Englisch zurück (A-6, kern.ts catalogOf); mit `sv` 11 lädt es einmal neu und
  * bekommt die Kataloge. Die Listen-Sicht bleibt `lv` 15 (ihre Form ist gleich).
+ * 12 seit dem 29.11.2026 (Plan Sprachen, Scheibe B4): aus demselben Grund – neun weitere Sprachen (et, ga, hr, lv, lt,
+ * hu, pl, sk, fi) als Werte von `sicht.sprache` und der Maske; Form und `lv` 15 unverändert.
  */
-export const SICHT_FASSUNG: OeffentlicheSicht['sv'] = 11
+export const SICHT_FASSUNG: OeffentlicheSicht['sv'] = 12
 
 export interface SichtOptionen {
   /**

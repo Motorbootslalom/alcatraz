@@ -1,0 +1,214 @@
+# =====================================================================
+# Ungarische Texte der Positionen und des UIM-Regelwerks (hu, Magyar)
+# =====================================================================
+# Format wie i18n/en.yaml (Kopf dort; Plan Sprachen 28.11.2026, A-10): `uebersetzungen.hu` mit
+# texte, hinweise, bezeichnungen nach deutschem Wortlaut und `menue` (SP-08, noch zu bestätigen),
+# dazu `regelwerke.uim-2026` mit den Texten des Regelwerks nach Code. Nur das UIM-Regelwerk – die
+# DM bleibt deutsch (Nutzer 28.11.2026: „Bitte übersetze nur das UIM Regelwerk“).
+# Eingelesen erst, wenn `hu` in aufbauten.yaml `sprachen` und in regelwerke/uim-2026.yaml
+# `sprachen` steht (Phase B, B4); geprüft von config/validate.ts (MISSING_TEXT, UNKNOWN_TEXT).
+#
+# Wörter nach dem Glossar src/i18n/glossar/hu.yaml (Begriffe der Regel 960 auf Ungarisch:
+# versenypálya = racecourse, pálya = course, kapu = gate, bója = buoy, stég = pontoon, kísérlet =
+# attempt, büntetés = penalty, indulás/kikötés = leaving/mooring, ember a vízben = man-over-board,
+# Knotennamen der ungarischen Seemannssprache). Eine ungarische Fassung der Regel 960 gibt es
+# nicht; Entwurf ohne Muttersprachler (SP-12), noch zu bestätigen.
+# Ordnungszahlen mit Punkt vor dem Nomen („5. kapu“, „1. bója“, „1. stopper“ – glossar/hu.yaml
+# stil.ordnungszahlen); Überschriften nur am Satzanfang groß.
+# Die Bojen-Kürzel (H/R, R/L, I/A …) und die Codes bleiben in allen Sprachen gleich, damit die
+# Listen zur Auswertung passen; die Hinweise erklären sie auf Ungarisch. Die Wörter `hin`, `rueck`,
+# `seiteA`, `seiteB`, `seiteAlang`, `seiteBlang`, `iahinweis` in `hinweise` sind Platzhalter
+# (config/build.ts resolveTokens, ganze Wörter) – ebenso `innen` und `aussen`: Das ungarische Wort
+# „innen“ (von hier) darf darum in keinem Hinweis stehen. Spaltenköpfe sind Kurztexte: höchstens
+# max(1,5 × en, en + 6) Zeichen (scripts/sprachen-bericht.ts).
+uebersetzungen:
+  hu:
+    hinweise:
+      blickrichtung: |-
+        Bóják jelölése (egyértelmű):
+        1. karakter = menetirány: hin = odaút, rueck = visszaút
+        2. karakter = oldal: seiteA = seiteAlang, seiteB = seiteBlang
+        iahinweis
+        Start = a bejárati kapu bójáinak érintése · Cél = a kijárati kapu bójáinak érintése (mindig csak az oldal)
+        Büntetés: minden megérintett bójáért (a manőveren kívül is) = 5
+      knoten: "Büntetés: 5 minden helytelenül megkötött csomóért"
+      parcours: "Csak magát a versenypályát kell figyelni – a bójaérintéseket nem!"
+    # Langnamen der Bojen-Seiten je Bezeichnungs-Schema (siehe beschriftungen). Sie stehen nur im
+    # Hinweis hinter „=“ („2. karakter = oldal: R = jobb“), darum klein wie im ungarischen Satz.
+    # „Land“ ist das Ufer (Glossar country: „part“, nicht „ország“), „See“ die Wasserseite.
+    bezeichnungen:
+      rl: { seiteAlang: "jobb", seiteBlang: "bal" }
+      ls: { seiteAlang: "part", seiteBlang: "víz" }
+      sl: { seiteAlang: "víz", seiteBlang: "part" }
+      kh: { seiteAlang: "rakpart", seiteBlang: "kikötő" }
+      pfeile: { seiteAlang: "jobb", seiteBlang: "bal" }
+      ia:
+        seiteAlang: "jobb"
+        seiteBlang: "bal"
+        iahinweis: "1–4. kapu: I = belső, A = külső (R/L helyett; 5. kapu/Start/Cél: R/L marad)"
+    # Titel und Spaltennamen. Gleiche Schreibweise wie im Deutschen (Start, Σ ...) ergibt
+    # zweisprachig keine Dopplung.
+    texte:
+      "Zeit": "Idő"
+      "Zeit 1": "1. idő"
+      "Zeit 2": "2. idő"
+      "Zeit 3": "3. idő"
+      "Elektronische Zeiterfassung": "Elektronikus időmérés"
+      "Elektronisch": "Elektronikus"
+      # Glossar timing: „Stopwatch 1“ = „1. stopper“.
+      "Stoppuhr": "Stopper"
+      "Stoppuhr 1": "1. stopper"
+      "Stoppuhr 2": "2. stopper"
+      "Stoppuhr 3": "3. stopper"
+      "Steg": "Stég"
+      "Vorsteg": "Stégbejáró"
+      "Tor 1": "1. kapu"
+      "Tor 2": "2. kapu"
+      "Tor 3": "3. kapu"
+      "Tor 4": "4. kapu"
+      "Tor 5": "5. kapu"
+      "Tor 5 + Parcours": "5. kapu + versenypálya"
+      "Tor 5 tief": "5. kapu (mély)"
+      "Tor 1 / 3 / 5": "1. / 3. / 5. kapu"
+      "Tor 2 / 4 / 5": "2. / 4. / 5. kapu"
+      "Mann-über-Bord": "Ember a vízben"
+      # Glossar man_over_board: „MOB“ wie in ungarischen Segelschulen.
+      "MüB": "MOB"
+      # Fehlercodes und ihre Punkte (config/kurzform.ts: allein „Fehler“/„Fehlerpunkte“, neben Bojen
+      # „Fehler Tor 5“/„F-Pkt.“): die Code-Spalte „büntetőkód“ (Glossar penalty_code), die Punkte
+      # „bünt.“ (Glossar penalty, Kurzform) bzw. „büntetőpont“ – Englisch nennt beide „penalty“.
+      "Fehler Tor 5": "5. kapu: büntetőkód"
+      "Fehler MüB": "MOB: büntetőkód"
+      "MüB Fehler": "MOB: büntetőkód"
+      "F-Pkt.": "Bünt."
+      "MüB Punkte": "MOB: bünt."
+      "Parcours": "Versenypálya"
+      "Parallelslalom": "Párhuzamos szlalom"
+      # Spaltenkopf der Bögen: „Start“ bleibt (Glossar start, A-22); der Titel einer Liste dagegen
+      # ungarisch „Rajt/Cél“ (Glossar start).
+      "Start": "Start"
+      "Ziel": "Cél"
+      "Start/Ziel": "Rajt/Cél"
+      # Titel der Listen im Aufbau „Berlin“ (der WKR rechts bzw. links des Kurses).
+      "Rechts": "Jobb oldal"
+      "Links": "Bal oldal"
+      # Titel der Listen im Aufbau „Baden-Württemberg“: am Ufer („part“) und auf dem Wasser („víz“).
+      "Land 1": "1. part"
+      "Land 2": "2. part"
+      "Wasser 1": "1. víz"
+      "Wasser 2": "2. víz"
+      "Boje 1": "1. bója"
+      "Boje 2": "2. bója"
+      "Boje 3": "3. bója"
+      "Boje 4": "4. bója"
+      "Boje 5": "5. bója"
+      # Die Speedbojen: „gyorsbója“ (wie „gyorskör“ = speed lap, Glossar return_run), im Spaltenkopf
+      # „Sp. 1“ kurz „1. gyors“.
+      "Speed 1": "1. gyorsbója"
+      "Speed 2": "2. gyorsbója"
+      "Sp. 1": "1. gyors"
+      "Sp. 2": "2. gyors"
+      "Fehler": "Büntetőkód"
+      "Tor 5 Fehler": "5. kapu: büntetőkód"
+      # Regel 960 Pkt. 4.1 „leaving the starting pontoon“ und Pkt. 4.1.1 „Mooring“ (wie en.yaml);
+      # „kódok“ nimmt die Codes der Legende auf, „bünt.“ deren Strafsekunden (Pkt. 5.3 „Penalties“).
+      "Fehler AB": "Indulás: kódok"
+      "Fehler AN": "Kikötés: kódok"
+      "F-Pkt. AB": "Indulás: bünt."
+      "F-Pkt. AN": "Kikötés: bünt."
+      "Fehlerpunkte": "Büntetőpont"
+      "Bemerkung": "Megjegyzés"
+      # Glossar disqualification: feste Kurzform „kiz.“.
+      "Disq.": "Kiz."
+      "Σ": "Σ"
+      # Knoten nach Regel 960 Pkt. 4.3.1 (Reef knot, Bowline, Half-hitch, Clove-hitch), Namen nach
+      # dem Glossar (reef_knot, bowline, clove_hitch, half_hitch, sheet_bend); Klampe = Half-hitch =
+      # „bikára kötés“ (bika = Klampe im ungarischen Segeln) – unsicher wie im Glossar vermerkt.
+      "Knoten": "Csomók"
+      "Kreuzknoten": "Laposcsomó"
+      "Palstek": "Bakó"
+      "Schotstek": "Takácscsomó"
+      "Webleinstek": "Szorítókötés"
+      "Klampe": "Bikára kötés"
+    # Menünamen der Positionen (SP-08, noch zu bestätigen). Eigennamen der Aufbauten (Möwe) bleiben.
+    # „Fahrweg“ = course = „pálya“, „Schikane“ = „sikán“, „frontal“ = head-on = „szemből“, „Einfahrt“
+    # = „behajtás“ (Glossar enter: „behajtás az 5. kapuba“).
+    menue:
+      "Zeitnahme": "Időmérés"
+      "Steg (Ablegen / Anlegen)": "Stég (indulás / kikötés)"
+      "Vorsteg": "Stégbejáró"
+      "Tor 5 (Einfahrt)": "5. kapu (behajtás)"
+      "Tor 5 (Einfahrt + Parcoursüberwachung)": "5. kapu (behajtás + a versenypálya figyelése)"
+      "Tor 5 (Einfahrt + Parcoursüberwachung mit Start und Ziel)": "5. kapu (behajtás + a versenypálya figyelése rajttal és céllal)"
+      "Mann-über-Bord / Schikane": "Ember a vízben / sikán"
+      "Parcours einfach (nur Fahrweg)": "Egyszerű versenypálya (csak a pálya)"
+      "Parcours einfach mit Start und Ziel": "Egyszerű versenypálya rajttal és céllal"
+      "Knoten": "Csomók"
+      "Parallelslalom (nur Fahrweg)": "Párhuzamos szlalom (csak a pálya)"
+      "Tore 1 / 3 / 5": "1. / 3. / 5. kapu"
+      "Tore 1 / 3 / 5 ohne Start/Ziel": "1. / 3. / 5. kapu rajt és cél nélkül"
+      "Tore 2 / 4 / 5": "2. / 4. / 5. kapu"
+      "Tore 2 / 4 / 5 ohne Start/Ziel": "2. / 4. / 5. kapu rajt és cél nélkül"
+      "Tore 1 / 3 / 5 (frontal)": "1. / 3. / 5. kapu (szemből)"
+      "Tore 2 / 4 / 5 (frontal)": "2. / 4. / 5. kapu (szemből)"
+      "Start/Ziel (Zeitnahme + Start-/Zieltor-Bojen)": "Rajt/Cél (időmérés + a rajt- és célkapu bójái)"
+      "Rechts (Tor 1 / 3 + Mann-über-Bord)": "Jobb oldal (1. / 3. kapu + ember a vízben)"
+      "Links (Tor 2 / 4 / 5 + Speedbojen)": "Bal oldal (2. / 4. / 5. kapu + gyorsbóják)"
+      "Elektronische Zeiterfassung mit Start und Ziel": "Elektronikus időmérés rajttal és céllal"
+      "Tore 1 / 3 / 5 mit Fehler Tor 5 (Möwe)": "1. / 3. / 5. kapu az 5. kapu büntetőkódjával (Möwe)"
+      "Tore 2 / 4 / 5 von links (Möwe)": "2. / 4. / 5. kapu balról (Möwe)"
+    # Texte des UIM-Regelwerks nach Code (A-10) – die Vorlage ist der englische Wortlaut nach
+    # Regel 960 Pkt. 5.3 in regelwerke/uim-2026.yaml (`en`, `titelEn` …). Die Codes 6, 7, 19, 20
+    # („2nd and 3rd attempt each element“) meinen einen neuen Anlauf an EINEM Element: „kísérlet“
+    # trägt beides (Glossar attempt: „elemenként a 2. és 3. kísérlet“). „safety belt“ ist der
+    # Rettungsring (Pkt. 5.3, auch „lifebuoy“) = „mentőöv“ (Glossar safety_belt), kein Gurt.
+    # Zitate der Regel ungarisch: „960. szabály“, „5.3. pont“ (Ordnungszahl mit Punkt).
+    regelwerke:
+      uim-2026:
+        quelle: "UIM Circuit Rulebook 2026, 960. szabály Formula Future, 5.3. pont Penalties"
+        einheit: "másodperc"
+        fehlerHinweis: "A büntetések összevonhatók: minden beírt kód külön számít, és a másodpercek összeadódnak (2. és 3. kísérlet: a kód kétszer is beírható, pl. 2x6)."
+        legendeHinweise:
+          - "A büntetőmásodpercek hozzáadódnak a menetidőhöz."
+          - "Az ember a vízben manővert csak a 4-es és az 5-ös kategória hajtja végre."
+        disqualifikationen:
+          # Wie der englische Wortlaut „4th attempt of the racecourse“ (Rulebook-Nähe, wie cs.yaml);
+          # die Codes 6/7/19/20 darüber nennen das Element.
+          D: "4. kísérlet a versenypályán"
+          E: "Ülés a felfújt csónak oldalán vagy kihajolás"
+          F: "Állás manőverezés vagy párhuzamos szlalom közben"
+          J: "Hiba a versenypályán (a fent említetteken kívül)"
+          Q: "A csónak hátrafelé halad az ember a vízben manőver közben"
+          # Glossar did_not_start: „nem rajtolt“ (nicht „nem indult“ – „indulás“ ist das Ablegen).
+          X: "Nem rajtolt"
+        direktpunkte:
+          Bojen: { titel: "Bóják", text: "Bója érintése" }
+          Knoten: { titel: "Csomók", text: "Helytelenül megkötött csomó, darabonként (csomónként legfeljebb 60 másodperc)" }
+        kataloge:
+          stegAblegen:
+            titel: "Indulás a rajtstégről"
+            fehler:
+              "3": "A rajtstég újbóli érintése"
+              "6": "A versenypálya minden elemén a 2. és 3. kísérlet (kísérletenként)"
+          stegAnlegen:
+            titel: "Kikötés"
+            fehler:
+              "7": "A versenypálya minden elemén a 2. és 3. kísérlet (kísérletenként)"
+              "9": "Ütközés a kikötőstéggel (1 másodpercen belül 300 mm-nél többet pattan vissza, 4.1.1. pont)"
+              "11": "Hátramenet a stég megközelítése közben"
+              "12": "A csónak nem állt meg a kikötőstégnél, amikor a versenyző kinyújtotta a kezét a csónakból"
+          tor5:
+            titel: "Behajtás az 5. kapuba:"
+            fehler:
+              "1": "A csónak nem teljes hosszával haladt át a kapun"
+              "20": "A versenypálya minden elemén a 2. és 3. kísérlet (kísérletenként)"
+          mueb:
+            titel: "Büntetések (ember a vízben):"
+            fehler:
+              "14": "A mentőöv felemelése egy kézzel"
+              "15": "A mentőöv letétele egy kézzel"
+              "17": "A csónak nem állt meg a jelzésnél az ember a vízben manőver közben"
+              "18": "A mentőövet nem emelte a feje fölé (azaz a versenyző fejénél alacsonyabban tartotta)"
+              "19": "A versenypálya minden elemén a 2. és 3. kísérlet (kísérletenként)"
+              "21": "A mentőöv leejtése vagy eldobása a jelzésnél"
+              "22": "A mentőöv felemelésének második kísérlete"

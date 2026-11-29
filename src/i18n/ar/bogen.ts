@@ -26,8 +26,9 @@ export default {
   // „course“ (Pkt. 4.3.2); ein von Hand vergebener Name ist ein Eigenname und bleibt (config/sprache.ts parcoursName).
   'bogen.parcours': 'المضمار {n}',
   'bogen.seite': 'صفحة',
-  // Spaltenkopf „Start“ bleibt in jeder Sprache lateinisch (Glossar start, A-22).
-  'bogen.start': 'Start',
+  // Spaltenkopf „Start“: in den lateinischen Schriften „Start“ (A-22), arabisch „الانطلاق“ (Glossar start, kurz –
+  // Entscheidung Claude 28.11.2026, noch zu bestätigen; lateinisch stand er im arabischen Bild fremd neben „النهاية“).
+  'bogen.start': 'الانطلاق',
   'bogen.attempt': 'المحاولة',
   // Den Dummy kennt die Regel nicht – er ist Organisation (lib/parallelBogen.ts); bleibt unübersetzt (Glossar dummy).
   'bogen.dummy': 'Dummy',

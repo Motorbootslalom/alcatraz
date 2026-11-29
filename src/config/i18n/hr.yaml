@@ -1,0 +1,210 @@
+# =====================================================================
+# Kroatische Texte der Positionen und des UIM-Regelwerks (hr, Hrvatski)
+# =====================================================================
+# Format wie i18n/en.yaml (Kopf dort; Plan Sprachen 28.11.2026, A-10): `uebersetzungen.hr` mit
+# texte, hinweise, bezeichnungen nach deutschem Wortlaut und `menue` (SP-08, noch zu bestätigen),
+# dazu `regelwerke.uim-2026` mit den Texten des Regelwerks nach Code. Nur das UIM-Regelwerk – die
+# DM bleibt deutsch (Nutzer 28.11.2026: „Bitte übersetze nur das UIM Regelwerk“).
+# Eingelesen erst, wenn `hr` in aufbauten.yaml `sprachen` und in regelwerke/uim-2026.yaml
+# `sprachen` steht (Phase B, B4); geprüft von config/validate.ts (MISSING_TEXT, UNKNOWN_TEXT).
+#
+# Wörter nach dem Glossar src/i18n/glossar/hr.yaml (Begriffe der Regel 960 auf Kroatisch:
+# staza = racecourse, poligon = course, vrata = gate (nur Mehrzahl, „Vrata 5“), plutača = buoy,
+# ponton = pontoon, pokušaj = attempt, kazna = penalty, šifra = Code eines Fehlers,
+# isplovljavanje/pristajanje = leaving/mooring, čovjek u moru = man-over-board (kurz MOB),
+# pojas za spašavanje = safety belt/lifebuoy (der Rettungsring), Knotennamen der kroatischen
+# Seemannssprache mit „čvor“). Eine kroatische Fassung der Regel 960 gibt es nicht; Entwurf ohne
+# Muttersprachler (SP-12), noch zu bestätigen.
+# Die Bojen-Kürzel (H/R, R/L, I/A …) und die Codes bleiben in allen Sprachen gleich, damit die
+# Listen zur Auswertung passen; die Hinweise erklären sie auf Kroatisch. Spaltenköpfe sind
+# Kurztexte: höchstens max(1,5 × en, en + 6) Zeichen (scripts/sprachen-bericht.ts) – darum
+# „Elektroničko mjerenje“ ohne „vremena“ und die festen Kurzformen „Ispl.“/„Prist.“ am Steg.
+uebersetzungen:
+  hr:
+    hinweise:
+      blickrichtung: |-
+        Oznaka plutače (jednoznačna):
+        1. znak = smjer vožnje: hin = odlazak, rueck = povratak
+        2. znak = strana: seiteA = seiteAlang, seiteB = seiteBlang
+        iahinweis
+        Start = dodir plutače ulaznih vrata · Cilj = dodir plutače izlaznih vrata (uvijek samo strana)
+        Kazna: za svaku dodirnutu plutaču (i izvan manevra) = 5
+      knoten: "Kazna: 5 za svaki nepravilno vezan čvor"
+      parcours: "Promatra se samo prolaz kroz stazu – bez dodira plutača!"
+    # Langnamen der Bojen-Seiten je Bezeichnungs-Schema (siehe beschriftungen). Sie stehen nur im
+    # Hinweis hinter „=“ („2. znak = strana: R = desno“), darum klein wie im kroatischen Satz.
+    # Land/See = „kopno“/„more“, Kai/Hafen = „obala“ (Kai in kroatischen Häfen) /„luka“.
+    bezeichnungen:
+      rl: { seiteAlang: "desno", seiteBlang: "lijevo" }
+      ls: { seiteAlang: "kopno", seiteBlang: "more" }
+      sl: { seiteAlang: "more", seiteBlang: "kopno" }
+      kh: { seiteAlang: "obala", seiteBlang: "luka" }
+      pfeile: { seiteAlang: "desno", seiteBlang: "lijevo" }
+      ia:
+        seiteAlang: "desno"
+        seiteBlang: "lijevo"
+        iahinweis: "Vrata 1–4: I = unutarnja, A = vanjska (umjesto R/L; vrata 5/start/cilj ostaju R/L)"
+    # Titel und Spaltennamen. Gleiche Schreibweise wie im Deutschen (Start, Σ ...) ergibt
+    # zweisprachig keine Dopplung.
+    texte:
+      "Zeit": "Vrijeme"
+      "Zeit 1": "Vrijeme 1"
+      "Zeit 2": "Vrijeme 2"
+      "Zeit 3": "Vrijeme 3"
+      # Glossar timing „mjerenje vremena“: „Elektroničko mjerenje vremena“ (29) läge über der Grenze
+      # von „Electronic timing“ (25); allein „Elektroničko“ als Spaltenkopf neben „Štoperica 1“.
+      "Elektronische Zeiterfassung": "Elektroničko mjerenje"
+      "Elektronisch": "Elektroničko"
+      "Stoppuhr": "Štoperica"
+      "Stoppuhr 1": "Štoperica 1"
+      "Stoppuhr 2": "Štoperica 2"
+      "Stoppuhr 3": "Štoperica 3"
+      "Steg": "Ponton"
+      "Vorsteg": "Ulaz na ponton"
+      "Tor 1": "Vrata 1"
+      "Tor 2": "Vrata 2"
+      "Tor 3": "Vrata 3"
+      "Tor 4": "Vrata 4"
+      "Tor 5": "Vrata 5"
+      "Tor 5 + Parcours": "Vrata 5 + staza"
+      "Tor 5 tief": "Vrata 5 duboka"
+      "Tor 1 / 3 / 5": "Vrata 1 / 3 / 5"
+      "Tor 2 / 4 / 5": "Vrata 2 / 4 / 5"
+      "Mann-über-Bord": "Čovjek u moru"
+      # Glossar man_over_board: „MOB“ wie auf dem Kartenplotter und in der Skipperausbildung.
+      "MüB": "MOB"
+      # Fehlercodes und ihre Punkte (config/kurzform.ts: allein „Fehler“/„Fehlerpunkte“, neben Bojen
+      # „Fehler Tor 5“/„F-Pkt.“): die Code-Spalte „šifre kazni“ (Legende „Šifre kazni“), die Punkte
+      # „kazne“ – Englisch nennt beide „penalty“, auf Kroatisch stünde sonst zweimal „Kazna“ nebeneinander.
+      "Fehler Tor 5": "Vrata 5: šifre kazni"
+      "Fehler MüB": "MOB: šifre kazni"
+      "MüB Fehler": "MOB: šifre kazni"
+      "F-Pkt.": "Kazne"
+      "MüB Punkte": "MOB: kazne"
+      "Parcours": "Staza"
+      "Parallelslalom": "Paralelni slalom"
+      "Start": "Start"
+      "Ziel": "Cilj"
+      "Start/Ziel": "Start/cilj"
+      "Rechts": "Desno"
+      "Links": "Lijevo"
+      # Die Positionen des Aufbaus Baden-Württemberg: Wer vom Ufer aus beobachtet („kopno“, wie die
+      # Bojen-Seite „Land“ oben) und wer von der Wasserseite.
+      "Land 1": "Kopno 1"
+      "Land 2": "Kopno 2"
+      "Wasser 1": "Voda 1"
+      "Wasser 2": "Voda 2"
+      "Boje 1": "Plutača 1"
+      "Boje 2": "Plutača 2"
+      "Boje 3": "Plutača 3"
+      "Boje 4": "Plutača 4"
+      "Boje 5": "Plutača 5"
+      "Speed 1": "Brzina 1"
+      "Speed 2": "Brzina 2"
+      "Sp. 1": "Brz. 1"
+      "Sp. 2": "Brz. 2"
+      "Fehler": "Šifre kazni"
+      "Tor 5 Fehler": "Vrata 5: šifre kazni"
+      # Regel 960 Pkt. 4.1 „leaving the starting pontoon“ und Pkt. 4.1.1 „Mooring“ (wie en.yaml);
+      # „šifre“ nimmt die Codes der Legende auf, „kazne“ deren Strafsekunden (Pkt. 5.3 „Penalties“).
+      # Kurzformen „Ispl.“/„Prist.“ (Glossar leaving/mooring): „Isplovljavanje: kazne“ (21) läge über
+      # der Grenze von „Leaving: pen.“ (19); alle vier Köpfe des Stegs darum gleich gebaut.
+      "Fehler AB": "Ispl.: šifre"
+      "Fehler AN": "Prist.: šifre"
+      "F-Pkt. AB": "Ispl.: kazne"
+      "F-Pkt. AN": "Prist.: kazne"
+      "Fehlerpunkte": "Kazne"
+      "Bemerkung": "Napomena"
+      "Disq.": "Diskv."
+      "Σ": "Σ"
+      # Knoten nach Regel 960 Pkt. 4.3.1 (Reef knot, Bowline, Half-hitch, Clove-hitch) und Schotstek,
+      # Namen nach Glossar (ravni čvor, pašnjak, prsni čvor, polučvor, zastavni čvor); Klampe =
+      # Half-hitch = „polučvor“ (Glossar half_hitch, unsicher).
+      "Knoten": "Čvorovi"
+      "Kreuzknoten": "Ravni čvor"
+      "Palstek": "Pašnjak"
+      "Schotstek": "Zastavni čvor"
+      "Webleinstek": "Prsni čvor"
+      "Klampe": "Polučvor"
+    # Menünamen der Positionen (SP-08, noch zu bestätigen). Eigennamen der Aufbauten (Möwe) bleiben.
+    # „nur Fahrweg“ = „samo prolaz“ (das Durchfahren der Strecke, kein Parcours der Verzahnung).
+    menue:
+      "Zeitnahme": "Mjerenje vremena"
+      "Steg (Ablegen / Anlegen)": "Ponton (isplovljavanje / pristajanje)"
+      "Vorsteg": "Ulaz na ponton"
+      "Tor 5 (Einfahrt)": "Vrata 5 (ulazak)"
+      "Tor 5 (Einfahrt + Parcoursüberwachung)": "Vrata 5 (ulazak + nadzor staze)"
+      "Tor 5 (Einfahrt + Parcoursüberwachung mit Start und Ziel)": "Vrata 5 (ulazak + nadzor staze sa startom i ciljem)"
+      "Mann-über-Bord / Schikane": "Čovjek u moru / šikana"
+      "Parcours einfach (nur Fahrweg)": "Jednostavna staza (samo prolaz)"
+      "Parcours einfach mit Start und Ziel": "Jednostavna staza sa startom i ciljem"
+      "Knoten": "Čvorovi"
+      "Elektronische Zeiterfassung mit Start und Ziel": "Elektroničko mjerenje vremena sa startom i ciljem"
+      "Tore 1 / 3 / 5 mit Fehler Tor 5 (Möwe)": "Vrata 1 / 3 / 5 s kaznama vrata 5 (Möwe)"
+      "Tore 2 / 4 / 5 von links (Möwe)": "Vrata 2 / 4 / 5 slijeva (Möwe)"
+      "Start/Ziel (Zeitnahme + Start-/Zieltor-Bojen)": "Start/cilj (mjerenje vremena + plutače startnih i ciljnih vrata)"
+      "Rechts (Tor 1 / 3 + Mann-über-Bord)": "Desno (vrata 1 / 3 + čovjek u moru)"
+      "Links (Tor 2 / 4 / 5 + Speedbojen)": "Lijevo (vrata 2 / 4 / 5 + brzinske plutače)"
+      "Tore 1 / 3 / 5": "Vrata 1 / 3 / 5"
+      "Tore 1 / 3 / 5 ohne Start/Ziel": "Vrata 1 / 3 / 5 bez starta i cilja"
+      "Tore 2 / 4 / 5": "Vrata 2 / 4 / 5"
+      "Tore 2 / 4 / 5 ohne Start/Ziel": "Vrata 2 / 4 / 5 bez starta i cilja"
+      "Tore 1 / 3 / 5 (frontal)": "Vrata 1 / 3 / 5 (frontalno)"
+      "Tore 2 / 4 / 5 (frontal)": "Vrata 2 / 4 / 5 (frontalno)"
+      "Parallelslalom (nur Fahrweg)": "Paralelni slalom (samo prolaz)"
+    # Texte des UIM-Regelwerks nach Code (A-10) – die Vorlage ist der englische Wortlaut nach
+    # Regel 960 Pkt. 5.3 in regelwerke/uim-2026.yaml (`en`, `titelEn` …). Die Codes 6, 7, 19, 20
+    # („2nd and 3rd attempt each element“) meinen einen neuen Anlauf an EINEM Element: „pokušaj na
+    # elementu“ (Glossar attempt – dasselbe Wort wie für die ganze Fahrt, wie im Englischen).
+    # „safety belt“ ist der Rettungsring (Pkt. 5.3, auch „lifebuoy“) = „pojas za spašavanje“
+    # (Glossar safety_belt, so das kroatische Seerecht).
+    regelwerke:
+      uim-2026:
+        quelle: "UIM Circuit Rulebook 2026, pravilo 960 Formula Future, toč. 5.3 Penalties"
+        einheit: "sekunde"
+        fehlerHinweis: "Kazne se mogu kombinirati: svaka unesena šifra broji se zasebno, a sekunde se zbrajaju (2. i 3. pokušaj: šifra se može unijeti dvaput, npr. 2x6)."
+        legendeHinweise:
+          - "Kaznene sekunde dodaju se vremenu vožnje."
+          - "Manevar „čovjek u moru” izvode samo klase 4 i 5."
+        disqualifikationen:
+          # Wie der englische Wortlaut „4th attempt of the racecourse“; die Codes 6/7/19/20 darüber
+          # nennen das Element.
+          D: "4. pokušaj na stazi"
+          # „inflated boat“ = das Schlauchboot, „gumenjak“ (Glossar boat).
+          E: "Sjedenje na boku gumenjaka ili naginjanje"
+          F: "Stajanje tijekom manevriranja ili paralelnog slaloma"
+          J: "Pogreška pri prolasku kroz stazu (osim gore navedenih)"
+          Q: "Čamac vozi unatrag tijekom manevra „čovjek u moru”"
+          # Glossar did_not_start: generisches Maskulinum wie auf kroatischen Ergebnislisten.
+          X: "Nije startao"
+        direktpunkte:
+          Bojen: { titel: "Plutače", text: "Dodir plutače" }
+          Knoten: { titel: "Čvorovi", text: "Nepravilno vezan čvor, svaki (najviše 60 sekundi po čvoru)" }
+        kataloge:
+          stegAblegen:
+            titel: "Isplovljavanje sa startnog pontona"
+            fehler:
+              "3": "Ponovni dodir startnog pontona"
+              "6": "2. i 3. pokušaj na svakom elementu staze (za svaki pokušaj)"
+          stegAnlegen:
+            titel: "Pristajanje"
+            fehler:
+              "7": "2. i 3. pokušaj na svakom elementu staze (za svaki pokušaj)"
+              "9": "Udar u ponton za pristajanje (odbijanje za više od 300 mm unutar 1 sekunde, toč. 4.1.1)"
+              "11": "Vožnja unatrag pri prilasku pontonu"
+              "12": "Čamac se nije zaustavio uz ponton za pristajanje kad je vozač ispružio ruke izvan čamca"
+          tor5:
+            titel: "Ulazak u vrata 5:"
+            fehler:
+              "1": "Čamac nije prošao kroz vrata cijelom svojom duljinom"
+              "20": "2. i 3. pokušaj na svakom elementu staze (za svaki pokušaj)"
+          mueb:
+            titel: "Kazne (čovjek u moru):"
+            fehler:
+              "14": "Podizanje pojasa za spašavanje jednom rukom"
+              "15": "Spuštanje pojasa za spašavanje jednom rukom"
+              "17": "Čamac se nije zaustavio kod oznake tijekom manevra „čovjek u moru”"
+              "18": "Pojas za spašavanje nije podignut iznad glave (tj. niže od glave vozača)"
+              "19": "2. i 3. pokušaj na svakom elementu staze (za svaki pokušaj)"
+              "21": "Ispuštanje ili bacanje pojasa za spašavanje kod oznake"
+              "22": "Drugi pokušaj podizanja pojasa za spašavanje"

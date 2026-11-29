@@ -34,10 +34,13 @@ Alcatraz loads nothing in operation; the data lives in the browser.
 The only exception is [device operation](#device-operation) – and even that only once someone switches it on.
 So that **reloading, a new tab and restarting the browser** also work without a network,
 the Pages version sets up an offline storage for the program on the first visit (service worker).
-After that all files – page, program, styling, images and the single-file version – are on the device.
+After that the whole program – page, program with all languages, styling, images – is on the device.
+It does not load the single-file version in advance (since 29.11.2026, to be confirmed): it contains the program a
+second time and would otherwise double what every device loads. Whoever opens or downloads it fetches it once from
+the network; after that it is in the storage as well.
 
 **What works without a network:** everything on the operating computer – every view, printing, downloading and loading
-a backup, also downloading the single-file version, the start release, the scoreboard and the spectator list in a second
+a backup, downloading the single-file version once it has been fetched with a network, the start release, the scoreboard and the spectator list in a second
 window. Only the search for a new version and device operation need a network: scoreboard and spectator list on other
 devices, the start release from the phone and the race officials' entry on phone and tablet.
 
@@ -150,7 +153,8 @@ The development server (`npm run dev`) does not set one up.
 
 ## The single-file version
 
-The single-file version (`alcatraz.html`) can be downloaded under “Without internet”,
+The single-file version (`alcatraz.html`) can be downloaded under “Without internet” – best before the competition,
+with a network: the offline storage only keeps it once it has been fetched –,
 or you build it with `npm run build:single`.
 It runs by double-click from a USB stick, never needs a network and gets no new version
 as long as nobody replaces the file.

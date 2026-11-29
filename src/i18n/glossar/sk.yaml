@@ -491,6 +491,9 @@ begriffe:
     hinweis: >-
       Wie „riadenie pretekov“ (Wettkampfleitung); passt zu „riadiaci počítač“. Unsicher: „riadenie“ heißt auch Lenkung
       (eines Boots) – im Reiter eindeutig, sonst „riadenie pretekov“ ausschreiben. Englisch selbst vorläufig.
+      Review B3 (29.11.2026): Gerätebetrieb („device operation“, die bewusst eingeschaltete Betriebsart, nicht der
+      Reiter) = „prevádzka zariadení“ wie im README („riadenie zariadení“ läse sich als „Steuerung der Geräte“) – der
+      Bericht meldet dort „operation“ ohne den Stamm, gewollt.
   start_release:
     text: povolenie štartu
     stamm: povolen
@@ -514,7 +517,8 @@ begriffe:
     kurz: nástenka
     hinweis: >-
       Gegenstück „Internal“ = „interná“ (Fassung der Liste). Unsicher: In Regelwerken (Segeln, Motorsport) heißt das
-      Brett „úradná tabuľa“; „nástenka“ ist alltäglicher und hält „tabuľa“ für die Anzeigetafel frei.
+      Brett „úradná tabuľa“; „nástenka“ ist alltäglicher und hält „tabuľa“ für die Anzeigetafel frei. Review B3
+      (29.11.2026): der Aushang der Codes („code notice“, das Blatt selbst) = „prehľad kódov“, nicht „nástenka kódov“.
   pontoon_entry:
     text: nástup
     kurz: nástup

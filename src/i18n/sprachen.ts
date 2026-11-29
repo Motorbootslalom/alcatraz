@@ -467,6 +467,9 @@ export const SPRACH_ANNAHMEN = {
    * bleibt, zählt seit Scheibe A8 beim Prüfen nicht als Kopie: i18n/pruefung.ts GLEICH_IN_ALLEN_SPRACHEN, EINHEITEN und
    * einzelne Großbuchstaben (Codes); höchstens KOPIEN_HOECHSTENS (5 %) der übrigen Texte dürfen wörtlich wie Deutsch
    * oder Englisch bleiben (i18n.test.ts je Sprachordner). 28.11.2026, noch zu bestätigen.
+   * „Start bleibt Start“ gilt nur für lateinische Schriften (Entscheidung Claude 28.11.2026, noch zu bestätigen):
+   * Arabisch schreibt den Spaltenkopf „الانطلاق“ (glossar/ar.yaml start, kurz) – lateinisch stand er im arabischen Bild
+   * fremd neben „النهاية“ (Probebilder B1). Codes, „Dolphin“, „Dummy“, „O.O.D.“ bleiben auch dort lateinisch.
    */
   stilDerUebersetzung: true,
   /**

@@ -34,7 +34,10 @@ export interface OfflineZustand {
   /** Codestand und Zahl der Dateien im Speicher (vom Service Worker gemeldet). */
   fassung: string
   dateien: number
-  /** Die Ein-Datei-Fassung liegt mit im Speicher (auf Pages) und lässt sich herunterladen. */
+  /**
+   * Die Ein-Datei-Fassung liegt daneben (auf Pages) und lässt sich herunterladen. Seit SP-16 (29.11.2026) lädt der
+   * Speicher sie nicht mehr vorab: beim ersten Mal aus dem Netz, danach aus dem Cache (scripts/offline-sw.js).
+   */
   eindatei: boolean
   /** Eine neue Fassung liegt vollständig bereit und wartet auf `uebernehmen()`. */
   neu: boolean

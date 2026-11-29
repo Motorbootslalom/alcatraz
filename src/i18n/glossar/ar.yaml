@@ -13,7 +13,7 @@
 #     es vor Endungen zu „ت“ wird („محاولة“ → „محاولتان“, „محاولات“).
 #   - Gebrochene Mehrzahlen („قارب“ → „قوارب“, „حكم“ → „حكام“) haben keinen gemeinsamen Stamm mit der Einzahl. Der Stamm
 #     deckt dann die Einzahl, der `hinweis` nennt die Mehrzahl – der Bericht meldet sie, der Review hakt sie von Hand ab.
-#   - Groß/klein gibt es nicht; toLocaleLowerCase('ar') ändert nur die lateinischen Teile („Start“, „MOB“, „UIM“).
+#   - Groß/klein gibt es nicht; toLocaleLowerCase('ar') ändert nur die lateinischen Teile („MOB“, „UIM“).
 
 stil:
   sprache: >-
@@ -112,7 +112,7 @@ stil:
   grossKlein: >-
     Arabisch kennt keine Groß-/Kleinschreibung. Überschriften, Reiter, Knöpfe und englische Bänder in Großbuchstaben
     („PRACTICE“, „OUTWARD“) stehen wie Fließtext; hervorheben nur über CSS (fett), nicht kursiv (arabische Schriften
-    haben selten Kursive). Lateinische Teile behalten ihre Schreibung (UIM, Dolphin, O.O.D., Start, MOB, Codes).
+    haben selten Kursive). Lateinische Teile behalten ihre Schreibung (UIM, Dolphin, O.O.D., MOB, Codes).
     Überschriften ohne Schlusspunkt.
   grundform: >-
     `text` = Einzahl ohne Artikel, wo das Wort allein steht (مسار السباق, بوابة, عوامة); Reiter, Listenarten und
@@ -127,8 +127,10 @@ stil:
   lateinischBleibt: >-
     Lateinisch und unverändert stehen (A-22): Codes und Disq.-Buchstaben (6, 2x6, 20, J, X), Bojen-Kürzel (H/R, R/L,
     I/A), Startnummern (E01, 1-07), Zeiten (1:23.45), Einheiten (kg, g, s, min), Platzhalter {name}, Formula Future,
-    UIM, Dolphin („فئة Dolphin“), O.O.D., IOC-Kürzel (GER, UAE), Dummy, Σ, M/F (A-13, nie ذ/أ), der Spaltenkopf
-    „Start“ der Bögen, Geräte- und Dienstnamen (iPhone, iPad, ntfy, GitHub, YAML), Alcatraz, URLs und Lizenzen.
+    UIM, Dolphin („فئة Dolphin“), O.O.D., IOC-Kürzel (GER, UAE), Dummy, Σ, M/F (A-13, nie ذ/أ), Geräte- und
+    Dienstnamen (iPhone, iPad, ntfy, GitHub, YAML), Alcatraz, URLs und Lizenzen. NICHT der Spaltenkopf „Start“: Er
+    steht arabisch „الانطلاق“ (Begriff start) – „Start bleibt Start“ (A-22) gilt nur für lateinische Schriften
+    (Entscheidung Claude 28.11.2026, noch zu bestätigen).
     Keine unsichtbaren Richtungszeichen (LRM, RLM, FSI, PDI) in Katalogtexten – die setzt der Code (wertImText,
     config/sprache.ts paar, RTL4/RTL9).
   wkr: >-
@@ -157,8 +159,9 @@ stil:
     links; was am Parcours hängt (Bojen-Zeilen, Hin/Rück-Umschalter, Tabelle des Bogens), bleibt von links nach rechts
     (RTL2). Ein lateinischer Veranstaltungsname zog in der Kopfzeile Jahr und Starterzahl in seinen Lauf („40“ stand am
     anderen Ende als „متسابقًا“) – behoben im Code (App.vue `<bdi>`), nicht im Text. Bildunterschrift der Zeichnung
-    „مسار السباق – {klasse}“ (ohne Strich zwei Bestimmte nebeneinander). Offen (Rückfrage): „Start“ bleibt nach A-22
-    lateinisch und steht in der Bojen-Maske und auf den Bögen neben „النهاية“ – im arabischen Bild fremd.
+    „مسار السباق – {klasse}“ (ohne Strich zwei Bestimmte nebeneinander). „Start“ stand nach A-22 lateinisch in der
+    Bojen-Maske und auf den Bögen neben „النهاية“ – im arabischen Bild fremd; seitdem „الانطلاق“ (Begriff start,
+    Entscheidung Claude 28.11.2026, noch zu bestätigen).
 
 begriffe:
   # -------------------------------------------------------------------------------------------------------------------
@@ -267,9 +270,11 @@ begriffe:
     hinweis: „الرسو على الرصيف“; mit Schadda „رسوّ“ enthält den Stamm.
   start:
     text: انطلاق
-    kurz: Start
+    kurz: الانطلاق
     hinweis: >-
-      Kurzform „Start“ bleibt lateinisch (A-22, Spaltenkopf der Bögen in jeder Sprache). In Sätzen: ein einzelner Start
+      Kurzform (Spaltenkopf der Bögen und der Startfolge des Parallelslaloms, Bojen-Maske) „الانطلاق“ – nicht das
+      lateinische „Start“: „Start bleibt Start“ (A-22) gilt nur für lateinische Schriften (Entscheidung Claude
+      28.11.2026, noch zu bestätigen; vorher lateinisch, im arabischen Bild fremd neben „النهاية“). In Sätzen: ein einzelner Start
       „انطلاقة“ („الانطلاقة التالية“, „الانطلاقة 12“), Start-Tor/„Start/Finish“ „الانطلاق/النهاية“, Startlinie „خط
       الانطلاق“.
   finish:

@@ -1,4 +1,4 @@
-[Deutsch](README.md) · [English](README.en.md) · [Čeština](README.cs.md) · Eesti · Gaeilge · Hrvatski · Latviešu · Lietuvių · Magyar · Polski · Slovenčina · Suomi · العربية
+[Deutsch](README.md) · [English](README.en.md) · [Čeština](README.cs.md) · [Eesti](README.et.md) · [Gaeilge](README.ga.md) · [Hrvatski](README.hr.md) · [Latviešu](README.lv.md) · [Lietuvių](README.lt.md) · [Magyar](README.hu.md) · [Polski](README.pl.md) · [Slovenčina](README.sk.md) · [Suomi](README.fi.md) · **العربية**
 
 <div dir="rtl" lang="ar">
 
@@ -60,7 +60,7 @@
 - **أجهزة حكام السباق:** يُدخل حكام السباق قائمتهم على هاتف أو جهاز لوحي بدلًا من الورق –
   بالأزرار، أو على مخطط المسار («الصورة»)، أو كجدول؛ ويمكن الجمع بين الورق والأجهزة.
   التدريب يعمل دون اتصال: [فتح التدريب](https://motorbootslalom.github.io/alcatraz/#/uebung).
-- واجهة المستخدم بالألمانية والإنجليزية والتشيكية والعربية (من اليمين إلى اليسار). والقوائم بلغة اللوائح؛
+- واجهة المستخدم بـ13 لغة (الشريط في أعلى الصفحة)، والعربية من اليمين إلى اليسار. والقوائم بلغة اللوائح؛
   وفي UIM تتوفر استمارات حكام السباق وأجهزة حكام السباق ولوحة العرض بكل من هذه اللغات،
   والاستمارات أيضًا ثنائية اللغة مع الإنجليزية.
 - يعمل دون إنترنت، مع مخزن ثانٍ للحماية من الانقطاعات المفاجئة، وسجل للاستعادة منه.

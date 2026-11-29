@@ -1,0 +1,213 @@
+# =====================================================================
+# Litauische Texte der Positionen und des UIM-Regelwerks (lt, Lietuvių)
+# =====================================================================
+# Format wie i18n/en.yaml (Kopf dort; Plan Sprachen 28.11.2026, A-10): `uebersetzungen.lt` mit
+# texte, hinweise, bezeichnungen nach deutschem Wortlaut und `menue` (SP-08, noch zu bestätigen),
+# dazu `regelwerke.uim-2026` mit den Texten des Regelwerks nach Code. Nur das UIM-Regelwerk – die
+# DM bleibt deutsch (Nutzer 28.11.2026: „Bitte übersetze nur das UIM Regelwerk“).
+# Eingelesen erst, wenn `lt` in aufbauten.yaml `sprachen` und in regelwerke/uim-2026.yaml
+# `sprachen` steht (Phase B, B4); geprüft von config/validate.ts (MISSING_TEXT, UNKNOWN_TEXT).
+#
+# Wörter nach dem Glossar src/i18n/glossar/lt.yaml (Begriffe der Regel 960 auf Litauisch:
+# trasa = racecourse, distancija = course, vartai = gate (nur Mehrzahl, „Vartai 5“ – Nomen vorn),
+# plūduras = buoy, lieptas = pontoon, laukimo zona = pontoon entry, bandymas = attempt, bauda =
+# penalty, atsišvartavimas/prisišvartavimas = leaving/mooring, žmogus už borto (ŽUB) =
+# man-over-board, mazgas = knot). Eine litauische Fassung der Regel 960 gibt es nicht; Entwurf
+# ohne Muttersprachler (SP-12), noch zu bestätigen.
+# Die Bojen-Kürzel (H/R, R/L, I/A …) und die Codes bleiben in allen Sprachen gleich, damit die
+# Listen zur Auswertung passen; die Hinweise erklären sie auf Litauisch. Spaltenköpfe sind
+# Kurztexte: höchstens max(1,5 × en, en + 6) Zeichen (scripts/sprachen-bericht.ts) – darum die
+# Kurzformen des Glossars „Atsišv.“, „Prisišv.“, „ŽUB“, „Bulinis“ und „Elektron.“ (s. u.).
+uebersetzungen:
+  lt:
+    hinweise:
+      # Die Kürzel hin, rueck, seiteA, seiteB, seiteAlang, seiteBlang und iahinweis setzt config/build.ts
+      # resolveTokens ein (ganze Wörter) – sie bleiben wörtlich stehen.
+      blickrichtung: |-
+        Plūduro žymėjimas (vienareikšmis):
+        1-asis ženklas = kryptis: hin = kelias pirmyn, rueck = kelias atgal
+        2-asis ženklas = pusė: seiteA = seiteAlang, seiteB = seiteBlang
+        iahinweis
+        Start = įplaukimo vartų plūdurų palietimas · Finišas = išplaukimo vartų plūdurų palietimas (tik pusė)
+        Bauda: už kiekvieną paliestą plūdurą (taip pat ne manevro metu) = 5
+      knoten: "Bauda: 5 už kiekvieną netinkamai surištą mazgą"
+      # „keine Bojenberührungen“ heißt: Diese Liste trägt keine ein (die Bojen-Listen tun es) – darum „nefiksuojami“.
+      parcours: "Stebimas tik pats trasos įveikimas – plūdurų palietimai čia nefiksuojami!"
+    # Langnamen der Bojen-Seiten je Bezeichnungs-Schema (siehe beschriftungen). Sie stehen nur im
+    # Hinweis hinter „=“ („2-asis ženklas = pusė: R = dešinė“), darum klein wie im litauischen Satz.
+    # „Land“ ist das Ufer (Glossar country: Landseite der Bojen = „krantas“), „See“ die Wasserseite
+    # („vanduo“); „Kai“ = „krantinė“, „Hafen“ = „uostas“.
+    bezeichnungen:
+      rl: { seiteAlang: "dešinė", seiteBlang: "kairė" }
+      ls: { seiteAlang: "krantas", seiteBlang: "vanduo" }
+      sl: { seiteAlang: "vanduo", seiteBlang: "krantas" }
+      kh: { seiteAlang: "krantinė", seiteBlang: "uostas" }
+      pfeile: { seiteAlang: "dešinė", seiteBlang: "kairė" }
+      ia:
+        seiteAlang: "dešinė"
+        seiteBlang: "kairė"
+        iahinweis: "Vartai 1–4: I = vidinis, A = išorinis (vietoj R/L; vartai 5, startas ir finišas lieka R/L)"
+    # Titel und Spaltennamen. Gleiche Schreibweise wie im Deutschen (Start, Σ ...) ergibt
+    # zweisprachig keine Dopplung.
+    texte:
+      "Zeit": "Laikas"
+      "Zeit 1": "Laikas 1"
+      "Zeit 2": "Laikas 2"
+      "Zeit 3": "Laikas 3"
+      # Glossar timing: „Electronic timing“ = „Elektroninis laiko matavimas“ (28 Zeichen) läge über der
+      # Grenze (25 bei „Electronic timing“) – darum „Elektron.“; ausgeschrieben im Menünamen unten.
+      "Elektronische Zeiterfassung": "Elektron. laiko matavimas"
+      # Spaltenkopf neben „Chronometras 1“: Adjektiv zu „laiko matavimas“ (männlich).
+      "Elektronisch": "Elektroninis"
+      # Glossar timing: „Stopwatch“ = „Chronometras“.
+      "Stoppuhr": "Chronometras"
+      "Stoppuhr 1": "Chronometras 1"
+      "Stoppuhr 2": "Chronometras 2"
+      "Stoppuhr 3": "Chronometras 3"
+      "Steg": "Lieptas"
+      "Vorsteg": "Laukimo zona"
+      # „Gate 5“ = „Vartai 5“, nie „5 vartai“ (hieße auch „fünf Tore“; Glossar gate).
+      "Tor 1": "Vartai 1"
+      "Tor 2": "Vartai 2"
+      "Tor 3": "Vartai 3"
+      "Tor 4": "Vartai 4"
+      "Tor 5": "Vartai 5"
+      "Tor 5 + Parcours": "Vartai 5 + trasa"
+      "Tor 5 tief": "Vartai 5 gilūs"
+      "Tor 1 / 3 / 5": "Vartai 1 / 3 / 5"
+      "Tor 2 / 4 / 5": "Vartai 2 / 4 / 5"
+      "Mann-über-Bord": "Žmogus už borto"
+      # Glossar man_over_board: „ŽUB“ wie MOB/MüB selbst gebildet (das Rulebook hat keine Abkürzung).
+      "MüB": "ŽUB"
+      # Fehlercodes und ihre Punkte (config/kurzform.ts: allein „Fehler“/„Fehlerpunkte“, neben Bojen
+      # „Fehler Tor 5“/„F-Pkt.“): die Code-Spalte „kodai“ wie am Steg („Atsišv.: kodai“), die Punkte
+      # „baudos“ (Glossar penalty: „Pen.“ → „Baudos“) – Englisch nennt beide „penalty“, auf Litauisch
+      # stünde sonst zweimal „Baudos“ nebeneinander.
+      "Fehler Tor 5": "Vartai 5: kodai"
+      "Fehler MüB": "ŽUB: kodai"
+      "MüB Fehler": "ŽUB: kodai"
+      "F-Pkt.": "Baudos"
+      "MüB Punkte": "ŽUB: baudos"
+      "Parcours": "Trasa"
+      "Parallelslalom": "Lygiagretusis slalomas"
+      # Spaltenkopf der Bögen bleibt „Start“ (Glossar start, A-22); „Start/Finish“ = „Startas/finišas“.
+      "Start": "Start"
+      "Ziel": "Finišas"
+      "Start/Ziel": "Startas/finišas"
+      "Rechts": "Dešinė"
+      "Links": "Kairė"
+      # Glossar fallen: „Land 1“ → „Krantas 1“, „Wasser 1“ → „Vanduo 1“.
+      "Land 1": "Krantas 1"
+      "Land 2": "Krantas 2"
+      "Wasser 1": "Vanduo 1"
+      "Wasser 2": "Vanduo 2"
+      "Boje 1": "Plūduras 1"
+      "Boje 2": "Plūduras 2"
+      "Boje 3": "Plūduras 3"
+      "Boje 4": "Plūduras 4"
+      "Boje 5": "Plūduras 5"
+      "Speed 1": "Greitis 1"
+      "Speed 2": "Greitis 2"
+      "Sp. 1": "Greit. 1"
+      "Sp. 2": "Greit. 2"
+      "Fehler": "Baudų kodai"
+      "Tor 5 Fehler": "Vartai 5: kodai"
+      # Regel 960 Pkt. 4.1 „leaving the starting pontoon“ und Pkt. 4.1.1 „Mooring“ (wie en.yaml);
+      # „kodai“ nimmt die Codes der Legende auf, „baudos“ deren Strafsekunden (Pkt. 5.3 „Penalties“).
+      "Fehler AB": "Atsišv.: kodai"
+      "Fehler AN": "Prisišv.: kodai"
+      "F-Pkt. AB": "Atsišv.: baudos"
+      "F-Pkt. AN": "Prisišv.: baudos"
+      "Fehlerpunkte": "Baudos"
+      "Bemerkung": "Pastabos"
+      "Disq.": "Diskv."
+      "Σ": "Σ"
+      # Knoten nach Regel 960 Pkt. 4.3.1 (Reef knot, Bowline, Half-hitch, Clove-hitch), Namen nach dem
+      # Glossar (reef_knot … half_hitch, teils unsicher, Muttersprachler fragen). „Bulinis mazgas“ (14)
+      # läge über der Grenze von „Bowline“ (13) – darum die Kurzformen „Tiesusis“ und „Bulinis“ unter
+      # der Überschrift „Mazgai“; Klampe = Half-hitch = „pusmazgis“.
+      "Knoten": "Mazgai"
+      "Kreuzknoten": "Tiesusis"
+      "Palstek": "Bulinis"
+      "Schotstek": "Audėjo mazgas"
+      "Webleinstek": "Stulpo mazgas"
+      "Klampe": "Pusmazgis"
+    # Menünamen der Positionen (SP-08, noch zu bestätigen). Eigennamen der Aufbauten (Möwe) bleiben.
+    # „Fahrweg“ = course = „distancija“ (Glossar course), „frontal“ = head-on = „iš priekio“.
+    menue:
+      "Zeitnahme": "Laiko matavimas"
+      "Steg (Ablegen / Anlegen)": "Lieptas (atsišvartavimas / prisišvartavimas)"
+      "Vorsteg": "Laukimo zona"
+      "Tor 5 (Einfahrt)": "Vartai 5 (įplaukimas)"
+      "Tor 5 (Einfahrt + Parcoursüberwachung)": "Vartai 5 (įplaukimas + trasos stebėjimas)"
+      "Tor 5 (Einfahrt + Parcoursüberwachung mit Start und Ziel)": "Vartai 5 (įplaukimas + trasos stebėjimas su startu ir finišu)"
+      "Mann-über-Bord / Schikane": "Žmogus už borto / šikana"
+      "Parcours einfach (nur Fahrweg)": "Paprasta trasa (tik distancija)"
+      "Parcours einfach mit Start und Ziel": "Paprasta trasa su startu ir finišu"
+      "Knoten": "Mazgai"
+      "Elektronische Zeiterfassung mit Start und Ziel": "Elektroninis laiko matavimas su startu ir finišu"
+      "Tore 1 / 3 / 5 mit Fehler Tor 5 (Möwe)": "Vartai 1 / 3 / 5 su vartų 5 baudomis (Möwe)"
+      "Tore 2 / 4 / 5 von links (Möwe)": "Vartai 2 / 4 / 5 iš kairės (Möwe)"
+      "Start/Ziel (Zeitnahme + Start-/Zieltor-Bojen)": "Startas/finišas (laiko matavimas + starto ir finišo vartų plūdurai)"
+      "Rechts (Tor 1 / 3 + Mann-über-Bord)": "Dešinė (vartai 1 / 3 + žmogus už borto)"
+      "Links (Tor 2 / 4 / 5 + Speedbojen)": "Kairė (vartai 2 / 4 / 5 + greičio plūdurai)"
+      "Tore 1 / 3 / 5": "Vartai 1 / 3 / 5"
+      "Tore 1 / 3 / 5 ohne Start/Ziel": "Vartai 1 / 3 / 5 be starto ir finišo"
+      "Tore 2 / 4 / 5": "Vartai 2 / 4 / 5"
+      "Tore 2 / 4 / 5 ohne Start/Ziel": "Vartai 2 / 4 / 5 be starto ir finišo"
+      "Tore 1 / 3 / 5 (frontal)": "Vartai 1 / 3 / 5 (iš priekio)"
+      "Tore 2 / 4 / 5 (frontal)": "Vartai 2 / 4 / 5 (iš priekio)"
+      "Parallelslalom (nur Fahrweg)": "Lygiagretusis slalomas (tik distancija)"
+    # Texte des UIM-Regelwerks nach Code (A-10) – die Vorlage ist der englische Wortlaut nach
+    # Regel 960 Pkt. 5.3 in regelwerke/uim-2026.yaml (`en`, `titelEn` …). Die Codes 6, 7, 19, 20
+    # („2nd and 3rd attempt each element“) meinen einen neuen Anlauf an EINEM Element: „kiekvieno
+    # trasos elemento 2-as ir 3-ias bandymas“ (Glossar attempt). „safety belt“ ist der Rettungsring
+    # (Pkt. 5.3, auch „lifebuoy“) = „gelbėjimosi ratas“ (Glossar safety_belt).
+    regelwerke:
+      uim-2026:
+        quelle: "UIM Circuit Rulebook 2026, 960 taisyklė Formula Future, 5.3 punktas Penalties"
+        einheit: "sekundės"
+        fehlerHinweis: "Baudas galima derinti: kiekvienas įrašytas kodas skaičiuojamas atskirai, o sekundės sumuojamos (2-as ir 3-ias bandymas: kodą galima įrašyti du kartus, pvz., 2x6)."
+        legendeHinweise:
+          - "Baudos sekundės pridedamos prie plaukimo laiko."
+          - "Manevrą „žmogus už borto“ atlieka tik 4 ir 5 klasės."
+        disqualifikationen:
+          # Wie der englische Wortlaut „4th attempt of the racecourse“ (Rulebook-Nähe); die Codes
+          # 6/7/19/20 darüber nennen das Element.
+          D: "4-asis bandymas trasoje"
+          E: "Sėdėjimas ant pripučiamos valties borto arba persisvėrimas"
+          F: "Stovėjimas manevruojant arba lygiagrečiajame slalome"
+          J: "Klaida plaukiant trasą (išskyrus aukščiau nurodytas)"
+          Q: "Valtis plaukia atbuline eiga atliekant manevrą „žmogus už borto“"
+          X: "Nestartavo"
+        direktpunkte:
+          Bojen: { titel: "Plūdurai", text: "Plūduro palietimas" }
+          Knoten: { titel: "Mazgai", text: "Netinkamai surištas mazgas, už kiekvieną (daugiausia 60 sekundžių už mazgą)" }
+        kataloge:
+          stegAblegen:
+            titel: "Atsišvartavimas nuo starto liepto"
+            fehler:
+              "3": "Pakartotinis starto liepto palietimas"
+              "6": "Kiekvieno trasos elemento 2-as ir 3-ias bandymas (už kiekvieną bandymą)"
+          stegAnlegen:
+            titel: "Prisišvartavimas"
+            fehler:
+              "7": "Kiekvieno trasos elemento 2-as ir 3-ias bandymas (už kiekvieną bandymą)"
+              "9": "Atsitrenkimas į prisišvartavimo lieptą (atšoka daugiau kaip 300 mm per 1 sekundę, 4.1.1 punktas)"
+              "11": "Plaukimas atbuline eiga artėjant prie liepto"
+              "12": "Valtis nesustojo prie prisišvartavimo liepto, kai vairuotojas iškišo rankas iš valties"
+          tor5:
+            titel: "Įplaukimas į 5-uosius vartus:"
+            fehler:
+              "1": "Valtis nepraplaukė pro vartus visu savo ilgiu"
+              "20": "Kiekvieno trasos elemento 2-as ir 3-ias bandymas (už kiekvieną bandymą)"
+          mueb:
+            titel: "Baudos (žmogus už borto):"
+            fehler:
+              "14": "Gelbėjimosi rato pakėlimas viena ranka"
+              "15": "Gelbėjimosi rato padėjimas viena ranka"
+              "17": "Valtis nesustojo prie žymos atliekant manevrą „žmogus už borto“"
+              "18": "Gelbėjimosi ratas nepakeltas virš galvos (t. y. žemiau vairuotojo galvos)"
+              "19": "Kiekvieno trasos elemento 2-as ir 3-ias bandymas (už kiekvieną bandymą)"
+              "21": "Gelbėjimosi rato paleidimas iš rankų arba numetimas prie žymos"
+              "22": "Antrasis bandymas pakelti gelbėjimosi ratą"

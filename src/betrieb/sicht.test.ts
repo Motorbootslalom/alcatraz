@@ -136,8 +136,9 @@ describe('Öffentliche Sicht', () => {
     // R11-11): Wiederholung nach Ausfall – SichtBereich.wiederholung, SichtStart.wiederholung/abgebrochen. Fassung 8
     // (27.11.2026, R13-01): SichtBereich.gefahren in jeder Sicht. Fassung 9 (27.11.2026, Prüfbefund): Form unverändert,
     // zählt mit der Listen-Sicht (lv 14) mit – nur `sv` lässt ein Gerät mit altem Programm neu laden (F7). Fassung 10
-    // (A7) mit `lv` 15, Fassung 11 (Scheibe B1, 28.11.2026): neue Werte von `sprache` (cs, ar), Form unverändert.
-    expect(dm.sv).toBe(11)
+    // (A7) mit `lv` 15, Fassung 11 (Scheibe B1, 28.11.2026): neue Werte von `sprache` (cs, ar), Form unverändert;
+    // Fassung 12 (Scheibe B4, 29.11.2026) ebenso mit neun weiteren Sprachen.
+    expect(dm.sv).toBe(12)
     expect(Object.keys(dm.einst).sort()).toEqual(['amSteg', 'davor', 'parcoursName', 'vorSteg'])
     expect(schluessel(dm).has('parallelAnordnung')).toBe(false)
     // UIM mit Parallelslalom: die Einstellung (Vorgabe A links) – auch entfernte Anzeigetafeln (ab E6) lesen nur die Sicht.
@@ -156,7 +157,7 @@ describe('Öffentliche Sicht', () => {
     const s0 = imBetrieb()
     const s = reducer(s0, { type: 'WIEDERHOLUNG_AUSFALL', bereich: P1, ref: m('k1', 1), zeit: 70_000 })
     const sicht = sichtOeffentlich(s)
-    expect(sicht.sv).toBe(11)
+    expect(sicht.sv).toBe(12)
     const b = sicht.bereiche[0]
     // Jeder Bereich trägt die Listen (auch leer); `gefahren` seit Fassung 8 (R13-01) ebenso – ohne den abgebrochenen.
     expect(sicht.bereiche.map((x) => x.wiederholung.length)).toEqual([1, 0])
@@ -181,7 +182,7 @@ describe('Öffentliche Sicht', () => {
   it('Fassung 8 (R13-01, 27.11.2026): `gefahren` in jeder Sicht – Starts wie alle anderen, ohne Abmeldungen; nie in der Zuschauersicht', () => {
     const s = imBetrieb()
     const sicht = sichtOeffentlich(s)
-    expect(sicht.sv).toBe(11)
+    expect(sicht.sv).toBe(12)
     const b = sicht.bereiche[0]
     expect(b.gefahren).toEqual([
       { key: m('k1', 1), starter: 'k1', lauf: 1, punkt: 'lauf:1', titel: '1. Lauf' },
@@ -201,7 +202,7 @@ describe('Öffentliche Sicht', () => {
     const key = s0.betrieb.bereiche.parallel.gezeigt[0].ref
     const s = reducer(s0, { type: 'WIEDERHOLUNG_AUSFALL', bereich: 'parallel', ref: key, nur: 'b', zeit: 9000 })
     const sicht = sichtOeffentlich(s)
-    expect(sicht.sv).toBe(11)
+    expect(sicht.sv).toBe(12)
     const b = sicht.bereiche.find((x) => x.id === 'parallel')!
     const [, , , a, bId] = JSON.parse(key) as [string, string, number, string, string]
     expect(b.wiederholung).toEqual([{ key, starter: bId, lauf: 1, punkt: 'runde:pre', titel: 'Preliminary heat · Attempt 1 · Repeat', paar: { attempt: 1, a: null, b: bId }, wiederholung: true, abbrueche: 1 }])

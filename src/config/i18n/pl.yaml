@@ -1,0 +1,217 @@
+# =====================================================================
+# Polnische Texte der Positionen und des UIM-Regelwerks (pl, Polski)
+# =====================================================================
+# Format wie i18n/en.yaml (Kopf dort; Plan Sprachen 28.11.2026, A-10): `uebersetzungen.pl` mit
+# texte, hinweise, bezeichnungen nach deutschem Wortlaut und `menue` (SP-08, noch zu bestätigen),
+# dazu `regelwerke.uim-2026` mit den Texten des Regelwerks nach Code. Nur das UIM-Regelwerk – die
+# DM bleibt deutsch (Nutzer 28.11.2026: „Bitte übersetze nur das UIM Regelwerk“).
+# Eingelesen erst, wenn `pl` in aufbauten.yaml `sprachen` und in regelwerke/uim-2026.yaml
+# `sprachen` steht (Phase B, B2/B4); geprüft von config/validate.ts (MISSING_TEXT, UNKNOWN_TEXT).
+#
+# Wörter nach dem Glossar src/i18n/glossar/pl.yaml (Begriffe der Regel 960 auf Polnisch:
+# trasa = racecourse, tor = course, bramka = gate, boja = buoy, pomost = pontoon, próba =
+# attempt, kara = penalty, odejście/cumowanie = leaving/mooring, człowiek za burtą (CZB) =
+# man-over-board, Knotennamen nach der polnischen Segelausbildung: płaski, ratowniczy, szotowy,
+# wyblinka, półsztyk). Eine polnische Fassung der Regel 960 gibt es nicht; Entwurf ohne
+# Muttersprachler (SP-12), noch zu bestätigen.
+# Die Bojen-Kürzel (H/R, R/L, I/A …) und die Codes bleiben in allen Sprachen gleich, damit die
+# Listen zur Auswertung passen; die Hinweise erklären sie auf Polnisch. Spaltenköpfe sind
+# Kurztexte: höchstens max(1,5 × en, en + 6) Zeichen (scripts/sprachen-bericht.ts) – darum
+# „Pomiar elektroniczny“ statt „Elektroniczny pomiar czasu“ (26 > 25) und bei den Knoten nur das
+# Beiwort unter dem Kopf „Węzły“ (Glossar bowline: „Węzeł ratowniczy“ 16 > 13).
+uebersetzungen:
+  pl:
+    hinweise:
+      # Die Wörter hin, rueck, seiteA, seiteB, seiteAlang, seiteBlang und iahinweis sind Tokens
+      # (einstellungen.yaml `bezeichnungen`) und werden beim Bauen ersetzt – sie bleiben wörtlich.
+      blickrichtung: |-
+        Oznaczenie boi (jednoznaczne):
+        1. znak = kierunek: hin = droga tam, rueck = droga powrotna
+        2. znak = strona: seiteA = seiteAlang, seiteB = seiteBlang
+        iahinweis
+        Start = dotknięcie boi bramki wjazdowej · Meta = dotknięcie boi bramki wyjazdowej (tylko strona)
+        Kara: za każdą dotkniętą boję (także poza manewrem) = 5
+      knoten: "Kara: 5 za każdy nieprawidłowo wykonany węzeł"
+      parcours: "Obserwuje się tylko sam przejazd trasą – bez dotknięć boi!"
+    # Langnamen der Bojen-Seiten je Bezeichnungs-Schema (siehe beschriftungen). Sie stehen nur im
+    # Hinweis hinter „=“ („2. znak = strona: R = prawa“), darum klein und weiblich wie „strona“
+    # und „boja“. „Land“ ist das Ufer (Glossar country: „Land 1“ der Bojen = „Brzeg 1“), „See“
+    # die Wasserseite.
+    bezeichnungen:
+      rl: { seiteAlang: "prawa", seiteBlang: "lewa" }
+      ls: { seiteAlang: "brzeg", seiteBlang: "woda" }
+      sl: { seiteAlang: "woda", seiteBlang: "brzeg" }
+      kh: { seiteAlang: "nabrzeże", seiteBlang: "port" }
+      pfeile: { seiteAlang: "prawa", seiteBlang: "lewa" }
+      ia:
+        seiteAlang: "prawa"
+        seiteBlang: "lewa"
+        iahinweis: "Bramki 1–4: I = wewnętrzna, A = zewnętrzna (zamiast R/L; bramka 5/start/meta pozostają R/L)"
+    # Titel und Spaltennamen. Gleiche Schreibweise wie im Deutschen (Start, Σ ...) ergibt
+    # zweisprachig keine Dopplung.
+    texte:
+      "Zeit": "Czas"
+      "Zeit 1": "Czas 1"
+      "Zeit 2": "Czas 2"
+      "Zeit 3": "Czas 3"
+      # Glossar timing „pomiar czasu“; als Spaltenkopf ohne „czasu“, sonst über der Grenze (25).
+      "Elektronische Zeiterfassung": "Pomiar elektroniczny"
+      # Spaltenkopf neben „Stoper 1“: Beiwort zu „pomiar“ (männlich wie „stoper“).
+      "Elektronisch": "Elektroniczny"
+      "Stoppuhr": "Stoper"
+      "Stoppuhr 1": "Stoper 1"
+      "Stoppuhr 2": "Stoper 2"
+      "Stoppuhr 3": "Stoper 3"
+      "Steg": "Pomost"
+      "Vorsteg": "Wejście na pomost"
+      "Tor 1": "Bramka 1"
+      "Tor 2": "Bramka 2"
+      "Tor 3": "Bramka 3"
+      "Tor 4": "Bramka 4"
+      "Tor 5": "Bramka 5"
+      "Tor 5 + Parcours": "Bramka 5 + trasa"
+      # Tor 5 ist das tiefe Tor, in das das Boot mit ganzer Länge einfahren muss (Pkt. 5.3).
+      "Tor 5 tief": "Bramka 5 głęboka"
+      "Tor 1 / 3 / 5": "Bramki 1 / 3 / 5"
+      "Tor 2 / 4 / 5": "Bramki 2 / 4 / 5"
+      "Mann-über-Bord": "Człowiek za burtą"
+      # Glossar man_over_board: „CZB“ wie in der polnischen Segel- und Motorbootausbildung.
+      "MüB": "CZB"
+      # Fehlercodes und ihre Punkte (config/kurzform.ts: allein „Fehler“/„Fehlerpunkte“, neben Bojen
+      # „Fehler Tor 5“/„F-Pkt.“): die Code-Spalte „kody kar“ wie in der Legende („Kody kar“), die
+      # Punkte „kary“ (Glossar penalty, Spaltenkopf „Kary“) – Englisch nennt beide „penalty“.
+      "Fehler Tor 5": "Bramka 5: kody kar"
+      "Fehler MüB": "CZB: kody kar"
+      "MüB Fehler": "CZB: kody kar"
+      "F-Pkt.": "Kary"
+      "MüB Punkte": "CZB: kary"
+      "Parcours": "Trasa"
+      "Parallelslalom": "Slalom równoległy"
+      "Start": "Start"
+      "Ziel": "Meta"
+      "Start/Ziel": "Start/meta"
+      "Rechts": "Prawa"
+      "Links": "Lewa"
+      "Land 1": "Brzeg 1"
+      "Land 2": "Brzeg 2"
+      "Wasser 1": "Woda 1"
+      "Wasser 2": "Woda 2"
+      "Boje 1": "Boja 1"
+      "Boje 2": "Boja 2"
+      "Boje 3": "Boja 3"
+      "Boje 4": "Boja 4"
+      "Boje 5": "Boja 5"
+      "Speed 1": "Prędkość 1"
+      "Speed 2": "Prędkość 2"
+      "Sp. 1": "Pręd. 1"
+      "Sp. 2": "Pręd. 2"
+      "Fehler": "Kody kar"
+      "Tor 5 Fehler": "Bramka 5: kody kar"
+      # Regel 960 Pkt. 4.1 „leaving the starting pontoon“ und Pkt. 4.1.1 „Mooring“ (wie en.yaml);
+      # „kody“ nimmt die Codes der Legende auf, „kary“ deren Strafsekunden (Pkt. 5.3 „Penalties“).
+      # Glossar leaving/mooring: ungekürzt „Odejście“/„Cumowanie“, nie „Podejście“.
+      "Fehler AB": "Odejście: kody"
+      "Fehler AN": "Cumowanie: kody"
+      "F-Pkt. AB": "Odejście: kary"
+      "F-Pkt. AN": "Cumowanie: kary"
+      "Fehlerpunkte": "Kary"
+      "Bemerkung": "Uwagi"
+      "Disq.": "Dyskw."
+      "Σ": "Σ"
+      # Knoten nach Regel 960 Pkt. 4.3.1 (Reef knot, Bowline, Half-hitch, Clove-hitch), dazu der
+      # Schotstek ohne UIM-Vorlage; unter dem Kopf „Węzły“ nur das Beiwort wie unter polnischen
+      # Seglern („płaski“, „ratowniczy“, „szotowy“). Klampe = Half-hitch = „półsztyk“ (Glossar
+      # half_hitch).
+      "Knoten": "Węzły"
+      "Kreuzknoten": "Płaski"
+      "Palstek": "Ratowniczy"
+      "Schotstek": "Szotowy"
+      "Webleinstek": "Wyblinka"
+      "Klampe": "Półsztyk"
+    # Menünamen der Positionen (SP-08, noch zu bestätigen). Eigennamen der Aufbauten (Möwe) bleiben.
+    # „Fahrweg“ = „tor przejazdu“ (der Weg des Bootes; en „course“), „frontal“ = „od czoła“,
+    # „Schikane“ = „szykana“.
+    menue:
+      "Zeitnahme": "Pomiar czasu"
+      "Steg (Ablegen / Anlegen)": "Pomost (odejście / cumowanie)"
+      "Vorsteg": "Wejście na pomost"
+      "Tor 5 (Einfahrt)": "Bramka 5 (wjazd)"
+      "Tor 5 (Einfahrt + Parcoursüberwachung)": "Bramka 5 (wjazd + obserwacja trasy)"
+      "Tor 5 (Einfahrt + Parcoursüberwachung mit Start und Ziel)": "Bramka 5 (wjazd + obserwacja trasy ze startem i metą)"
+      "Mann-über-Bord / Schikane": "Człowiek za burtą / szykana"
+      "Parcours einfach (nur Fahrweg)": "Trasa – wariant prosty (tylko tor przejazdu)"
+      "Parcours einfach mit Start und Ziel": "Trasa – wariant prosty ze startem i metą"
+      "Knoten": "Węzły"
+      "Elektronische Zeiterfassung mit Start und Ziel": "Elektroniczny pomiar czasu ze startem i metą"
+      "Tore 1 / 3 / 5 mit Fehler Tor 5 (Möwe)": "Bramki 1 / 3 / 5 z karami bramki 5 (Möwe)"
+      "Tore 2 / 4 / 5 von links (Möwe)": "Bramki 2 / 4 / 5 od lewej (Möwe)"
+      "Start/Ziel (Zeitnahme + Start-/Zieltor-Bojen)": "Start/meta (pomiar czasu + boje bramek startu i mety)"
+      "Rechts (Tor 1 / 3 + Mann-über-Bord)": "Prawa strona (bramki 1 / 3 + człowiek za burtą)"
+      "Links (Tor 2 / 4 / 5 + Speedbojen)": "Lewa strona (bramki 2 / 4 / 5 + boje prędkości)"
+      "Tore 1 / 3 / 5": "Bramki 1 / 3 / 5"
+      "Tore 1 / 3 / 5 ohne Start/Ziel": "Bramki 1 / 3 / 5 bez startu i mety"
+      "Tore 2 / 4 / 5": "Bramki 2 / 4 / 5"
+      "Tore 2 / 4 / 5 ohne Start/Ziel": "Bramki 2 / 4 / 5 bez startu i mety"
+      "Tore 1 / 3 / 5 (frontal)": "Bramki 1 / 3 / 5 (od czoła)"
+      "Tore 2 / 4 / 5 (frontal)": "Bramki 2 / 4 / 5 (od czoła)"
+      "Parallelslalom (nur Fahrweg)": "Slalom równoległy (tylko tor przejazdu)"
+    # Texte des UIM-Regelwerks nach Code (A-10) – die Vorlage ist der englische Wortlaut nach
+    # Regel 960 Pkt. 5.3 in regelwerke/uim-2026.yaml (`en`, `titelEn` …). Die Codes 6, 7, 19, 20
+    # („2nd and 3rd attempt each element“) heißen „2. i 3. próba na każdym elemencie“ – dasselbe
+    # Wort wie für den Versuch (Glossar attempt: Polnisch trägt „próba“ auch den Anlauf an einem
+    # Element). „safety belt“ ist der Rettungsring (Pkt. 5.3, auch „lifebuoy“) = „koło ratunkowe“.
+    # „rule 960“ = „przepis 960“, „pt.“ = „pkt“ (Glossar stil.weitere_woerter); der Titel des
+    # Abschnitts „Penalties“ bleibt englisch wie in der Quelle.
+    regelwerke:
+      uim-2026:
+        quelle: "UIM Circuit Rulebook 2026, przepis 960 Formula Future, pkt 5.3 Penalties"
+        einheit: "sekundy"
+        fehlerHinweis: "Kary można łączyć: każdy wpisany kod liczy się osobno, a sekundy się sumują (2. i 3. próba: kod można wpisać dwa razy, np. 2x6)."
+        legendeHinweise:
+          - "Sekundy karne dodaje się do czasu przejazdu."
+          - "Manewr człowiek za burtą wykonują tylko klasy 4 i 5."
+        disqualifikationen:
+          # Englisch „4th attempt of the racecourse“ meint den 4. Anlauf an einem Element (nach 2. und 3. = Codes
+          # 6/7/19/20, `danach: D`); „4. próba na trasie“ läse man polnisch als 4. Lauf – darum wie die Codes
+          # „na elemencie trasy“ (Review B3, 29.11.2026).
+          D: "4. próba na elemencie trasy"
+          # „inflated boat“ = „łódź pneumatyczna“ – nicht „ponton“ (Glossar boat, pontoon).
+          E: "Siedzenie na burcie łodzi pneumatycznej lub wychylanie się"
+          F: "Stanie podczas manewrowania lub slalomu równoległego"
+          J: "Błąd podczas przejazdu trasy (poza wymienionymi powyżej)"
+          Q: "Łódź cofa się podczas manewru człowiek za burtą"
+          # Glossar did_not_start: ohne Geschlecht.
+          X: "Brak startu"
+        direktpunkte:
+          Bojen: { titel: "Boje", text: "Dotknięcie boi" }
+          Knoten: { titel: "Węzły", text: "Nieprawidłowo wykonany węzeł, każdy (maks. 60 sekund na węzeł)" }
+        kataloge:
+          stegAblegen:
+            titel: "Odejście od pomostu startowego"
+            fehler:
+              "3": "Ponowne dotknięcie pomostu startowego"
+              "6": "2. i 3. próba na każdym elemencie trasy (za każdą próbę)"
+          stegAnlegen:
+            titel: "Cumowanie"
+            fehler:
+              "7": "2. i 3. próba na każdym elemencie trasy (za każdą próbę)"
+              "9": "Uderzenie w pomost do cumowania (odbicie o ponad 300 mm w ciągu 1 sekundy, pkt 4.1.1)"
+              "11": "Cofanie w drodze do pomostu"
+              # Ohne Präteritum des Fahrers (Glossar stil.geschlecht): Subjekt sind Boot und Hände.
+              "12": "Łódź nie zatrzymała się przy pomoście do cumowania, gdy ręce zawodnika znalazły się poza łodzią"
+          tor5:
+            titel: "Wjazd do bramki 5:"
+            fehler:
+              # Boot = „przepłynąć“ (nicht „przejechać“, das ist zu Land; Review B3, 29.11.2026).
+              "1": "Łódź nie przepłynęła przez bramkę całą swoją długością"
+              "20": "2. i 3. próba na każdym elemencie trasy (za każdą próbę)"
+          mueb:
+            titel: "Kary (człowiek za burtą):"
+            fehler:
+              "14": "Podniesienie koła ratunkowego jedną ręką"
+              "15": "Położenie koła ratunkowego jedną ręką"
+              "17": "Łódź nie zatrzymała się przy znaku podczas manewru człowiek za burtą"
+              "18": "Koło ratunkowe niepodniesione nad głowę (tj. niżej niż głowa zawodnika)"
+              "19": "2. i 3. próba na każdym elemencie trasy (za każdą próbę)"
+              "21": "Upuszczenie lub rzucenie koła ratunkowego przy znaku"
+              "22": "Druga próba podniesienia koła ratunkowego"

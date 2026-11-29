@@ -85,7 +85,12 @@ Einschalten (siehe unten).
 Was Auswerter davon sehen und tun müssen, steht in [betrieb.md](betrieb.md).
 
 - `scripts/offline-sw.js` ist der Service Worker, von Hand geschrieben, ohne Workbox.
-  Eine Strategie: alles vorab, mit Prüfsumme je Datei, ein Cache je Fassung.
+  Eine Strategie: das Programm vorab, mit Prüfsumme je Datei, ein Cache je Fassung.
+  Einzige Ausnahme (SP-16, 29.11.2026, noch zu bestätigen): Die Ein-Datei-Fassung `alcatraz.html` steht in der Liste
+  `nachladen` statt `dateien` (`NICHT_VORAB` in `scripts/offline-speicher.ts`) – sie enthält das ganze Programm mit
+  allen Sprachen ein zweites Mal. Der Service Worker holt sie beim ersten Abruf aus dem Netz und legt sie in den
+  Cache der gültigen Fassung, wenn ihre Prüfsumme zur Liste passt; sonst liefert er sie nur aus.
+  Getestet in `src/lib/offlineSw.test.ts`.
 - Welche Fassung ausgeliefert wird, sagt ein Zeiger „gültige Fassung“ im Speicher.
   Ihn setzt nur „Update“ um – oder bei leerem Stand der Start –, nicht der gerade laufende Service Worker.
   Deshalb muss die Datei über Fassungen hinweg verträglich bleiben, siehe ihren Kopf;
@@ -99,7 +104,8 @@ Was Auswerter davon sehen und tun müssen, steht in [betrieb.md](betrieb.md).
   (bzw. beim nächsten Öffnen, wenn im Fenster schon gearbeitet wurde).
 - Ein Gerät im Gerätebetrieb (`GeraetApp.vue`) holt eine neue Fassung gezielt selbst, wenn der Bedienrechner neuer
   ist oder „Alle Geräte neu laden“ kommt (`holeNeueFassung` in `src/lib/offline.ts`).
-- `scripts/offline-speicher.ts` schreibt den Service Worker beim Build mit der Liste aller Dateien als `dist/sw.js`.
+- `scripts/offline-speicher.ts` schreibt den Service Worker beim Build mit der Liste aller Dateien als `dist/sw.js`
+  (vorab und nachzuladen getrennt).
   Das Deployment ruft das Skript nach dem Kopieren von `alcatraz.html` noch einmal auf.
   Im Entwicklungsserver gibt es keinen Offline-Speicher: Unter `sw.js` liefert er nur dessen Abmeldung.
 - Die Seite dazu: `src/lib/offline.ts`, `src/lib/update.ts`, `src/components/OfflinePanel.vue`.

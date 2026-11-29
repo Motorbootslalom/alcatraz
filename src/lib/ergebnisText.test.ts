@@ -4,8 +4,8 @@ import { SPRACH_CODES, SPRACHDATEN } from '../i18n/sprachen'
 import { ergebnisTexte } from './ergebnisText'
 
 // Zahlen auf Wertungslisten und in der Erfassung mit dem Dezimalzeichen der Sprache (A-5, Plan Sprachen 28.11.2026,
-// Scheibe A2): Komma oder Punkt kommt aus SPRACHDATEN, nicht aus einem Vergleich mit 'de'. Sprachen ohne Katalog
-// stehen hier als `Locale` – ihre Wörter fallen auf Englisch zurück (A-6), das Zeichen nicht.
+// Scheibe A2): Komma oder Punkt kommt aus SPRACHDATEN, nicht aus einem Vergleich mit 'de'. Eine Kennung ohne Katalog
+// steht hier als `Locale` – ihre Wörter fallen auf Englisch zurück (A-6).
 
 const texte = (id: string) => ergebnisTexte(() => id as Locale)
 
@@ -33,8 +33,12 @@ describe('ergebnisTexte – Dezimalzeichen je Sprache', () => {
     }
   })
 
-  it('die Wörter einer Sprache ohne Katalog kommen englisch, das Zeichen bleibt ihres', () => {
-    expect(texte('pl').punkteZelle(true, null)).toBe(texte('en').punkteZelle(true, null))
+  // Seit Scheibe B4 (29.11.2026) haben alle dreizehn einen Katalog: 'pl' spricht polnisch (vorher stand es hier für
+  // „ohne Katalog“), eine unbekannte Kennung ('xx', bekommt nie einen) fällt mit Wörtern UND Zeichen auf Englisch (A-6).
+  it('Wörter und Zeichen einer Sprache mit Katalog sind ihre; eine unbekannte fällt auf Englisch', () => {
+    expect(texte('pl').punkteZelle(true, null)).not.toBe(texte('en').punkteZelle(true, null))
     expect(texte('pl').punkteZelle(false, 1234)).toBe('12,34')
+    expect(texte('xx').punkteZelle(true, null)).toBe(texte('en').punkteZelle(true, null))
+    expect(texte('xx').punkteZelle(false, 1234)).toBe('12.34')
   })
 })

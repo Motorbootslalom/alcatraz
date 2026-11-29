@@ -12,8 +12,11 @@
 #
 # Was lateinisch bleibt (A-22): Codes und Disq.-Buchstaben (D, E, F, J, Q, X), die Bojen-Kürzel
 # (H/R, R/L, I/A – die Platzhalter hin, rueck, seiteA, seiteB, iahinweis im Hinweis bleiben als
-# ganze Wörter stehen), der Spaltenkopf „Start“, „MOB“ (Glossar man_over_board), Σ, Einheiten (mm),
+# ganze Wörter stehen), „MOB“ (Glossar man_over_board), Σ, Einheiten (mm),
 # „UIM Circuit Rulebook“ und „Formula Future“ als Name der Quelle, „Möwe“ als Name eines Aufbaus.
+# Der Spaltenkopf „Start“ steht arabisch „الانطلاق“ (Glossar start, kurz) – Entscheidung Claude 28.11.2026, noch zu
+# bestätigen: „Start bleibt Start“ (A-22) gilt nur für lateinische Schriften; lateinisch stand er im arabischen Bild
+# fremd neben „النهاية“ (Probebilder B1).
 # Keine Richtungszeichen (LRM, RLM, FSI, PDI) – die setzt der Code (config/sprache.ts paar, RTL4;
 # Hinweise der Legende Zeile für Zeile, RTL10). Ziffern immer 0–9 (RTL3).
 uebersetzungen:
@@ -42,8 +45,9 @@ uebersetzungen:
         seiteAlang: "يمين"
         seiteBlang: "يسار"
         iahinweis: "البوابات 1-4: I = داخلي، A = خارجي (بدلًا من R/L؛ تبقى البوابة 5 والانطلاق/النهاية R/L)"
-    # Titel und Spaltennamen nach deutschem Wortlaut. „Start“ bleibt als Spaltenkopf lateinisch
-    # (Glossar start: kurz „Start“), „Start/Ziel“ heißt nach dem Glossar „الانطلاق/النهاية“.
+    # Titel und Spaltennamen nach deutschem Wortlaut. Der Spaltenkopf „Start“ heißt arabisch „الانطلاق“
+    # (Glossar start: kurz, A-22 nur für lateinische Schriften, 28.11.2026, noch zu bestätigen), „Start/Ziel“ heißt
+    # nach dem Glossar „الانطلاق/النهاية“.
     texte:
       "Zeit": "الزمن"
       "Zeit 1": "الزمن 1"
@@ -76,7 +80,7 @@ uebersetzungen:
       "MüB Punkte": "جزاء MOB"
       "Parcours": "المسار"
       "Parallelslalom": "السلالوم المتوازي"
-      "Start": "Start"
+      "Start": "الانطلاق"
       "Ziel": "النهاية"
       "Start/Ziel": "الانطلاق/النهاية"
       "Rechts": "يمين"

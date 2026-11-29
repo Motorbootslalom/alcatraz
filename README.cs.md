@@ -1,4 +1,4 @@
-[Deutsch](README.md) · [English](README.en.md) · Čeština · Eesti · Gaeilge · Hrvatski · Latviešu · Lietuvių · Magyar · Polski · Slovenčina · Suomi · [العربية](README.ar.md)
+[Deutsch](README.md) · [English](README.en.md) · **Čeština** · [Eesti](README.et.md) · [Gaeilge](README.ga.md) · [Hrvatski](README.hr.md) · [Latviešu](README.lv.md) · [Lietuvių](README.lt.md) · [Magyar](README.hu.md) · [Polski](README.pl.md) · [Slovenčina](README.sk.md) · [Suomi](README.fi.md) · [العربية](README.ar.md)
 
 # Alcatraz
 
@@ -58,7 +58,7 @@ a zapsané hodnoty, nikdy datum narození ani pohlaví
 - **Zařízení rozhodčích:** rozhodčí zapisují svůj seznam na telefonu nebo tabletu místo na papír –
   tlačítky, na nákresu parkuru („Obrázek“) nebo jako tabulku; papír a zařízení lze kombinovat.
   Cvičení funguje bez připojení: [otevřít cvičení](https://motorbootslalom.github.io/alcatraz/#/uebung).
-- Uživatelské rozhraní v němčině, angličtině, češtině a arabštině (zprava doleva). Seznamy jsou v jazyce pravidel;
+- Uživatelské rozhraní ve 13 jazycích (lišta úplně nahoře), arabština zprava doleva. Seznamy jsou v jazyce pravidel;
   podle UIM jsou archy rozhodčích, zařízení rozhodčích a informační tabule v každém z těchto jazyků, archy také
   dvojjazyčně s angličtinou.
 - Běží bez internetu, s druhým úložištěm pro případ náhlého přerušení a s historií, ze které lze obnovovat.

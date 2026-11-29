@@ -56,11 +56,17 @@ const dokuOrdner = (id: SprachCode) => (id === DOKU_GRUND ? DOCS : join(DOCS, id
 /**
  * Sprachleiste, wie sie in der ersten Zeile stehen muss: die Sprachen in der Folge der Sprachwahl (A-20) mit ihrem
  * Eigennamen, die eigene ohne Link, jede andere als Link auf ihre Datei (relativ zur Datei mit der Leiste) – außer
- * `verlinkt` sagt nein (README einer Sprache, die es noch nicht gibt: Name ohne Link, Scheibe B1).
+ * `verlinkt` sagt nein (README einer Sprache, die es noch nicht gibt: Name ohne Link, Scheibe B1). `fett`: die eigene
+ * fett (`**Čeština**`) – in den READMEs seit Scheibe B4 (29.11.2026), wo dreizehn Namen nebeneinander stehen und die
+ * eigene ohne Link sonst nicht auffiele; die zweisprachige Doku unter docs/ bleibt ohne.
  */
-function leiste(eigene: SprachCode, sprachen: readonly SprachCode[], dateiVon: (id: SprachCode) => string, von: string, verlinkt: (id: SprachCode) => boolean = () => true): string {
+function leiste(eigene: SprachCode, sprachen: readonly SprachCode[], dateiVon: (id: SprachCode) => string, von: string, { verlinkt = () => true, fett = false }: { verlinkt?: (id: SprachCode) => boolean; fett?: boolean } = {}): string {
   return sprachen
-    .map((id) => (id === eigene || !verlinkt(id) ? SPRACHDATEN[id].endonym : `[${SPRACHDATEN[id].endonym}](${relative(dirname(von), dateiVon(id)).split('\\').join('/')})`))
+    .map((id) => {
+      const name = SPRACHDATEN[id].endonym
+      if (id === eigene) return fett ? `**${name}**` : name
+      return verlinkt(id) ? `[${name}](${relative(dirname(von), dateiVon(id)).split('\\').join('/')})` : name
+    })
     .join(' · ')
 }
 
@@ -108,10 +114,11 @@ describe('READMEs (A-8, SP-03)', () => {
   // dreizehn Sprachen in der Folge der Sprachwahl. Verlinkt sind nur die eingetragenen (LOCALES) – ihre README gibt es
   // (Test oben), ein Link ins Leere wäre auf GitHub ein 404. Eine README einer noch nicht eingetragenen Sprache (Phase
   // B, Paket P6) passt so ohne Änderung an den übrigen: Sie verlinkt die eingetragenen, die übrigen verlinken sie erst
-  // beim Eintragen (B4) – das Paket schreibt nur seine eigene Datei.
-  it('Sprachleiste: alle Sprachen in der Folge der Sprachwahl; verlinkt die eingetragenen, die eigene ohne Link', () => {
+  // beim Eintragen – das Paket schreibt nur seine eigene Datei. Seit Scheibe B4 (29.11.2026) sind alle dreizehn
+  // eingetragen, also alle verlinkt; die eigene steht fett ohne Link.
+  it('Sprachleiste: alle Sprachen in der Folge der Sprachwahl; verlinkt die eingetragenen, die eigene fett ohne Link', () => {
     for (const [datei, id] of readmes()) {
-      expect(ersteZeile(join(WURZEL, datei)), datei).toBe(leiste(id!, SPRACH_CODES, (s) => join(WURZEL, readmeVon(s)), join(WURZEL, datei), isLocale))
+      expect(ersteZeile(join(WURZEL, datei)), datei).toBe(leiste(id!, SPRACH_CODES, (s) => join(WURZEL, readmeVon(s)), join(WURZEL, datei), { verlinkt: isLocale, fett: true }))
     }
   })
 

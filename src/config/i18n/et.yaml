@@ -1,0 +1,205 @@
+# =====================================================================
+# Estnische Texte der Positionen und des UIM-Regelwerks (et, Eesti)
+# =====================================================================
+# Format wie i18n/en.yaml (Kopf dort; Plan Sprachen 28.11.2026, A-10): `uebersetzungen.et` mit
+# texte, hinweise, bezeichnungen nach deutschem Wortlaut und `menue` (SP-08, noch zu bestätigen),
+# dazu `regelwerke.uim-2026` mit den Texten des Regelwerks nach Code. Nur das UIM-Regelwerk – die
+# DM bleibt deutsch (Nutzer 28.11.2026: „Bitte übersetze nur das UIM Regelwerk“).
+# Eingelesen erst, wenn `et` in aufbauten.yaml `sprachen` und in regelwerke/uim-2026.yaml
+# `sprachen` steht (Phase B, B4); geprüft von config/validate.ts (MISSING_TEXT, UNKNOWN_TEXT).
+#
+# Wörter nach dem Glossar src/i18n/glossar/et.yaml (Begriffe der Regel 960 auf Estnisch:
+# trass = racecourse, parkuur = course, värav = gate, poi = buoy, pontoon = pontoon, eelpontoon =
+# Vorsteg, katse = attempt, trahv = penalty, trahvikood = Fehlercode, lahkumine/sildumine =
+# leaving/mooring, mees üle parda = man-over-board, Kurzform MOB, päästerõngas = safety belt,
+# ajavõtt = timing, stopper = Stoppuhr). Eine estnische Fassung der Regel 960 gibt es nicht;
+# Entwurf ohne Muttersprachler (SP-12), noch zu bestätigen.
+# Die Bojen-Kürzel (H/R, R/L, I/A …) und die Codes bleiben in allen Sprachen gleich, damit die
+# Listen zur Auswertung passen; die Hinweise erklären sie auf Estnisch. Spaltenköpfe sind
+# Kurztexte: höchstens max(1,5 × en, en + 6) Zeichen (scripts/sprachen-bericht.ts).
+uebersetzungen:
+  et:
+    hinweise:
+      # Die Kürzel hin, rueck, seiteA, seiteB, seiteAlang, seiteBlang und iahinweis ersetzt
+      # config/build.ts als ganze Wörter – sie bleiben genau so stehen.
+      blickrichtung: |-
+        Poi tähis (üheselt mõistetav):
+        1. märk = sõidusuund: hin = sinnasõit, rueck = tagasisõit
+        2. märk = pool: seiteA = seiteAlang, seiteB = seiteBlang
+        iahinweis
+        Start = sissesõiduvärava poide puudutamine · Finiš = väljasõiduvärava poide puudutamine (alati ainult pool)
+        Trahv: iga puudutatud poi eest (ka väljaspool manöövrit) = 5
+      knoten: "Trahv: 5 iga valesti seotud sõlme eest"
+      parcours: "Jälgitakse ainult trassil sõitu – poide puudutusi mitte!"
+    # Langnamen der Bojen-Seiten je Bezeichnungs-Schema (siehe beschriftungen). Sie stehen nur im
+    # Hinweis hinter „=“ („2. märk = pool: R = parem“), darum klein wie im estnischen Satz.
+    # „Land“ ist das Ufer (Glossar country: „Land 1“ der Bojen = „kallas 1“), „See“ die Wasserseite.
+    bezeichnungen:
+      rl: { seiteAlang: "parem", seiteBlang: "vasak" }
+      ls: { seiteAlang: "kallas", seiteBlang: "vesi" }
+      sl: { seiteAlang: "vesi", seiteBlang: "kallas" }
+      kh: { seiteAlang: "kai", seiteBlang: "sadam" }
+      pfeile: { seiteAlang: "parem", seiteBlang: "vasak" }
+      ia:
+        seiteAlang: "parem"
+        seiteBlang: "vasak"
+        iahinweis: "Väravad 1–4: I = sisemine, A = välimine (R/L asemel; värav 5/start/finiš jäävad R/L)"
+    # Titel und Spaltennamen. Gleiche Schreibweise wie im Deutschen (Start, Σ ...) ergibt
+    # zweisprachig keine Dopplung.
+    texte:
+      "Zeit": "Aeg"
+      "Zeit 1": "Aeg 1"
+      "Zeit 2": "Aeg 2"
+      "Zeit 3": "Aeg 3"
+      "Elektronische Zeiterfassung": "Elektrooniline ajavõtt"
+      # Spaltenkopf neben „Stopper 1“: Adjektiv zu „ajavõtt“.
+      "Elektronisch": "Elektrooniline"
+      "Stoppuhr": "Stopper"
+      "Stoppuhr 1": "Stopper 1"
+      "Stoppuhr 2": "Stopper 2"
+      "Stoppuhr 3": "Stopper 3"
+      # Glossar pontoon: „pontoon“ wie im Rulebook (nicht „sild“ – das ist auch die Brücke); gleich
+      # geschrieben wie Englisch, gewollt.
+      "Steg": "Pontoon"
+      "Vorsteg": "Eelpontoon"
+      "Tor 1": "Värav 1"
+      "Tor 2": "Värav 2"
+      "Tor 3": "Värav 3"
+      "Tor 4": "Värav 4"
+      "Tor 5": "Värav 5"
+      "Tor 5 + Parcours": "Värav 5 + trass"
+      "Tor 5 tief": "Värav 5 sügav"
+      "Tor 1 / 3 / 5": "Väravad 1 / 3 / 5"
+      "Tor 2 / 4 / 5": "Väravad 2 / 4 / 5"
+      "Mann-über-Bord": "Mees üle parda"
+      # Glossar man_over_board: „MOB“ wie die Taste auf Kartenplottern (estnische Bootsführer kennen sie).
+      "MüB": "MOB"
+      # Fehlercodes und ihre Punkte (config/kurzform.ts: allein „Fehler“/„Fehlerpunkte“, neben Bojen
+      # „Fehler Tor 5“/„F-Pkt.“): die Code-Spalte „koodid“ wie am Steg („Lahkumine: koodid“), die
+      # Punkte „trahv“ – Englisch nennt beide „penalty“, auf Estnisch stünde sonst zweimal „Trahv“
+      # nebeneinander.
+      "Fehler Tor 5": "Värav 5: koodid"
+      "Fehler MüB": "MOB: koodid"
+      "MüB Fehler": "MOB: koodid"
+      "F-Pkt.": "Trahv"
+      "MüB Punkte": "MOB: trahv"
+      "Parcours": "Trass"
+      "Parallelslalom": "Paralleelslaalom"
+      "Start": "Start"
+      "Ziel": "Finiš"
+      "Start/Ziel": "Start/finiš"
+      "Rechts": "Parem"
+      "Links": "Vasak"
+      "Land 1": "Kallas 1"
+      "Land 2": "Kallas 2"
+      "Wasser 1": "Vesi 1"
+      "Wasser 2": "Vesi 2"
+      "Boje 1": "Poi 1"
+      "Boje 2": "Poi 2"
+      "Boje 3": "Poi 3"
+      "Boje 4": "Poi 4"
+      "Boje 5": "Poi 5"
+      "Speed 1": "Kiirus 1"
+      "Speed 2": "Kiirus 2"
+      "Sp. 1": "Kiir. 1"
+      "Sp. 2": "Kiir. 2"
+      "Fehler": "Trahvikoodid"
+      "Tor 5 Fehler": "Värav 5: koodid"
+      # Regel 960 Pkt. 4.1 „leaving the starting pontoon“ und Pkt. 4.1.1 „Mooring“ (wie en.yaml);
+      # „koodid“ nimmt die Codes der Legende auf, „trahv“ deren Strafsekunden (Pkt. 5.3 „Penalties“).
+      "Fehler AB": "Lahkumine: koodid"
+      "Fehler AN": "Sildumine: koodid"
+      "F-Pkt. AB": "Lahkumine: trahv"
+      "F-Pkt. AN": "Sildumine: trahv"
+      "Fehlerpunkte": "Trahvid"
+      "Bemerkung": "Märkus"
+      "Disq.": "Diskv."
+      "Σ": "Σ"
+      # Knoten nach Regel 960 Pkt. 4.3.1 (Reef knot, Bowline, Half-hitch, Clove-hitch), Namen nach dem
+      # Glossar (reef_knot, bowline, clove_hitch, half_hitch, sheet_bend); Klampe = Half-hitch =
+      # „pooltõmme“. „topeltpooltõmme“ und „šoodisõlm“ sind unsicher (Glossar-Hinweis).
+      "Knoten": "Sõlmed"
+      "Kreuzknoten": "Meresõlm"
+      "Palstek": "Paelsõlm"
+      "Schotstek": "Šoodisõlm"
+      "Webleinstek": "Topeltpooltõmme"
+      "Klampe": "Pooltõmme"
+    # Menünamen der Positionen (SP-08, noch zu bestätigen). Eigennamen der Aufbauten (Möwe) bleiben.
+    # „Fahrweg“ = course = „parkuur“, „Schikane“ = „šikaan“ (wie im Motorsport), „frontal“ = „otse eest“.
+    menue:
+      "Zeitnahme": "Ajavõtt"
+      "Steg (Ablegen / Anlegen)": "Pontoon (lahkumine / sildumine)"
+      "Vorsteg": "Eelpontoon"
+      "Tor 5 (Einfahrt)": "Värav 5 (sisenemine)"
+      "Tor 5 (Einfahrt + Parcoursüberwachung)": "Värav 5 (sisenemine + trassi jälgimine)"
+      "Tor 5 (Einfahrt + Parcoursüberwachung mit Start und Ziel)": "Värav 5 (sisenemine + trassi jälgimine koos stardi ja finišiga)"
+      "Mann-über-Bord / Schikane": "Mees üle parda / šikaan"
+      "Parcours einfach (nur Fahrweg)": "Lihtne trass (ainult parkuur)"
+      "Parcours einfach mit Start und Ziel": "Lihtne trass stardi ja finišiga"
+      "Knoten": "Sõlmed"
+      "Elektronische Zeiterfassung mit Start und Ziel": "Elektrooniline ajavõtt stardi ja finišiga"
+      "Tore 1 / 3 / 5 mit Fehler Tor 5 (Möwe)": "Väravad 1 / 3 / 5 koos värava 5 trahviga (Möwe)"
+      "Tore 2 / 4 / 5 von links (Möwe)": "Väravad 2 / 4 / 5 vasakult (Möwe)"
+      "Start/Ziel (Zeitnahme + Start-/Zieltor-Bojen)": "Start/finiš (ajavõtt + stardi- ja finišivärava poid)"
+      "Rechts (Tor 1 / 3 + Mann-über-Bord)": "Parem pool (väravad 1 / 3 + mees üle parda)"
+      "Links (Tor 2 / 4 / 5 + Speedbojen)": "Vasak pool (väravad 2 / 4 / 5 + kiirusepoid)"
+      "Tore 1 / 3 / 5": "Väravad 1 / 3 / 5"
+      "Tore 1 / 3 / 5 ohne Start/Ziel": "Väravad 1 / 3 / 5 ilma stardi ja finišita"
+      "Tore 2 / 4 / 5": "Väravad 2 / 4 / 5"
+      "Tore 2 / 4 / 5 ohne Start/Ziel": "Väravad 2 / 4 / 5 ilma stardi ja finišita"
+      "Tore 1 / 3 / 5 (frontal)": "Väravad 1 / 3 / 5 (otse eest)"
+      "Tore 2 / 4 / 5 (frontal)": "Väravad 2 / 4 / 5 (otse eest)"
+      "Parallelslalom (nur Fahrweg)": "Paralleelslaalom (ainult parkuur)"
+    # Texte des UIM-Regelwerks nach Code (A-10) – die Vorlage ist der englische Wortlaut nach
+    # Regel 960 Pkt. 5.3 in regelwerke/uim-2026.yaml (`en`, `titelEn` …). Die Codes 6, 7, 19, 20
+    # („2nd and 3rd attempt each element“) meinen einen neuen Anlauf an EINEM Element: „elemendi
+    # 2. ja 3. katse“ (Glossar attempt: „katse“ auch für den Anlauf am Element). „safety belt“ ist
+    # der Rettungsring (Pkt. 5.3, auch „lifebuoy“) = „päästerõngas“, kein Gurt (Glossar safety_belt).
+    regelwerke:
+      uim-2026:
+        quelle: "UIM Circuit Rulebook 2026, reegel 960 Formula Future, punkt 5.3 Penalties"
+        einheit: "sekundid"
+        fehlerHinweis: "Trahve saab kombineerida: iga sisestatud kood loeb eraldi ja sekundid liidetakse (2. ja 3. katse: koodi saab sisestada kaks korda, nt 2x6)."
+        legendeHinweise:
+          - "Trahvisekundid liidetakse sõidetud ajale."
+          - "Manöövrit „mees üle parda“ sooritavad ainult klassid 4 ja 5."
+        disqualifikationen:
+          # Wie der englische Wortlaut „4th attempt of the racecourse“; die Codes 6/7/19/20 darüber
+          # nennen das Element.
+          D: "Trassi 4. katse"
+          E: "Täispuhutud paadi küljel istumine või kummardumine"
+          F: "Seismine manööverdamise või paralleelslaalomi ajal"
+          J: "Viga trassi läbimisel (välja arvatud eespool nimetatud)"
+          Q: "Paat sõidab manöövri „mees üle parda“ ajal tagurpidi"
+          X: "Ei startinud"
+        direktpunkte:
+          Bojen: { titel: "Poid", text: "Poi puudutamine" }
+          Knoten: { titel: "Sõlmed", text: "Iga valesti seotud sõlm (kuni 60 sekundit sõlme kohta)" }
+        kataloge:
+          stegAblegen:
+            titel: "Lahkumine stardipontoonilt"
+            fehler:
+              "3": "Stardipontooni korduv puudutamine"
+              "6": "Trassi iga elemendi 2. ja 3. katse (iga katse eest)"
+          stegAnlegen:
+            titel: "Sildumine"
+            fehler:
+              "7": "Trassi iga elemendi 2. ja 3. katse (iga katse eest)"
+              "9": "Sildumispontooni vastu põrkamine (põrkab 1 sekundi jooksul tagasi rohkem kui 300 mm, p 4.1.1)"
+              "11": "Tagurpidi sõitmine pontoonile lähenemisel"
+              "12": "Paat ei peatunud sildumispontooni juures, kui sõitja pani käed paadist välja"
+          tor5:
+            titel: "Väravasse 5 sisenemine:"
+            fehler:
+              "1": "Paat ei läbinud väravat kogu oma pikkusega"
+              "20": "Trassi iga elemendi 2. ja 3. katse (iga katse eest)"
+          mueb:
+            titel: "Trahvid (mees üle parda):"
+            fehler:
+              "14": "Päästerõnga tõstmine ühe käega"
+              "15": "Päästerõnga mahapanek ühe käega"
+              "17": "Paat ei peatunud manöövri „mees üle parda“ ajal märgi juures"
+              "18": "Päästerõngast ei tõstetud pea kohale (st see jäi sõitja peast madalamale)"
+              "19": "Trassi iga elemendi 2. ja 3. katse (iga katse eest)"
+              "21": "Päästerõnga mahapillamine või viskamine märgi juures"
+              "22": "Teine katse päästerõngast tõsta"
