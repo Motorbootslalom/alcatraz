@@ -8,13 +8,13 @@
 # schreibt, kommt von einer README in seiner Sprache; GitHub kann ein Formular nicht je Sprache zeigen). Einträge in
 # jeder Sprache sind willkommen. Die Sprachen in der Folge der Sprachwahl (src/i18n/sprachen.ts SPRACH_CODES) mit
 # ihrem Eigennamen; eine neue Sprache kommt hier mit dazu. Kontakt nur über GitHub: Das Formular fragt nach keiner
-# E-Mail-Adresse, das Repo ist öffentlich. Das Label „uebersetzung“ muss im Repository angelegt sein, sonst setzt
-# GitHub es nicht.
+# E-Mail-Adresse, das Repo ist öffentlich. Das Label „translation“ (englisch wie das Formular, Nutzer 29.11.2026) ist
+# im Repository angelegt – fehlt es, setzt GitHub es nicht.
 name: Translation
 description: "Improve a translation or a term of the glossary"
 title: "Translation: "
 labels:
-  - uebersetzung
+  - translation
 body:
   - type: markdown
     attributes:
