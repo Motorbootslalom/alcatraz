@@ -66,15 +66,15 @@ nicht, Englisch. Geräte mit Lese- oder Koppel-Link und die Übung der WKR-Maske
 der Leiste unten bzw. über der Wahl der Übung); sie stellt nur die Texte des Geräts, nie die Anzeigetafel, die
 Zuschauerliste oder die WKR-Maske.
 Die Listen folgen dem Regelwerk, nicht der Oberfläche (`listenSprache`: DM deutsch, UIM englisch).
-Ausnahmen sind der [Aushang der Codes](#aushang-der-codes) (eine Wahl für die Veranstaltung, seit 28.11.2026) und die
-Wettkampfrichter-Bögen. Diese lassen sich je Liste und Parcours wählen – in jeder Sprache, die das Regelwerk anbietet,
+Ausnahmen sind der [Aushang der Codes](#aushang-der-codes) (eine Wahl für die Veranstaltung, seit 28.11.2026), die
+[Laufzettel](#laufzettel-und-qr-codes) (seit 29.11.2026) und die Wettkampfrichter-Bögen. Diese lassen sich je Liste und Parcours wählen – in jeder Sprache, die das Regelwerk anbietet,
 auch zweisprachig mit Englisch („Deutsch + English“, nie zwei Landessprachen zusammen) –, und nur, wo es mehr als eine
 anbietet (unter UIM heute Deutsch, English, Deutsch + English; unter der DM nur Deutsch). Gewählt wird in der
 WKR-Einteilung neben jedem Namen, weil auf jedem Parcours eine eigene Gruppe sitzt (`src/lib/listensprache.ts`,
 `AppState.wkrSprachen`); „Alle auf …“ darunter ist eine Auswahl mit dem Knopf „Umstellen“. Eine gemerkte Sprache, die
 das Regelwerk nicht (mehr) anbietet – etwa nach einem Wechsel des Regelwerks –, gilt nicht: Der Bogen steht dann in der
-Sprache des Regelwerks, die Wahl bleibt gespeichert und gilt wieder, wenn das Regelwerk zurückkommt (28.11.2026, noch zu
-bestätigen). Zweisprachig steht jeder Text erst in der
+Sprache des Regelwerks, die Wahl bleibt gespeichert und gilt wieder, wenn das Regelwerk zurückkommt (28.11.2026,
+bestätigt 29.11.2026). Zweisprachig steht jeder Text erst in der
 einen, dann in der anderen Sprache („Nr. / No.“); eine Wiederholung im Parallelslalom heißt dort seit dem 28.11.2026
 „Vorlauf – Wiederholung / Preliminary heat – Re-run“.
 
@@ -214,7 +214,7 @@ Entschieden wird an einer Stelle (`herkunftAnzeige` in `src/lib/origin.ts`).
   die Steg-Liste gehen nur Name und Ausgleichsgewicht der Co-Piloten, verschlüsselt – nie ihr Körpergewicht, nie Namen
   von Startern; Anzeigetafel, Zuschauerliste, Start-Freigabe und die übrigen Listen bekommen davon nichts, der Hinweis
   vor dem Einschalten des Gerätebetriebs nennt es. Die Namen stehen vollständig, wie in der Besetzung eingetragen; die
-  Einstellung „Namen“ der Anzeigetafel gilt für sie nicht, auch nicht „ohne Namen“ (noch zu bestätigen). Damit gilt
+  Einstellung „Namen“ der Anzeigetafel gilt für sie nicht, auch nicht „ohne Namen“ (bestätigt 29.11.2026). Damit gilt
   die frühere Antwort R12-09 („Steg-Gerät ohne Co-Piloten“) fürs Gerät nicht mehr; die WKR-Bögen auf Papier bleiben
   vorerst ohne Co-Piloten (Frage für die nächste Runde).
 
@@ -366,6 +366,9 @@ alt="Laufzettel mit einem Kästchen je Liste, den Schritten der Auswertung und Q
   kein Aushang, sondern Einsicht der Mannschaftsleiter und das Gesamtergebnis (`schritteLetzterLauf`).
 - Die Schritte hängen am Regelwerk (`laufzettel`; Vorgabe in `src/config/einstellungen.yaml`).
   UIM: Aushang binnen einer Stunde, vom O.O.D. unterschrieben (Pkt. 5.2).
+- Sprache (Nutzer 29.11.2026): ohne Wahl die der Oberfläche, wenn das Regelwerk sie anbietet, sonst die des Regelwerks
+  (DM immer deutsch); unter Einstellungen → Listen → „Sprache der Laufzettel“ ist jede Einzelsprache des Regelwerks
+  wählbar, nie zweisprachig – Arabisch von rechts nach links (`laufzettelSprache`, `src/lib/listensprache.ts`).
 
 **QR-Codes** stehen auf jeder Druckseite jedes Bogens und auf jedem Laufzettel (`src/lib/qr.ts`).
 
@@ -508,8 +511,8 @@ verschwindet nach kurzer Ruhe.
 - Sprache wie die Listen (DM deutsch, UIM englisch: „Course“, „Attempt“, „Class Dolphin“), umstellbar auf jede Sprache,
   die das Regelwerk anbietet, und immer auf Englisch – unter der DM also Deutsch oder English. Eine Sprache gilt für alle
   Tafeln, Lese-Links und die Zuschauerliste. Bietet das Regelwerk eine gemerkte Sprache nicht an (etwa nach einem
-  Wechsel des Regelwerks), spricht die Tafel die des Regelwerks; die Wahl bleibt gespeichert (28.11.2026, noch zu
-  bestätigen).
+  Wechsel des Regelwerks), spricht die Tafel die des Regelwerks; die Wahl bleibt gespeichert (28.11.2026,
+  bestätigt 29.11.2026).
 - Was sie zeigt, kommt aus einer schmalen Sicht (`src/betrieb/sicht.ts`): Startnummer, Name, Klasse und Herkunft der
   Starter, die gerade vorkommen – nie Geburtsdatum, Gewicht, Geschlecht oder erfasste Werte.
 
@@ -600,7 +603,7 @@ ist er noch nicht im Feld geprüft ([feldtest.md](feldtest.md)).
   Fingerabdruck zum Vergleichen, „Zuschauer-Link erneuern“, „Raum beenden“. Seit 27.11.2026 trägt der
   Anzeigetafel-Link auch die Liste der gefahrenen Starts der laufenden Läufe mit, aus der die Start-Freigabe die Wahl
   „Wiederholung (Ausfall) …“ bildet (ohne Werte, Gründe oder Abmeldungen); der Zuschauer-Link nicht – beim Bau
-  ausgelegt, noch zu bestätigen (`BETRIEB_ANNAHMEN` WH11). Geräte mit älterer Fassung laden dafür einmal neu.
+  ausgelegt, bestätigt 29.11.2026 (`BETRIEB_ANNAHMEN` WH11). Geräte mit älterer Fassung laden dafür einmal neu.
 - **Koppeln** (E7): QR-Code vom Bildschirm scannen (Hauptweg) oder Koppel-Link plus Geräte-Code über Funk. Gekoppelt
   wird für die **Start-Freigabe** bestimmter Parcours oder für eine **WKR-Liste** (siehe
   [Digitale WKR-Erfassung](#digitale-wkr-erfassung)). In der Geräteliste: Name, Art des Geräts (Handy, Pad, Rechner),

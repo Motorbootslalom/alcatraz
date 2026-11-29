@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { emptyState, reducer } from './reducer'
 import { normalisiereSprachen } from '../lib/einteilung'
-import { codesSpracheFuer, wkrSpracheFuer } from '../lib/listensprache'
+import { codesSpracheFuer, laufzettelSprachen, laufzettelSpracheFuer, wkrSpracheFuer } from '../lib/listensprache'
 import type { ClassId, Starter } from '../types'
 import { testLogo, testSvgLogo } from '../testHilfen'
 
@@ -424,6 +424,41 @@ describe('Listenoptionen: Seitenaufteilung, Bojen-Seiten, Sprache', () => {
     expect(wkrSpracheFuer(cs, 'par_1', 'steg')).toBe('de')
     expect(wkrSpracheFuer(setze(zellen('par_1', 'steg'), 'cs+en' as never), 'par_1', 'steg')).toBe('de')
     expect(setze(zellen('par_1', 'steg'), 'cs+de' as never).wkrSprachen).toEqual({})
+  })
+
+  it('Sprache der Laufzettel (R15-01, 29.11.2026): wie die Oberfläche oder eine Einzelsprache; Unbrauchbares ändert nichts', () => {
+    const setze = (sprache: string, von = emptyState()) => reducer(von, { type: 'SET_LAUFZETTEL_SPRACHE', sprache: sprache as never })
+    expect(emptyState().laufzettelSprache).toBe('oberflaeche')
+    for (const sprache of ['cs', 'ar', 'en', 'de', 'oberflaeche']) expect(setze(sprache, setze('hu')).laufzettelSprache).toBe(sprache)
+    // Unverändert = derselbe Stand; Paare (die kann der Zettel nicht), Fremdes und der Wert des Aushangs ebenso.
+    const cs = setze('cs')
+    expect(setze('cs', cs)).toBe(cs)
+    for (const unbrauchbar of ['cs+en', 'fr', '', 'regelwerk', 'Oberflaeche']) expect(setze(unbrauchbar, cs), unbrauchbar).toBe(cs)
+    // Unter UIM gilt die Wahl, unter der DM nicht (dort nur Deutsch) – zurück bei der UIM gilt sie wieder.
+    const uim = reducer(cs, { type: 'SET_REGELWERK', regelwerk: 'uim-2026' })
+    expect(laufzettelSpracheFuer(uim, 'en')).toBe('cs')
+    const dm = reducer(uim, { type: 'SET_REGELWERK', regelwerk: 'dm-2026' })
+    expect(dm.laufzettelSprache).toBe('cs')
+    expect(laufzettelSpracheFuer(dm, 'en')).toBe('de')
+    expect(laufzettelSpracheFuer(reducer(dm, { type: 'SET_REGELWERK', regelwerk: 'uim-2026' }), 'en')).toBe('cs')
+  })
+
+  it('Sprache der Laufzettel (R15-01): „wie die Oberfläche“ nur, wo das Regelwerk sie anbietet, sonst die des Regelwerks', () => {
+    // Wählbar: jede Einzelsprache des Regelwerks, auch seine eigene – nie ein Paar. Unter der DM nur Deutsch.
+    expect(laufzettelSprachen('dm-2026')).toEqual(['de'])
+    const uim = laufzettelSprachen('uim-2026')
+    expect(uim).toEqual(expect.arrayContaining(['de', 'en', 'cs', 'ar']))
+    expect(uim.some((s) => s.includes('+'))).toBe(false)
+    const ohneWahl = { regelwerk: 'uim-2026', laufzettelSprache: 'oberflaeche' as const }
+    // Ohne Wahl: die Oberfläche – eine englische wie bisher Englisch.
+    expect(laufzettelSpracheFuer(ohneWahl, 'en')).toBe('en')
+    expect(laufzettelSpracheFuer(ohneWahl, 'cs')).toBe('cs')
+    expect(laufzettelSpracheFuer(ohneWahl, 'ar')).toBe('ar')
+    expect(laufzettelSpracheFuer({ regelwerk: 'uim-2026' }, 'de')).toBe('de')
+    // Unter der DM immer Deutsch, welche Oberfläche auch immer.
+    for (const oberflaeche of ['en', 'cs', 'ar'] as const) expect(laufzettelSpracheFuer({ regelwerk: 'dm-2026', laufzettelSprache: 'oberflaeche' }, oberflaeche)).toBe('de')
+    // Eine Wahl geht der Oberfläche vor.
+    expect(laufzettelSpracheFuer({ regelwerk: 'uim-2026', laufzettelSprache: 'en' }, 'cs')).toBe('en')
   })
 
   it('Sprache des Code-Aushangs (SP-01, 28.11.2026): jede Sprache und jedes Paar „X + English“; Unbrauchbares ändert nichts', () => {

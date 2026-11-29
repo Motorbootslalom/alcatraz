@@ -61,7 +61,7 @@ describe('Herkunft anzeigen: Text, Kürzel, Flagge – eine Stelle für alle Lis
     expect(zeige('Österreich', 'land', 'flagge-kurz', { Österreich: 'A' })).toMatchObject({ flagge: 'AT', text: 'A' })
   })
 
-  // SP-07 (Plan Sprachen 28.11.2026, noch zu bestätigen): Nationen sind international in jeder Sprache, nicht nur auf
+  // SP-07 (Plan Sprachen 28.11.2026, bestätigt R15-04): Nationen sind international in jeder Sprache, nicht nur auf
   // Englisch – nur auf Deutsch, der Sprache, in der eingetragen wird, steht ein Staat, wie er eingetragen ist.
   it('Staatennamen in der Sprache der Sicht (SP-07): eine tschechische Tafel zeigt „Německo“', () => {
     expect(zeige('Deutschland', 'land', 'lang', {}, 'cs')).toMatchObject({ text: 'Německo' })

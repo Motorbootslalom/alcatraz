@@ -22,7 +22,7 @@ export default {
   'wkr.languageAllParallel': '”Kaikkien lomakkeiden kieli” koskee molempia taulukoita, myös kilparatoja A ja B.',
   // Sätze ohne Aufzählung genau zweier Sprachen (Plan Sprachen §1.5, 28.11.2026): Das Regelwerk kann mehr anbieten.
   // Ausnahme Aushang der Codes: eigene Sprache unter Einstellungen → Listen (SP-01, Nutzer 28.11.2026).
-  'wkr.languageNote': 'Jokaisen nimen vieressä on sen lomakkeen kieli lyhenteenä, kaksikielisenä ”+EN” (esim. FI+EN): listoittain ja radoittain, koska jokaisella radalla istuu oma ryhmänsä, ja kaikille luokille ja suorituksille. Oletus on sääntökirjan kieli ({language}); muut listat tulostetaan sillä – paitsi koodijuliste, jos sillä on oma kieli kohdassa Asetukset → Listat.',
+  'wkr.languageNote': 'Jokaisen nimen vieressä on sen lomakkeen kieli lyhenteenä, kaksikielisenä ”+EN” (esim. FI+EN): listoittain ja radoittain, koska jokaisella radalla istuu oma ryhmänsä, ja kaikille luokille ja suorituksille. Oletus on sääntökirjan kieli ({language}); muut listat tulostetaan sillä – paitsi tarkistuslistat ja koodijuliste, joiden kieli asetetaan kohdassa Asetukset → Listat.',
   'wkr.parallel.title': 'Rinnakkaispujottelu: kilparadat A ja B',
   'wkr.parallel.intro': 'Kuka istuu rinnakkaispujottelussa minkin lomakkeen ääressä – kilparadoittain aika, laituri ja ajoreitti. Lomakkeen kieli on nimen vieressä, kilparadoittain ja listoittain – erillään ohjailusta.',
 
@@ -63,13 +63,16 @@ export default {
   'listopt.note': 'Tulosluettelot näyttävät edustuksen lyhenteenä, jos sellainen on annettu. Ilman lyhennettä näkyy koko nimi.',
   // Die Namen der Sprachen stehen nicht im Katalog: Eigennamen aus i18n/sprachen.ts sprachName (A-20, 28.11.2026).
   'listopt.language': 'Listojen kieli',
-  'listopt.language.rule': 'Kaikki listat tulostetaan sääntökirjan {rulebook} kielellä: {language} – käyttöliittymän kielestä riippumatta. Tämä koskee kuljettaja-, paino- ja esilaiturilistoja, tulosluetteloita, tarkistuslistoja ja – ilman omaa valintaa – koodijulistetta.',
+  'listopt.language.rule': 'Kaikki listat tulostetaan sääntökirjan {rulebook} kielellä: {language} – käyttöliittymän kielestä riippumatta. Tämä koskee kuljettaja-, paino- ja esilaiturilistoja, tulosluetteloita ja – ilman omaa valintaa – koodijulistetta.',
   'listopt.language.sheets': 'Tuomarilomakkeiden kielen voi valita lomakkeittain ja radoittain – mikä tahansa sääntökirjan kieli, myös kaksikielisenä englannin kanssa:',
   'listopt.language.sheetsFixed': 'Myös tuomarilomakkeet tulostetaan tällä kielellä: sääntökirjan tekstit ovat vain tällä kielellä.',
   // Sprache des Aushangs der Codes (SP-01, Nutzer 28.11.2026); „koodijuliste“ wie lists.kind.codes.
   'listopt.codes.sprache': 'Koodijulisteen kieli',
   'listopt.codes.sprache.regelwerk': 'kuten sääntökirja ({language})',
   'listopt.codes.sprache.hint': 'Koodijuliste on laiturilla kuljettajia ja tuomareita varten – haluttaessa kansallisella kielellä, yksin tai englannin kanssa, ja samoin tuloskoosteessa. Tulosluettelot sekä kuljettaja- ja painolistat pysyvät sääntökirjan kielellä.',
+  'listopt.runsheet.sprache': 'Tarkistuslistojen kieli',
+  'listopt.runsheet.sprache.oberflaeche': 'kuten käyttöliittymä ({language})',
+  'listopt.runsheet.sprache.hint': 'Tarkistuslistat jäävät tulosten käsittelijöille eikä niitä julkaista: ilman omaa valintaa ne tulostetaan käyttöliittymän kielellä, jos sääntökirja tarjoaa sen, muuten sääntökirjan kielellä. Valittavissa on mikä tahansa sääntökirjan kieli.',
   'listopt.runsheet': 'Tarkistuslistojen muoto',
   'listopt.runsheet.seite': 'yksi rivi sivua kohti (ruutu edessä)',
   'listopt.runsheet.liste': 'yksi rivi lomaketta kohti (ruudut rinnakkain)',

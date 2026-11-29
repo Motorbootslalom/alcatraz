@@ -61,7 +61,7 @@ export function fremdeZeichen(text: string, schrift: Schrift = 'Latin'): string[
  * Übersetzung („Start“ der Startliste, „Dummy“, die Klasse „Dolphin“, „O.O.D.“), Eigennamen von Geräten und Diensten
  * und das Dateiformat. Ein Text, der außer ihnen, Platzhaltern, Einheiten und Codes nichts enthält, zählt bei den
  * Kopien nicht mit. Das Glossar (B0, src/i18n/glossar/begriffe.yaml `unuebersetzt`) darf die Liste ergänzen – sie
- * bleibt hier, weil der Test sie ohne Glossar braucht. 28.11.2026, noch zu bestätigen.
+ * bleibt hier, weil der Test sie ohne Glossar braucht. 28.11.2026, bestätigt 29.11.2026 (R15-07).
  */
 export const GLEICH_IN_ALLEN_SPRACHEN: readonly string[] = ['Start', 'Dummy', 'Dolphin', 'O.O.D.', 'iPhone', 'iPad', 'Mac', 'ntfy', 'YAML', 'GitHub', 'Alcatraz']
 
@@ -87,7 +87,7 @@ export function zuUebersetzen(text: string): boolean {
  * Höchstens so viele der zu übersetzenden Texte dürfen wörtlich dem deutschen oder englischen gleichen (Plan §5.4). Ein
  * Katalog, der darüber liegt, ist zum Teil nicht übersetzt (kopiert statt übersetzt). Darunter bleiben echte
  * Gleichheiten möglich („Name“, „Team“, „Server“ in manchen Sprachen) – der Bericht nennt sie zum Nachsehen.
- * 28.11.2026, noch zu bestätigen.
+ * 28.11.2026, bestätigt 29.11.2026 (R15-06).
  */
 export const KOPIEN_HOECHSTENS = 0.05
 

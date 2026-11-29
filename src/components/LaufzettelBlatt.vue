@@ -40,7 +40,7 @@ const props = defineProps<{
   schritte: string[]
   /** Ohne eigene Schritte: wo sie stehen (Parallelslalom, Zettel B → „siehe Laufzettel Racecourse A“). */
   schritteVerweis?: string
-  /** Sprache des Zettels (lib/listensprache.ts); fehlt = die der Oberfläche. */
+  /** Sprache des Zettels (lib/listensprache.ts laufzettelSpracheFuer, R15-01); fehlt = die der Oberfläche. */
   sprache?: Locale
 }>()
 const emit = defineEmits<{

@@ -33,7 +33,10 @@ Logik in src/lib (CLAUDE.md dort), Zustand nur per dispatch (Actions: src/state/
   zweisprachig je Code „Landessprache / English“ aus der Konfiguration; `data-sprache`, `dir` nach der Sprache, `.lg-code`
   fest ltr, `.lg-quelle` nach ihrem Teil; in der Druckdatei derselbe Aushang), ParallelStartlisten (über ListenDokument),
   DruckdateiListen. Laufzettel: LaufzettelListen (Seitenzahlen
-  aus unsichtbaren BogenBlatt-Instanzen), LaufzettelBlatt, ParallelLaufzettel (Zettel A und B), ParallelMessung.
+  aus unsichtbaren BogenBlatt-Instanzen), LaufzettelBlatt, ParallelLaufzettel (Zettel A und B), ParallelMessung. Sprache
+  der Zettel seit 29.11.2026 (R15-01) über lib/konfig.ts useLaufzettelKonfig = AppState.laufzettelSprache (ohne Wahl die
+  Oberfläche, soweit das Regelwerk sie anbietet): Namen der Listen und Schritte aus ihrer Konfiguration, Texte über
+  texteIn(zettelSprache), Prop `sprache` → `dir`; welche Bögen es gibt und die Hinweise darüber weiter aus useKonfig.
 - Erfassung `erfassung/`: ErfassungTabelle (dispatch SET_EINGABEN; Bojenzellen über sanitizeBuoy je Taste, ab fünf
   Zeichen `.erf-feld--boje-lang` 72 px („5, J, D“, R7-14 22.11.2026); AppDialog vor dem Löschen eines verdeckten X am
   Vorsteg, `frage` art `x`; W2.3 (21.11.2026, nur mit Host): Liste des Bogens über wkr/liste.ts listeVonBogen, Marken

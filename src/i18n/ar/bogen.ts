@@ -27,7 +27,7 @@ export default {
   'bogen.parcours': 'المضمار {n}',
   'bogen.seite': 'صفحة',
   // Spaltenkopf „Start“: in den lateinischen Schriften „Start“ (A-22), arabisch „الانطلاق“ (Glossar start, kurz –
-  // Entscheidung Claude 28.11.2026, noch zu bestätigen; lateinisch stand er im arabischen Bild fremd neben „النهاية“).
+  // Entscheidung Claude 28.11.2026, bestätigt R15-11; lateinisch stand er im arabischen Bild fremd neben „النهاية“).
   'bogen.start': 'الانطلاق',
   'bogen.attempt': 'المحاولة',
   // Den Dummy kennt die Regel nicht – er ist Organisation (lib/parallelBogen.ts); bleibt unübersetzt (Glossar dummy).

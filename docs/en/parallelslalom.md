@@ -466,8 +466,8 @@ Stage E4 of the plan for taking over the scoreboard (16.11.2026); the general pa
 [funktionen.md](funktionen.md#operation-start-release-and-scoreboard), device operation in
 [betrieb.md](betrieb.md#device-operation). Under DM the area does not exist.
 The interpretations are listed with their dates in `BETRIEB_ANNAHMEN` (`src/betrieb/annahmen.ts`). The user confirmed
-the outline of the plan on 16.11.2026; what was added during implementation and review of E4 is still to be confirmed,
-unless it is noted here as confirmed.
+the outline of the plan on 16.11.2026; what was added during implementation and review of E4 he confirmed by 29.11.2026
+(last in round 14).
 
 - **Area “Parallel slalom”** (`parallel`; on a German scoreboard “Parallel-Slalom”) after the courses,
   as soon as anyone races in a class up to 5 or a heat is locked (`src/betrieb/folge.ts`).
@@ -480,10 +480,10 @@ unless it is noted here as confirmed.
   not even the final after the small final: since 21.11.2026 the small final is an item of its own (`runde:small`)
   before the final (`runde:final`); after it, “Begin Final” is pressed. The scoreboard shows “Small final ·
   Attempt 1” or “Final · Attempt 1” (view version 6).
-- Operation is possible as soon as a heat is locked – regardless of the lock of the interleaving (still to be
-  confirmed; the answer of 24.11.2026 concerns only beginning).
+- Operation is possible as soon as a heat is locked – regardless of the lock of the interleaving (confirmed
+  29.11.2026; the answer of 24.11.2026 concerned only beginning).
 - **The heats run per class on their own** (semi-finals, finals and re-runs are locked per class;
-  `parallelRundenFuerSich`, still to be confirmed): a start is “to be made up” only if a start of the same heat
+  `parallelRundenFuerSich`, confirmed 29.11.2026): a start is “to be made up” only if a start of the same heat
   behind it has already been shown. A re-run that is locked while the semi-finals are running thus comes up after
   “Begin … – Re-run”; the semi-finals of a class that are locked only during the finals of another class are
   released immediately. Heats are run in their order, but a pair in the boat first runs its other attempt. As the
@@ -512,7 +512,7 @@ unless it is noted here as confirmed.
   smaller together. “previous” names the two numbers in the order of the sides on the scoreboard. The position is
   part of the public view (also for remote scoreboards), not of the spectator list; start release, starting order and
   spectator list keep A before B (`BETRIEB_ANNAHMEN.parallelAnordnungNurTafel`, interpreted during implementation,
-  still to be confirmed). English after the rulebook, German as a setting (“Vorlauf · 2. Versuch”, “Parcours A”).
+  confirmed 27.11.2026). English after the rulebook, German as a setting (“Vorlauf · 2. Versuch”, “Parcours A”).
   The joint scoreboard takes in the parallel slalom by itself only once a heat has begun; “Separate display board”
   opens `#/anzeige/parallel`.
 - **Start release:** “Begin Preliminary heat” (or the next heat), “Next start”, “Back”, message,
@@ -541,8 +541,8 @@ of the same heat once more after the O.O.D. has confirmed a technical breakdown.
 called “Repeat”, never “Re-run”. The general part – “Repeat pending”, “No repeat after all”, paper, history – is
 described in [funktionen.md](funktionen.md#start-release), how to operate it in
 [betrieb.md](betrieb.md#start-release-scoreboard-and-spectator-list). The interpretations are kept with dates in
-`BETRIEB_ANNAHMEN` (WHP1–WHP6); interpreted during implementation, still to be confirmed – above all whether there
-should be a default for which boats repeat.
+`BETRIEB_ANNAHMEN` (WHP1–WHP6); interpreted during implementation, confirmed 29.11.2026 – including that there is
+no default for which boats repeat: the race management chooses every time.
 
 - **Triggering:** “Repeat (breakdown) …” at the start release of the parallel slalom, at the operating computer or on
   the paired start release phone. The list shows the pairs already shown in the heats under way, the one shown last

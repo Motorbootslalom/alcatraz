@@ -12,7 +12,7 @@ describe('liesDatum', () => {
     }
   })
 
-  // Plan Sprachen 28.11.2026 (A-4, noch zu bestätigen): die Schreibweisen der neuen Sprachen, in jeder Oberfläche.
+  // Plan Sprachen 28.11.2026 (A-4, bestätigt R15-02): die Schreibweisen der neuen Sprachen, in jeder Oberfläche.
   it('liest den Punkt am Ende (hr, lv), Leerzeichen nach den Punkten (cs, sk) und das Jahr zuerst mit Punkten (hu)', () => {
     for (const text of ['01.12.2019.', '1.12.2019.', '1. 12. 2019.', '1. 12. 2019', '2019. 12. 01.', '2019.12.01', '2019.12.1.', ' 2019. 12. 1 ']) {
       expect(liesDatum(text), text).toEqual({ art: 'ok', iso: '2019-12-01' })

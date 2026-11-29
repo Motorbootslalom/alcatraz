@@ -1004,14 +1004,20 @@ describe('Liste abschließen (W3.4, F7/F8)', () => {
     const { w } = await mitCode(r.h, [{ art: 'liste', liste: STEG, teil: 'an' }])
     await bis(() => r.state.value.wkr.listen[STEG]?.modus === 'digital')
     const s = r.zeige()
-    // Anlegen nachlaufend (T2): erst nach dem nächsten Start; der dann im Boot zählt für den Abschluss nicht (T9).
-    r.zeige()
+    // Anlegen nachlaufend (T2): erst nach dem nächsten Start.
+    const s2 = r.zeige()
     await zeigt(() => w.find('[data-teil="karte"]').exists())
     await klick(w, '[data-action="haupt"]')
     await bis(() => !!werte(r.state.value, s.starter)['erfasst.an@steg'])
+    // „Lauf 2 beginnen“ beendet Lauf 1 organisatorisch: Auch der Start im Boot ist zurück und kommt ins Anlegen – der
+    // Abschluss ginge sonst an ihm vorbei (WKR_ANNAHMEN.verspaetetImBoot, Prüfbefund 29.11.2026).
+    r.dispatch({ type: 'BETRIEB_BEGINNEN', bereich: P1, punkt: 'lauf:2' })
+    await zeigt(() => taktFrei(w) && startNr(w) === s2.startNr)
+    await klick(w, '[data-action="haupt"]')
+    await bis(() => !!werte(r.state.value, s2.starter)['erfasst.an@steg'])
     await oeffneAbschlussUeberBand(w, r.dispatch)
     expect(w.find('[data-teil="abschluss-teil"]').text()).toBe('Nur dein Teil: Anlegen')
-    expect(w.find('[data-teil="summe"]').text()).toBe('1 abgeschickt')
+    expect(w.find('[data-teil="summe"]').text()).toBe('2 abgeschickt')
     await w.find('input[data-feld="wkr-name"]').setValue('Muster WKR')
     await klick(w, '[data-action="abschluss-senden"]')
     await bis(() => !!r.state.value.wkr.abschluss[STEG]?.['lauf:1|an'])

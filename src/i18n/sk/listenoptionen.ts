@@ -24,7 +24,7 @@ export default {
   'wkr.languageAllParallel': '„Nastaviť všetky na …“ platí pre obe tabuľky, aj pre dráhu A a B.',
   // Sätze ohne Aufzählung genau zweier Sprachen (Plan Sprachen §1.5, 28.11.2026): Das Regelwerk kann mehr anbieten.
   // Ausnahme Aushang der Codes: eigene Sprache unter Einstellungen → Listen (SP-01, Nutzer 28.11.2026).
-  'wkr.languageNote': 'Pri každom mene je jazyk jeho hárku ako krátky kód, dvojjazyčne s „+EN“ (napr. SK+EN): pre každý zoznam a trať, pretože na každej trati sedí vlastná skupina, a pre všetky triedy a pokusy. Predvolený je jazyk pravidiel ({language}); ostatné zoznamy sa tlačia v ňom – okrem prehľadu kódov, ak má v Nastaveniach → Zoznamy vlastný jazyk.',
+  'wkr.languageNote': 'Pri každom mene je jazyk jeho hárku ako krátky kód, dvojjazyčne s „+EN“ (napr. SK+EN): pre každý zoznam a trať, pretože na každej trati sedí vlastná skupina, a pre všetky triedy a pokusy. Predvolený je jazyk pravidiel ({language}); ostatné zoznamy sa tlačia v ňom – okrem sprievodiek a prehľadu kódov, ktorých jazyk sa nastavuje v Nastaveniach → Zoznamy.',
   'wkr.parallel.title': 'Paralelný slalom: dráha A a B',
   'wkr.parallel.intro': 'Kto v paralelnom slalome sedí pri ktorom hárku – pre každú dráhu čas, mólo a trať. Jazyk hárku je pri mene, pre každú dráhu a zoznam – oddelene od manévrovania.',
 
@@ -64,7 +64,7 @@ export default {
   'listopt.origin': 'Príslušnosť na zoznamoch jazdcov',
   'listopt.note': 'Výsledkové listiny uvádzajú príslušnosť ako skratku, ak je zadaná. Bez skratky sa uvádza celý názov.',
   'listopt.language': 'Jazyk zoznamov',
-  'listopt.language.rule': 'Všetky zoznamy sa tlačia v jazyku pravidiel {rulebook}: {language} – bez ohľadu na jazyk rozhrania. To platí pre zoznamy jazdcov, zoznamy hmotností, zoznam pre nástup na mólo, výsledkové listiny, sprievodky a – ak nie je zvolené inak – prehľad kódov.',
+  'listopt.language.rule': 'Všetky zoznamy sa tlačia v jazyku pravidiel {rulebook}: {language} – bez ohľadu na jazyk rozhrania. To platí pre zoznamy jazdcov, zoznamy hmotností, zoznam pre nástup na mólo, výsledkové listiny a – ak nie je zvolené inak – prehľad kódov.',
   'listopt.language.sheets': 'Pri hárkoch rozhodcov sa dá jazyk zvoliť pre každý hárok a trať – ktorýkoľvek jazyk pravidiel, aj dvojjazyčne s angličtinou:',
   'listopt.language.sheetsFixed': 'Aj hárky rozhodcov sa tlačia v tomto jazyku: pravidlá majú svoje texty len v ňom.',
   // Sprache des Aushangs der Codes (SP-01, Nutzer 28.11.2026); „code notice“ wie lists.kind.codes – „prehľad kódov“: das Blatt,
@@ -72,6 +72,9 @@ export default {
   'listopt.codes.sprache': 'Jazyk prehľadu kódov',
   'listopt.codes.sprache.regelwerk': 'podľa pravidiel ({language})',
   'listopt.codes.sprache.hint': 'Prehľad kódov visí pri móle pre jazdcov a rozhodcov – podľa želania v národnom jazyku, samostatne alebo s angličtinou, a rovnako aj v súhrne výsledkov. Výsledkové listiny, zoznamy jazdcov a zoznamy hmotností zostávajú v jazyku pravidiel.',
+  'listopt.runsheet.sprache': 'Jazyk sprievodiek',
+  'listopt.runsheet.sprache.oberflaeche': 'podľa rozhrania ({language})',
+  'listopt.runsheet.sprache.hint': 'Sprievodky zostávajú pri spracovaní výsledkov a nevyvesujú sa: ak nie je zvolené inak, tlačia sa v jazyku rozhrania, ak ho pravidlá ponúkajú, inak v jazyku pravidiel. Zvoliť možno ktorýkoľvek jazyk pravidiel.',
   // Laufzettel = „sprievodka“ (Glossar checklist); Einzahl, weil der Stamm „sprievodk“ den Genitiv Plural
   // („sprievodiek“) nicht trifft.
   'listopt.runsheet': 'Rozloženie sprievodky',

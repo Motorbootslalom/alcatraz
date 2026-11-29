@@ -76,7 +76,7 @@ export interface UebungsStand {
 }
 
 /**
- * Vorgabe-Regelwerk der Wahl in der Übung nach der Gerätesprache (A-21, SG5, 28.11.2026, noch zu bestätigen): das
+ * Vorgabe-Regelwerk der Wahl in der Übung nach der Gerätesprache (A-21, SG5, 28.11.2026, bestätigt R15-14): das
  * erste, dessen Listen in ihr stehen (Deutsch → DM), sonst das erste, das sie anbietet, sonst dasselbe für die Sprachen
  * der Rückfall-Kette (SPRACH_ANNAHMEN.rueckfall: Englisch → UIM). Eine tschechische Oberfläche übt so die UIM – heute
  * englisch, mit Phase B tschechisch.

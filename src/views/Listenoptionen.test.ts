@@ -188,11 +188,12 @@ describe('Listen: Aushang der Codes in einer Landessprache (SP-01, Nutzer 28.11.
     expect(g.hinweise).toContain('Trestné sekundy se přičítají k ujetému času.')
     // Kein Englisch auf dem einsprachigen Blatt (außer Namen wie „UIM Circuit Rulebook“ in der Quelle).
     expect([g.titel, ...g.ueberschriften, ...g.gruppen.flatMap((x) => x.rows.map((r) => r[1])), ...g.disq.map((d) => d[1])].join(' ')).not.toMatch(/penalties|Did not start|Penalty/)
-    // Der Aushang hat seine eigene Sprache: Starter- und Wertungslisten, Laufzettel bleiben in der des Regelwerks.
+    // Der Aushang hat seine eigene Sprache: Starter- und Wertungslisten bleiben in der des Regelwerks, die Laufzettel in
+    // ihrer eigenen (R15-01: ohne Wahl die der Oberfläche, hier Deutsch) – nie in der des Aushangs.
     await art(wrapper, 'starter')
     expect(wrapper.find('.sheet-cols th').text()).toBe('No.')
     await art(wrapper, 'laufzettel')
-    expect(wrapper.find('.laufzettel .lz-lauf').text()).toBe('Attempt 1')
+    expect(wrapper.find('.laufzettel .lz-lauf').text()).toBe('1. Lauf')
     wrapper.unmount()
   })
 
@@ -268,7 +269,7 @@ describe('Listen: Sprache nach dem Regelwerk, unabhängig von der Oberfläche', 
   // Die Spaltenköpfe der ersten Liste (je Parcours gibt es eine).
   const koepfe = (wrapper: VueWrapper) => wrapper.find('.sheet-cols').findAll('th').map((th) => th.text())
 
-  it('UIM, Oberfläche deutsch: Startliste, Laufzettel, Wertungsliste und – ohne eigene Wahl – die Bögen sind englisch', async () => {
+  it('UIM, Oberfläche deutsch: Startliste, Wertungsliste und – ohne eigene Wahl – die Bögen sind englisch; der Laufzettel folgt der Oberfläche', async () => {
     lade(store, { regelwerk: 'uim-2026', showBirthdate: true })
     zeit(store, 1, 'id-4-1', '70')
     const wrapper = listen(store)
@@ -277,9 +278,10 @@ describe('Listen: Sprache nach dem Regelwerk, unabhängig von der Oberfläche', 
     expect(koepfe(wrapper)).toEqual(['No.', 'Surname', 'First name', 'Club', 'Date of birth', 'Class'])
     // Geburtsdatum wie in Regel 960 Pkt. 3.7: „Date of birth (day/month/year)“.
     expect(wrapper.find('.sheet-table tbody td:nth-child(5)').text()).toMatch(/^0\d\/05\/2014$/)
+    // Der Laufzettel bleibt bei der Auswertung: ohne Wahl in der Sprache der Oberfläche (R15-01, Nutzer 29.11.2026).
     await art(wrapper, 'laufzettel')
-    expect(wrapper.find('.laufzettel .lz-titel').text()).toBe('Checklist · Hafenpokal 2026')
-    expect(wrapper.find('.laufzettel .lz-lauf').text()).toBe('Attempt 1')
+    expect(wrapper.find('.laufzettel .lz-titel').text()).toBe('Laufzettel · Hafenpokal 2026')
+    expect(wrapper.find('.laufzettel .lz-lauf').text()).toBe('1. Lauf')
     await art(wrapper, 'ergebnis')
     expect(wrapper.find('.ergebnis-blatt .erg-spaltenkopf th').text()).toBe('Rank.')
     expect(wrapper.find('.ergebnis-blatt .erg-kopf-klasse').text()).toBe('Class 4')
@@ -312,12 +314,16 @@ describe('Listen: Sprache nach dem Regelwerk, unabhängig von der Oberfläche', 
     expect(titel).toContain('Steg')
     expect(titel).toContain('Time')
     expect(titel).toContain('Gate 1 / 3 / 5')
-    // Der Laufzettel nennt die Listen in der Sprache des Regelwerks, nicht „Zeit / Time“.
+    // Der Laufzettel nennt die Listen in SEINER Sprache (R15-01: ohne Wahl die der Oberfläche), nie „Zeit / Time“.
     await art(wrapper, 'laufzettel')
-    const namen = wrapper.findAll('.lz-vorn .lz-je-seite .lz-text').map((x) => x.text())
-    expect(namen.length).toBeGreaterThan(0)
-    expect(namen[0]).toBe('Time')
-    expect(namen.filter((n) => /Zeit|Tor|Steg/.test(n))).toEqual([])
+    const namen = () => wrapper.findAll('.lz-vorn .lz-je-seite .lz-text').map((x) => x.text())
+    expect(namen().length).toBeGreaterThan(0)
+    expect(namen()[0]).toBe('Zeit')
+    expect(namen().filter((n) => /Time|Gate|Pontoon/.test(n))).toEqual([])
+    store.dispatch({ type: 'SET_LAUFZETTEL_SPRACHE', sprache: 'en' })
+    await nextTick()
+    expect(namen()[0]).toBe('Time')
+    expect(namen().filter((n) => /Zeit|Tor|Steg/.test(n))).toEqual([])
     wrapper.unmount()
   })
 
@@ -519,7 +525,7 @@ describe('Einstellungen: Listenoptionen', () => {
     expect(wrapper.find('#wkr-einteilung [data-hinweis="wkr-sprache"]').text()).toContain('zweisprachig mit „+EN“')
     // Seit der eigenen Sprache des Code-Aushangs (SP-01, Nutzer 28.11.2026) stehen nicht mehr ALLE übrigen Listen in
     // der Sprache des Regelwerks – der Hinweis nennt die Ausnahme und wo sie gewählt wird.
-    expect(wrapper.find('#wkr-einteilung [data-hinweis="wkr-sprache"]').text()).toContain('außer dem Aushang der Codes')
+    expect(wrapper.find('#wkr-einteilung [data-hinweis="wkr-sprache"]').text()).toContain('außer den Laufzetteln und dem Aushang der Codes')
     expect(wrapper.find('#wkr-einteilung [data-hinweis="wkr-sprache"]').text()).toContain('Einstellungen → Listen')
     expect(wrapper.find('#wkr-einteilung [data-hinweis="wkr-sprache"]').text()).not.toContain('immer in ihr')
     const zeile =(parcours: string, liste: string) => wahl(parcours, liste).element.closest('tr')!.querySelector('th[scope="row"]')!.textContent

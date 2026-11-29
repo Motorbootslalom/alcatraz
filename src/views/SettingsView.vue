@@ -9,7 +9,7 @@ import { downloadText, filename, makeFile, parseFile, type FileKind } from '../p
 import { loadLegacyVerzahnung } from '../persistenz/storage'
 import { BESCHRIFTUNGEN, sollgewichtOf } from '../config/catalog'
 import { AUSGLEICH_STUFE_MAX, AUSGLEICH_STUFE_MIN, AUSGLEICH_STUFEN, gewichtText, parseAusgleichStufe } from '../domain/gewicht'
-import { codesSprachen, laenderKuerzelFuer, regelwerkSprache, tafelSprachen, waehlbar } from '../lib/listensprache'
+import { codesSprachen, laenderKuerzelFuer, laufzettelSprachen, laufzettelSpracheFuer, regelwerkSprache, tafelSprachen, waehlbar } from '../lib/listensprache'
 import { useEvent } from '../lib/event'
 import { pruefeKlassen } from '../import/klassenPruefung'
 import { useKonfig } from '../lib/konfig'
@@ -25,7 +25,7 @@ import { verlustBeimErsetzen } from '../lib/eingabenVerlust'
 import { formatDateTime, sprachName, t, tn, locale } from '../i18n'
 import { adresse, sprungziel } from '../lib/router'
 import { starterfeldFest } from '../lib/eingaben'
-import type { AnzeigeEinstellungen, AnzeigeNamen, AnzeigeSprache, ClassId, CodesSprache, OriginStyle, ErgebnisFassung, ErgebnisNamen, LaufzettelLayout, ParallelAnordnung, WkrGemeinsamFolge } from '../types'
+import type { AnzeigeEinstellungen, AnzeigeNamen, AnzeigeSprache, ClassId, CodesSprache, OriginStyle, ErgebnisFassung, ErgebnisNamen, LaufzettelLayout, LaufzettelSprache, ParallelAnordnung, WkrGemeinsamFolge } from '../types'
 import { bereicheZumStand } from '../betrieb/folge'
 import { messungen, messwerteAlsVorgabe, startabstandZeilen, type StartabstandZeile } from '../betrieb/prognose'
 import { BETRIEB_ANNAHMEN } from '../betrieb/annahmen'
@@ -278,6 +278,15 @@ const listenSprache = computed(() => regelwerkSprache(state.value.regelwerk))
 // anbietet, gilt nicht (codesSpracheFuer): Die Auswahl zeigt dann „wie das Regelwerk“, der Stand behält sie.
 const codesWahlen = computed<CodesSprache[]>(() => ['regelwerk', ...codesSprachen(state.value.regelwerk)])
 const codesSpracheWahl = computed<CodesSprache>(() => (codesWahlen.value.includes(state.value.codesSprache) ? state.value.codesSprache : 'regelwerk'))
+// Sprache der Laufzettel (R15-01, Nutzer 29.11.2026: „Die Laufzettel würde ich in der default die UI Sprache nehmen und
+// ansonsten auswählbar.“): „wie die Oberfläche“ (in Klammern, was das gerade ergibt) und jede Einzelsprache des Regelwerks
+// (lib/listensprache.ts laufzettelSprachen). Zu sehen wie die des Aushangs nur, wo das Regelwerk mehr als eine Sprache
+// anbietet; eine gemerkte, nicht angebotene zeigt die Auswahl als „wie die Oberfläche“, der Stand behält sie.
+const laufzettelWahlen = computed<LaufzettelSprache[]>(() => ['oberflaeche', ...laufzettelSprachen(state.value.regelwerk)])
+const laufzettelSpracheWahl = computed<LaufzettelSprache>(() =>
+  laufzettelWahlen.value.includes(state.value.laufzettelSprache) ? state.value.laufzettelSprache : 'oberflaeche',
+)
+const laufzettelOberflaeche = computed(() => laufzettelSpracheFuer({ regelwerk: state.value.regelwerk }, locale.value))
 // Gemeinsame Bögen mehrerer Klassen (lib/wkrListen.ts gemeinsameBoegen): bei der Clubmeisterschaft immer, bei einer
 // Meisterschaft auf Wunsch (R11-03, 26.11.2026). Sie teilen sich die Leerzeilen je Seite (lib/bogen.ts): mit „Papier
 // sparen“ und, seit 24.11.2026, immer, wenn die Klassen in der Startfolge stehen – dort gibt es kein Ende einer Klasse.
@@ -495,6 +504,25 @@ function takeLegacy() {
         </select>
       </div>
       <p class="note" style="flex: 1; min-width: 220px; margin: 0">{{ t('listopt.codes.sprache.hint') }}</p>
+    </div>
+
+    <!-- Sprache der Laufzettel (R15-01): ebenso nur, wo das Regelwerk mehr als eine Sprache anbietet. -->
+    <div v-if="spracheWaehlbar" class="row" style="align-items: flex-end; gap: 20px; margin-top: 12px">
+      <div class="field" style="min-width: 240px">
+        <label :for="`${id}-laufzettel-sprache`">{{ t('listopt.runsheet.sprache') }}</label>
+        <select
+          :id="`${id}-laufzettel-sprache`"
+          class="input"
+          data-feld="laufzettel-sprache"
+          :value="laufzettelSpracheWahl"
+          @change="dispatch({ type: 'SET_LAUFZETTEL_SPRACHE', sprache: ($event.target as HTMLSelectElement).value as LaufzettelSprache })"
+        >
+          <option v-for="s in laufzettelWahlen" :key="s" :value="s">
+            {{ s === 'oberflaeche' ? t('listopt.runsheet.sprache.oberflaeche', { language: sprachName(laufzettelOberflaeche) }) : sprachName(s) }}
+          </option>
+        </select>
+      </div>
+      <p class="note" style="flex: 1; min-width: 220px; margin: 0">{{ t('listopt.runsheet.sprache.hint') }}</p>
     </div>
 
     <!-- Laufzettel: wie im Prototyp eine Zeile je Seite, oder dichter eine Zeile je Liste. -->

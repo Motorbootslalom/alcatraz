@@ -227,6 +227,10 @@ function normalisiereBereich(raw: unknown): BereichBetrieb | null {
     vorziehen: typeof b.vorziehen === 'boolean' ? b.vorziehen : BETRIEB_ANNAHMEN.vorziehenVorgabe,
     meldung: meldungWert(b.meldung),
   }
+  // Beginn-Zeiten nur begonnener Punkte und nur als Zahl (verspätete Starter, Prüfbefund 29.11.2026).
+  const roh = b.beginn && typeof b.beginn === 'object' && !Array.isArray(b.beginn) ? (b.beginn as Record<string, unknown>) : {}
+  const beginn = Object.fromEntries(bereich.begonnen.flatMap((p) => (typeof roh[p] === 'number' && Number.isFinite(roh[p]) ? [[p, roh[p]]] : [])))
+  if (Object.keys(beginn).length > 0) bereich.beginn = beginn
   // „Wiederholung offen“ (R11-11) nur für Starts, deren letzter gezeigter Versuch abgebrochen ist.
   const wiederholung = refListe(b.wiederholung).filter((k) => wartetAufWiederholung(bereich, k))
   if (wiederholung.length > 0) bereich.wiederholung = wiederholung
@@ -369,7 +373,9 @@ export function wendeBetriebAn(state: AppState, action: BetriebAenderung & { zei
       if (!bereichFest(state, action.bereich) || !programm(state, action.bereich).includes(action.punkt)) return state
       const b = betriebVon(state, action.bereich)
       if (b.begonnen.includes(action.punkt)) return state
-      const begonnen = { ...b, begonnen: [...b.begonnen, action.punkt] }
+      // Die Zeit des Beginns (Prüfbefund 29.11.2026, BereichBetrieb.beginn): verspätete Starter auf den WKR-Listen.
+      const beginn = typeof action.zeit === 'number' ? { beginn: { ...b.beginn, [action.punkt]: action.zeit } } : {}
+      const begonnen = { ...b, ...beginn, begonnen: [...b.begonnen, action.punkt] }
       // Fehlt ein Boot noch und rücken die anderen Klassen vor, gilt das auch im neuen Punkt (V-5).
       if (!b.vorziehen || b.ausgesetzt.length === 0) return mitBereich(state, action.bereich, begonnen)
       const l = lage(mitBereich(state, action.bereich, begonnen), action.bereich)

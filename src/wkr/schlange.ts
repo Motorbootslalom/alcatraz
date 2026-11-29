@@ -1,11 +1,11 @@
 import type { AppState, BereichBetrieb, ClassId, PaarSeite, StartRef, WkrListe, WkrPause, WkrPunkt } from '../types'
 import type { Konfig } from '../config/konfig'
-import { abbruecheVon, betriebVon, giltAuf, istParallel, lage, liesRef, wiederholtNur, type FolgeEintrag } from '../betrieb/folge'
+import { abbruecheVon, betriebVon, giltAuf, istParallel, lage, liesRef, spaetereBeginne, wiederholtNur, type FolgeEintrag } from '../betrieb/folge'
 import { konfigVon } from '../state/reducer/gemeinsam'
 import { erfasstKennung, felderJeKennung, werteVon, type Feld, type ListenTeil } from '../lib/eingaben'
 import { nichtGestartet } from '../lib/erfassung'
 import { parallelListen } from '../lib/parallelBogen'
-import { abschlussPapier, istAbgeschlossen, punktVonRef, TEILE } from './abschluss'
+import { abgeschlossenSeit, abschlussPapier, punktVonRef, TEILE } from './abschluss'
 import { WKR_ANNAHMEN } from './annahmen'
 import { listenKennung, startAufListe, teileVon, teilHaken, type Liste } from './liste'
 import { listenSeite } from './versuch'
@@ -53,26 +53,45 @@ function inPause(pausen: Pausen, zeit: number): boolean {
 }
 
 /**
+ * Ist ein Start dieses Punkts, gezeigt bei `zeit` (bzw. noch nicht gezeigt), ein verspäteter Gast? Er wurde gezeigt,
+ * nachdem ein SPÄTERER Punkt begonnen hatte (betrieb/folge.ts spaetereBeginne; gleiche Zeit zählt als danach) – der
+ * Lauf 1 eines Verspäteten in Lauf 2. Prüfbefund 29.11.2026: vorher reichte das Zeigen irgendeines Starts eines
+ * späteren Punkts, also auch eines gezielt vorgezogenen (B-5) – dann war jeder gewöhnliche Start danach Gast.
+ */
+type Gast = (punkt: WkrPunkt, zeit: number | undefined) => boolean
+
+/**
  * Was für einen Teil (bzw. die ganze Liste) gilt: aktiv?, Pausen, P und die abgeschlossenen Punkte. Pausen und P der
  * ganzen Liste gelten für jeden Teil; dazu die eigenen des Teils (WKR_ANNAHMEN.pauseJeTeil) und die Starts, die mit
  * einem Abschluss („Rest auf Papier“) aufs Papier gingen – sie und der abgeschlossene Punkt fehlen in der Schlange.
  */
-function rahmen(stand: AppState, kennung: string, eintrag: WkrListe, teil: ListenTeil | undefined, geteilt: boolean) {
+function rahmen(stand: AppState, kennung: string, eintrag: WkrListe, teil: ListenTeil | undefined, geteilt: boolean, gast: Gast = () => false) {
   const eigen = teil !== undefined ? eintrag.teile?.[teil] : undefined
   const aktiv = eintrag.status === 'aktiv' && (eigen?.status ?? 'aktiv') === 'aktiv'
   const pausen: Pausen = [...eintrag.pausen, ...(eigen?.pausen ?? [])]
   const papier = new Set([...pausen.flatMap((p) => p.papier), ...abschlussPapier(stand.wkr, kennung, teil)])
-  const zu = (punkt: WkrPunkt) => istAbgeschlossen(stand.wkr, kennung, punkt, teil, geteilt)
+  /**
+   * Ist der Punkt für diesen Start zu? Nicht für einen Gast (siehe {@link Gast}), der erst NACH dem Abschluss gezeigt
+   * wurde bzw. noch nicht gezeigt ist (`vorab`): der Lauf 1 eines verspäteten Starters am Ende von Lauf 2 (Nutzer
+   * 29.11.2026, WKR_ANNAHMEN.verspaetetNachAbschluss) – den hatte der Abschluss nicht vor sich. Ein gewöhnlicher Start
+   * eines zu früh abgeschlossenen Laufs bleibt draußen (Prüfbefund W1, 21.11.2026).
+   */
+  const zu = (punkt: WkrPunkt, zeit: number | undefined) => {
+    const seit = abgeschlossenSeit(stand.wkr, kennung, punkt, teil, geteilt)
+    if (seit === null) return false
+    return !(WKR_ANNAHMEN.verspaetetNachAbschluss && (zeit === undefined || zeit > seit) && gast(punkt, zeit))
+  }
   /**
    * Gehört der (gezeigte, bei `zeit`) Start in diesem Rahmen noch digital erfasst? `wiederholung`: Er ist die Wiederholung
    * nach einem Ausfall (R11-11) – sie kommt auch in einem schon abgeschlossenen Punkt (Prüfbefund 27.11.2026,
    * BETRIEB_ANNAHMEN.wiederholungAbschlussBleibt): Fiel der letzte Start eines Laufs hinter Tor 1 aus und hatte Tor 1
    * schon abgeschlossen, bekäme das Gerät die Wiederholung sonst nie (und mit „Druck nach Modus“ fehlte oft auch der
    * Bogen). Ihre Zeile wird dort ein Vorschlag „abgeschlossen“ (state/reducer/wkr.ts WKR_ZEILEN). Was der Abschluss mit
-   * „Rest auf Papier“ nannte, bleibt Papier (`papier`).
+   * „Rest auf Papier“ nannte, bleibt Papier (`papier`). Ebenso seit 29.11.2026 ein Gast, der erst nach dem Abschluss
+   * gezeigt wurde (siehe `zu`).
    */
   const offen = (s: SchlangenStart, zeit: number | undefined, wiederholung = false) =>
-    aktiv && !papier.has(s.key) && (wiederholung || !zu(s.punkt)) && (zeit === undefined || !inPause(pausen, zeit))
+    aktiv && !papier.has(s.key) && (wiederholung || !zu(s.punkt, zeit)) && (zeit === undefined || !inPause(pausen, zeit))
   return { aktiv, offen }
 }
 
@@ -124,7 +143,10 @@ export function schlange(stand: AppState, liste: Liste, teil?: ListenTeil, optio
   const geteilt = !!teileVon(liste.typeId)
   // Je Teil ein Rahmen – bei einer geteilten Liste ohne Teil beide, sonst einer (Teil bzw. ganze Liste).
   const rahmenTeile: (ListenTeil | undefined)[] = geteilt && teil === undefined ? [...TEILE] : [teil]
-  const rahmenJe = rahmenTeile.map((t) => ({ t, r: rahmen(stand, kennung, eintrag, t, geteilt) }))
+  // Die Beginn-Zeiten erst, wenn ein abgeschlossener Punkt nach einem Gast fragt.
+  let beginne: ((punkt: string) => number[]) | undefined
+  const gast: Gast = (punkt, zeit) => (beginne ??= spaetereBeginne(stand, liste.bereich))(punkt).some((z) => zeit === undefined || z <= zeit)
+  const rahmenJe = rahmenTeile.map((t) => ({ t, r: rahmen(stand, kennung, eintrag, t, geteilt, gast) }))
   if (!rahmenJe.some((x) => x.r.aktiv)) return []
   const konfig = konfigVon(stand)
   const { lies, erledigt } = leser(stand, konfig, liste)
@@ -206,10 +228,20 @@ export function hatVorab(typeId: string): boolean {
 /**
  * Der Start „Im Boot“ eines Bereichs (Kennung), solange sein Boot noch fährt (WKR_ANNAHMEN.stegAnlegenNachlaufend): der
  * zuletzt gezeigte, solange in seinem Punkt noch ein Start aussteht – frei, zurückgestellt, Wiederholung offen (R11-11),
- * „Boot fehlt“ (ausgesetzte Klasse) oder nachzuholen; nie ein abgebrochener Versuch. Prüfbefund 21.11.2026: vorher zählte nur `frei`; war der letzte freie Start eines Punkts
+ * „Boot fehlt“ (ausgesetzte Klasse) oder nachzuholen – oder sonst ein Start frei ist (VS3, unten); nie ein abgebrochener
+ * Versuch und nie, wenn seit seinem Zeigen ein späterer Punkt begonnen wurde. Prüfbefund 21.11.2026: vorher zählte nur
+ * `frei`; war der letzte freie Start eines Punkts
  * gezeigt und ein anderer zurückgestellt, stand das fahrende Boot schon im Anlegen. Steht in seinem Punkt nichts mehr
  * aus (letzter Start eines Laufs, auch wenn er auf der Tafel stehen bleibt), gilt er als zurück; `null` = keiner im
  * Boot. Den Rückstand vor „Nächster Start“ nimmt das Anlegen des Starts auf der Tafel trotzdem nie (wkr/lage.ts, T2).
+ * Verspätete Starter (Nutzer 29.11.2026, WKR_ANNAHMEN.verspaetetImBoot): Ist noch ein Start frei – etwa der Lauf 1 eines
+ * Verspäteten am Ende von Lauf 2 –, folgt ein „Nächster Start“ ohnehin; erst der schickt das Boot zum Anlegen. Aber
+ * „Lauf 2 beginnen“ nach seinem Zeigen beendet seinen Lauf organisatorisch: Er ist zurück (betrieb/folge.ts
+ * spaetereBeginne). Prüfbefund 29.11.2026: Sonst machten die Starts von Lauf 2 (frei nach dem Beginn) bzw. ein
+ * zurückgestellter Start von Lauf 1 den letzten Start von Lauf 1 weiter zu einem „Im Boot“; der Abschluss des Anlegens
+ * von Lauf 1 ging ohne Rückfrage (der laufende Punkt ist schon Lauf 2, R6-10) an ihm vorbei, und nach dem nächsten
+ * Zeigen fehlte er auf Gerät, in der Matrix und im Abschluss. Nicht im Parallelslalom (Runden je Klasse für sich: frei
+ * ist fast immer ein Paar einer anderen Runde).
  */
 export function imBoot(stand: AppState, bereich: string): string | null {
   const l = lage(stand, bereich)
@@ -217,8 +249,12 @@ export function imBoot(stand: AppState, bereich: string): string | null {
   if (!l.aktuell || l.aktuell.abgebrochen) return null
   const punkt = punktVonRef(stand, l.aktuell.key)
   if (punkt === null) return null
-  const steht = (e: FolgeEintrag) => e.punkt === punkt && e.key !== l.aktuell!.key
-  return [l.frei, l.zurueckgestellt, l.wiederholung, l.bootFehlt, l.nachzuholen].some((x) => x.some(steht)) ? l.aktuell.key : null
+  const aktuell = l.aktuell
+  const verspaetet = WKR_ANNAHMEN.verspaetetImBoot && !istParallel(bereich)
+  if (verspaetet && spaetereBeginne(stand, bereich)(punkt).some((z) => z >= aktuell.zeit)) return null
+  const steht = (e: FolgeEintrag) => e.punkt === punkt && e.key !== aktuell.key
+  if ([l.frei, l.zurueckgestellt, l.wiederholung, l.bootFehlt, l.nachzuholen].some((x) => x.some(steht))) return aktuell.key
+  return verspaetet && l.frei.some((e) => e.key !== aktuell.key) ? aktuell.key : null
 }
 
 /** Die nächsten freien Starts des Bereichs, die am Vorsteg schon zu sehen sind (Am Steg + Vor Steg der Anzeige). */

@@ -5,7 +5,7 @@ import { SCHEMA_VERSION, type AppState, type ParallelRunde } from '../types'
 import { fahreRunde, parallelStarter, testLogo, testSvgLogo, uimParallelStand } from '../testHilfen'
 import { configFor } from '../config/konfig'
 import { klassenStand } from '../lib/parallelStage'
-import { bietetAn, codesSpracheFuer, wkrSpracheFuer } from '../lib/listensprache'
+import { bietetAn, codesSpracheFuer, laufzettelSpracheFuer, wkrSpracheFuer } from '../lib/listensprache'
 
 describe('migrate', () => {
   it('Beispiel-Starterfeld: fehlt in älteren Ständen, gilt nur mit Startern', () => {
@@ -202,6 +202,16 @@ describe('migrate: Listenoptionen (Seitenaufteilung, Bojen-Seiten, Sprache)', ()
     expect(migrate({ starters: [], wkrMeisterschaftGemeinsam: 'gleich' })!.wkrMeisterschaftGemeinsam).toBe('gleich')
     expect(migrate({ starters: [], wkrMeisterschaftGemeinsam: 'alle' })!.wkrMeisterschaftGemeinsam).toBe('alle')
     expect(migrate({ starters: [], wkrMeisterschaftGemeinsam: true })!.wkrMeisterschaftGemeinsam).toBe('aus')
+  })
+
+  it('Sprache der Laufzettel (R15-01, 29.11.2026): fehlt oder unbrauchbar = wie die Oberfläche; eine nicht angebotene bleibt', () => {
+    expect(migrate({ starters: [] })!.laufzettelSprache).toBe('oberflaeche')
+    for (const sprache of ['oberflaeche', 'cs', 'ar', 'en', 'de']) expect(migrate({ starters: [], regelwerk: 'uim-2026', laufzettelSprache: sprache })!.laufzettelSprache).toBe(sprache)
+    for (const unbrauchbar of ['fr', 'cs+en', 'regelwerk', 7, null, { sprache: 'cs' }]) expect(migrate({ starters: [], laufzettelSprache: unbrauchbar })!.laufzettelSprache, String(unbrauchbar)).toBe('oberflaeche')
+    // Unter der DM bleibt die Wahl im Stand, gilt aber nicht: Der Zettel steht deutsch.
+    const dm = migrate({ starters: [], regelwerk: 'dm-2026', laufzettelSprache: 'cs' })!
+    expect(dm.laufzettelSprache).toBe('cs')
+    expect(laufzettelSpracheFuer(dm, 'en')).toBe('de')
   })
 
   it('Sprache des Code-Aushangs (SP-01, 28.11.2026): fehlt oder unbrauchbar = wie das Regelwerk; eine nicht angebotene bleibt', () => {

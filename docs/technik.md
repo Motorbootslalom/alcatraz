@@ -86,7 +86,7 @@ Was Auswerter davon sehen und tun müssen, steht in [betrieb.md](betrieb.md).
 
 - `scripts/offline-sw.js` ist der Service Worker, von Hand geschrieben, ohne Workbox.
   Eine Strategie: das Programm vorab, mit Prüfsumme je Datei, ein Cache je Fassung.
-  Einzige Ausnahme (SP-16, 29.11.2026, noch zu bestätigen): Die Ein-Datei-Fassung `alcatraz.html` steht in der Liste
+  Einzige Ausnahme (SP-16, 29.11.2026, bestätigt): Die Ein-Datei-Fassung `alcatraz.html` steht in der Liste
   `nachladen` statt `dateien` (`NICHT_VORAB` in `scripts/offline-speicher.ts`) – sie enthält das ganze Programm mit
   allen Sprachen ein zweites Mal. Der Service Worker holt sie beim ersten Abruf aus dem Netz und legt sie in den
   Cache der gültigen Fassung, wenn ihre Prüfsumme zur Liste passt; sonst liefert er sie nur aus.

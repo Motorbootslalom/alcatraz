@@ -77,6 +77,8 @@ export function emptyState(): AppState {
     tor5MitParcours: false,
     zusatzListen: {},
     laufzettelLayout: 'seite',
+    // Die Laufzettel in der Sprache der Oberfläche, soweit das Regelwerk sie anbietet (R15-01, 29.11.2026).
+    laufzettelSprache: SPRACH_ANNAHMEN.laufzettelVorgabe,
     pokal: POKAL_LEER,
     nichtWerten: {},
     dolphinPraefix: 'E',

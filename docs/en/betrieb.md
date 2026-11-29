@@ -35,7 +35,7 @@ The only exception is [device operation](#device-operation) – and even that on
 So that **reloading, a new tab and restarting the browser** also work without a network,
 the Pages version sets up an offline storage for the program on the first visit (service worker).
 After that the whole program – page, program with all languages, styling, images – is on the device.
-It does not load the single-file version in advance (since 29.11.2026, to be confirmed): it contains the program a
+It does not load the single-file version in advance (since 29.11.2026, confirmed): it contains the program a
 second time and would otherwise double what every device loads. Whoever opens or downloads it fetches it once from
 the network; after that it is in the storage as well.
 
@@ -200,6 +200,16 @@ parallel slalom (UIM only): [parallelslalom.md](parallelslalom.md).
     repeat: “Only E01 (Racecourse A)”, “Only E02 (Racecourse B)” or “Repeat both” – the button is the confirmation
     itself. A boat that does not repeat keeps its values and is shown as “–” in the repeat. This is not the re-run
     after a tie. Details: [parallelslalom.md](parallelslalom.md#repeat-after-a-breakdown).
+- **Late drivers** (29.11.2026): attempts 1, 2 and 3 are meant organisationally; when a single driver makes his
+  attempts is up to the starting order in operation. If a driver is missing in attempt 1, “Hold back” – attempt 1 goes
+  on without him, and “Begin attempt 2” works all the same. When he arrives during attempt 2, he makes attempt 2 in his
+  place; “To the end of the attempt” puts his attempt 1 at the end of attempt 2. If it is known beforehand, “Move … after
+  Attempt 2” puts him there at once – he then waits until attempt 2 has begun. Scoreboard, starting order and
+  spectator list show the start as “Attempt 1”; the values belong to attempt 1. On the paper sheet his row in attempt 1
+  stays empty until he has gone. The race official's device skips him in attempt 1 and gets him again at the end of
+  attempt 2; if the list has already closed attempt 1, his row reaches the operating computer as a proposal (one click
+  to accept), never silently. “Begin attempt 2” also ends attempt 1 for mooring at the pontoon: the last start of
+  attempt 1 comes up there for entry, and attempt 1 can only be closed once it is entered (or with “Rest on paper”).
 - **Scoreboard:** “Open display board” opens it in a window of its own, for example on a second monitor at the pontoon.
   Key F or double-click switches full screen. With several racecourses each card also has “Separate display board”.
 - **Spectator list:** “Open spectator list” shows per racecourse “In the boat”, “At the pontoon”, “At pontoon entry” and
@@ -245,12 +255,12 @@ Alcatraz connects to no server at all (there is a test of its own for this). Onc
   co-driver is a driver too, they appear here as co-driver. Scoreboard, spectator list, start release and the other
   lists get none of this. The names are shown in full, as entered; the setting “Names” of the scoreboard does not
   apply to them – even with “no names” (for example at a youth event) they go encrypted via the server to the pontoon
-  devices (still to be confirmed). The notice before switching on names this as well.
+  devices (confirmed 29.11.2026). The notice before switching on names this as well.
 - **With start release from the phone additionally** (27.11.2026): a paired start release learns, for its courses,
   which drivers who have already started have withdrawn – only so that it offers them no repeat after a breakdown;
   the notice before switching on names this as well. For the choice “Repeat (breakdown) …” the start release and the
   display board link carry the starts already run in the attempts under way (without values, reasons or
-  withdrawals), the spectator link does not – interpreted during implementation, still to be confirmed.
+  withdrawals), the spectator link does not – interpreted during implementation, confirmed 29.11.2026.
 - **What never leaves:** date of birth, body weight, sex, logos, the backup – never the state of the event at all,
   only tailored views. Scoreboard and spectator list never show anything from the race officials' entry.
 - **The server** is a third-party ntfy server (default `ntfy.adminforge.de`, run by volunteers, without any guarantee;

@@ -1,9 +1,9 @@
 import { computed, type ComputedRef } from 'vue'
 import { useStore } from '../state/store'
-import { locale } from '../i18n'
+import { locale, type Locale } from '../i18n'
 import { configFor, type Konfig } from '../config/konfig'
 import type { AppState, Sprache } from '../types'
-import { codesSpracheFuer, useListenSprache, wkrSpracheAller, wkrSpracheFuer } from './listensprache'
+import { codesSpracheFuer, laufzettelSpracheFuer, useListenSprache, wkrSpracheAller, wkrSpracheFuer } from './listensprache'
 
 /**
  * Die Konfiguration zum Stand der Veranstaltung: Regelwerk, eigene Aufbauten und Bezeichnung
@@ -11,10 +11,10 @@ import { codesSpracheFuer, useListenSprache, wkrSpracheAller, wkrSpracheFuer } f
  * ein Wechsel des Regelwerks oder ein neuer eigener Aufbau wirkt von selbst überall, ohne
  * dass eine Ansicht etwas neu laden müsste.
  *
- * Die Sprache ist die des Regelwerks (lib/listensprache.ts): für Wertungslisten, Laufzettel
- * und die Namen der Listen in den Einstellungen und der WKR-Einteilung. Die Wettkampfrichter-Bögen
- * haben ihre Sprache je Parcours und Liste – siehe {@link useBogenKonfig} –, der Aushang der Codes
- * seine eigene ({@link useCodesKonfig}).
+ * Die Sprache ist die des Regelwerks (lib/listensprache.ts): für Wertungslisten und die Namen der
+ * Listen in den Einstellungen und der WKR-Einteilung. Die Wettkampfrichter-Bögen haben ihre Sprache
+ * je Parcours und Liste – siehe {@link useBogenKonfig} –, der Aushang der Codes und die Laufzettel
+ * ihre eigene ({@link useCodesKonfig}, {@link useLaufzettelKonfig}).
  *
  * `oberflaeche`: für die Erfassung. Sie ist Bedienung, gedruckt wird dort nichts – ihre
  * Spaltenköpfe stehen wie alles um sie herum in der Sprache der Oberfläche, soweit das
@@ -81,6 +81,19 @@ export function useAuswahlKonfig(): (typeId: string, parcoursIds: readonly strin
 export function useCodesKonfig(): { sprache: ComputedRef<Sprache>; konfig: ComputedRef<Konfig> } {
   const { state } = useStore()
   const sprache = computed(() => codesSpracheFuer(state.value))
+  return { sprache, konfig: computed(() => konfigIn(state.value, sprache.value)) }
+}
+
+/**
+ * Die Konfiguration der Laufzettel (R15-01, Nutzer 29.11.2026) – Manövrieren und Parallelslalom: wie {@link useKonfig},
+ * aber in der Sprache der Laufzettel (lib/listensprache.ts laufzettelSpracheFuer: ohne Wahl die der Oberfläche, soweit
+ * das Regelwerk sie anbietet, sonst die des Regelwerks; nie ein Paar). Für die Namen der Listen und die Arbeitsschritte
+ * auf dem Zettel; welche Bögen es gibt, sagt weiter {@link useKonfig}. `sprache` ist die geltende – für die Texte
+ * (i18n texteIn) und die Schreibrichtung des Zettels.
+ */
+export function useLaufzettelKonfig(): { sprache: ComputedRef<Locale>; konfig: ComputedRef<Konfig> } {
+  const { state } = useStore()
+  const sprache = computed(() => laufzettelSpracheFuer(state.value, locale.value))
   return { sprache, konfig: computed(() => konfigIn(state.value, sprache.value)) }
 }
 

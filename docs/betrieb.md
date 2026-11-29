@@ -35,7 +35,7 @@ Die einzige Ausnahme ist der [Gerätebetrieb](#gerätebetrieb) – und auch der 
 Damit auch **Neuladen, ein neuer Tab und ein Neustart des Browsers** ohne Netz gehen,
 legt die Pages-Fassung beim ersten Aufruf einen Offline-Speicher für das Programm an (Service Worker).
 Das ganze Programm – Seite, Programm mit allen Sprachen, Gestaltung, Bilder – liegt danach auf dem Gerät.
-Die Ein-Datei-Fassung lädt er nicht vorab (seit 29.11.2026, noch zu bestätigen): Sie enthält das Programm ein
+Die Ein-Datei-Fassung lädt er nicht vorab (seit 29.11.2026, bestätigt): Sie enthält das Programm ein
 zweites Mal und verdoppelte sonst, was jedes Gerät lädt. Wer sie öffnet oder herunterlädt, holt sie einmal aus dem
 Netz; danach liegt sie ebenfalls im Speicher.
 
@@ -200,6 +200,16 @@ Parallelslalom (nur UIM): [parallelslalom.md](parallelslalom.md).
     „Nur E01 (Parcours A)“, „Nur E02 (Parcours B)“ oder „Beide wiederholen“ – der Knopf ist zugleich die Bestätigung.
     Ein Boot, das nicht wiederholt, behält seine Werte und steht in der Wiederholung als „–“. Das ist nicht der
     Re-run bei Gleichstand. Einzelheiten: [parallelslalom.md](parallelslalom.md#wiederholung-nach-ausfall).
+- **Verspätete Starter** (29.11.2026): Lauf 1, 2 und 3 sind organisatorisch gemeint; wann ein einzelner Starter seine
+  Läufe fährt, bestimmt die Startliste im Betrieb. Fehlt ein Starter in Lauf 1, „Zurückstellen“ – Lauf 1 geht ohne ihn
+  weiter, „Lauf 2 beginnen“ geht trotzdem. Kommt er in Lauf 2, fährt er Lauf 2 an seinem Platz; seinen Lauf 1 reiht
+  „Ans Ende des Laufs“ ans Ende von Lauf 2. Weiß man es vorher, setzt „Verschieben … Nach Lauf 2“ ihn gleich dorthin –
+  er wartet dann, bis Lauf 2 begonnen hat. Anzeigetafel, Startliste und Zuschauerliste zeigen den Start als „1. Lauf“;
+  die Werte gehören zu Lauf 1. Auf dem Papierbogen bleibt seine Zeile in Lauf 1 frei, bis er gefahren ist. Das
+  WKR-Gerät überspringt ihn in Lauf 1 und bekommt ihn am Ende von Lauf 2 wieder; hat die Liste Lauf 1 schon
+  abgeschlossen, kommt seine Zeile als Vorschlag an den Bedienrechner (ein Klick zum Übernehmen), nie still.
+  „Lauf 2 beginnen“ beendet Lauf 1 auch für das Anlegen am Steg: Der letzte Start von Lauf 1 kommt dort zum Erfassen,
+  und Lauf 1 lässt sich erst abschließen, wenn er erfasst ist (oder mit „Rest auf Papier“).
 - **Anzeigetafel:** „Anzeigetafel öffnen“ öffnet sie in einem eigenen Fenster, etwa auf einem zweiten Monitor am Steg.
   Taste F oder Doppelklick schaltet Vollbild. Bei mehreren Parcours hat jede Karte dazu „Eigene Anzeigetafel“.
 - **Zuschauerliste:** „Zuschauerliste öffnen“ zeigt je Parcours „Im Boot“, „Am Steg“, „Vor Steg“ und „Danach“ mit
@@ -245,13 +255,13 @@ baut Alcatraz keine Verbindung zu irgendeinem Server auf (dafür gibt es einen e
   nie an einem Start – ist ein Co-Pilot selbst Starter, steht er hier als Co-Pilot. Anzeigetafel, Zuschauerliste,
   Start-Freigabe und die übrigen Listen bekommen davon nichts. Die Namen stehen vollständig, wie eingetragen; die
   Einstellung „Namen“ der Anzeigetafel gilt für sie nicht – auch bei „ohne Namen“ (etwa bei einer
-  Jugendveranstaltung) gehen sie verschlüsselt über den Server an die Steg-Geräte (noch zu bestätigen). Der Hinweis
+  Jugendveranstaltung) gehen sie verschlüsselt über den Server an die Steg-Geräte (bestätigt 29.11.2026). Der Hinweis
   vor dem Einschalten nennt auch das.
 - **Mit Start-Freigabe vom Handy zusätzlich** (27.11.2026): Eine gekoppelte Start-Freigabe erfährt für ihre
   Parcours, welche schon gestarteten Starter abgemeldet sind – nur damit sie ihnen keine Wiederholung nach Ausfall
   anbietet; der Hinweis vor dem Einschalten nennt auch das. Für die Wahl „Wiederholung (Ausfall) …“ tragen die
   Start-Freigabe und der Anzeigetafel-Link die schon gefahrenen Starts der laufenden Läufe mit (ohne Werte, Gründe
-  oder Abmeldungen), der Zuschauer-Link nicht – beim Bau ausgelegt, noch zu bestätigen.
+  oder Abmeldungen), der Zuschauer-Link nicht – beim Bau ausgelegt, bestätigt 29.11.2026.
 - **Was nie hinausgeht:** Geburtsdatum, Körpergewicht, Geschlecht, Logos, die Sicherung – überhaupt nie der Stand der
   Veranstaltung, nur zugeschnittene Sichten. Anzeigetafel und Zuschauerliste zeigen nie etwas aus der WKR-Erfassung.
 - **Der Server** ist ein fremder ntfy-Server (Vorgabe `ntfy.adminforge.de`, ehrenamtlich betrieben, ohne Zusage;

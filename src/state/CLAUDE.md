@@ -14,8 +14,9 @@
 - `zweit.ts` – zweiter Speicher und Verlauf: Schreibpumpe, Start-Entscheidung, merken/wiederherstellen.
 - `leseStore.ts` – Nur-Lese-Store der Anzeigetafel (zweites Fenster): liest localStorage, folgt `storage`, schreibt nie.
   Angelegt in main.ts statt createStore(), wenn die Adresse `#/anzeige` ist; `lies()` auch auf postMessage des openers.
-- `reducer/betrieb.ts` – BETRIEB_* (beginnen, zeigen mit `vorher`, zurück, Meldung, zurücksetzen; E2: zurückstellen,
-  einreihen, aussetzen, vorziehen, klasse vor, verschieben, ab), SET_ANZEIGE; normalisiereBetrieb/-Anzeige für migrate.
+- `reducer/betrieb.ts` – BETRIEB_* (beginnen – mit Zeit in `beginn`, 29.11.2026 –, zeigen mit `vorher`, zurück,
+  Meldung, zurücksetzen; E2: zurückstellen, einreihen, aussetzen, vorziehen, klasse vor, verschieben, ab), SET_ANZEIGE;
+  normalisiereBetrieb/-Anzeige für migrate.
   Logik der Folge: betrieb/ (eigene Karte), Schritte in betrieb/schritte.ts; der Reducer schreibt nur `betrieb`.
   E4 Parallelslalom (Bereich `parallel`): ZURUECKSTELLEN/EINREIHEN/gezieltes ZEIGEN nehmen das Paar (paarStarts; ZEIGEN
   holt den im Plan direkt folgenden Attempt mit, planPartner),

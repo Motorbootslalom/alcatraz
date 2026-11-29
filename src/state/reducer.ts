@@ -39,6 +39,7 @@ export {
   zeilenJeSeiteZahl,
   teilenAbZahl,
   laufzettelLayoutWert,
+  laufzettelSpracheWert,
   codesSpracheWert,
   gemeinsamFolgeWert,
   meisterschaftGemeinsamWert,
@@ -298,6 +299,7 @@ function wendeAn(state: AppState, action: Action): AppState {
     case 'SET_CODES_SPRACHE':
     case 'SET_WKR_LEERZEILEN_SEITE':
     case 'SET_LAUFZETTEL_LAYOUT':
+    case 'SET_LAUFZETTEL_SPRACHE':
     case 'SET_PARALLEL_ZEBRA':
     case 'SET_LOGO':
     case 'SET_LOGO_HOEHE':

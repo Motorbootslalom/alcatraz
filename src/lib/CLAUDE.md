@@ -50,7 +50,10 @@ clipboard, scanner, logoBild.
   wkrSpracheFuer nimmt eine gemerkte Sprache nur, wenn das Regelwerk sie anbietet; tafelSprachen(regelwerk) = Sprachen
   der Anzeigetafel: angebotene Einzelsprachen + Listensprache + SPRACH_ANNAHMEN.tafelImmer, nur mit Katalog, SP-06;
   seit Scheibe B2 codesSprachen(regelwerk) = Wahlen des Code-Aushangs je Landessprache „L+en“, „L“ und
-  codesSpracheFuer(stand) mit Rückfall auf die Regelwerkssprache, SP-01 – dazu konfig.ts useCodesKonfig),
+  codesSpracheFuer(stand) mit Rückfall auf die Regelwerkssprache, SP-01 – dazu konfig.ts useCodesKonfig; seit
+  29.11.2026 (R15-01) laufzettelSprachen(regelwerk) = Einzelsprachen mit Katalog, keine Paare, und
+  laufzettelSpracheFuer(stand, oberflaeche) = Wahl, sonst Oberfläche, wenn angeboten, sonst Regelwerkssprache – dazu
+  konfig.ts useLaufzettelKonfig),
   `event.ts`.
 - Anzeigetafel (16.11.2026): `fit.ts` (fitLine/fitBlock/fitZeilen, v-fit, v-fit-block, v-fit-zeilen; nur mounted/updated,
   kein ResizeObserver; fitBlock misst die natürliche Höhe mit `flex-grow: 0` und passt vor jeder Messung die Zeilen an),

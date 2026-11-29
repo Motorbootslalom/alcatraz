@@ -9,8 +9,9 @@
 // und Datum lassen sich prüfen, die Ländererkennung (A-15) kennt die Namen der Staaten in allen Sprachen.
 //
 // Die Auslegungen zu den Sprachen stehen unten in SPRACH_ANNAHMEN (Muster BETRIEB_ANNAHMEN). Was der Nutzer noch nicht
-// gesehen hat, trägt „noch zu bestätigen“ (docs/entscheidungen.md „Offen“). Die Werte, die der Code liest, sind dort
-// umstellbar; die übrigen Einträge halten fest, wie der Code gebaut ist.
+// gesehen hat, trägt „noch zu bestätigen“ (docs/entscheidungen.md „Offen“), was er bestätigt hat, „Bestätigt <Datum>
+// (Frage)“ (Runde 15, 29.11.2026: R15-xx). Die Werte, die der Code liest, sind dort umstellbar; die übrigen Einträge
+// halten fest, wie der Code gebaut ist.
 
 /** Kategorien von Intl.PluralRules (CLDR) – nur ganze Zahlen kommen in den Folgen vor. */
 export type PluralKategorie = 'zero' | 'one' | 'two' | 'few' | 'many' | 'other'
@@ -62,7 +63,8 @@ export function istSprachCode(wert: unknown): wert is SprachCode {
 
 // Zahlformen geprüft mit Intl.PluralRules (Node 26, ganze Zahlen 0–1000, 28.11.2026). Bruchzahlen haben in cs, sk, lt
 // `many`, in pl `other` – dafür gilt die letzte Form (A-2). Datum nach Vorschlag SP-04 (punkt bzw. iso), Irisch iso wie
-// Englisch (Irland liest sonst TT/MM/JJJJ). Alles 28.11.2026, noch zu bestätigen (Nachtrag des Plans).
+// Englisch (Irland liest sonst TT/MM/JJJJ). Alles 28.11.2026 (Nachtrag des Plans);
+// Datum und Dezimalzeichen bestätigt 29.11.2026 (R15-02), die Zahlformen noch zu bestätigen (A-2).
 const EINS_SONST = ['one', 'other'] as const
 const EINS_WENIGE_SONST = ['one', 'few', 'other'] as const
 
@@ -208,7 +210,7 @@ export const SPRACH_ANNAHMEN = {
    * wie bisher „12.11.2026, 23:02“). Das Geburtsdatum auf Listen steht außer auf deutschen als TT/MM/JJJJ (Regel 960
    * Pkt. 3.7, kern.ts geburtsdatumAufListe). Die Kurzform im Betrieb (components/betrieb/texte.ts uhrzeitText: Uhrzeit,
    * an einem anderen Tag mit Datum davor) folgt seit Scheibe A2 derselben Tabelle: `punkt` „27.11. 14:32“, `iso`
-   * „2026-11-27 14:32“. 28.11.2026, noch zu bestätigen.
+   * „2026-11-27 14:32“. 28.11.2026. Bestätigt 29.11.2026 (R15-02).
    */
   zeitstempelMitKomma: ['de'] as readonly SprachCode[],
   /**
@@ -217,7 +219,7 @@ export const SPRACH_ANNAHMEN = {
    * unterschieden: lib/ergebnisText.ts (Zeiten, Punkte, Roh-Eingabe der Erfassung), domain/gewicht.ts gewichtText (alle
    * Listen, Verwiegung, Steg-Gerät), components/wkr/texte.ts `dezimal` (Zeit-Tasten, Uhr, „Zuletzt“). Gespeichert wird
    * weiter immer mit Komma bzw. als Zahl. UIM-Listen bleiben englisch und schreiben deshalb weiter einen Punkt.
-   * 28.11.2026, noch zu bestätigen.
+   * 28.11.2026. Bestätigt 29.11.2026 (R15-02).
    */
   dezimalAusSprachdaten: true,
   /**
@@ -226,7 +228,7 @@ export const SPRACH_ANNAHMEN = {
    * TT/MM/JJJJ; neu ein Punkt am Ende (hr/lv „01.12.2019.“) und das Jahr zuerst mit Punkten (hu „2019. 12. 01.“ –
    * steht das Jahr vorn, ist die Folge nie mehrdeutig). Ein Schrägstrich heißt weiter immer Tag zuerst, „2019/12/01“
    * bleibt unbekannt. Warum für alle: Eine Meldeliste aus einem anderen Land wird eingefügt, ohne dass jemand die
-   * Oberfläche umstellt. 28.11.2026, noch zu bestätigen.
+   * Oberfläche umstellt. 28.11.2026. Bestätigt 29.11.2026 (R15-02).
    */
   datumLesenAllerSprachen: true,
   /**
@@ -234,13 +236,14 @@ export const SPRACH_ANNAHMEN = {
    * jede andere Sprache schreibt die englischen M, F, D, n/a – auf Listen, im Starter-Reiter und im Excel-Export
    * (import/tsv.ts formatStartersTsv). Eigene Buchstaben kippten den Import, der Deutsch und Englisch liest: litauisch
    * „M“ = moteris (Frau), ungarisch „F“ = férfi (Mann). Die Köpfe der Excel-Datei bleiben deutsch, wie der Import sie
-   * liest; keine fremden Köpfe oder Aliase – eine Datei liest sich überall wieder ein. 28.11.2026, noch zu bestätigen.
+   * liest; keine fremden Köpfe oder Aliase – eine Datei liest sich überall wieder ein. 28.11.2026.
+   * Bestätigt 29.11.2026 (R15-17).
    */
   geschlechtUndExcelOhneEigeneKuerzel: true,
   /**
    * (A-19) Dateinamen (persistenz/backup.ts slug): ł → l und đ → d – die einzigen Buchstaben der zwölf Sprachen, die
    * sich nicht in Grundbuchstabe und Akzent zerlegen und sonst zu „-“ würden („Łódź“ → „lodz“). ß → ss wie bisher.
-   * 28.11.2026, noch zu bestätigen.
+   * 28.11.2026. Bestätigt 29.11.2026 (R15-18 (5)).
    */
   dateinamenOhneSonderzeichen: true,
   /**
@@ -249,13 +252,14 @@ export const SPRACH_ANNAHMEN = {
    * nicht Deutsch. Eine unbekannte Sprache (Gerät mit älterem Programm bekommt eine neue Tafel-Sprache) fällt ebenso
    * zurück: catalogOf wirft nie, geraete/geraet.ts setzt eine unbekannte `sicht.sprache` auf die erste Sprache der
    * Kette – vorher blieben Tafel und Zuschauerliste dann leer. Die Kataloge selbst sind vollständig (A-24); der
-   * Rückfall ist nur ein Netz für auseinanderlaufende Fassungen. 28.11.2026, noch zu bestätigen.
+   * Rückfall ist nur ein Netz für auseinanderlaufende Fassungen. 28.11.2026. Bestätigt 29.11.2026 (R15-05).
    */
   rueckfall: ['en', 'de'] as const,
   /**
    * (SP-09, zu A-6) Sprache der Oberfläche ohne gespeicherte Wahl: die erste Browsersprache mit Katalog, sonst diese –
    * Englisch statt wie bisher Deutsch, weil bei einer WM Geräte aus vielen Ländern kommen (ein italienisches Handy
-   * versteht Englisch eher). Eine gespeicherte Wahl geht wie bisher vor. 28.11.2026, noch zu bestätigen.
+   * versteht Englisch eher). Eine gespeicherte Wahl geht wie bisher vor. 28.11.2026. Bestätigt
+   * 29.11.2026 (R15-05).
    */
   browserRueckfall: 'en' as const,
   /**
@@ -267,7 +271,7 @@ export const SPRACH_ANNAHMEN = {
    * bleiben NICHT als Rückfall (Abweichung vom Plan §1.5): Ein Test sichert für jede Sprache ein Bild
    * (LocaleSelect.test.ts), und ein Rückfall nur für zwei von zwölf wäre selbst eine Unterscheidung „de oder en“ –
    * ohne Bild steht nur der Name. Die Liste rollt, wenn sie höher als der Bildschirm würde (`.lang-list` max-height).
-   * 28.11.2026, noch zu bestätigen.
+   * 28.11.2026. Bestätigt 29.11.2026 (R15-18 (1)).
    */
   folgeDerSprachwahl: true,
   /**
@@ -275,7 +279,7 @@ export const SPRACH_ANNAHMEN = {
    * (LocaleSelect `geraet`): in der Leiste unten, bei den Meldungen ohne Leiste und über der Wahl der Übung – vorher galt
    * dort nur die Browsersprache. Sie stellt nur die Oberfläche des Geräts (wie der Kopf am Bedienrechner, gemerkt im
    * Browser des Geräts), nie die Sprache der Tafel, der Zuschauerliste oder der WKR-Maske: Die kommen mit der Sicht
-   * bzw. aus „Mehr → Sprache“ (L5). 28.11.2026, noch zu bestätigen.
+   * bzw. aus „Mehr → Sprache“ (L5). 28.11.2026. Bestätigt 29.11.2026 (R15-05).
    */
   geraeteMitSprachwahl: true,
   /**
@@ -283,14 +287,16 @@ export const SPRACH_ANNAHMEN = {
    * ADRESSEN). Jede weitere Sprache schreibt die englischen – abgeleitet über adressTabelle, nicht abgeschrieben –, und
    * gelesen wird jede. Warum: Links reisen zwischen den Nationen, die Wörter bleiben ASCII und lassen sich abtippen, und
    * es entsteht keine Mehrdeutigkeit (ein tschechisches „listy“ neben dem deutschen „listen“). Lese- und Koppel-Links
-   * sind ohnehin in jeder Sprache gleich (sehen, koppeln, geraet, uebung). 28.11.2026, noch zu bestätigen.
+   * sind ohnehin in jeder Sprache gleich (sehen, koppeln, geraet, uebung). 28.11.2026.
+   * Bestätigt 29.11.2026 (R15-18 (2)).
    */
   adressenEnglischAbgeleitet: true,
   /**
    * (A-8) Anleitung („Anleitung auf GitHub“ in der Fußzeile, lib/build.ts anleitungUrl): die README der
    * Oberflächensprache, abgeleitet aus ihrer Kennung – `README.<id>.md` auf master (en wie bisher README.en.md). Nur die
    * Sprache hier hat die README auf der Startseite des Repositorys (`#readme`). Eine Sprache lässt sich damit erst mit
-   * ihrer README eintragen: App.test.ts prüft die Datei je Sprache mit Katalog. 28.11.2026, noch zu bestätigen.
+   * ihrer README eintragen: App.test.ts prüft die Datei je Sprache mit Katalog. 28.11.2026.
+   * Bestätigt 29.11.2026 (R15-18 (4)).
    */
   readmeStartseite: 'de' as SprachCode,
   /**
@@ -300,7 +306,7 @@ export const SPRACH_ANNAHMEN = {
    * zwei Geräten verschieden, und eine Sicherung ergäbe je nach Sprache eine andere Folge. Nur Sortierungen, die bloß
    * die Oberfläche zeigt, folgen ihrer Sprache, z. B. die Knöpfe des Team-Filters der Zuschauerliste nach
    * `sicht.sprache` (components/zuschauer/ZuschauerListe.vue). So gebaut, Scheibe A4 hält es nur fest (Plan §1.8).
-   * 28.11.2026, noch zu bestätigen.
+   * 28.11.2026. Bestätigt 29.11.2026 (R15-18 (3)).
    */
   sortierungImReducerDeutsch: true,
   /**
@@ -325,7 +331,7 @@ export const SPRACH_ANNAHMEN = {
    * Wertungslisten bleiben unter UIM englisch (SP-01) bzw. beim IOC-Kürzel (Regel 209). Der Name kommt aus
    * domain/flaggen.ts flaggenName: feste Namen (de, en), sonst der Browser, sonst die Kette `rueckfall` (englisch) –
    * so auch die eigenen Kennungen ohne Staat (GB-ENG/SCT/WLS/NIR, EU), die außerhalb von de/en englisch heißen statt
-   * wie bisher mit dem Code. 28.11.2026, noch zu bestätigen.
+   * wie bisher mit dem Code. 28.11.2026. Bestätigt 29.11.2026 (R15-04).
    */
   herkunftWieEingetragen: ['de'] as readonly SprachCode[],
   /**
@@ -333,7 +339,7 @@ export const SPRACH_ANNAHMEN = {
    * `satisfies Record<keyof typeof de, string>` gegen den deutschen Teil (vue-tsc), teile.test.ts prüft JEDEN Ordner
    * unter src/i18n/ (auch einen noch nicht eingetragenen) auf Dateien, Schlüssel, Platzhalter und Zahl der Formen;
    * i18n.test.ts die eingetragenen Kataloge. Jeder neue Text kommt künftig in alle Sprachen mit Katalog (SP-11).
-   * 28.11.2026, noch zu bestätigen.
+   * 28.11.2026. Bestätigt 29.11.2026 (R15-06).
    */
   katalogeVollstaendig: true,
   /**
@@ -342,7 +348,8 @@ export const SPRACH_ANNAHMEN = {
    * Landessprache A mit Landessprache B.“ Gilt überall, wo es Zweisprachigkeit gibt: WKR-Bögen und Legende (Typ
    * Sprache in types/bogen.ts, config/sprache.ts SPRACHEN: seit Scheibe A9 dreizehn Sprachen und zwölf Paare, auch „ga+en“ und „ar+en“ – dieses mit Bidi-Isolierung je Teil, RTL4), künftig Tafel
    * und Gerät. Ein Paar heißt „Čeština + English“ (sprachName), kurz „CS+EN“. Der Wert ist die zweite Sprache jedes
-   * Paars. Entschieden vom Nutzer 28.11.2026; Folge und Kurzform noch zu bestätigen.
+   * Paars. Entschieden vom Nutzer 28.11.2026; Folge und Kurzform (R15-01, Hintergrund)
+   * bestätigt 29.11.2026 – die Antwort „anders“ betraf nur die Laufzettel.
    */
   paareMit: 'en' as const,
   /**
@@ -367,7 +374,8 @@ export const SPRACH_ANNAHMEN = {
    * planung/parallelRunden.ts rundenName); vorher standen sie doppelt. Ein zweisprachiger Text setzt jede Sprache für
    * sich zusammen und verbindet dann („Nr. / No.“) – darum heißt eine Wiederholung auf einem zweisprachigen Bogen
    * jetzt „Vorlauf – Wiederholung / Preliminary heat – Re-run“ statt „Vorlauf / Preliminary heat – Wiederholung /
-   * Re-run“ (die einzige sichtbare Änderung der Scheibe A5 für Deutsch und Englisch). 28.11.2026, noch zu bestätigen.
+   * Re-run“ (die einzige sichtbare Änderung der Scheibe A5 für Deutsch und Englisch). 28.11.2026.
+   * Bestätigt 29.11.2026 (R15-18 (6)).
    */
   bogenTexteImKatalog: true,
   /**
@@ -389,7 +397,8 @@ export const SPRACH_ANNAHMEN = {
    * erfasst unter UIM mit englischen Spaltenköpfen, solange das Regelwerk kein Tschechisch hat) und seit Scheibe A6
    * die Anzeigetafel (betrieb/sicht.ts anzeigeSprache: eine gemerkte Tafel-Sprache, die das Regelwerk nicht mehr
    * anbietet – `cs` nach einem Wechsel UIM → DM –, zeigt die Sprache des Regelwerks, siehe `tafelImmer`). Für Deutsch
-   * und Englisch ändert sich nichts: Die DM spricht nur Deutsch, die UIM beide. 28.11.2026, noch zu bestätigen.
+   * und Englisch ändert sich nichts: Die DM spricht nur Deutsch, die UIM beide. 28.11.2026.
+   * Bestätigt 29.11.2026 (R15-01, R15-04).
    */
   rueckfallRegelwerkssprache: true,
   /**
@@ -402,8 +411,8 @@ export const SPRACH_ANNAHMEN = {
    * Regelwerks (A-17), und die Auswahl zeigt sie. Kommt das Regelwerk zurück, gilt die Wahl wieder – wie bisher
    * „Deutsch + English“ nach einem Abstecher zur DM. Gespeichert wird, was es als Sprache gibt (config/sprache.ts
    * isSprache bzw. SPRACH_CODES), sonst nichts („fr“ fällt weg). Alte Stände mit der einen „Sprache der Listen“
-   * (state/migrate.ts alteWkrSprachen) übernehmen sie nur, wenn das Regelwerk sie anbietet. 28.11.2026, noch zu
-   * bestätigen.
+   * (state/migrate.ts alteWkrSprachen) übernehmen sie nur, wenn das Regelwerk sie anbietet. 28.11.2026. Bestätigt
+   * 29.11.2026 (R15-01, R15-04).
    */
   wahlNurWennAngeboten: true,
   /**
@@ -415,7 +424,8 @@ export const SPRACH_ANNAHMEN = {
    * (kern.ts LOCALES): Die Texte der Tafel kommen aus ihm. Keine Paare: Die Tafel wird aus der Entfernung gelesen,
    * „Tor 1 / Gate 1“ verdoppelte jede Zeile, und zweisprachig war sie nie. Gespeichert wird jede Sprache aus SPRACH_CODES
    * (state/reducer/betrieb.ts normalisiereAnzeige) – ob sie gilt, entscheidet erst betrieb/sicht.ts anzeigeSprache
-   * (Rückfall A-17); die Sicht trägt darum immer eine Sprache mit Katalog, `sv` bleibt. 28.11.2026, noch zu bestätigen.
+   * (Rückfall A-17); die Sicht trägt darum immer eine Sprache mit Katalog, `sv` bleibt. 28.11.2026.
+   * Bestätigt 29.11.2026 (R15-04).
    */
   tafelImmer: ['en'] as readonly SprachCode[],
   /**
@@ -431,23 +441,48 @@ export const SPRACH_ANNAHMEN = {
    * `wahlNurWennAngeboten`). Zweisprachig steht je Code und Überschrift „Landessprache / English“ auf einer Zeile, Sätze
    * untereinander – wie die Legende der zweisprachigen Bögen; von rechts nach links mit Codes von links nach rechts und
    * jeder Zeile der Hinweise in der Richtung ihrer Sprache (RTL10). Wertungs-, Starter-, Gewichts-, Team- und
-   * Ausgleichslisten und die Laufzettel bleiben in der Sprache des Regelwerks (Regel 209: Nationalität englisch bzw.
-   * IOC-Kürzel). Gebaut 28.11.2026, die Wahl des Aushangs entschieden, Folge der Wahlen noch zu bestätigen.
+   * Ausgleichslisten bleiben in der Sprache des Regelwerks (Regel 209: Nationalität englisch bzw. IOC-Kürzel); die
+   * Laufzettel haben seit 29.11.2026 eine eigene Wahl (`laufzettelVorgabe`). Gebaut 28.11.2026, die Wahl des Aushangs
+   * entschieden; bestätigt 29.11.2026 (R15-01; „anders“ nur zu den Laufzetteln). Die Folge der Wahlen („L + English“
+   * vor „L“) war nicht eigens gefragt – noch zu bestätigen.
    */
   codesAushangVorgabe: 'regelwerk' as const,
+  /**
+   * (R15-01) Sprache der Laufzettel. Der Nutzer am 29.11.2026 (Antwort „anders“ auf den Vorschlag, sie wie die übrigen
+   * Listen in der Sprache des Regelwerks zu lassen): „Die Laufzettel würde ich in der default die UI Sprache nehmen und
+   * ansonsten auswählbar.“ – also EINE Wahl für die Veranstaltung (AppState.laufzettelSprache, views/SettingsView.vue
+   * `laufzettel-sprache` bei den Listensprachen): „wie die Oberfläche“ (der Wert hier, die Vorgabe) = die Sprache der
+   * Oberfläche dessen, der druckt, wenn das Regelwerk sie als Einzelsprache anbietet, sonst die des Regelwerks – unter
+   * der DM also immer Deutsch, unter UIM bei englischer Oberfläche wie bisher Englisch –, und jede Einzelsprache des
+   * Regelwerks mit Katalog, auch seine eigene (lib/listensprache.ts laufzettelSprachen, Folge der Sprachwahl). Der
+   * Laufzettel wird nicht ausgehängt: Er bleibt bei der Auswertung, die ihn mit dem Programm zusammen liest – darum
+   * darf er, anders als die Aushänge (`codesAushangVorgabe`), von der Oberfläche abhängen; zwei Rechner mit
+   * verschiedener Oberfläche drucken ohne Wahl verschiedene Zettel. Keine Paare „L + English“: Die Texte des Zettels
+   * kommen aus EINEM Katalog (i18n texteIn, LaufzettelBlatt Prop `sprache: Locale`), die Namen der Listen aus configFor
+   * – ein Paar hieße jeden Text je Teil zusammensetzen (wie config/sprache.ts bogenText) und brauchte den doppelten
+   * Platz auf der A5-Hälfte, die gemessen und verdichtet wird; das wäre ein Umbau. Zu sehen nur, wo das Regelwerk mehr
+   * als eine Sprache anbietet (wie `waehlbar`) – unter der DM nie. Eine gemerkte Sprache, die das Regelwerk nicht
+   * (mehr) anbietet, gilt nicht: Es gilt die Vorgabe (laufzettelSpracheFuer, wie `wahlNurWennAngeboten`). Es wechseln
+   * Titel, Rücken, Listennamen, Arbeitsschritte (lib/laufzettelText.ts schrittIn) und die Richtung (rtl bei „ar“,
+   * RTL1); QR-Code, gemessene Seitenzahlen der Bögen (jeder in SEINER Sprache) und die Bedienung darüber bleiben. Die
+   * Druckdatei enthält keine Laufzettel (lib/druckdatei.ts DRUCKDATEI_TEILE). Entschieden vom Nutzer 29.11.2026
+   * (Vorgabe Oberfläche, wählbar); „keine Paare“ und die Folge der Wahlen noch zu bestätigen.
+   */
+  laufzettelVorgabe: 'oberflaeche' as const,
   /**
    * (A-18) Eigene Aufbauten: Der Assistent fragt weiter nur den englischen Titel (`titelEn`, „Englischer Name“); auf
    * Listen jeder weiteren Sprache gilt für eine frei benannte Position die Kette `rueckfall` (Englisch, sonst
    * Deutsch). EN_TITEL_FEHLT bleibt ein Hinweis und nur für Englisch; für die übrigen Sprachen meldet die Prüfung bei
    * frei benannten Positionen nichts (`own.issue.EN_TITEL_FEHLT` sagt seit Scheibe A5 „auf Listen in anderen
-   * Sprachen“ statt „auf englischen Listen“). 28.11.2026, noch zu bestätigen.
+   * Sprachen“ statt „auf englischen Listen“). 28.11.2026. Bestätigt 29.11.2026 (R15-13).
    */
   eigeneNurEnglischerTitel: true,
   /**
    * (A-16) WKR-Gerät nach „Weg B“ (Plan §3.2, Scheibe A7): Die Maske gibt es in jeder Sprache, die das Regelwerk
    * anbietet; übersetzt wird auf dem Gerät (wkr/sprache.ts sichtInSprache), die Sicht trägt dafür Regelwerk und
    * Beschriftung statt einer zweiten Sprache. Fassungen nach Plan §3.3: Listen-Sicht `lv` 15, Sicht `sv` 10 (11 seit
-   * Scheibe B1, neue Sprachen). Im Einzelnen WKR_ANNAHMEN SG1–SG6 (wkr/annahmen.ts). 28.11.2026, noch zu bestätigen.
+   * Scheibe B1, neue Sprachen). Im Einzelnen WKR_ANNAHMEN SG1–SG6 (wkr/annahmen.ts). 28.11.2026.
+   * Bestätigt 29.11.2026 (R15-03, R15-13, R15-14).
    */
   maskeAufDemGeraet: true,
   /**
@@ -455,7 +490,7 @@ export const SPRACH_ANNAHMEN = {
    * des Regelwerks; Vorgabe-Regelwerk der Wahl nach ihr – Deutsch → DM, sonst UIM, abgeleitet ohne Vergleich mit einer
    * festen Sprache (wkr/uebung.ts uebungsRegelwerk: zuerst das Regelwerk, dessen Listen in ihr stehen, dann eines, das
    * sie anbietet, dann die Kette `rueckfall`). Für eine englische Oberfläche heißt das neu: Die Übung beginnt bei der
-   * UIM, nicht mehr bei der DM. WKR_ANNAHMEN SG5. 28.11.2026, noch zu bestätigen.
+   * UIM, nicht mehr bei der DM. WKR_ANNAHMEN SG5. 28.11.2026. Bestätigt 29.11.2026 (R15-14).
    */
   uebungInGeraetesprache: true,
   /**
@@ -466,8 +501,9 @@ export const SPRACH_ANNAHMEN = {
    * glossar/begriffe.yaml mit `unuebersetzt`; nicht gebündelt). Was unübersetzt
    * bleibt, zählt seit Scheibe A8 beim Prüfen nicht als Kopie: i18n/pruefung.ts GLEICH_IN_ALLEN_SPRACHEN, EINHEITEN und
    * einzelne Großbuchstaben (Codes); höchstens KOPIEN_HOECHSTENS (5 %) der übrigen Texte dürfen wörtlich wie Deutsch
-   * oder Englisch bleiben (i18n.test.ts je Sprachordner). 28.11.2026, noch zu bestätigen.
-   * „Start bleibt Start“ gilt nur für lateinische Schriften (Entscheidung Claude 28.11.2026, noch zu bestätigen):
+   * oder Englisch bleiben (i18n.test.ts je Sprachordner). 28.11.2026. Bestätigt 29.11.2026 (R15-06,
+   * R15-07).
+   * „Start bleibt Start“ gilt nur für lateinische Schriften (Entscheidung Claude 28.11.2026, bestätigt R15-11):
    * Arabisch schreibt den Spaltenkopf „الانطلاق“ (glossar/ar.yaml start, kurz) – lateinisch stand er im arabischen Bild
    * fremd neben „النهاية“ (Probebilder B1). Codes, „Dolphin“, „Dummy“, „O.O.D.“ bleiben auch dort lateinisch.
    */
@@ -478,8 +514,8 @@ export const SPRACH_ANNAHMEN = {
    * und Codes (Silbentrennung trennt keine Ziffern). `lang` tragen seit Scheibe A3 die Seite (i18n/index.ts setLocale,
    * auf Tafel, Zuschauerliste und Gerät die Sprache der Sicht), die Anzeigetafel und die Einträge der Sprachwahl –
    * Vorlesen und Trennung richten sich danach. Gedruckte Bögen tragen noch kein eigenes `lang`; das kommt, sobald ein
-   * Bogen in einer Sprache mit langen Zusammensetzungen gedruckt wird (Phase B/C, Bilder prüfen). 28.11.2026, noch zu
-   * bestätigen.
+   * Bogen in einer Sprache mit langen Zusammensetzungen gedruckt wird (Phase B/C, Bilder prüfen). 28.11.2026. Bestätigt
+   * 29.11.2026 (R15-18 (7)).
    */
   silbentrennungMitLang: true,
   /**
@@ -492,7 +528,7 @@ export const SPRACH_ANNAHMEN = {
    * BogenSeite/BogenRueckseite je Blatt nach `texte.sprache`), nicht nach der Oberfläche. Für Deutsch und Englisch steht
    * überall `ltr`, sichtbar ändert sich nichts. Arabisch hat seit Scheibe B1 (28.11.2026) seinen Katalog – die
    * Oberfläche selbst kann es seitdem sprechen. Nutzer 28.11.2026 (WM 2027 in Fujairah): „Ist eine
-   * rtl-Sprache gewählt, steht die Oberfläche gespiegelt.“ Gebaut 28.11.2026, noch zu bestätigen.
+   * rtl-Sprache gewählt, steht die Oberfläche gespiegelt.“ Gebaut 28.11.2026, bestätigt 29.11.2026 (R15-08).
    */
   richtungJeSprache: true,
   /**
@@ -508,7 +544,7 @@ export const SPRACH_ANNAHMEN = {
    * Startnummern (AnzeigeBereich, WkrStarterKarte), Codes („2x6, 20“, „5, J, D“ – stehen in den Tabellen oben), QR-Codes
    * (QrCode). Flaggen sind Bilder und spiegeln sich mit `dir` ohnehin nicht. Geprüft je Stelle in
    * components/richtung.test.ts (NIE_GESPIEGELT; dazu ein Wächter: jedes Raster nach `boje.spalte` – gridColumn – liegt
-   * in einem `dir="ltr"`). Gebaut 28.11.2026, noch zu bestätigen.
+   * in einem `dir="ltr"`). Gebaut 28.11.2026, bestätigt 29.11.2026 (R15-08, R15-10).
    */
   nieGespiegelt: true,
   /**
@@ -518,7 +554,7 @@ export const SPRACH_ANNAHMEN = {
    * Stelle; Wächter in i18n/richtung.test.ts). Heute die einzige solche Stelle: components/betrieb/GeraeteRaum.vue
    * (Kontingent). Datum und Uhrzeit schreibt die App ohnehin von Hand (kern.ts formatDateIn, components/betrieb/texte.ts).
    * localeCompare, Intl.Collator, Intl.PluralRules und Intl.DisplayNames schreiben keine Ziffern. Der Wert ist das
-   * Zahlensystem. Gebaut 28.11.2026, noch zu bestätigen.
+   * Zahlensystem. Gebaut 28.11.2026, bestätigt 29.11.2026 (R15-08).
    */
   ziffern: 'latn' as const,
   /**
@@ -529,7 +565,7 @@ export const SPRACH_ANNAHMEN = {
    * config/sprache.test.ts). Die Zeichen sind unsichtbar und ohne Breite; nachgesehen am 28.11.2026: lib/fit.ts misst
    * Pixel, lib/seiten.ts und lib/paging.ts zählen Zeilen, MELDUNG_MAX gilt für Meldungen der Tafel, die nie Paare sind
    * (SP-06) – keine Messung zählt Zeichen eines Paars. Wer künftig Zeichen eines übersetzten Textes zählt oder ihn
-   * zerlegt, nimmt die Zeichen vorher heraus. Gebaut 28.11.2026, noch zu bestätigen.
+   * zerlegt, nimmt die Zeichen vorher heraus. Gebaut 28.11.2026, bestätigt 29.11.2026 (R15-09).
    */
   bidiIsolierungNurBeiRtl: true,
   /**
@@ -544,7 +580,8 @@ export const SPRACH_ANNAHMEN = {
   /**
    * (RTL6, zu A-20) Folge der Sprachwahl: Deutsch, English, die lateinischen Eigennamen nach dem Alphabet, dann Arabisch
    * („العربية“) – eine Sortierung über Schriften hinweg hinge an der Sprache des Vergleichs (unter „ar“ stünde Arabisch
-   * vorn). Nachtrag 2 des Plans: „ar nach den lateinischen Eigennamen“. Gebaut 28.11.2026, noch zu bestätigen.
+   * vorn). Nachtrag 2 des Plans: „ar nach den lateinischen Eigennamen“. Gebaut 28.11.2026,
+   * bestätigt 29.11.2026 (R15-18 (1)).
    */
   folgeLateinVorArabisch: true,
   /**
@@ -563,14 +600,14 @@ export const SPRACH_ANNAHMEN = {
    * „Tabelle“) stehen selbst ltr, sonst begänne die Tabelle am Ende. Racecourse A/B untereinander haben kein Links und
    * Rechts: das Paar folgt dort der Tafel. Laufzettel und Aushang tragen ihre eigene Richtung (sonst erbten sie die der
    * Oberfläche). Der Kopf des WKR-Bogens spiegelt sich mit (QR-Code oben links, Zeichnung neben der Legende links).
-   * Gebaut 28.11.2026, noch zu bestätigen.
+   * Gebaut 28.11.2026, bestätigt 29.11.2026 (R15-08).
    */
   spiegelnLogisch: true,
   /**
    * (RTL8) Die Hand ist körperlich: Auch unter einer Maskensprache von rechts nach links liegt der Hauptknopf der
    * WKR-Maske rechts unter dem Daumen, mit „Linkshand“ links (styles/wkr-geraet.css .wkr-fuss:dir(rtl)) – sonst stünde
-   * er bei „Rechtshand“ links. Texte und Pfeile auf den Knöpfen laufen in ihrer Richtung. Gebaut 28.11.2026, noch zu
-   * bestätigen.
+   * er bei „Rechtshand“ links. Texte und Pfeile auf den Knöpfen laufen in ihrer Richtung. Gebaut 28.11.2026, bestätigt
+   * 29.11.2026 (R15-08).
    */
   handKoerperlich: true,
   /**
@@ -581,8 +618,8 @@ export const SPRACH_ANNAHMEN = {
    * – Prüfbefund 28.11.2026: die letzten drei fehlten – ohne Isolierung stünde „J, D ,5“ da. Ein Wert
    * hinter einem Paar des Bogens („Klasse / Class 1“, „Seite / Page 1 / 2“, „WKR / Race official:“, Disq.-Titel mit
    * Regelwerk) kommt in dessen letzten, isolierten Teil (config/sprache.ts wertAnhaengen) – sonst läse sich der
-   * englische Teil „1 Class“. Jede Sprache von links nach rechts bleibt Zeichen für Zeichen. Gebaut 28.11.2026, noch
-   * zu bestätigen.
+   * englische Teil „1 Class“. Jede Sprache von links nach rechts bleibt Zeichen für Zeichen. Gebaut 28.11.2026,
+   * bestätigt 29.11.2026 (R15-09).
    */
   werteIsoliert: true,
   /**
@@ -596,7 +633,7 @@ export const SPRACH_ANNAHMEN = {
    * hätte die Reihenfolge gerettet, die Zeile aber rechts bündig gelassen und eine arabische Zeile mit lateinischem
    * Anfang von links nach rechts gesetzt. Eigene Aufbauten tragen den Hinweis in ihrem Wortlaut (Quelle Grundsprache,
    * also ltr). Jedes Blatt von links nach rechts bleibt Zeichen für Zeichen und Pixel für Pixel. Gebaut 28.11.2026,
-   * noch zu bestätigen.
+   * bestätigt 29.11.2026 (R15-09).
    */
   legendeZeilenweise: true,
 } as const

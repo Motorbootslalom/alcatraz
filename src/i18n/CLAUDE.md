@@ -1,8 +1,9 @@
 # src/i18n – Texte der Oberfläche und der Listen
 
 `de.ts`/`en.ts` (künftig jedes `<id>.ts`) setzen nur die Bereichsdateien aus `<id>/` zusammen. Vier Module (Plan
-Sprachen 28.11.2026, docs/plan-sprachen.md, Scheiben A1 und A8; Auslegungen A-x in SPRACH_ANNAHMEN, alle „noch zu
-bestätigen“):
+Sprachen 28.11.2026, docs/plan-sprachen.md, Scheiben A1 und A8; Auslegungen A-x in SPRACH_ANNAHMEN, seit 29.11.2026
+fast alle bestätigt (Runde 15, „Bestätigt 29.11.2026 (R15-xx)“) – offen nur A-1, A-2, A-10, A-12, A-15, RTL5, die Folge
+der Wahlen des Code-Aushangs und der Laufzettel, „keine Paare“ der Laufzettel):
 
 - `sprachen.ts` – rein, ohne Kataloge: SPRACH_CODES (alle dreizehn: de, en, cs, et, ga, hr, lv, lt, hu, pl, sk, fi, ar –
   in der Folge der Sprachwahl, A-20, Arabisch hinter den lateinischen RTL6), SprachCode, istSprachCode, SPRACHDATEN je
@@ -19,7 +20,9 @@ bestätigen“):
   A8 `stilDerUebersetzung` (A-22, was unübersetzt bleibt → pruefung.ts) und `silbentrennungMitLang` (A-23) – damit
   stehen A-1 … A-24 alle da; seit Scheibe A9 RTL1–RTL10, unten „Schreibrichtung“; seit Scheibe B2 `codesAushangVorgabe`
   (SP-01: Aushang der Codes in einer Landessprache wählbar, Nutzer 28.11.2026 – liest state/reducer/listen.ts und
-  emptyState; Texte listopt.codes.sprache* in listenoptionen.ts)). Hier steht eine Sprache schon, bevor
+  emptyState; Texte listopt.codes.sprache* in listenoptionen.ts); seit 29.11.2026 `laufzettelVorgabe` (R15-01: Laufzettel
+  ohne Wahl in der Sprache der Oberfläche, wählbar jede Einzelsprache, keine Paare – Texte listopt.runsheet.sprache*)).
+  Hier steht eine Sprache schon, bevor
   es ihren Katalog gibt. Seit Scheibe A9 (28.11.2026) auch: richtungVon(sprache) (Paar → erster Teil, die EINE Quelle
   für `dir`), mitRtlTeil, BIDI_ISOLIERT/bidiIsoliert (FSI … PDI), wertImText(sprache, wert) (ein Code/eine Zeit im
   Satz: rtl isoliert, sonst unverändert – RTL9), RICHTUNGS_MARKE/zeileInRichtung(sprache, zeile) (LRM/RLM vor einer

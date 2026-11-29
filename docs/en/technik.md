@@ -88,7 +88,7 @@ What scorers see of this and have to do is described in [betrieb.md](betrieb.md)
 
 - `scripts/offline-sw.js` is the service worker, written by hand, without Workbox.
   One strategy: the program in advance, with a checksum per file, one cache per version.
-  The only exception (SP-16, 29.11.2026, to be confirmed): the single-file version `alcatraz.html` is in the list
+  The only exception (SP-16, 29.11.2026, confirmed): the single-file version `alcatraz.html` is in the list
   `nachladen` instead of `dateien` (`NICHT_VORAB` in `scripts/offline-speicher.ts`) – it contains the whole program
   with all languages a second time. The service worker fetches it from the network on first request and puts it into
   the cache of the valid version if its checksum matches the list; otherwise it only delivers it.

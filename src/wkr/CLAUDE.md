@@ -58,7 +58,7 @@ LD1–LD4, Langdruck in BD7, KN7–KN12, ZT3, ZT5, ZT6, Y4 (und BS3/BS4 der Beis
 (`A_Boje1` …), für Racecourse A und B dieselbe Bahn, nichts gedimmt (docs/entscheidungen.md „Antworten 23.11.2026 (Runde 9)“).
 **Sprachen (Plan docs/plan-sprachen.md, Scheibe A7, 28.11.2026):** Die Maske gibt es in jeder Sprache des Regelwerks,
 übersetzt auf dem Gerät („Weg B“, wkr/sprache.ts; Sicht mit `rw`/`bs`/`eigen` statt `andere`, LISTEN_SICHT_FASSUNG 15
-mit `sv` 10); SG1–SG6 in annahmen.ts noch zu bestätigen, G9/H5/L5 abgelöst.
+mit `sv` 10); SG1–SG6 in annahmen.ts bestätigt 29.11.2026 (R15-03, R15-13, R15-14), G9/H5/L5 abgelöst.
 Werte gehen nur über `eingaben` (wie Abtippen), nie über den Betrieb; belegte Zellen nie still überschreiben.
 
 ## Dateien
@@ -142,7 +142,9 @@ Werte gehen nur über `eingaben` (wie Abtippen), nie über den Betrieb; belegte 
   nur die Erklärung rollt hinaus; UK6 ebenso); H2 „↩ Rückgängig“ (R11-30 (2), Pfeil als Zeichnung in WkrFuss).
   **Antworten 27.11.2026** (Runde 13): bestätigt NG1 (Zeitnahme und Knoten ohne „Nicht gestartet“, R13-03), CM3 „D schon
   gesetzt“ und CM4 (R13-04), BL4 (R13-14 (4)). Die veralteten „noch zu bestätigen“ an schon bestätigten Einträgen
-  sind seitdem gestrichen; offen bleiben BL5 (bewusst nicht gefragt) und BL8 (beim Bau ausgelegt).
+  sind seitdem gestrichen. **Antworten 29.11.2026** (Runden 14/15): bestätigt BL8 (R14-11 (2)), CP1–CP8 und CP10
+  (R14-13, R14-14), SG1–SG6 (R15-03, R15-13, R15-14); offen bleiben BL5 (bewusst nicht gefragt) und VS2–VS4
+  (verspätete Starter, gebaut 29.11.2026).
   Nutzer 21.11.2026 (noch zu bestätigen): Disq. an der Boje U1 disqAnBoje, U2 disqBojeMitPunkten (seit W4-12 statt
   disqBojeErsetztPunkte), U3 disqBojeLangdruck (umgebaut 22.11.2026 R7-21, vorher disqBojeOhneLangdruck; dazu LD1 langdruckMs 800,
   LD2 langdruckNieTipp, LD3 langdruckWegPx 10 + langdruckRingMs 300, LD4 langdruckPrellschutz – Hilfe
@@ -161,8 +163,8 @@ Werte gehen nur über `eingaben` (wie Abtippen), nie über den Betrieb; belegte 
   klassenWechselNurErster, nichtVorbeiAlsJ (GF10/GF11, seit 24.11.2026 `false`, NG1); freigabeVorwahlOhneListe → false (W3-26).
   WKR-Namen (21.11.2026, WN1–WN3): nameNurBeimAbschluss → false, wkrNameNurEigeneListe, wkrNameImLebenszeichen,
   wkrNameOhneEinteilung (G12/L4 bleiben Rückfall ohne Einteilung).
-  Steg-Gerät mit Boot und Co-Piloten (Nutzer 27.11.2026, CP1–CP10, beim Bau ausgelegt, noch zu bestätigen; R12-09 gilt
-  fürs Gerät nicht mehr, Papier-Bögen ohne): coPilotListen ['steg'], coPilotJeKlasse, coPilotNurBenannt,
+  Steg-Gerät mit Boot und Co-Piloten (Nutzer 27.11.2026, CP1–CP10, beim Bau ausgelegt, bestätigt 29.11.2026, R14-13
+  und R14-14; R12-09 gilt fürs Gerät nicht mehr, Papier-Bögen ohne – bestätigt R14-12): coPilotListen ['steg'], coPilotJeKlasse, coPilotNurBenannt,
   coPilotAusgleichNurKlammer, coPilotKarte (beide Teile; Folge Klasse, Lauf, AG, Boot, Co-Pilot, Ersatz klein; in der
   Korrektur eines Starts außerhalb der Schlange keine Klammer), coPilotAusgleichTeil 'ab', coPilotZeilenFrei (eigene
   Zeile über die Kartenbreite, Platz = höchster Block der Liste, CP7), coPilotUebung, coPilotFassung 14 (mit `sv` 9),
@@ -269,6 +271,11 @@ Werte gehen nur über `eingaben` (wie Abtippen), nie über den Betrieb; belegte 
   aus „Rest auf Papier“ und abgeschlossene Punkte, ohne Haken, X fällt weg, Klasse ohne Liste nur als letzter gezeigter
   `entfaellt`, Vorsteg + nächste freie `vorab`; geteilte Liste ohne Teil: Start, solange EIN Teil ihn braucht,
   `teileOffen`), danach, papierStarts(stand, liste, teil?), naechsteFreie; `leser` (auch für lage.ts: X, Haken).
+  Verspätete Starter (29.11.2026, VS2): ein Gast (gezeigt nach dem Beginn eines späteren Punkts, betrieb/folge.ts
+  spaetereBeginne über BereichBetrieb.beginn – Prüfbefund 29.11.2026, nicht nach dessen erstem Start: B-5), gezeigt
+  nach dem Abschluss seines Punkts (abschluss.ts abgeschlossenSeit) oder `vorab`, kommt trotzdem – Zeile → Vorschlag.
+  imBoot (VS3): auch, solange irgendein Start frei ist (nicht im Parallelslalom) – aber nie mehr, wenn nach seinem Zeigen
+  ein späterer Punkt begonnen wurde (Prüfbefund 29.11.2026: sonst schloss das Anlegen Lauf 1 an ihm vorbei ab).
   Steg-Zeitversatz (Nutzer 21.11.2026, T1/T2): vorabStarts(stand, liste) (Vorsteg: Am+Vor Steg; Steg: „Am Steg“, nur
   Teil Ablegen), hatVorab(typeId), imBoot(stand, bereich) (zuletzt gezeigt, solange in seinem Punkt noch ein Start aussteht:
   frei, zurückgestellt, „Boot fehlt“, nachzuholen); das Anlegen nimmt weder vorab noch den Start im Boot; Option
@@ -415,7 +422,8 @@ Werte gehen nur über `eingaben` (wie Abtippen), nie über den Betrieb; belegte 
   ihres Blocks im laufenden Lauf (übersprungene in `vorgezogen`, die normale Folge lässt sie aus), sonst ein
   erfundener in `extra` (Nummer uebungStarts + k + 1); Vorsteg sieht ihn vorab (folgeVon); `zuletzt` = zuletzt
   gezeigter (Steg-Anlegen im Boot). Am Tisch gilt `vorziehen` bis zur nächsten Zeile.
-- `lage.ts` (W2.1, 21.11.2026) – erfassungsLage(stand, konfig, bereich, geraete, jetzt, starts?) → {punkt, starts
+- `lage.ts` (W2.1, 21.11.2026; Gast-Spalten seit 29.11.2026, VS4: Start eines anderen Punkts, gezeigt nach dem Beginn des
+  Matrix-Punkts (BereichBetrieb.beginn), MatrixStart.punkt = sein eigener; nicht im Parallelslalom) – erfassungsLage(stand, konfig, bereich, geraete, jetzt, starts?) → {punkt, starts
   (Spalten: gezeigte Starts des laufenden Punkts, letzte 12 bzw. alle; Vorsteg + `vorab`), listen: ListenLage (Modus,
   Status, Teile, papierAb, Geräte mit Ampel, Zellstand je Spalte, Rückstand, warnt, Rückfragen/Vorschläge, Abschlüsse
   mit Startnummern)}; Zellstand ok/halb/offen/ueberfaellig/rueckfrage/vorschlag/entfaellt/
@@ -537,7 +545,7 @@ Werte gehen nur über `eingaben` (wie Abtippen), nie über den Betrieb; belegte 
   Programm neu laden (F7); eine fremde `lv` verwirft es still, die Liste stünde (Prüfbefund 27.11.2026, CP9; der Test
   „Fassung“ in sicht.test.ts hält beide zusammen fest). Die Co-Piloten tragen Namen nur aus der Besetzung
   (AppState.coPiloten), nie aus der Starterliste und nie am Start; die Einstellung „Namen“ der Anzeigetafel gilt für
-  sie nicht (CP10, zu bestätigen).
+  sie nicht (CP10, bestätigt 29.11.2026, R14-13).
 - Steg-Zeitversatz (T1–T3): `vorab` gibt es seit 21.11.2026 auch am Steg, aber nur im Ablegen – wer `vorab` prüft,
   nimmt hatVorab/vorabStarts, nie WKR_ANNAHMEN.vorabListen allein. Der Start im Boot fehlt in der Anlegen-Schlange; in
   der Sicht steht das als `teile.an = true` („braucht noch nichts“, auch für Vorab- und „danach“-Starts) – das Gerät

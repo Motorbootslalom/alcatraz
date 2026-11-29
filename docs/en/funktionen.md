@@ -68,14 +68,14 @@ does not know it. Devices with a read or pairing link and the practice of the ra
 selector of their own (in the bar at the bottom, or above the practice choice); it only sets the texts of the device,
 never the display board, the spectator list or the race official form.
 The lists follow the rulebook, not the user interface (`listenSprache`: DM German, UIM English).
-The exceptions are the [code notice](#code-notice) (one choice for the event, since 28.11.2026) and the race officials'
-sheets. These can be chosen per list and racecourse – in any language the rulebook offers, also
+The exceptions are the [code notice](#code-notice) (one choice for the event, since 28.11.2026), the
+[checklists](#checklists-and-qr-codes) (since 29.11.2026) and the race officials' sheets. These can be chosen per list and racecourse – in any language the rulebook offers, also
 bilingual with English (“Deutsch + English”, never two national languages together) –, and only where it offers more
 than one (under UIM today Deutsch, English, Deutsch + English; under the DM only German). The choice is made in the race
 official assignment next to each name, because a group of its own sits at each racecourse (`src/lib/listensprache.ts`,
 `AppState.wkrSprachen`); “Set all to …” below is a selection with the button “Apply”. A remembered language the rulebook
 does not (or no longer) offer – after a change of rulebook, say – does not apply: the sheet is then in the language of
-the rulebook, the choice stays saved and applies again when the rulebook returns (28.11.2026, to be confirmed).
+the rulebook, the choice stays saved and applies again when the rulebook returns (28.11.2026, confirmed 29.11.2026).
 Bilingual sheets show each text
 first in one language, then in the other (“Nr. / No.”); since 28.11.2026 a re-run in the parallel slalom reads
 “Vorlauf – Wiederholung / Preliminary heat – Re-run” there.
@@ -220,7 +220,7 @@ It is decided in one place (`herkunftAnzeige` in `src/lib/origin.ts`).
   name and extra weight of the co-drivers, encrypted – never their body weight, never names of drivers; scoreboard,
   spectator list, start release and the other lists get none of it, and the notice before switching on device
   operation says so. The names are shown in full, as entered in the assignments; the setting “Names” of the
-  scoreboard does not apply to them, not even “no names” (still to be confirmed). This means the earlier answer R12-09
+  scoreboard does not apply to them, not even “no names” (confirmed 29.11.2026). This means the earlier answer R12-09
   (“pontoon device without co-drivers”) no longer applies to the device; the paper race officials’ sheets stay without
   co-drivers for now (question for the next round).
 
@@ -374,6 +374,9 @@ alt="Checklist with a box per list, the steps of the scoring and QR code"></a>
   no posting, but review by the team managers and the overall result (`schritteLetzterLauf`).
 - The steps depend on the rulebook (`laufzettel`; default in `src/config/einstellungen.yaml`).
   UIM: posting within one hour, signed by the O.O.D. (pt. 5.2).
+- Language (user, 29.11.2026): unless chosen otherwise that of the user interface if the rulebook offers it, otherwise
+  that of the rulebook (DM always German); under Settings → Lists → “Language of the checklists” any single language of
+  the rulebook can be chosen, never bilingual – Arabic from right to left (`laufzettelSprache`, `src/lib/listensprache.ts`).
 
 **QR codes** are on every printed page of every sheet and on every checklist (`src/lib/qr.ts`).
 
@@ -517,7 +520,7 @@ disappears after a short rest.
 - Language as the lists (DM German, UIM English: “Course”, “Attempt”, “Class Dolphin”), can be changed to any language
   the rulebook offers and always to English – under the DM, German or English. One language applies to all boards,
   read links and the spectator list. If the rulebook does not offer a remembered language (after a change of rulebook,
-  say), the board speaks the language of the rulebook; the choice stays saved (28.11.2026, to be confirmed).
+  say), the board speaks the language of the rulebook; the choice stays saved (28.11.2026, confirmed 29.11.2026).
 - What it shows comes from a narrow view (`src/betrieb/sicht.ts`): race number, name, class and origin of the
   drivers currently appearing – never date of birth, weight, gender or entered values.
 
@@ -610,7 +613,7 @@ with real phones and the real server ([feldtest.md](feldtest.md)).
   Fingerprint for comparing, “Renew spectator link”, “End room”. Since 27.11.2026 the display board link also
   carries the list of starts run in the attempts under way, from which the start release builds the choice “Repeat
   (breakdown) …” (without values, reasons or withdrawals); the spectator link does not – interpreted during
-  implementation, still to be confirmed (`BETRIEB_ANNAHMEN` WH11). Devices with an older version reload once for it.
+  implementation, confirmed 29.11.2026 (`BETRIEB_ANNAHMEN` WH11). Devices with an older version reload once for it.
 - **Pairing** (E7): scan the QR code from the screen (main way) or pairing link plus device code over the radio. A
   device is paired for the **start release** of certain racecourses or for a **race official list** (see
   [Digital entry by the race officials](#digital-entry-by-the-race-officials)). In the device list: name, kind of

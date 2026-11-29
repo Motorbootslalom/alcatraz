@@ -58,6 +58,25 @@ export function istAbgeschlossen(wkr: WkrStand, liste: string, punkt: WkrPunkt, 
 }
 
 /**
+ * Seit wann ist der Punkt für diesen Teil abgeschlossen (Zeit des Abschlusses, der ihn schließt – wie
+ * {@link istAbgeschlossen}); `null`, wenn er offen ist. Ohne Teil an einer geteilten Liste gilt der spätere der beiden
+ * Teile. Für Starts, die erst NACH dem Abschluss gezeigt wurden (verspätete Starter, WKR_ANNAHMEN.verspaetetNachAbschluss).
+ */
+export function abgeschlossenSeit(wkr: WkrStand, liste: string, punkt: WkrPunkt, teil: ListenTeil | undefined, geteilt: boolean): number | null {
+  const zeiten: number[] = []
+  const ganz = abschlussVon(wkr, liste, punkt)
+  if (ganz) zeiten.push(ganz.zeit)
+  if (teil !== undefined) {
+    const eigen = abschlussVon(wkr, liste, punkt, teil)
+    if (eigen) zeiten.push(eigen.zeit)
+  } else if (geteilt) {
+    const beide = TEILE.map((t) => abschlussVon(wkr, liste, punkt, t))
+    if (beide.every((a) => a !== undefined)) zeiten.push(Math.max(...beide.map((a) => a!.zeit)))
+  }
+  return zeiten.length > 0 ? Math.min(...zeiten) : null
+}
+
+/**
  * Wird eine Zeile (Teil oder ganze Zeile) für diesen Punkt Vorschlag, weil abgeschlossen ist? Eine ganze Zeile einer
  * geteilten Liste schon, wenn EIN Teil abgeschlossen ist – sie berührt dessen Spalten.
  */

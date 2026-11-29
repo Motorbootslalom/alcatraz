@@ -25,7 +25,7 @@ export default {
   'wkr.languageAllParallel': '„Wszystkie arkusze na …” dotyczy obu tabel, także tras A i B.',
   // Sätze ohne Aufzählung genau zweier Sprachen (Plan Sprachen §1.5, 28.11.2026): Das Regelwerk kann mehr anbieten.
   // Ausnahme Aushang der Codes: eigene Sprache unter Einstellungen → Listen (SP-01, Nutzer 28.11.2026).
-  'wkr.languageNote': 'Obok każdego nazwiska widnieje język jego arkusza jako krótki kod, dwujęzycznie z „+EN” (np. PL+EN): dla każdej listy i toru, bo na każdym torze siedzi osobna grupa, oraz dla wszystkich klas i prób. Domyślny jest język regulaminu ({language}); pozostałe listy drukuje się w nim – oprócz wywieszki kodów, jeśli ma ona w sekcji „Ustawienia → Listy” własny język.',
+  'wkr.languageNote': 'Obok każdego nazwiska widnieje język jego arkusza jako krótki kod, dwujęzycznie z „+EN” (np. PL+EN): dla każdej listy i toru, bo na każdym torze siedzi osobna grupa, oraz dla wszystkich klas i prób. Domyślny jest język regulaminu ({language}); pozostałe listy drukuje się w nim – oprócz kart obiegowych i wywieszki kodów, których język ustawia się w sekcji „Ustawienia → Listy”.',
   'wkr.parallel.title': 'Slalom równoległy: trasy A i B',
   // „Fahrweg“ = „tor przejazdu“ (der Weg des Bootes), getrennt von „trasa“ (racecourse) und „tor“ allein (course).
   'wkr.parallel.intro': 'Kto w slalomie równoległym prowadzi który arkusz – dla każdej trasy czas, pomost i tor przejazdu. Język arkusza widnieje obok nazwiska, dla każdej trasy i listy – oddzielnie od manewrowania.',
@@ -68,7 +68,7 @@ export default {
   'listopt.note': 'Listy wyników pokazują przynależność jako skrót, jeśli jest ustawiony. Bez skrótu widnieje pełna nazwa.',
   // Die Namen der Sprachen stehen nicht im Katalog: Eigennamen aus i18n/sprachen.ts sprachName (A-20, 28.11.2026).
   'listopt.language': 'Język list',
-  'listopt.language.rule': 'Wszystkie listy drukuje się w języku regulaminu {rulebook}: {language} – niezależnie od języka interfejsu. Dotyczy to list zawodników, list wagowych, listy wejścia na pomost, list wyników, kart obiegowych oraz – o ile nie wybrano inaczej – wywieszki kodów.',
+  'listopt.language.rule': 'Wszystkie listy drukuje się w języku regulaminu {rulebook}: {language} – niezależnie od języka interfejsu. Dotyczy to list zawodników, list wagowych, listy wejścia na pomost, list wyników oraz – o ile nie wybrano inaczej – wywieszki kodów.',
   'listopt.language.sheets': 'Dla arkuszy sędziów język można wybrać osobno dla każdego arkusza i toru – dowolny język regulaminu, także dwujęzycznie z angielskim:',
   'listopt.language.sheetsFixed': 'Również arkusze sędziów są drukowane w tym języku: regulamin ma swoje teksty tylko w nim.',
   // Sprache des Aushangs der Codes (SP-01, Nutzer 28.11.2026); „code notice“ = „wywieszka kodów“ wie lists.kind.codes
@@ -76,6 +76,9 @@ export default {
   'listopt.codes.sprache': 'Język wywieszki kodów',
   'listopt.codes.sprache.regelwerk': 'jak w regulaminie ({language})',
   'listopt.codes.sprache.hint': 'Wywieszka kodów wisi przy pomoście dla zawodników i sędziów – na życzenie w języku narodowym, samodzielnie lub z angielskim, i tak samo w zestawieniu wyników. Listy wyników, listy zawodników i listy wagowe pozostają w języku regulaminu.',
+  'listopt.runsheet.sprache': 'Język kart obiegowych',
+  'listopt.runsheet.sprache.oberflaeche': 'jak interfejs ({language})',
+  'listopt.runsheet.sprache.hint': 'Karty obiegowe zostają przy opracowaniu wyników i nie są wywieszane: o ile nie wybrano inaczej, drukuje się je w języku interfejsu, jeśli regulamin go oferuje, w przeciwnym razie w języku regulaminu. Można wybrać dowolny język regulaminu.',
   // Laufzettel = „karta obiegowa“ (Glossar checklist), Layout einer Liste = „układ“ (Glossar setup).
   'listopt.runsheet': 'Układ kart obiegowych',
   'listopt.runsheet.seite': 'jeden wiersz na stronę (kratka z przodu)',

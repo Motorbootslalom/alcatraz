@@ -23,7 +23,7 @@ export default {
   'wkr.languageAllSame': 'Minden lap ezen a nyelven áll: {language}.',
   'wkr.languageAllParallel': 'Az összes lap nyelvének beállítása mindkét táblázatra vonatkozik, az A- és a B-versenypályára is.',
   // Sätze ohne Aufzählung genau zweier Sprachen (Plan Sprachen §1.5, 28.11.2026): Das Regelwerk kann mehr anbieten.
-  'wkr.languageNote': 'Minden név mellett ott áll a lapja nyelve rövid kódként, kétnyelvű lapnál „+EN” toldással (pl. HU+EN): listánként és pályánként, mert minden pályán külön csoport ül, és az összes kategóriára és kísérletre. Az alapértelmezés a szabályzat nyelve ({language}); a többi lista is ezen a nyelven készül – kivéve a kódok hirdetményét, ha a Beállítások → Listák alatt saját nyelve van.',
+  'wkr.languageNote': 'Minden név mellett ott áll a lapja nyelve rövid kódként, kétnyelvű lapnál „+EN” toldással (pl. HU+EN): listánként és pályánként, mert minden pályán külön csoport ül, és az összes kategóriára és kísérletre. Az alapértelmezés a szabályzat nyelve ({language}); a többi lista is ezen a nyelven készül – kivéve a kísérőlapokat és a kódok hirdetményét, ezek nyelve a Beállítások → Listák alatt állítható.',
   'wkr.parallel.title': 'Párhuzamos szlalom: A- és B-versenypálya',
   'wkr.parallel.intro': 'Ki melyik lapnál ül a párhuzamos szlalomban – versenypályánként az idő, a stég és a pálya listája. A lap nyelve a név mellett áll, versenypályánként és listánként – a manőverezéstől külön.',
 
@@ -64,7 +64,7 @@ export default {
   'listopt.note': 'Az eredménylisták a hovatartozást rövidítésként mutatják, ha van megadva. Rövidítés nélkül a teljes név áll ott.',
   'listopt.language': 'A listák nyelve',
   // Ohne „a(z)“ vor dem Platzhalter (glossar/hu.yaml stil.platzhalter): der Name des Regelwerks in Klammern.
-  'listopt.language.rule': 'Minden lista a szabályzat ({rulebook}) nyelvén készül: {language} – a felület nyelvétől függetlenül. Ez vonatkozik a versenyzőlistákra, a súlylistákra, a stégbejáró-listára, az eredménylistákra, a kísérőlapokra és – ha nincs más választva – a kódok hirdetményére.',
+  'listopt.language.rule': 'Minden lista a szabályzat ({rulebook}) nyelvén készül: {language} – a felület nyelvétől függetlenül. Ez vonatkozik a versenyzőlistákra, a súlylistákra, a stégbejáró-listára, az eredménylistákra és – ha nincs más választva – a kódok hirdetményére.',
   'listopt.language.sheets': 'A versenybírói lapok nyelve laponként és pályánként választható – a szabályzat bármely nyelve, angollal kétnyelvűen is:',
   'listopt.language.sheetsFixed': 'A versenybírói lapok is ezen a nyelven készülnek: a szabályzat szövegei csak ezen a nyelven vannak meg.',
   // Sprache des Aushangs der Codes (SP-01, Nutzer 28.11.2026); „a kódok hirdetménye“ für „code notice“ wie lists.kind.codes
@@ -72,6 +72,9 @@ export default {
   'listopt.codes.sprache': 'A kódok hirdetményének nyelve',
   'listopt.codes.sprache.regelwerk': 'mint a szabályzat ({language})',
   'listopt.codes.sprache.hint': 'A kódok hirdetménye a stégnél függ a versenyzők és a versenybírók számára – kívánság szerint valamely nemzeti nyelven, önállóan vagy angollal együtt, és ugyanígy az eredményfüzetben is. Az eredménylisták, a versenyzőlisták és a súlylisták a szabályzat nyelvén maradnak.',
+  'listopt.runsheet.sprache': 'A kísérőlapok nyelve',
+  'listopt.runsheet.sprache.oberflaeche': 'mint a felület ({language})',
+  'listopt.runsheet.sprache.hint': 'A kísérőlapok az eredmények feldolgozásánál maradnak, nem kerülnek kifüggesztésre: ha nincs más választva, a felület nyelvén nyomtatják őket, ha a szabályzat kínálja, egyébként a szabályzat nyelvén. A szabályzat bármely nyelve választható.',
   'listopt.runsheet': 'A kísérőlapok formája',
   'listopt.runsheet.seite': 'oldalanként egy sor (négyzet elöl)',
   'listopt.runsheet.liste': 'laponként egy sor (négyzetek egymás mellett)',

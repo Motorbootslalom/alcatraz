@@ -12,7 +12,7 @@
  *   ist die Folge Jahr, Monat, Tag nie mehrdeutig
  * - 01/12/2019, 1/12/2019 – mit Schrägstrich IMMER Tag zuerst, nie Monat/Tag (auch 2019/12/01
  *   bleibt unbekannt)
- * Die Schreibweisen der neuen Sprachen (Plan Sprachen 28.11.2026, A-4, noch zu bestätigen) gelten
+ * Die Schreibweisen der neuen Sprachen (Plan Sprachen 28.11.2026, A-4, bestätigt 29.11.2026 R15-02) gelten
  * unabhängig von der Sprache der Oberfläche, wie die übrigen: Wer ein Datum aus einer
  * ungarischen Meldeliste einfügt, soll es nicht erst umschreiben müssen.
  * Ein Datum, das es nicht gibt (31.02.2019, Monat 13), heißt `ungueltig`, alles andere, was

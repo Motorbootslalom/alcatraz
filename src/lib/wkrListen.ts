@@ -156,8 +156,8 @@ function klassenGruppen(
  * (Liste) → zeitliche Folge der Verzahnung. Gilt ebenso für den Parallelslalom (lib/parallelBogen.ts: Racecourse →
  * Liste → Runde).
  *
- * `innen` – die zeitliche Folge innerhalb einer Position. Auslegung 21.11.2026, noch zu bestätigen: `lauf` = erst
- * alle Klassen im 1. Lauf (in der Folge der Verzahnung), dann alle im 2. Lauf – so fährt der Betrieb („Lauf 2
+ * `innen` – die zeitliche Folge innerhalb einer Position. Auslegung 21.11.2026, bestätigt 29.11.2026 (R14-11 (1)):
+ * `lauf` = erst alle Klassen im 1. Lauf (in der Folge der Verzahnung), dann alle im 2. Lauf – so fährt der Betrieb („Lauf 2
  * beginnen“ je Parcours, betrieb/folge.ts: die Folge der Verzahnung je Lauf einmal). `klasse` wäre die frühere
  * Folge (je Klasse erst alle Läufe), falls der WKR seine Bögen je Klasse gebündelt haben will. Seitenzahlen zählt
  * weiter jeder Bogen für sich; die Laufzettel (lib/laufzettel.ts) bleiben ohne gemeinsame Bögen je Parcours, Klasse

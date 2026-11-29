@@ -454,8 +454,8 @@ Etappe E4 des Plans zur Übernahme der Tafel (16.11.2026); das Allgemeine steht 
 [funktionen.md](funktionen.md#betrieb-start-freigabe-und-anzeigetafel), der Gerätebetrieb in
 [betrieb.md](betrieb.md#gerätebetrieb). Unter DM gibt es den Bereich nicht.
 Die Auslegungen stehen mit Datum in `BETRIEB_ANNAHMEN` (`src/betrieb/annahmen.ts`). Die Grundzüge des Plans hat der
-Nutzer am 16.11.2026 bestätigt; was beim Bau und bei der Prüfung von E4 dazukam, ist noch zu bestätigen, soweit es
-hier nicht als bestätigt vermerkt ist.
+Nutzer am 16.11.2026 bestätigt; was beim Bau und bei der Prüfung von E4 dazukam, hat er bis zum 29.11.2026 bestätigt
+(zuletzt in Runde 14).
 
 - **Bereich „Parallel-Slalom“** (`parallel`, auf der englischen Anzeigetafel „Parallel slalom“) hinter den Parcours,
   sobald jemand in einer Klasse bis 5 fährt oder eine Runde festgeschrieben ist (`src/betrieb/folge.ts`).
@@ -468,10 +468,10 @@ hier nicht als bestätigt vermerkt ist.
   Finale nicht an das Kleine Finale: Das Kleine Finale ist seit 21.11.2026 ein eigener Punkt (`runde:small`) vor dem
   Finale (`runde:final`), danach wird „Finale beginnen“ gedrückt. Die Anzeigetafel zeigt „Small final · Attempt 1“
   bzw. „Final · Attempt 1“ (Sicht-Fassung 6).
-- Betrieb ist möglich, sobald eine Runde festgeschrieben ist – unabhängig von der Sperre der Verzahnung (noch zu
-  bestätigen; die Antwort vom 24.11.2026 betrifft nur das Beginnen).
+- Betrieb ist möglich, sobald eine Runde festgeschrieben ist – unabhängig von der Sperre der Verzahnung (bestätigt
+  29.11.2026; die Antwort vom 24.11.2026 betraf nur das Beginnen).
 - **Die Runden laufen je Klasse für sich** (Halbfinale, Finals und Re-runs werden je Klasse festgeschrieben;
-  `parallelRundenFuerSich`, noch zu bestätigen): „Nachzuholen“ ist ein Start nur, wenn hinter ihm schon ein Start
+  `parallelRundenFuerSich`, bestätigt 29.11.2026): „Nachzuholen“ ist ein Start nur, wenn hinter ihm schon ein Start
   derselben Runde gezeigt ist. Ein Re-run, der festgeschrieben wird, während das Halbfinale läuft, kommt nach
   „… – Wiederholung beginnen“ also dran; das Halbfinale einer Klasse, das erst während der Finals einer anderen
   festgeschrieben wird, ist sofort freigegeben. Gefahren wird in der Folge der Runden, aber ein Paar im Boot fährt
@@ -498,8 +498,8 @@ hier nicht als bestätigt vermerkt ist.
   Nummer und Angaben je Seite nebeneinander, wenn die Tafel breit genug ist (Querformat), hochkant untereinander; was
   nicht passt, wird gemeinsam kleiner. „Davor“ nennt die beiden Nummern in der Folge der Seiten auf der Tafel. Die
   Lage steht in der Sicht (auch für entfernte Anzeigetafeln), nicht in der Zuschauerliste; Start-Freigabe, Startliste
-  und Zuschauerliste bleiben bei A vor B (`BETRIEB_ANNAHMEN.parallelAnordnungNurTafel`, beim Bau ausgelegt, noch zu
-  bestätigen). Englisch nach dem Rulebook, deutsch als Einstellung („Vorlauf · 2. Versuch“, „Parcours A“). Die
+  und Zuschauerliste bleiben bei A vor B (`BETRIEB_ANNAHMEN.parallelAnordnungNurTafel`, beim Bau ausgelegt, bestätigt
+  27.11.2026). Englisch nach dem Rulebook, deutsch als Einstellung („Vorlauf · 2. Versuch“, „Parcours A“). Die
   gemeinsame Tafel nimmt den Parallelslalom von selbst erst dazu, wenn eine Runde begonnen ist; „Eigene Anzeigetafel“
   öffnet `#/anzeige/parallel`.
 - **Start-Freigabe:** „Vorlauf beginnen“ (bzw. die nächste Runde), „Nächster Start“, „Zurück“, Meldung,
@@ -528,8 +528,8 @@ einen Attempt derselben Runde noch einmal, nachdem die Wettkampfleitung einen te
 Englisch heißt sie deshalb immer „Repeat“, nie „Re-run“. Das Allgemeine – „Wiederholung offen“, „Doch keine
 Wiederholung“, Papier, Verlauf – steht in [funktionen.md](funktionen.md#start-freigabe), die Bedienung in
 [betrieb.md](betrieb.md#start-freigabe-anzeigetafel-und-zuschauerliste). Die Auslegungen stehen mit Datum in
-`BETRIEB_ANNAHMEN` (WHP1–WHP6); beim Bau ausgelegt, noch zu bestätigen – vor allem, ob es eine Vorgabe geben soll,
-welche Boote wiederholen.
+`BETRIEB_ANNAHMEN` (WHP1–WHP6); beim Bau ausgelegt, bestätigt 29.11.2026 – auch, dass es keine Vorgabe gibt,
+welche Boote wiederholen: Die Wettkampfleitung wählt jedes Mal.
 
 - **Auslösen:** „Wiederholung (Ausfall) …“ an der Start-Freigabe des Parallelslaloms, am Bedienrechner oder auf dem
   gekoppelten Freigabe-Handy. Die Liste zeigt die schon gezeigten Paare der laufenden Runden, das zuletzt gezeigte

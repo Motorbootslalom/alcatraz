@@ -7,7 +7,7 @@
  *
  * Bewusst von Hand statt mit Workbox: wenige Dateien, eine Strategie (das Programm vorab, nichts
  * nachladen), und das Verhalten bei einer neuen Fassung soll hier nachlesbar sein. Einzige
- * Ausnahme (SP-16, 29.11.2026, noch zu bestätigen): Die Ein-Datei-Fassung `alcatraz.html` steht
+ * Ausnahme (SP-16, 29.11.2026, bestätigt R15-12): Die Ein-Datei-Fassung `alcatraz.html` steht
  * in `STAND.nachladen` statt in `STAND.dateien` – sie enthält das ganze Programm mit allen
  * Sprachen ein zweites Mal und verdoppelte sonst, was jedes Gerät vorab lädt. Wer sie öffnet oder
  * herunterlädt, holt sie aus dem Netz; passt sie zur Liste, liegt sie danach im Cache der Fassung.

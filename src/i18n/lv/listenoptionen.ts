@@ -27,7 +27,7 @@ export default {
   'wkr.languageAllSame': 'Visi protokoli ir valodā: {language}.',
   'wkr.languageAllParallel': '“Visiem protokoliem …” attiecas uz abām tabulām, arī uz trasi A un B.',
   // Sätze ohne Aufzählung genau zweier Sprachen (Plan Sprachen §1.5, 28.11.2026): Das Regelwerk kann mehr anbieten.
-  'wkr.languageNote': 'Blakus katram vārdam ir tā protokola valoda kā saīsinājums, divvalodu ar “+EN” (piem., LV+EN): katram sarakstam un maršrutam, jo pie katra maršruta sēž sava grupa, un visām klasēm un mēģinājumiem. Noklusējums ir noteikumu valoda ({language}); pārējie saraksti tiek drukāti tajā – izņemot kodu paziņojumu, ja tam sadaļā Iestatījumi → Saraksti ir sava valoda.',
+  'wkr.languageNote': 'Blakus katram vārdam ir tā protokola valoda kā saīsinājums, divvalodu ar “+EN” (piem., LV+EN): katram sarakstam un maršrutam, jo pie katra maršruta sēž sava grupa, un visām klasēm un mēģinājumiem. Noklusējums ir noteikumu valoda ({language}); pārējie saraksti tiek drukāti tajā – izņemot pavadlapas un kodu paziņojumu, kuru valodu iestata sadaļā Iestatījumi → Saraksti.',
   'wkr.parallel.title': 'Paralēlais slaloms: trase A un B',
   'wkr.parallel.intro': 'Kurš paralēlajā slalomā sēž pie kura protokola – katrai trasei laika, pontona un maršruta saraksts. Protokola valoda ir blakus vārdam, katrai trasei un sarakstam – atsevišķi no manevrēšanas.',
 
@@ -67,13 +67,16 @@ export default {
   'listopt.note': 'Rezultātu saraksti rāda piederību kā saīsinājumu, ja tāds ir iestatīts. Bez saīsinājuma ir rādīts pilnais nosaukums.',
   // Die Namen der Sprachen stehen nicht im Katalog: Eigennamen aus i18n/sprachen.ts sprachName (A-20, 28.11.2026).
   'listopt.language': 'Sarakstu valoda',
-  'listopt.language.rule': 'Visi saraksti tiek drukāti noteikumu {rulebook} valodā: {language} – neatkarīgi no saskarnes valodas. Tas attiecas uz braucēju sarakstiem, svēršanas sarakstiem, pontona ieejas sarakstu, rezultātu sarakstiem, pavadlapām un – ja nav izvēlēts citādi – kodu paziņojumu.',
+  'listopt.language.rule': 'Visi saraksti tiek drukāti noteikumu {rulebook} valodā: {language} – neatkarīgi no saskarnes valodas. Tas attiecas uz braucēju sarakstiem, svēršanas sarakstiem, pontona ieejas sarakstu, rezultātu sarakstiem un – ja nav izvēlēts citādi – kodu paziņojumu.',
   'listopt.language.sheets': 'Tiesnešu protokoliem valodu var izvēlēties katram protokolam un maršrutam – jebkuru noteikumu valodu, arī divvalodu ar angļu valodu:',
   'listopt.language.sheetsFixed': 'Arī tiesnešu protokoli tiek drukāti šajā valodā: noteikumiem ir teksti tikai tajā.',
   // Sprache des Aushangs der Codes (SP-01, Nutzer 28.11.2026); „kodu paziņojums“ für „code notice“ wie lists.kind.codes.
   'listopt.codes.sprache': 'Kodu paziņojuma valoda',
   'listopt.codes.sprache.regelwerk': 'kā noteikumos ({language})',
   'listopt.codes.sprache.hint': 'Kodu paziņojums karājas pie pontona braucējiem un tiesnešiem – pēc izvēles valsts valodā, atsevišķi vai kopā ar angļu valodu, un tāpat arī rezultātu krājumā. Rezultātu, braucēju un svēršanas saraksti paliek noteikumu valodā.',
+  'listopt.runsheet.sprache': 'Pavadlapu valoda',
+  'listopt.runsheet.sprache.oberflaeche': 'kā saskarnē ({language})',
+  'listopt.runsheet.sprache.hint': 'Pavadlapas paliek pie rezultātu apstrādes un netiek izliktas: ja nav izvēlēts citādi, tās drukā saskarnes valodā, ja noteikumi to piedāvā, citādi noteikumu valodā. Var izvēlēties jebkuru noteikumu valodu.',
   'listopt.runsheet': 'Pavadlapu forma',
   'listopt.runsheet.seite': 'viena rinda katrai lappusei (rūtiņa priekšā)',
   'listopt.runsheet.liste': 'viena rinda katram protokolam (rūtiņas blakus)',

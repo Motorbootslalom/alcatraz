@@ -5,7 +5,7 @@
 //   types/planung.ts        Parcours, Spuren, Boote, laufende Nummern, PlanState; ParallelRunde, ParallelPlaene …
 //   types/wertung.ts        Eingaben, Streichlaeufe, ListenStand, NichtWerten, PokalEinstellungen, Ergebnis…
 //   types/einstellungen.ts  OriginMode, OriginStyle, EventKind, Einteilung, WkrSprachen, CodesSprache, Besetzung, CoPilot(en), CoPilotRolle,
-//                           CoPilotPaar, CoPilotAusgleich, LaufzettelLayout,
+//                           CoPilotPaar, CoPilotAusgleich, LaufzettelLayout, LaufzettelSprache,
 //                           WkrGemeinsamFolge, WkrMeisterschaftGemeinsam, LogoSeite, LogoBild, Logos
 //   types/bogen.ts          SheetDef, Column, CellKind, ErrorDef, DisqDef, Sprache, Geraet, TrennerDesign
 //   types/betrieb.ts        BereichId, PunktId, StartRef, VerschiebeZiel, Meldung, BereichBetrieb, Betrieb, AnzeigeEinstellungen,

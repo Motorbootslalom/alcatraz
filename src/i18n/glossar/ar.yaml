@@ -130,7 +130,7 @@ stil:
     UIM, Dolphin („فئة Dolphin“), O.O.D., IOC-Kürzel (GER, UAE), Dummy, Σ, M/F (A-13, nie ذ/أ), Geräte- und
     Dienstnamen (iPhone, iPad, ntfy, GitHub, YAML), Alcatraz, URLs und Lizenzen. NICHT der Spaltenkopf „Start“: Er
     steht arabisch „الانطلاق“ (Begriff start) – „Start bleibt Start“ (A-22) gilt nur für lateinische Schriften
-    (Entscheidung Claude 28.11.2026, noch zu bestätigen).
+    (Entscheidung Claude 28.11.2026, bestätigt 29.11.2026, R15-11).
     Keine unsichtbaren Richtungszeichen (LRM, RLM, FSI, PDI) in Katalogtexten – die setzt der Code (wertImText,
     config/sprache.ts paar, RTL4/RTL9).
   wkr: >-
@@ -161,7 +161,7 @@ stil:
     anderen Ende als „متسابقًا“) – behoben im Code (App.vue `<bdi>`), nicht im Text. Bildunterschrift der Zeichnung
     „مسار السباق – {klasse}“ (ohne Strich zwei Bestimmte nebeneinander). „Start“ stand nach A-22 lateinisch in der
     Bojen-Maske und auf den Bögen neben „النهاية“ – im arabischen Bild fremd; seitdem „الانطلاق“ (Begriff start,
-    Entscheidung Claude 28.11.2026, noch zu bestätigen).
+    Entscheidung Claude 28.11.2026, bestätigt 29.11.2026, R15-11).
 
 begriffe:
   # -------------------------------------------------------------------------------------------------------------------
@@ -274,8 +274,8 @@ begriffe:
     hinweis: >-
       Kurzform (Spaltenkopf der Bögen und der Startfolge des Parallelslaloms, Bojen-Maske) „الانطلاق“ – nicht das
       lateinische „Start“: „Start bleibt Start“ (A-22) gilt nur für lateinische Schriften (Entscheidung Claude
-      28.11.2026, noch zu bestätigen; vorher lateinisch, im arabischen Bild fremd neben „النهاية“). In Sätzen: ein einzelner Start
-      „انطلاقة“ („الانطلاقة التالية“, „الانطلاقة 12“), Start-Tor/„Start/Finish“ „الانطلاق/النهاية“, Startlinie „خط
+      28.11.2026, bestätigt 29.11.2026, R15-11; vorher lateinisch, im arabischen Bild fremd neben „النهاية“). In
+      Sätzen: ein einzelner Start „انطلاقة“ („الانطلاقة التالية“, „الانطلاقة 12“), Start-Tor/„Start/Finish“ „الانطلاق/النهاية“, Startlinie „خط
       الانطلاق“.
   finish:
     text: خط النهاية

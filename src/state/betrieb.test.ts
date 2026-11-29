@@ -38,6 +38,10 @@ describe('Betrieb: Lauf beginnen und Starts zeigen', () => {
     expect(reducer(s, { type: 'BETRIEB_BEGINNEN', bereich: P1, punkt: 'runde:pre' })).toBe(s)
     // Der andere Parcours ist unabhängig.
     expect(beginne(s, 1, P2).betrieb.bereiche[P2].begonnen).toEqual(['lauf:1'])
+    // Die Zeit des Beginns (verspätete Starter, Prüfbefund 29.11.2026) – ohne Zeit keine.
+    expect(s.betrieb.bereiche[P1].beginn).toEqual({ 'lauf:1': 500 })
+    const ohneZeit = reducer(s, { type: 'BETRIEB_BEGINNEN', bereich: P1, punkt: 'lauf:2' })
+    expect(ohneZeit.betrieb.bereiche[P1]).toMatchObject({ begonnen: ['lauf:1', 'lauf:2'], beginn: { 'lauf:1': 500 } })
   })
 
   it('zeigen: vergleichen, dann setzen – doppelt geschickt ist ein Schritt; die Zeit kommt mit der Action', () => {
@@ -183,6 +187,10 @@ describe('Einstellungen der Anzeigetafel (SET_ANZEIGE)', () => {
     // Ausdrücklich aus bleibt aus; Kennungen der Folge und Zurückgestelltes werden geprüft wie gezeigte.
     const aus = normalisiereBetrieb({ bereiche: { par_1: { vorziehen: false, reihenfolge: [m('e1', 1), 'kaputt', m('e1', 1)], zurueckgestellt: [7, m('k1', 1)] } } })
     expect(aus.bereiche.par_1).toMatchObject({ vorziehen: false, reihenfolge: [m('e1', 1)], zurueckgestellt: [m('k1', 1)] })
+    // Beginn-Zeiten nur begonnener Punkte und nur als Zahl (Prüfbefund 29.11.2026).
+    const beginn = normalisiereBetrieb({ bereiche: { par_1: { begonnen: ['lauf:1', 'lauf:2'], beginn: { 'lauf:1': 500, 'lauf:2': 'x', 'lauf:3': 9 } } } })
+    expect(beginn.bereiche.par_1.beginn).toEqual({ 'lauf:1': 500 })
+    expect(normalisiereBetrieb({ bereiche: { par_1: { begonnen: ['lauf:1'], beginn: [5] } } }).bereiche.par_1).not.toHaveProperty('beginn')
   })
 })
 

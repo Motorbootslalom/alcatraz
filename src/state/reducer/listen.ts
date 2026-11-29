@@ -1,12 +1,12 @@
 // Listen und Druck: WKR-Bögen (Leerzeilen, Seiten, Rückseite, Sprache, Namen, Besetzung), Beschriftung, Laufzettel, Herkunft, Zebra,
 // Logos.
 
-import type { AppState, ClassId, CodesSprache, CoPilotAusgleich, CoPilotRolle, LaufzettelLayout, LogoBild, LogoSeite, Sprache, WkrGemeinsamFolge, WkrMeisterschaftGemeinsam } from '../../types'
+import type { AppState, ClassId, CodesSprache, CoPilotAusgleich, CoPilotRolle, LaufzettelLayout, LaufzettelSprache, LogoBild, LogoSeite, Sprache, WkrGemeinsamFolge, WkrMeisterschaftGemeinsam } from '../../types'
 import { setzeName, setzeSprache, type WkrZelle } from '../../lib/einteilung'
 import { coPilotAusgleichWert, setzeBesetzung, setzeCoPilotGewicht, setzeCoPilotName } from '../../lib/besetzung'
 import { beschriftungOf } from '../../config/catalog'
 import { isSprache } from '../../config/sprache'
-import { SPRACH_ANNAHMEN } from '../../i18n/sprachen'
+import { istSprachCode, SPRACH_ANNAHMEN } from '../../i18n/sprachen'
 import { LOGO_HOEHE_VORGABE_MM, logoHoeheZahl, logoWert } from '../../lib/logo'
 
 export type ListenAenderung =
@@ -63,6 +63,11 @@ export type ListenAenderung =
   /** Leerzeilen je Seite auf gemeinsamen Bögen (Clubmeisterschaft, Papier sparen); `null` = Vorgabe. */
   | { type: 'SET_WKR_LEERZEILEN_SEITE'; anzahl: number | null }
   | { type: 'SET_LAUFZETTEL_LAYOUT'; layout: LaufzettelLayout }
+  /**
+   * Sprache der Laufzettel (R15-01, Nutzer 29.11.2026): `oberflaeche` oder eine Sprache. Gespeichert wird jede Sprache aus
+   * SPRACH_CODES – ob sie gilt, entscheidet erst lib/listensprache.ts laufzettelSpracheFuer. Unbrauchbares ändert nichts.
+   */
+  | { type: 'SET_LAUFZETTEL_SPRACHE'; sprache: LaufzettelSprache }
   | { type: 'SET_PARALLEL_ZEBRA'; zebra: boolean }
   /**
    * Logo links oder rechts im Kopf der gedruckten Listen (Entscheidung des Nutzers vom 16.11.2026); das
@@ -130,6 +135,20 @@ export function codesSpracheWert(x: unknown): CodesSprache {
   return codesSpracheGueltig(x) ?? SPRACH_ANNAHMEN.codesAushangVorgabe
 }
 
+/**
+ * Eine Sprache der Laufzettel, wie sie gespeichert wird (R15-01, 29.11.2026): `oberflaeche` oder jede Sprache aus
+ * SPRACH_CODES – auch eine, die das Regelwerk gerade nicht anbietet (dann gilt sie nicht, lib/listensprache.ts
+ * laufzettelSpracheFuer, bleibt aber für den Rückweg stehen), nie ein Paar; sonst `undefined`.
+ */
+export function laufzettelSpracheGueltig(x: unknown): LaufzettelSprache | undefined {
+  return x === 'oberflaeche' || istSprachCode(x) ? x : undefined
+}
+
+/** Wie {@link laufzettelSpracheGueltig}, für migrate(): Unbrauchbares oder Fehlendes wird die Vorgabe „wie die Oberfläche“. */
+export function laufzettelSpracheWert(x: unknown): LaufzettelSprache {
+  return laufzettelSpracheGueltig(x) ?? SPRACH_ANNAHMEN.laufzettelVorgabe
+}
+
 /** Eine gültige Form der Laufzettel; sonst die Vorgabe „eine Zeile je Seite“. */
 export function laufzettelLayoutWert(x: unknown): LaufzettelLayout {
   return x === 'liste' ? 'liste' : 'seite'
@@ -139,6 +158,12 @@ export function wendeListenAn(state: AppState, action: ListenAenderung): AppStat
   switch (action.type) {
     case 'SET_LAUFZETTEL_LAYOUT':
       return { ...state, laufzettelLayout: laufzettelLayoutWert(action.layout) }
+
+    case 'SET_LAUFZETTEL_SPRACHE': {
+      // Unbrauchbares ändert nichts: Eine verirrte Action soll keine gemerkte Wahl zurücksetzen.
+      const laufzettelSprache = laufzettelSpracheGueltig(action.sprache)
+      return laufzettelSprache === undefined || laufzettelSprache === state.laufzettelSprache ? state : { ...state, laufzettelSprache }
+    }
 
     case 'SET_LIST_OPTIONS':
       return { ...state, ...action.patch }

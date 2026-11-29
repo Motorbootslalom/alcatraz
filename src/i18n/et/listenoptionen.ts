@@ -28,7 +28,7 @@ export default {
   'wkr.languageAllParallel': '„Määra kõigile …“ kehtib mõlema tabeli kohta, ka trasside A ja B kohta.',
   // Sätze ohne Aufzählung genau zweier Sprachen (Plan Sprachen §1.5, 28.11.2026): Das Regelwerk kann mehr anbieten.
   // Ausnahme Aushang der Codes: eigene Sprache unter Einstellungen → Listen (SP-01, Nutzer 28.11.2026).
-  'wkr.languageNote': 'Iga nime kõrval on tema protokolli keel lühendina, kakskeelsena lisaga „+EN“ (nt ET+EN): iga protokolli ja parkuuri kohta, sest igal parkuuril istub oma rühm, ning kõigi klasside ja katsete kohta. Vaikimisi on reeglistiku keel ({language}); teised nimekirjad prinditakse selles keeles – välja arvatud koodide infoleht, kui sellel on jaotises Sätted → Nimekirjad oma keel.',
+  'wkr.languageNote': 'Iga nime kõrval on tema protokolli keel lühendina, kakskeelsena lisaga „+EN“ (nt ET+EN): iga protokolli ja parkuuri kohta, sest igal parkuuril istub oma rühm, ning kõigi klasside ja katsete kohta. Vaikimisi on reeglistiku keel ({language}); teised nimekirjad prinditakse selles keeles – välja arvatud saatelehed ja koodide infoleht, mille keel määratakse jaotises Sätted → Nimekirjad.',
   'wkr.parallel.title': 'Paralleelslaalom: trass A ja B',
   'wkr.parallel.intro': 'Kes paralleelslaalomis millise protokolli juures istub – iga trassi kohta aja, pontooni ja parkuuri protokoll. Protokolli keel on nime kõrval, iga trassi ja protokolli kohta – manööverdamisest eraldi.',
 
@@ -69,7 +69,7 @@ export default {
   'listopt.note': 'Tulemused näitavad kuuluvust lühendina, kui see on määratud. Ilma lühendita on näha täisnimi.',
   // Die Namen der Sprachen stehen nicht im Katalog: Eigennamen aus i18n/sprachen.ts sprachName (A-20, 28.11.2026).
   'listopt.language': 'Nimekirjade keel',
-  'listopt.language.rule': 'Kõik nimekirjad prinditakse reeglistiku {rulebook} keeles: {language} – sõltumata kasutajaliidese keelest. See kehtib sõitjate nimekirjade, kaalunimekirjade, eelpontooni nimekirja, tulemuste, saatelehtede ning – kui pole valitud teisiti – koodide infolehe kohta.',
+  'listopt.language.rule': 'Kõik nimekirjad prinditakse reeglistiku {rulebook} keeles: {language} – sõltumata kasutajaliidese keelest. See kehtib sõitjate nimekirjade, kaalunimekirjade, eelpontooni nimekirja, tulemuste ning – kui pole valitud teisiti – koodide infolehe kohta.',
   'listopt.language.sheets': 'Kohtunikuprotokollide keele saab valida iga protokolli ja parkuuri kohta – mis tahes reeglistiku keel, ka kakskeelsena koos inglise keelega:',
   'listopt.language.sheetsFixed': 'Ka kohtunikuprotokollid prinditakse selles keeles: reeglistikul on tekstid ainult selles keeles.',
   // Sprache des Aushangs der Codes (SP-01, Nutzer 28.11.2026); „code notice“ wie lists.kind.codes – estnisch
@@ -77,6 +77,9 @@ export default {
   'listopt.codes.sprache': 'Koodide infolehe keel',
   'listopt.codes.sprache.regelwerk': 'nagu reeglistik ({language})',
   'listopt.codes.sprache.hint': 'Koodide infoleht ripub pontooni juures sõitjatele ja kohtunikele – soovi korral riigikeeles, eraldi või koos inglise keelega, ja samamoodi ka tulemuste kogumikus. Tulemused, sõitjate nimekirjad ja kaalunimekirjad jäävad reeglistiku keelde.',
+  'listopt.runsheet.sprache': 'Saatelehtede keel',
+  'listopt.runsheet.sprache.oberflaeche': 'nagu kasutajaliides ({language})',
+  'listopt.runsheet.sprache.hint': 'Saatelehed jäävad tulemuste töötlejate juurde ja neid ei avaldata: kui pole valitud teisiti, prinditakse need kasutajaliidese keeles, kui reeglistik seda pakub, muidu reeglistiku keeles. Valida saab iga reeglistiku keele.',
   'listopt.runsheet': 'Saatelehtede küljendus',
   'listopt.runsheet.seite': 'üks rida lehekülje kohta (kastike ees)',
   'listopt.runsheet.liste': 'üks rida protokolli kohta (kastikesed kõrvuti)',

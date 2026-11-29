@@ -1,7 +1,7 @@
 import type { AppState, ClassId, OriginMode, Sprache, Starter } from '../types'
 import { CLASS_IDS } from '../domain/classes'
 import { SCHEMA_VERSION } from '../types'
-import { codesSpracheWert, emptyState, gemeinsamFolgeWert, laufzettelLayoutWert, meisterschaftGemeinsamWert, leerzeilenZahl, normalisiereAnzeige, normalisiereBetrieb, normalisiereWkr, streichlaeufeWert, teilenAbZahl, zeilenJeSeiteZahl } from './reducer'
+import { codesSpracheWert, emptyState, gemeinsamFolgeWert, laufzettelLayoutWert, laufzettelSpracheWert, meisterschaftGemeinsamWert, leerzeilenZahl, normalisiereAnzeige, normalisiereBetrieb, normalisiereWkr, streichlaeufeWert, teilenAbZahl, zeilenJeSeiteZahl } from './reducer'
 import { aufbauOf, beschriftungOf, hasParallel, PARALLEL, regelwerkOf } from '../config/catalog'
 import { normalisiereZusatzListen } from '../lib/listen'
 import { ID_MUSTER } from '../config/eigene'
@@ -164,6 +164,10 @@ export function migrate(raw: unknown, optionen: { oberflaeche?: string } = {}): 
     tor5MitParcours: loaded.tor5MitParcours === true,
     zusatzListen: normalisiereZusatzListen(loaded.zusatzListen),
     laufzettelLayout: laufzettelLayoutWert(loaded.laufzettelLayout),
+    // Fehlt in Ständen vor dem 29.11.2026 (R15-01): die Vorgabe „wie die Oberfläche“ – unter der DM wie bisher Deutsch,
+    // unter UIM bei englischer Oberfläche wie bisher Englisch; Unbrauchbares ebenso. Eine Sprache, die das Regelwerk
+    // nicht anbietet, bleibt (wie codesSprache) – sie gilt nur nicht (lib/listensprache.ts laufzettelSpracheFuer).
+    laufzettelSprache: laufzettelSpracheWert(loaded.laufzettelSprache),
     // Fehlt in Ständen vor der Pokalauswertung: Dann gilt die Vorgabe des Regelwerks, alle Starter zählen.
     pokal: pokalWert(loaded.pokal),
     startNrMode: loaded.startNrMode === 'klassisch' ? 'klassisch' : 'klasse',

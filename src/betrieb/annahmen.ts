@@ -4,9 +4,9 @@
 // 16.11.2026 (§7 „Auslegungen“, Nummern in Klammern). Vom Nutzer am 16.11.2026 bestätigt („Deine Annahmen zur
 // Tafel usw. sind hiermit bestätigt“, docs/entscheidungen.md „Betrieb und Offline“); was danach dazukommt, steht
 // mit eigenem Datum da; was der Nutzer in den Fragenrunden bestätigt hat, trägt „Bestätigt <Datum> (Frage)“ (Runde 13,
-// 27.11.2026: R13-xx). Offen ist nur, was „noch zu bestätigen“ bzw. „vom Nutzer zu bestätigen“ trägt
-// (docs/entscheidungen.md „Offen“). Die Werte, die der Code liest, sind hier umstellbar; die übrigen Einträge halten
-// fest, wie der Code gebaut ist, damit es nur eine Stelle zum Nachlesen gibt.
+// 27.11.2026: R13-xx; Runde 14, 29.11.2026: R14-xx). Offen ist nur, was „noch zu bestätigen“ bzw. „vom Nutzer zu
+// bestätigen“ trägt (docs/entscheidungen.md „Offen“). Die Werte, die der Code liest, sind hier umstellbar; die übrigen
+// Einträge halten fest, wie der Code gebaut ist, damit es nur eine Stelle zum Nachlesen gibt.
 
 export const BETRIEB_ANNAHMEN = {
   /**
@@ -32,7 +32,7 @@ export const BETRIEB_ANNAHMEN = {
    * Grund: Entscheidung des Nutzers vom 13.11.2026 „X bei Steg oder Vorsteg“ (docs/entscheidungen.md);
    * der Plan nannte nur die Zelle, in die das Abmelden das X schreibt (`abmeldeZiel`, meist am Steg).
    * So führt die Anzeigetafel nie einen Starter als Nächsten, den die Wertung als nicht gestartet
-   * führt. Geändert nach der Prüfung von E1, 16.11.2026 – noch zu bestätigen.
+   * führt. Geändert nach der Prüfung von E1, 16.11.2026. Bestätigt 29.11.2026 (R14-07 (1)).
    */
   abgemeldetNurDurchX: true,
   /**
@@ -46,7 +46,7 @@ export const BETRIEB_ANNAHMEN = {
    * die Regel oben nennt den Fall nicht). Die Sicht sagt nicht, warum eine Seite leer ist (`null`): Abmeldungen
    * gehören nicht in die Sicht. Bestätigt 27.11.2026 (R13-12 (4)): leere Seite „–“, der Start entfällt nur, wenn beide
    * Seiten leer sind.
-   * Nach der Prüfung von E4 (16.11.2026, vom Nutzer zu bestätigen): Die Kennung eines Paares in der öffentlichen
+   * Nach der Prüfung von E4 (16.11.2026, bestätigt 29.11.2026, R14-09 (4)): Die Kennung eines Paares in der öffentlichen
    * Sicht (Anzeigetafel, Start-Freigabe, ab E6 Geräte des Veranstalters) trägt weiter die IDs laut Plan, auch die
    * einer leeren Seite – „Nächster Start“ schickt sie als `vorher`, und sie darf sich nicht ändern, wenn ein X
    * gesetzt oder ein Starter gelöscht wird (Kritik K8). Die Zuschauersicht (öffentlicher Link) bildet ihre Kennung
@@ -63,8 +63,8 @@ export const BETRIEB_ANNAHMEN = {
    * beginnen“ gedrückt werden – wie bei jedem Punkt. BESTÄTIGT vom Nutzer 24.11.2026 (Frage vom 21.11.2026, ob das
    * Finale ohne Klick anschließen soll): „Beim Parallel sind die einzelnen Stufen einzeln mit beginnen
    * freizuschalten.“ – der Klick bleibt, für jede Runde.
-   * Unabhängig davon, beim Bau von E4 (16.11.2026) – noch zu bestätigen (die Antwort vom 24.11.2026 betrifft nur
-   * den Klick): Betrieb im Bereich ist möglich, sobald eine Runde festgeschrieben ist, unabhängig von der Sperre
+   * Unabhängig davon, beim Bau von E4 (16.11.2026), bestätigt 29.11.2026 (R14-09 (3); die Antwort vom 24.11.2026
+   * betrifft nur den Klick): Betrieb im Bereich ist möglich, sobald eine Runde festgeschrieben ist, unabhängig von der Sperre
    * der Verzahnung (die Runden nach dem Vorlauf stehen außerhalb davon, der Vorlauf bleibt an erfasste Werte
    * gebunden).
    */
@@ -79,7 +79,7 @@ export const BETRIEB_ANNAHMEN = {
    * wird, sofort „nachzuholen“ und käme nach „Re-run beginnen“ nie von selbst dran; ebenso das Halbfinale einer
    * Klasse, deren Re-run die Finals einer anderen abwarten musste. Die laufende Runde (Tafel „Semi-finals“,
    * Zuschauerliste) ist die des Nächsten, ohne ihn die des Starts im Boot, sonst die zuletzt begonnene – nicht die
-   * im Programm späteste begonnene. Nach der Prüfung von E4, 16.11.2026 – vom Nutzer zu bestätigen.
+   * im Programm späteste begonnene. Nach der Prüfung von E4, 16.11.2026. Bestätigt 29.11.2026 (R14-09 (2)).
    */
   parallelRundenFuerSich: true,
   /**
@@ -172,7 +172,7 @@ export const BETRIEB_ANNAHMEN = {
   /**
    * (zu 9) Hat ein Starter mit „Versuche nacheinander“ schon einen Versuch gefahren, fährt er die übrigen zu
    * Ende: Neu-Verzahnen lässt sie, wo sie sind (direkt hinter ihm) – außer sein Boot fehlt, dann kommen sie mit
-   * der Klasse ans Ende. Nach der Prüfung von E2, 16.11.2026 – noch zu bestätigen.
+   * der Klasse ans Ende. Nach der Prüfung von E2, 16.11.2026. Bestätigt 29.11.2026 (R14-07 (4)).
    */
   angebrochenFaehrtZuEnde: true,
   /**
@@ -183,9 +183,36 @@ export const BETRIEB_ANNAHMEN = {
   begonnenAlsMenge: true,
   /**
    * (8, Teil E1) Freigegeben wird nach Punkt, nicht nach Stelle: Der Nächste ist der erste offene
-   * Start, dessen Punkt begonnen ist. 16.11.2026.
+   * Start, dessen Punkt begonnen ist. 16.11.2026. Ergänzt 29.11.2026 um {@link gastWartetAufSeinenBlock}: … und, steht er
+   * als Gast im Block eines anderen Laufs, auch dieser begonnen ist.
    */
   freigabeNachPunkt: true,
+  /**
+   * (VS1) Verspätete Starter (Nutzer 29.11.2026, Notiz zu R14-11: „Wichtig ist, dass es möglich sein muss, dass einzelne
+   * Starter unabhängig von der eigentlichen Position starten können. Also Starter, die später kommen, die dann den Lauf 1
+   * am Ende von Lauf 2 machen, mitten in Lauf 2 mit allen anderen auch ihren Lauf 2 machen und den offenen Lauf 1 am Ende,
+   * damit die Lücke geschlossen wird. […] Lauf 1, 2 und 3 ist also organisatorisch gemeint und bezieht sich auf die
+   * Mehrheit der Starter. Wann aber ein einzelner Starter seine 3 Läufe absolviert, ist dann eine Frage der Starterliste
+   * im Betrieb.“). Ablauf an der Start-Freigabe ohne neuen Knopf: Fehlt der Starter, „Zurückstellen“ (Lauf 1 stockt nur,
+   * „Lauf 2 beginnen“ geht ohne Rückfrage); Lauf 2 fährt er an seinem Platz; ist er da, „Ans Ende des Laufs“ einreihen –
+   * sein Lauf 1 ist vorbei, also ans Ende des laufenden (einreihenEndeLaufend). Weiß man es vorher: „Verschieben … nach
+   * Lauf 2“ ({@link gastWartetAufSeinenBlock}). Anzeigetafel, Startliste und Zuschauer zeigen den Start mit SEINEM Lauf
+   * („1. Lauf“ mitten in Lauf 2); die Werte gehören zu Lauf 1 (Erfassung, WKR-Geräte), die Bögen bleiben, wie sie sind –
+   * auf Papier bleibt seine Zeile in Lauf 1 frei, bis er gefahren ist. WKR-Geräte: WKR_ANNAHMEN VS2/VS3. Nachgespielt in
+   * betrieb/verspaetet.test.ts und geraete/wkr.test.ts „Verspäteter Starter Ende zu Ende“. 29.11.2026.
+   */
+  verspaeteteStarter: true,
+  /**
+   * (VS1) Ein Start, den die Bedienung in den Block eines späteren Laufs gesetzt hat (Verschieben „nach Lauf 2“, Ziehen in
+   * der Startliste), ist dort Gast und wartet, bis DIESER Lauf begonnen ist (betrieb/folge.ts gastWartet über
+   * schritte.ts bloeckeIn) – organisatorisch gehört er zu Lauf 2 (Nutzer 29.11.2026, Zitat bei {@link verspaeteteStarter}).
+   * Vorher war der Lauf 1 „nach Lauf 2“ gleich nach dem letzten Start von Lauf 1 der Nächste, noch vor „Lauf 2
+   * beginnen“. Ein Gast an der Grenze („vor Lauf 2“) gehört zum Block davor und bleibt freigegeben (S-9); ein späterer
+   * Lauf in einem früheren Block wartet ohnehin auf seinen eigenen ({@link nichtBegonneneWarten}). Nicht im
+   * Parallelslalom (dort wird nicht verschoben). Die Sicht braucht kein neues Feld: `offenZahl` zählt nur Freigegebene
+   * (betrieb/prognose.ts freieFolge). Auslegung 29.11.2026 nach dem Zitat – noch zu bestätigen.
+   */
+  gastWartetAufSeinenBlock: true,
   /**
    * (zu 6 und 9) Den Zeiger schiebt nur ein erledigter Start eines begonnenen Punkts. Fall: „Versuche
    * nacheinander“ wird mitten in Lauf 1 ausgeschaltet; ein schon gefahrener zweiter Versuch steht dann
@@ -206,7 +233,7 @@ export const BETRIEB_ANNAHMEN = {
   /**
    * (8, Teil E2) Gezielt zeigen darf die Bedienung jeden Start, der nicht erledigt und nicht entfallen ist –
    * auch einen eines nicht begonnenen Punkts (B-5, S-4). Plan §7 Nr. 8, 16.11.2026.
-   * Ausgelegt beim Bau von E2 (16.11.2026, noch zu bestätigen): auch einen zurückgestellten (er ist dann
+   * Ausgelegt beim Bau von E2 (16.11.2026, bestätigt 29.11.2026, R14-07 (3)): auch einen zurückgestellten (er ist dann
    * nicht mehr zurückgestellt) und einen der „Boot fehlt“-Klasse (die Klasse setzt weiter aus). Ein anderer
    * als der Nächste rückt in der Folge hinter den Zeiger bzw. hinter den Start im Boot – dorthin, wo er
    * gefahren ist (B-7, wie showSlot im Prototyp); der Nächste bleibt der, der es vorher war.
@@ -218,7 +245,7 @@ export const BETRIEB_ANNAHMEN = {
    * steht. Ohne Umstellungen ist das dasselbe. Fall: Der dritte Lauf eines Starters wurde mitten in Lauf 2
    * gesetzt und dort übergangen; er wartet auf seinen Punkt, und beginnt Lauf 3, ist er als Erster dran (S-9:
    * maßgeblich ist der Lauf, nicht die Stelle). `false` hieße: alles vor dem Zeiger ist nachzuholen – er
-   * käme nie von selbst. Beim Bau von E2, 16.11.2026 – noch zu bestätigen.
+   * käme nie von selbst. Beim Bau von E2, 16.11.2026. Bestätigt 29.11.2026 (R14-07 (2)).
    */
   nichtBegonneneWarten: true,
   /**
@@ -226,7 +253,7 @@ export const BETRIEB_ANNAHMEN = {
    * an ihm vorbeigezogen ist; er ist kein Nachzügler. Kommt das Boot zurück, werden diese Starts in den Rest
    * ihres Punkts eingewoben, solange der Punkt hinter dem Zeiger noch offene Starts hat. Ist der Punkt schon
    * vorbei (Lauf 2 läuft, das Boot fehlte bis zum Ende von Lauf 1), werden sie „nachzuholen“ – wie ein
-   * verpasster Lauf, die Bedienung reiht sie ein. Beim Bau von E2, 16.11.2026 – noch zu bestätigen.
+   * verpasster Lauf, die Bedienung reiht sie ein. Beim Bau von E2, 16.11.2026. Bestätigt 29.11.2026 (R14-08 (1)).
    * „Vorbei“ heißt: Der Zeiger steht schon im Block eines späteren Punkts. Stockt der Lauf nur (hinter dem
    * Zeiger ist nichts mehr offen, aber in diesem Lauf wurde zuletzt gefahren), kommen sie direkt hinter den
    * Zeiger und sind wieder frei (V-5: „der Rest des Laufs wird erneut mit ihr verzahnt“). Nach der Prüfung
@@ -240,7 +267,7 @@ export const BETRIEB_ANNAHMEN = {
    * hinausgesetzte Starts bleiben an ihrer Stelle; „ans Ende des Laufs“ und „vor/nach Lauf n“ zielen auf
    * Blockgrenzen. Grenze: Ein Start eines späteren Laufs genau am Ende des vorigen ist der Stelle nach der
    * erste seines Laufs (er wartet ohnehin auf ihn, S-9); beginnt der Lauf mit fehlendem Boot, wird er mit
-   * verzahnt und bleibt der erste seiner Klasse. Nach der Prüfung von E2, 16.11.2026 – noch zu bestätigen.
+   * verzahnt und bleibt der erste seiner Klasse. Nach der Prüfung von E2, 16.11.2026. Bestätigt 29.11.2026 (R14-08 (3)).
    */
   bloeckeJePunkt: true,
   /**
@@ -249,21 +276,21 @@ export const BETRIEB_ANNAHMEN = {
    * genau ans Ziel gesetzt – die rutschende Spur schöbe sonst fremde Starts über die Laufgrenze, und das Ziel
    * würde verfehlt. Im Lauf, den er verlässt, und an der Grenze können dann zwei Starts derselben Spur
    * aufeinander folgen; das ist auch ohne Halten nicht zu vermeiden. Nach der Prüfung von E2, 16.11.2026 –
-   * noch zu bestätigen.
+   * bestätigt 29.11.2026 (R14-08 (4)).
    */
   haltenImBlock: true,
   /**
    * (zu 1) Der Schnappschuss trägt nur die umgestellten Punkte: Ein Lauf, den der Betrieb nicht angefasst hat,
    * folgt weiter der Verzahnung – auch einer, die gelöst, geändert und wieder festgeschrieben wird, wie die
    * WKR-Bögen. Umgestellte Läufe behalten ihre Folge (`sicht.abweichend` sagt es). Nach der Prüfung von E2,
-   * 16.11.2026 – noch zu bestätigen (betrieb/schritte.ts `schnappschuss`).
+   * 16.11.2026 (betrieb/schritte.ts `schnappschuss`). Bestätigt 29.11.2026 (R14-08 (5)).
    */
   unberuehrtePunkteFolgenVerzahnung: true,
   /**
    * (zu B-9, B-10) „Klassen · Boot fehlt“ an der Start-Freigabe gilt dem laufenden Lauf, solange dort noch
    * Starts frei sind oder auf ihr Boot warten – auch wenn gerade ein Nachzügler eines früheren Laufs als
    * Nächster eingereiht ist. Erst danach dem Punkt des Nächsten bzw. dem nächsten Lauf (betrieb/folge.ts
-   * `arbeitsPunkt`). Nach der Prüfung von E2, 16.11.2026 – noch zu bestätigen.
+   * `arbeitsPunkt`). Nach der Prüfung von E2, 16.11.2026. Bestätigt 29.11.2026 (R14-08 (2)).
    */
   klassenImLaufendenPunkt: true,
   /**
@@ -284,7 +311,7 @@ export const BETRIEB_ANNAHMEN = {
    * (zu 2) Auch die Schritte der Etappe E2 – zurückstellen, einreihen, Klasse aussetzen, vorziehen,
    * verschieben, einsteigen – gehen nur mit festgeschriebener Verzahnung: Sie legen eine Folge fest, und
    * die steht erst dann. Ohne Festschreiben (oder wieder gelöst) ändern sie nichts; „Zurück“, Meldungen
-   * und Zurücksetzen gehen weiter. Beim Bau von E2, 16.11.2026 – noch zu bestätigen.
+   * und Zurücksetzen gehen weiter. Beim Bau von E2, 16.11.2026. Bestätigt 29.11.2026 (R14-07 (5)).
    */
   schritteNurFestgeschrieben: true,
   /**
@@ -321,7 +348,7 @@ export const BETRIEB_ANNAHMEN = {
    * „Boot fehlt“, zurückgestellte und nachzuholende (sie haben ihre Knöpfe); für die Tastatur steht daneben dasselbe
    * Menü. Ohne festgeschriebene Verzahnung ruht beides. Beim Bau der Oberfläche von E3, 16.11.2026.
    * Dass nur in der Startliste gezogen wird, bestätigt 27.11.2026 (R13-15 (5)); die Regeln des Ablegens (vor/hinter,
-   * was nicht gezogen wird) waren nicht eigens gefragt – noch zu bestätigen.
+   * was nicht gezogen wird) bestätigt 29.11.2026 (R14-08 (6): nach den Regeln von „Verschieben …“).
    */
   ziehenInDerStartliste: true,
   /**
@@ -391,8 +418,8 @@ export const BETRIEB_ANNAHMEN = {
   /**
    * (zu 12, docs/stand.md „Zeit bis zum Vorsteg“) Am Vorsteg muss ein Starter sein, sobald er zu den nächsten
    * `amSteg + vorSteg` Starts gehört – also wenn der Start so viele Stellen vor ihm ins Boot geht: Zeit bis zum
-   * Vorsteg = Wartezeit dieses Starts. Wer schon dazugehört, hat 0 (jetzt). Beim Bau von E3, 16.11.2026 – noch
-   * zu bestätigen.
+   * Vorsteg = Wartezeit dieses Starts. Wer schon dazugehört, hat 0 (jetzt). Beim Bau von E3, 16.11.2026 –
+   * bestätigt 29.11.2026 (R14-09 (1)).
    */
   vorstegVorDenStegStarts: true,
   /**
@@ -536,7 +563,7 @@ export const BETRIEB_ANNAHMEN = {
    *   5 Minuten für ein Gerät, und ein fremdes Gerät stünde in der Geräteliste.
    * - Bestätigt 27.11.2026 (R13-07, R13-15 (8)): Der QR-Code wechselt alle 30 s, ein Foto davon gilt höchstens eine
    *   Minute, die QR-Sitzung schließt sich nach 10 Minuten; wer scannt bzw. den gültigen Code eintippt, ist ohne
-   *   Rückfrage gekoppelt. Nicht eigens gefragt, noch zu bestätigen: der Geräte-Code nur mit Koppel-Link (erster
+   *   Rückfrage gekoppelt. Bestätigt 29.11.2026 (R14-10 (1), (2), (4)): der Geräte-Code nur mit Koppel-Link (erster
    *   Punkt), das Wiederholen mit wachsendem Abstand samt später Antwort und das Hingenommene zum Betreiber des
    *   ntfy-Servers.
    */
@@ -554,9 +581,9 @@ export const BETRIEB_ANNAHMEN = {
    * - Schreibfenster: Jedes `pointerdown`/`keydown` in einem Fenster mit vollem Store gilt als Bedienung (geraete/host.ts);
    *   Geräte-Actions wendet das zuletzt bediente Fenster an, nach 1 s ohne Antwort das Führungsfenster.
    * - Bestätigt 27.11.2026 (R13-08 (1), (2)): von selbst wieder an, mit den Rechten, die jetzt in der Geräteliste
-   *   stehen; entzogen nur noch lesen, wieder koppeln nur mit einem neuen Code. Nicht eigens gefragt (technische
-   *   Folgen, noch zu bestätigen): ein neuer Code für ein schon gebundenes Gerät setzt dessen Rechte neu; das
-   *   Schreibfenster.
+   *   stehen; entzogen nur noch lesen, wieder koppeln nur mit einem neuen Code. Bestätigt 29.11.2026 (R14-10 (3)): ein
+   *   neuer Code für ein schon gebundenes Gerät setzt dessen Rechte neu, Name und Eintrag bleiben. Nicht eigens
+   *   gefragt (technische Folge, noch zu bestätigen): das Schreibfenster.
    */
   gekoppelteGeraete: true,
   /**
@@ -773,7 +800,7 @@ export const BETRIEB_ANNAHMEN = {
    * Die Geräte haben damit wieder ihre Kennung und ihre Zeile; der Start ist erledigt (Haken).
    * Prüfbefund 27.11.2026: Fährt in dem Start niemand mehr (X nach dem Ausfall, etwa weil die Abmeldung X in den geleerten
    * Lauf setzte), ändert „Doch keine Wiederholung“ nichts – vorher kam die alte Zeit neben das X. Angeboten wird es dann
-   * ohnehin nicht (der Start entfällt, betrieb/folge.ts faehrtNoch). Beim Bau ausgelegt, vom Nutzer zu bestätigen.
+   * ohnehin nicht (der Start entfällt, betrieb/folge.ts faehrtNoch). Beim Bau ausgelegt, bestätigt 29.11.2026 (R14-06 (5)).
    * Bestätigt 27.11.2026 (R12-11): Die alten Werte kommen nur in Felder, die jetzt leer sind (auch die Haken „Liste
    * erledigt“ und „keine Zeit“); was seit dem Ausfall eingetragen wurde, bleibt; offene Rückfragen und Vorschläge von
    * damals kommen nicht zurück. Die Papier-Vermerke (P der Pausen, `papier` der Abschlüsse) kommen nicht zurück –
@@ -825,8 +852,9 @@ export const BETRIEB_ANNAHMEN = {
    * Prüfbefund 27.11.2026: Vorher kam die Wiederholung auf einer Liste, die den Lauf schon abgeschlossen hatte, gar nicht
    * auf das Gerät (die Schlange ließ abgeschlossene Punkte aus) – die Zeile, die Vorschlag werden sollte, entstand nie,
    * und mit „Druck nach Modus“ fehlte oft auch der Bogen. Jetzt lässt wkr/schlange.ts eine Wiederholung (ein geltender
-   * Versuch nach einem abgebrochenen) auch in einem abgeschlossenen Punkt durch – anders als jeden anderen Start nach
-   * dem Abschluss; was der Abschluss mit „Rest auf Papier“ nannte, bleibt Papier. Matrix und Rückstand zählen sie wie
+   * Versuch nach einem abgebrochenen) auch in einem abgeschlossenen Punkt durch – seit 29.11.2026 wie jeden anderen Start,
+   * der erst nach dem Abschluss gezeigt wurde (verspätete Starter, WKR_ANNAHMEN.verspaetetNachAbschluss); was der Abschluss
+   * mit „Rest auf Papier“ nannte, bleibt Papier. Matrix und Rückstand zählen sie wie
    * einen offenen Start. Auslegung 27.11.2026, bestätigt 27.11.2026 (R12-15): Das Gerät bekommt die Wiederholung wieder
    * angeboten, die Eingabe kommt als Vorschlag „abgeschlossen“ an (ein Klick zum Annehmen), der Abschluss mit dem Namen
    * des WKR bleibt; in der Übersicht der WKR-Erfassung steht der Start bis dahin offen. Die Wiederholung löst den
@@ -851,7 +879,7 @@ export const BETRIEB_ANNAHMEN = {
    */
   wiederholungNichtAbgemeldet: true,
   // --- Wiederholung vom Freigabe-Handy (Nutzer 27.11.2026, R13-01/R13-06, WH3) ----------------------------------------
-  // Beim Bau ausgelegt (27.11.2026), vom Nutzer zu bestätigen: wie die Wahl auf das Handy kommt (WH11, WH12), wie der
+  // Beim Bau ausgelegt (27.11.2026), bestätigt 29.11.2026 (R14-05, R14-06): wie die Wahl auf das Handy kommt (WH11, WH12), wie der
   // Host prüft (WH13) und – nach dem Prüfbefund 27.11.2026 – woran die Action gebunden ist (WH14).
   /**
    * (WH11) Die Wahl „Wiederholung (Ausfall) …“ (`gefahren`) steht seit sv 8 in JEDER öffentlichen Sicht, nicht mehr nur am
@@ -859,14 +887,14 @@ export const BETRIEB_ANNAHMEN = {
    * (die Freigabe-Gruppe trägt keine, WKR_ANNAHMEN.freigabeOhneNamen). Damit lesen sie auch die Lese-Links der
    * Anzeigetafel mit: welche Starts der laufenden Läufe schon gefahren sind – nichts, was die Tafel nicht schon gezeigt
    * hat, ohne Werte, ohne Gründe, ohne Abmeldungen. Die Zuschauersicht (öffentlicher Link) trägt es nicht. Ältere Geräte
-   * (sv 7) laden neu. Beim Bau 27.11.2026, vom Nutzer zu bestätigen.
+   * (sv 7) laden neu. Beim Bau 27.11.2026, bestätigt 29.11.2026 (R14-05).
    * Prüfbefund 27.11.2026 (zur Entscheidung, nicht umgebaut): Weil `gefahren` alle gezeigten Starts aller BEGONNENEN Läufe
    * bzw. Runden trägt, bleiben deren Starter den ganzen Tag in der Startertabelle der Sicht (Name nach der Namensregel,
    * Herkunft, Klasse) – auch auf jedem Gerät mit Anzeigetafel-Link (Gruppe ko), das die Wahl nie zeigt. Vorher fielen
    * Starter, die alle Läufe hinter sich hatten, dort heraus. Kein neues Datenfeld, aber mehr Personen auf dem Tafel-Link
    * als nötig. Möglich wären: nur die Läufe, die noch nicht zu Ende sind; eine feste Zahl der jüngsten Starts (dann fehlen
-   * ältere in der Suche – R12-18 (4) sagt „alle“); oder die Wahl nur an die Freigabe-Handys (eigene Gruppe). Bis zur
-   * Entscheidung bleibt es wie gebaut. Vom Nutzer zu entscheiden.
+   * ältere in der Suche – R12-18 (4) sagt „alle“); oder die Wahl nur an die Freigabe-Handys (eigene Gruppe). Entschieden
+   * 29.11.2026 (R14-05, Nutzer: „ja“): Es bleibt wie gebaut – an Start-Freigabe und jeden Tafel-Link, nie Zuschauer.
    */
   wiederholungWahlInSicht: true,
   /**
@@ -874,7 +902,7 @@ export const BETRIEB_ANNAHMEN = {
    * abgemeldeten Starter unter den gefahrenen Starts SEINES Bereichs (betrieb/folge.ts ausfallGesperrt), verschlüsselt in
    * der Freigabe-Gruppe des Bereichs (wkr/freigabe.ts `ausfallGesperrt`, fv 3) – nie alle Abmeldungen, nie in der
    * öffentlichen Sicht, nie an Geräte anderer Bereiche. Fehlt sie (noch nicht angekommen), lehnt der Host trotzdem ab
-   * (WH13). Beim Bau 27.11.2026, vom Nutzer zu bestätigen.
+   * (WH13). Beim Bau 27.11.2026, bestätigt 29.11.2026 (R14-06 (1)).
    * Prüfbefund 27.11.2026: Damit gehen Abmeldungen (wenige, gezielt) über die Leitung – die Datenschutz-Aussagen sagten
    * noch „nie“. Nachgezogen wie beim Ausgleichsgewicht: Text vor dem Einschalten (i18n `geraete.wasGeht`), geraete/CLAUDE.md
    * „Was ntfy sieht“, Projektkarte; Leitungs-Test geraete/kopplung.test.ts (nur in der Freigabe-Gruppe des Bereichs).
@@ -889,7 +917,7 @@ export const BETRIEB_ANNAHMEN = {
    * ausgelöst), geht sie durch und ändert nichts – das Handy zeigt „Nichts geändert – schon geschehen …“. „Doch keine
    * Wiederholung“ prüft nur den Bereich; wartet der Start nicht mehr (schon eingereiht und gezeigt), ebenso „Nichts
    * geändert“. Zeit und Kennung setzt der Store wie bei jeder Geräte-Action; der Verlauf nennt den Eintrag wie am
-   * Bedienrechner (ohne Gerätenamen). Beim Bau 27.11.2026, vom Nutzer zu bestätigen.
+   * Bedienrechner (ohne Gerätenamen). Beim Bau 27.11.2026, bestätigt 29.11.2026 (R14-06 (2), (3)).
    */
   wiederholungHandyPruefung: true,
   /**
@@ -901,13 +929,14 @@ export const BETRIEB_ANNAHMEN = {
    * Wiederholung selbst – sie wurde abgebrochen und ihre Werte geleert; ebenso hob ein spätes Aufheben einen neueren
    * Ausfall auf. Das Handy MUSS die Zahl schicken (geraete/aufgaben.ts bereinigeWiederholung). Die offene Rückfrage
    * (AusfallWahl) schließt sich still, sobald ihr Start nicht mehr mit derselben Zahl unter den gefahrenen steht. Beim Bau
-   * ausgelegt, vom Nutzer zu bestätigen.
+   * ausgelegt, bestätigt 29.11.2026 (R14-06 (4)).
    */
   wiederholungGebunden: true,
   // --- Wiederholung nach Ausfall im Parallelslalom (Nutzer 27.11.2026, R13-02) -----------------------------------------
   // „Auch hier kann es zu technischen Ausfällen kommen.“ – also JA, auch im Parallelslalom. Welche Boote wiederholen (nur
-  // das ausgefallene oder beide des Paares), hat der Nutzer offen gelassen; Paar als Einheit und kein Umstellen im
-  // Parallelslalom bestätigt (R13-13). Alles Folgende beim Bau ausgelegt (27.11.2026), vom Nutzer zu bestätigen.
+  // das ausgefallene oder beide des Paares), hat der Nutzer offen gelassen – und am 29.11.2026 so bestätigt (R14-01: jedes
+  // Mal wählen); Paar als Einheit und kein Umstellen im Parallelslalom bestätigt (R13-13). Alles Folgende beim Bau
+  // ausgelegt (27.11.2026), bestätigt 29.11.2026 (R14-01 bis R14-04).
   /**
    * (WHP1) Wie im Manövrieren (WH1–WH9), nur mit dem Paar als Start: Die Wahl „Wiederholung (Ausfall) …“ zeigt die
    * gezeigten, geltenden Paar-Starts der begonnenen Runden (betrieb/sicht.ts `gefahren`). Verworfen werden die Werte der
@@ -916,7 +945,8 @@ export const BETRIEB_ANNAHMEN = {
    * je Boot (WkrStand.verworfen), „Doch keine Wiederholung“ holt sie zurück (nur in leere Zellen, wie R12-11). Der
    * wiederholte Attempt steht in denselben Zellen; die Wertung (lib/parallelErgebnis.ts) nimmt ihn wie jeden anderen, der
    * Re-run bei Gleichstand bleibt eine eigene Runde. Die Paarung ändert sich nie – „Runde gedruckt (fest)“
-   * (AppState.parallelGedruckt) hindert die Wiederholung deshalb nicht. Beim Bau 27.11.2026, vom Nutzer zu bestätigen.
+   * (AppState.parallelGedruckt) hindert die Wiederholung deshalb nicht. Beim Bau 27.11.2026, bestätigt 29.11.2026
+   * (R14-04 (1)).
    */
   wiederholungParallel: true,
   /**
@@ -925,7 +955,7 @@ export const BETRIEB_ANNAHMEN = {
    * Nutzer hat offen gelassen, ob nur das ausgefallene Boot oder beide wiederholen (R13-02) – deshalb keine Vorgabe. Ein
    * Paar mit leerer Seite („–“: Dummy, gelöscht, X) bietet nur das Boot an, das fuhr; nach einer Wiederholung nur eines
    * Boots bietet ein weiterer Ausfall desselben Attempts nur dieses an (betrieb/folge.ts gefahreneSeiten). Beim Bau
-   * 27.11.2026, vom Nutzer zu bestätigen – in der nächsten Fragenrunde: Soll es eine Vorgabe geben?
+   * 27.11.2026. Bestätigt 29.11.2026: keine Vorgabe (R14-01), nur Boote, die in diesem Attempt fuhren (R14-03 (5)).
    */
   wiederholungParallelWahl: true,
   /**
@@ -933,13 +963,13 @@ export const BETRIEB_ANNAHMEN = {
    * „–“ (wie eine leere Seite, ohne Grund) und fährt so auch auf Anzeigetafel, Start-Freigabe und Zuschauerliste. Das
    * andere Boot fährt nicht noch einmal: Seine Werte, sein Haken, P der Pausen und Abschlüsse auf den Listen seines
    * Racecourse bleiben. Der abgebrochene Versuch selbst bleibt im Boot mit beiden Booten stehen, bis der nächste Start
-   * kommt (WH5). Beim Bau 27.11.2026, vom Nutzer zu bestätigen.
+   * kommt (WH5). Beim Bau 27.11.2026, bestätigt 29.11.2026 (R14-03 (1), (2)).
    * Prüfbefund 27.11.2026: Fährt das wiederholende Boot danach nicht mehr (Abmeldung – X in den geleerten Attempt – oder
    * X von Hand), entfällt der Start wie im Manövrieren (betrieb/folge.ts faehrtNoch): weg aus „Wiederholung offen“ und
    * aus der Folge, kein „Doch keine Wiederholung“, nicht in der Wahl. Vorher blieb ein leeres Paar stehen, fuhr als
    * „Attempt 1 · Repeat“ ohne Boote über die Tafel, und „Doch keine Wiederholung“ schrieb die alte Zeit neben das X. Das
    * andere Boot behält seinen Versuch. Wiederholten beide und hat eins inzwischen X, holt „Doch keine Wiederholung“ nur
-   * die Werte des anderen zurück; das X bleibt. Beim Bau ausgelegt, vom Nutzer zu bestätigen.
+   * die Werte des anderen zurück; das X bleibt. Beim Bau ausgelegt, bestätigt 29.11.2026 (R14-04 (4)).
    */
   wiederholungParallelNurEinBoot: true,
   /**
@@ -950,7 +980,7 @@ export const BETRIEB_ANNAHMEN = {
    * Bildschirm: ↻ an der Nummer nur beim wiederholenden Boot. Die Spalte des Paares in der Matrix der WKR-Erfassung fehlt
    * wie im Manövrieren bis zum neuen Zeigen – auch mit der Zelle des anderen Boots (seine Liste führt den Start weiter in
    * ihrer Schlange).
-   * Beim Bau 27.11.2026, vom Nutzer zu bestätigen.
+   * Beim Bau 27.11.2026, bestätigt 29.11.2026 (R14-03 (3), (4)).
    * Prüfbefund 27.11.2026: „kommt dort nicht noch einmal“ gilt jetzt an EINER Stelle (betrieb/folge.ts giltAuf) für
    * Schlange, P der Pausen, „überfällig“ und Marken – vorher hing es daran, dass der frühere Versuch in der Schlange schon
    * gezählt war; eine damals pausierte oder erst später digitale Liste bekam die Wiederholung des anderen Boots als neuen
@@ -966,7 +996,7 @@ export const BETRIEB_ANNAHMEN = {
    * sonst vor der Wiederholung fahren. „Jetzt zeigen“ holt ihn ohnehin mit (parallelPaarAlsEinheit). „Zurückstellen“ nimmt
    * eine wartende Wiederholung nicht mit. Der 2. Attempt wartet aber nicht von selbst: Wird nach dem Ausfall „Nächster
    * Start“ getippt, bevor die Wiederholung eingereiht ist, kommt er – wer erst wiederholen will, reiht „Als Nächster“
-   * ein. Beim Bau 27.11.2026, vom Nutzer zu bestätigen.
+   * ein. Beim Bau 27.11.2026, bestätigt 29.11.2026 (R14-02).
    */
   wiederholungParallelPaar: true,
   /**
@@ -974,9 +1004,10 @@ export const BETRIEB_ANNAHMEN = {
    * „Preliminary heat · Attempt 1 · Repeat“ – nie „Re-run“; SichtStart.`wiederholung` am Paar. Die Form der Sicht ändert
    * sich nicht (beide Felder gab es seit sv 7, eine leere Seite seit sv 4) – `sv` bleibt 7 (8 erst durch WH11, R13-01);
    * die Zuschauersicht trägt es nur im Titel. Verlauf: „Wiederholung nach Ausfall – Werte verworfen: 101, Klasse 1,
-   * Parallel-Slalom Vorlauf, 1. Versuch“ (Startnummern der wiederholenden Boote). Beim Bau 27.11.2026, vom Nutzer zu
-   * bestätigen. Prüfbefund 27.11.2026: Die Boote kommen aus den verworfenen Werten (je Boot ein Eintrag) – beim Aufheben
-   * aus dem Stand davor; vorher nannte der Verlauf ohne „Nur …“ beide Seiten laut Plan, auch wenn nur eins fuhr.
+   * Parallel-Slalom Vorlauf, 1. Versuch“ (Startnummern der wiederholenden Boote). Beim Bau 27.11.2026, bestätigt
+   * 29.11.2026 (R14-04 (5)). Prüfbefund 27.11.2026: Die Boote kommen aus den verworfenen Werten (je Boot ein Eintrag) –
+   * beim Aufheben aus dem Stand davor; vorher nannte der Verlauf ohne „Nur …“ beide Seiten laut Plan, auch wenn nur eins
+   * fuhr.
    */
   wiederholungParallelTitel: true,
 } as const

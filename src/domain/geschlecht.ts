@@ -47,7 +47,7 @@ const KUERZEL_EN: Readonly<Record<Geschlecht, string>> = { M: 'M', F: 'F', D: 'D
 
 /**
  * Sprachen mit eigenen Kürzeln – nur Deutsch. Jede andere nimmt die englischen (A-13, Plan
- * Sprachen 28.11.2026, noch zu bestätigen): Eigene Buchstaben der neuen Sprachen kippten den
+ * Sprachen 28.11.2026, bestätigt 29.11.2026 R15-17): Eigene Buchstaben der neuen Sprachen kippten den
  * Import, der Deutsch und Englisch liest – litauisch „M“ hieße moteris (Frau), ungarisch „F“
  * férfi (Mann). Darum gibt es dafür auch keine Schreibweisen in SCHREIBWEISEN.
  */

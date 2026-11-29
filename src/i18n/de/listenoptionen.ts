@@ -20,7 +20,7 @@ export default {
   'wkr.languageAllParallel': '„Alle auf …“ gilt für beide Tabellen, auch für Racecourse A und B.',
   // Sätze ohne Aufzählung genau zweier Sprachen (Plan Sprachen §1.5, 28.11.2026): Das Regelwerk kann mehr anbieten.
   // Ausnahme Aushang der Codes: eigene Sprache unter Einstellungen → Listen (SP-01, Nutzer 28.11.2026).
-  'wkr.languageNote': 'Neben jedem Namen steht die Sprache seines Bogens als Kürzel, zweisprachig mit „+EN“ (etwa DE+EN): je Liste und Parcours, weil auf jedem Parcours eine eigene Gruppe sitzt, und für alle Klassen und Läufe. Vorgabe ist die Sprache des Regelwerks ({language}); die übrigen Listen stehen in ihr – außer dem Aushang der Codes, wenn er unter Einstellungen → Listen eine eigene Sprache hat.',
+  'wkr.languageNote': 'Neben jedem Namen steht die Sprache seines Bogens als Kürzel, zweisprachig mit „+EN“ (etwa DE+EN): je Liste und Parcours, weil auf jedem Parcours eine eigene Gruppe sitzt, und für alle Klassen und Läufe. Vorgabe ist die Sprache des Regelwerks ({language}); die übrigen Listen stehen in ihr – außer den Laufzetteln und dem Aushang der Codes: Deren Sprache steht unter Einstellungen → Listen.',
   'wkr.parallel.title': 'Parallel-Slalom: Racecourse A und B',
   'wkr.parallel.intro': 'Wer im Parallel-Slalom an welcher Liste sitzt – je Racecourse Zeit, Steg und Fahrweg. Die Sprache des Bogens steht neben dem Namen, je Racecourse und Liste – getrennt vom Manövrieren.',
 
@@ -57,12 +57,16 @@ export default {
   'listopt.note': 'Wertungslisten zeigen die Herkunft als Kürzel, wenn eines hinterlegt ist. Ohne Kürzel steht der lange Name.',
   // Die Namen der Sprachen stehen nicht im Katalog: Eigennamen aus i18n/sprachen.ts sprachName (A-20, 28.11.2026).
   'listopt.language': 'Sprache der Listen',
-  'listopt.language.rule': 'Alle Listen stehen in der Sprache des Regelwerks {rulebook}: {language} – unabhängig von der Sprache der Oberfläche. Das gilt für Starter-, Gewichts-, Vorsteg- und Wertungslisten, die Laufzettel und – ohne eigene Wahl – den Aushang der Codes.',
+  'listopt.language.rule': 'Alle Listen stehen in der Sprache des Regelwerks {rulebook}: {language} – unabhängig von der Sprache der Oberfläche. Das gilt für Starter-, Gewichts-, Vorsteg- und Wertungslisten und – ohne eigene Wahl – den Aushang der Codes.',
   'listopt.language.sheets': 'Für die Wettkampfrichter-Listen lässt sich die Sprache je Liste und Parcours wählen – jede Sprache des Regelwerks, auch zweisprachig mit Englisch:',
   'listopt.language.sheetsFixed': 'Auch die Wettkampfrichter-Listen stehen in dieser Sprache: Das Regelwerk hat seine Texte nur in ihr.',
   'listopt.codes.sprache': 'Sprache des Code-Aushangs',
   'listopt.codes.sprache.regelwerk': 'wie das Regelwerk ({language})',
   'listopt.codes.sprache.hint': 'Der Aushang der Codes hängt am Steg für Starter und Wettkampfrichter – auf Wunsch in einer Landessprache, allein oder mit Englisch, und so auch in der Druckdatei. Wertungs-, Starter- und Gewichtslisten bleiben in der Sprache des Regelwerks.',
+  // Sprache der Laufzettel (R15-01, Nutzer 29.11.2026); {language} = was „wie die Oberfläche“ gerade ergibt.
+  'listopt.runsheet.sprache': 'Sprache der Laufzettel',
+  'listopt.runsheet.sprache.oberflaeche': 'wie die Oberfläche ({language})',
+  'listopt.runsheet.sprache.hint': 'Die Laufzettel bleiben bei der Auswertung und werden nicht ausgehängt: Ohne eigene Wahl stehen sie in der Sprache der Oberfläche, wenn das Regelwerk sie anbietet, sonst in seiner. Wählbar ist jede Sprache des Regelwerks.',
   'listopt.runsheet': 'Form der Laufzettel',
   'listopt.runsheet.seite': 'eine Zeile je Seite (Kästchen vorn)',
   'listopt.runsheet.liste': 'eine Zeile je Liste (Kästchen nebeneinander)',

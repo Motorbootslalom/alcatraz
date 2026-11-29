@@ -374,7 +374,7 @@ Der Host (Bedienrechner) ist die einzige Wahrheit: Geräte bekommen nie den AppS
   und Ausgleichsgewicht in Klammern (wkr/sicht.ts `coPiloten`, WKR_ANNAHMEN CP1–CP4, CP10; Namen nur aus der Besetzung,
   nie aus der Starterliste und nie am Start – auch ein Co-Pilot, der selbst Starter ist; vollständig, unabhängig von der
   Einstellung „Namen“; nie ein Körpergewicht; GeraetWkr.test.ts „Co-Piloten und Boot am Steg“). Zweite Ausnahme seit 27.11.2026 (R13-01, BETRIEB_ANNAHMEN
-  WH12, noch zu bestätigen): Abmeldungen, aber nur die IDs der Abgemeldeten unter den gefahrenen Starts eines Bereichs,
+  WH12, bestätigt 29.11.2026, R14-06 (1)): Abmeldungen, aber nur die IDs der Abgemeldeten unter den gefahrenen Starts eines Bereichs,
   nur in dessen Freigabe-Gruppe (`ausfallGesperrt`, fv 3) – fürs Ausgrauen der Wahl „Wiederholung (Ausfall)“; nie in
   ko/kz, nie an Listen-Gruppen (kopplung.test.ts „Leitung: Abmelde-IDs nur in der Freigabe-Gruppe“). Text vor dem
   Einschalten: i18n `geraete.wasGeht`.
@@ -405,6 +405,9 @@ Der Host (Bedienrechner) ist die einzige Wahrheit: Geräte bekommen nie den AppS
   LeseUmgebung.typ). host.ts übernimmt sie beim ersten Koppeln (register.ts setzeTyp(…, nurWennFehlt)), der Bediener
   ändert sie (host.setzeTyp → Fensterbus-Befehl `typ`); raum.ts GebundenesGeraet.typ (istHostRaum prüft),
   RegisterEintrag.typ. Steuert nur den Hinweis zu Listen (GeraeteListe.vue).
+- Verspätete Starter (29.11.2026, WKR_ANNAHMEN VS2): erfassen.ts `schicke` nimmt den Punkt des Starts (ListenStart.punkt),
+  sonst den der Sicht – der Lauf 1 am Ende von Lauf 2 gehört zu Lauf 1 (Stufe `vorschlag`, wenn der zu ist). Ende zu
+  Ende: wkr.test.ts „Verspäteter Starter Ende zu Ende“.
 - WKR_SO_LASSEN (aufgaben.ts WKR_ACTIONS): Gerät schickt {liste, z} (erfassen.ts soLassen, nur bei einer Rückfrage),
   erlaubteWkr setzt `zeile` = `${geraet.id}.${z}` aus dem Register; Reducer vermerkt `soLassen` an den Rückfragen.
 - WKR-Name (Nutzer 21.11.2026, W3-13, WKR_ANNAHMEN WN1–WN3): erfassen.ts `wkrName(liste)` → WkrNameLage {name,

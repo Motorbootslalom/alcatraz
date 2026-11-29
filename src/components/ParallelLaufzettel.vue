@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, reactive, ref, watch, watchEffect } from 'vue'
 import { useStore } from '../state/store'
-import { useKonfig } from '../lib/konfig'
+import { useKonfig, useLaufzettelKonfig } from '../lib/konfig'
 import { useBogenZoom } from '../lib/bogenZoom'
 import { zettelSchritte } from '../lib/laufzettel'
 import { schrittIn, schrittText } from '../lib/laufzettelText'
@@ -9,9 +9,8 @@ import { messKennungRunde, parallelBoegen, rundenSeitenzahl, rundenZettel, type 
 import type { Racecourse } from '../lib/parallelSchluessel'
 import type { ParallelRunde } from '../types'
 import { rundenName } from '../planung/parallelRunden'
-import { t, tn } from '../i18n'
+import { t, texteIn, tn } from '../i18n'
 import { adresse } from '../lib/router'
-import { useListenSprache } from '../lib/listensprache'
 import LaufzettelBlatt from './LaufzettelBlatt.vue'
 import ParallelMessung from './ParallelMessung.vue'
 import WkrDigitalHinweis from './WkrDigitalHinweis.vue'
@@ -43,8 +42,11 @@ const props = defineProps<{ gesperrt?: boolean }>()
 const emit = defineEmits<{ stand: [stand: { anzahl: number; auswahl: string; runden: ParallelRunde[] }] }>()
 
 const { state } = useStore()
+// Welche Bögen es gibt, sagt die Konfiguration des Regelwerks; was auf dem Zettel steht, folgt der Sprache der
+// Laufzettel (R15-01, Nutzer 29.11.2026: ohne Wahl die der Oberfläche, lib/konfig.ts useLaufzettelKonfig).
 const konfig = useKonfig()
-const { listenLocale, t: lt } = useListenSprache()
+const { sprache: zettelSprache, konfig: namen } = useLaufzettelKonfig()
+const { t: lt } = texteIn(() => zettelSprache.value)
 
 const parallel = computed(() => parallelBoegen(state.value, konfig.value))
 /** Gemessen je Racecourse und Liste: so viele Tabellenzeilen passen auf ihr Blatt (fehlt = unbekannt). */
@@ -77,18 +79,18 @@ const blaetter = computed(() =>
     zettel: z,
     zeilen: z.listen.map((liste) => ({
       key: liste.typeId,
-      // Der Name der Liste wie im Kopf ihres Bogens, in der Sprache des Regelwerks.
-      label: konfig.value.getSheetDef(liste.typeId).title,
+      // Der Name der Liste wie im Kopf ihres Bogens, in der Sprache der Laufzettel.
+      label: namen.value.getSheetDef(liste.typeId).title,
       // Der Racecourse steht auf dem Rücken, nicht an jedem Kästchen.
       gruppen: liste.boegen.map((b) => ({ key: b.bogenId, seiten: b.seiten })),
     })),
   })),
 )
 const schritte = computed(() => {
-  const config = konfig.value.getLaufzettelConfig()
+  const config = namen.value.getLaufzettelConfig()
   return {
     titel: config.titel ? schrittText(config.titel, lt) : undefined,
-    liste: zettelSchritte(config, { letzterLauf: false }, false).map((s) => schrittIn(s, listenLocale.value, lt)),
+    liste: zettelSchritte(config, { letzterLauf: false }, false).map((s) => schrittIn(s, zettelSprache.value, lt)),
   }
 })
 
@@ -139,7 +141,7 @@ const { zoom } = useBogenZoom(stapel)
       :schritte-titel="b.zettel.schritte ? schritte.titel : undefined"
       :schritte="b.zettel.schritte ? schritte.liste : []"
       :schritte-verweis="b.zettel.schritte ? undefined : lt('runsheet.stepsElsewhere', { zettel: lt('parallel.parcoursA') })"
-      :sprache="listenLocale"
+      :sprache="zettelSprache"
       :data-zettel="b.zettel.id"
       @zuviel="merkeZuViel(b.zettel, $event)"
     />

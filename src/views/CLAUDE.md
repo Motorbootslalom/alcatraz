@@ -45,6 +45,9 @@ und hört auf den Handscanner. Ansichten lesen `state.value`, ändern nur per di
   „Listen“), nur bei `spracheWaehlbar` (unter der DM nie) → SET_CODES_SPRACHE; Wahlen „wie das Regelwerk“ +
   lib/listensprache.ts codesSprachen (je Landessprache „L + English“, „L“, Eigennamen über sprachName), eine gemerkte,
   nicht angebotene zeigt die Auswahl als „wie das Regelwerk“; Texte listopt.codes.sprache*.
+  Sprache der Laufzettel (Nutzer 29.11.2026, R15-01): `laufzettel-sprache` darunter, ebenso nur bei `spracheWaehlbar` →
+  SET_LAUFZETTEL_SPRACHE; Wahlen „wie die Oberfläche (<was sie ergibt>)“ + lib/listensprache.ts laufzettelSprachen;
+  Texte listopt.runsheet.sprache*.
   Anzeigetafel: data-feld `anzeige-*` → SET_ANZEIGE; `anzeige-sprache` bietet „wie die Listen“ + lib/listensprache.ts
   tafelSprachen (SP-06, 28.11.2026) und zeigt eine gemerkte, nicht angebotene Sprache als „wie die Listen“ (A-17; der
   Stand behält sie); Sprungziel `#/einstellungen?anzeigetafel`; nur UIM

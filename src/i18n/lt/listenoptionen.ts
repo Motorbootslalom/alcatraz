@@ -22,7 +22,7 @@ export default {
   'wkr.languageAllParallel': '„Visiems protokolams …“ taikoma abiem lentelėms, taip pat trasoms A ir B.',
   // Sätze ohne Aufzählung genau zweier Sprachen (Plan Sprachen §1.5, 28.11.2026): Das Regelwerk kann mehr anbieten.
   // Ausnahme Aushang der Codes: eigene Sprache unter Einstellungen → Listen (SP-01, Nutzer 28.11.2026).
-  'wkr.languageNote': 'Šalia kiekvieno vardo nurodyta jo protokolo kalba trumpuoju kodu, dvikalbė – su „+EN“ (pvz., LT+EN): kiekvienam sąrašui ir distancijai, nes kiekvienoje distancijoje sėdi atskira grupė, ir visoms klasėms bei bandymams. Numatytoji – taisyklių kalba ({language}); ja spausdinami ir kiti sąrašai – išskyrus kodų skelbimą, jei skiltyje „Nustatymai → Sąrašai“ jam pasirinkta atskira kalba.',
+  'wkr.languageNote': 'Šalia kiekvieno vardo nurodyta jo protokolo kalba trumpuoju kodu, dvikalbė – su „+EN“ (pvz., LT+EN): kiekvienam sąrašui ir distancijai, nes kiekvienoje distancijoje sėdi atskira grupė, ir visoms klasėms bei bandymams. Numatytoji – taisyklių kalba ({language}); ja spausdinami ir kiti sąrašai – išskyrus kontrolinius lapus ir kodų skelbimą, kurių kalba nustatoma skiltyje „Nustatymai → Sąrašai“.',
   'wkr.parallel.title': 'Lygiagretusis slalomas: trasos A ir B',
   'wkr.parallel.intro': 'Kas lygiagrečiajame slalome sėdi prie kurio protokolo – kiekvienoje trasoje laikas, lieptas ir distancija. Protokolo kalba nurodyta šalia vardo, kiekvienai trasai ir sąrašui – atskirai nuo manevravimo.',
 
@@ -63,13 +63,16 @@ export default {
   'listopt.note': 'Rezultatų sąrašuose atstovavimas rodomas santrumpa, jei ji nurodyta. Be santrumpos rodomas visas pavadinimas.',
   // Die Namen der Sprachen stehen nicht im Katalog: Eigennamen aus i18n/sprachen.ts sprachName (A-20, 28.11.2026).
   'listopt.language': 'Sąrašų kalba',
-  'listopt.language.rule': 'Visi sąrašai spausdinami taisyklių kalba ({rulebook}): {language} – nepriklausomai nuo sąsajos kalbos. Tai taikoma vairuotojų, svorių ir laukimo zonos sąrašams, rezultatams, kontroliniams lapams ir – jei nepasirinkta kitaip – kodų skelbimui.',
+  'listopt.language.rule': 'Visi sąrašai spausdinami taisyklių kalba ({rulebook}): {language} – nepriklausomai nuo sąsajos kalbos. Tai taikoma vairuotojų, svorių ir laukimo zonos sąrašams, rezultatams ir – jei nepasirinkta kitaip – kodų skelbimui.',
   'listopt.language.sheets': 'Teisėjų protokolų kalbą galima pasirinkti kiekvienam protokolui ir distancijai – bet kurią taisyklių kalbą, taip pat dvikalbę su anglų kalba:',
   'listopt.language.sheetsFixed': 'Šia kalba spausdinami ir teisėjų protokolai: taisyklių tekstai yra tik šia kalba.',
   // Sprache des Aushangs der Codes (SP-01, Nutzer 28.11.2026); „code notice“ wie lists.kind.codes = „kodų skelbimas“.
   'listopt.codes.sprache': 'Kodų skelbimo kalba',
   'listopt.codes.sprache.regelwerk': 'kaip taisyklėse ({language})',
   'listopt.codes.sprache.hint': 'Kodų skelbimas kabo prie liepto vairuotojams ir teisėjams – pageidaujant nacionaline kalba, atskirai arba su anglų kalba, taip pat ir rezultatų knygelėje. Rezultatai, vairuotojų ir svorių sąrašai lieka taisyklių kalba.',
+  'listopt.runsheet.sprache': 'Kontrolinių lapų kalba',
+  'listopt.runsheet.sprache.oberflaeche': 'kaip sąsajoje ({language})',
+  'listopt.runsheet.sprache.hint': 'Kontroliniai lapai lieka rezultatų skaičiuotojams ir nėra paskelbiami: jei nepasirinkta kitaip, jie spausdinami sąsajos kalba, jei taisyklės ją siūlo, kitaip – taisyklių kalba. Galima pasirinkti bet kurią taisyklių kalbą.',
   'listopt.runsheet': 'Kontrolinių lapų išvaizda',
   'listopt.runsheet.seite': 'viena eilutė kiekvienam puslapiui (langelis priekyje)',
   'listopt.runsheet.liste': 'viena eilutė kiekvienam protokolui (langeliai greta)',

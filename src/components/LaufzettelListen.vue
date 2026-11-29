@@ -2,7 +2,7 @@
 import { computed, reactive, ref, useId, watchEffect } from 'vue'
 import { merke } from '../lib/merken'
 import { useStore } from '../state/store'
-import { useBogenKonfig, useKonfig } from '../lib/konfig'
+import { useBogenKonfig, useKonfig, useLaufzettelKonfig } from '../lib/konfig'
 import { useEvent } from '../lib/event'
 import { useBogenZoom } from '../lib/bogenZoom'
 import { buildLaufzettel, listenZeilen, messBoegen, messKennung, waehleLaufzettel, zettelSchritte, type Laufzettel, type LaufzettelAuswahl } from '../lib/laufzettel'
@@ -11,9 +11,8 @@ import { schrittIn, schrittText } from '../lib/laufzettelText'
 import { laufzettelCode } from '../lib/qr'
 import { veranstaltungsListen } from '../lib/listen'
 import { gemeinsameBoegen, wkrBoegenZumStand, type WkrBogen } from '../lib/wkrListen'
-import { t, tn } from '../i18n'
+import { t, texteIn, tn } from '../i18n'
 import { adresse } from '../lib/router'
-import { useListenSprache } from '../lib/listensprache'
 import { parcoursName } from '../config/sprache'
 import type { ClassId } from '../types'
 import BogenBlatt from './bogen/BogenBlatt.vue'
@@ -45,16 +44,17 @@ const emit = defineEmits<{
 }>()
 
 const { state } = useStore()
-// Die Namen auf dem Zettel stehen in der Sprache des Regelwerks wie alle Listen außer den
-// Bögen. Gemessen wird dagegen jeder Bogen in seiner eigenen Sprache (zweisprachige Bögen
-// brechen anders um) – sonst passten die Kästchen nicht zu den gedruckten Seiten.
+// Welche Bögen es gibt, sagt die Konfiguration des Regelwerks. Die Namen auf dem Zettel stehen in der Sprache der
+// Laufzettel (R15-01, Nutzer 29.11.2026: ohne Wahl die der Oberfläche, lib/konfig.ts useLaufzettelKonfig). Gemessen wird
+// dagegen jeder Bogen in seiner eigenen Sprache (zweisprachige Bögen brechen anders um) – sonst passten die Kästchen
+// nicht zu den gedruckten Seiten.
 const konfig = useKonfig()
 const bogenKonfig = useBogenKonfig()
-const namen = konfig
+const { sprache: zettelSprache, konfig: namen } = useLaufzettelKonfig()
 const { classLabel, regelwerk } = useEvent()
 const id = useId()
-// Was auf dem Zettel steht, folgt der Listensprache (`lt`); die Bedienung der der Oberfläche (`t`).
-const { listenLocale, t: lt } = useListenSprache()
+// Was auf dem Zettel steht, folgt der Sprache der Laufzettel (`lt`); die Bedienung der der Oberfläche (`t`).
+const { t: lt } = texteIn(() => zettelSprache.value)
 
 // Druck nach Modus (Nutzer 21.11.2026, WKR_ANNAHMEN Z5): Bögen, die nur auf dem Gerät erfasst und nicht gedruckt
 // werden, bekommen kein Kästchen – derselbe Schalter „Trotzdem drucken“ wie bei den Bögen.
@@ -63,7 +63,7 @@ const geteilt = computed(() => druck.teile(wkrBoegenZumStand(state.value, konfig
 const boegen = computed(() => geteilt.value.gedruckt)
 const digitalListen = computed(() => {
   const mehrere = state.value.parcoursList.length > 1
-  return [...new Set(geteilt.value.digital.map((b) => (mehrere ? `${namen.value.getSheetDef(b.typeId).title} (${b.parcoursName})` : namen.value.getSheetDef(b.typeId).title)))]
+  return [...new Set(geteilt.value.digital.map((b) => (mehrere ? `${konfig.value.getSheetDef(b.typeId).title} (${b.parcoursName})` : konfig.value.getSheetDef(b.typeId).title)))]
 })
 const listen = computed(() => veranstaltungsListen(konfig.value, state.value))
 
@@ -113,7 +113,7 @@ const klassenName = (k: ClassId) => regelwerk.value.klassenNamen[k] ?? k
 const klassenText = (ks: readonly ClassId[]) =>
   ks.length === 1 ? (regelwerk.value.klassenNamen[ks[0]] ?? lt('common.class', { id: ks[0] })) : lt('runsheet.classes', { classes: ks.map(klassenName).join(', ') })
 
-// Der Name der Liste wie im Kopf des Bogens (in der Sprache des Regelwerks, siehe oben); teilen sich zwei den
+// Der Name der Liste wie im Kopf des Bogens (in der Sprache der Laufzettel, siehe oben); teilen sich zwei den
 // Titel, der ausführliche aus dem Menü.
 const titelVon = computed(() => {
   const jeTyp = new Map(boegen.value.map((b) => [b.typeId, namen.value.getSheetDef(b.typeId).title]))
@@ -130,7 +130,7 @@ const blaetter = computed(() =>
     klassenText: klassenText(z.klassen),
     // „Versuche direkt nacheinander“: Der eine Zettel der Klasse gilt für alle Versuche.
     laufText: versucheAufZettel.value > 1 ? lt('lists.wkr.runsTo', { n: versucheAufZettel.value }) : lt('lists.wkr.runN', { n: z.lauf }),
-    parcours: mehrereParcours.value ? parcoursName(z.parcoursName, listenLocale.value) : undefined,
+    parcours: mehrereParcours.value ? parcoursName(z.parcoursName, zettelSprache.value) : undefined,
     qr: laufzettelCode(state.value, z),
     // Eine Zeile je Liste; darin je Bogen seine Kästchen. Trägt ein Bogen nur einen Teil der
     // Klassen des Zettels (Clubmeisterschaft), stehen sie kurz davor („Kl. 4, 5“).
@@ -151,7 +151,7 @@ const titel = computed(() => [lt('runsheet.title'), eventName.value].filter(Bool
 // Schritte für den Aushang (lib/laufzettel.ts `zettelSchritte`).
 const schritte = computed(() => {
   const config = namen.value.getLaufzettelConfig()
-  const text = (s: { text: string; en?: string }) => schrittIn(s, listenLocale.value, lt)
+  const text = (s: { text: string; en?: string }) => schrittIn(s, zettelSprache.value, lt)
   const nacheinander = versucheNacheinander(state.value)
   return {
     titel: config.titel ? schrittText(config.titel, lt) : undefined,
@@ -229,7 +229,7 @@ const { zoom } = useBogenZoom(stapel)
       :schritte-titel="schritte.titel"
       :schritte="b.zettel.letzterLauf ? schritte.letzte : schritte.liste"
       :data-letzter-lauf="b.zettel.letzterLauf || undefined"
-      :sprache="listenLocale"
+      :sprache="zettelSprache"
       :data-zettel="b.zettel.id"
       @zuviel="merkeZuViel(b.zettel.id, $event)"
     />

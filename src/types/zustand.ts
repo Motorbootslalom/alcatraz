@@ -13,6 +13,7 @@ import type {
   Einteilung,
   EventKind,
   LaufzettelLayout,
+  LaufzettelSprache,
   Logos,
   OriginStyle,
   WkrGemeinsamFolge,
@@ -289,6 +290,14 @@ export interface AppState extends PlanState {
    * Fehlerpunkte-Prototyp); `liste` = eine Zeile je Liste, die Kästchen ihrer Seiten nebeneinander.
    */
   laufzettelLayout: LaufzettelLayout
+  /**
+   * Sprache der Laufzettel (Reiter „Listen“ → „Laufzettel“, auch im Parallelslalom), Nutzer 29.11.2026 (R15-01): „Die
+   * Laufzettel würde ich in der default die UI Sprache nehmen und ansonsten auswählbar.“ ({@link LaufzettelSprache}).
+   * `oberflaeche` (Vorgabe) = die Sprache der Oberfläche, soweit das Regelwerk sie anbietet, sonst die des Regelwerks.
+   * Der Zettel bleibt im Haus der Auswertung – anders als die ausgehängten Listen. Wirkt nur, wo das Regelwerk die Wahl
+   * anbietet (lib/listensprache.ts laufzettelSpracheFuer); die Wahl bleibt sonst stehen.
+   */
+  laufzettelSprache: LaufzettelSprache
   /** Pokalauswertung je Herkunft: eingeschaltete Varianten, Punkte, Auswahl der Starter. */
   pokal: PokalEinstellungen
   /**

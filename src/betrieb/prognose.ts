@@ -201,12 +201,14 @@ export type Wartezeit =
 /**
  * Die offene Folge der begonnenen Punkte eines Bereichs, der erste ist der Nächste – in der Zuschauersicht steht
  * sie als `frei`, in der öffentlichen ist sie der Teil von `waehlbar` (alle offenen Starts in ihrer Folge), dessen
- * Punkt begonnen ist (betrieb/folge.ts `lage().frei`).
+ * Punkt begonnen ist (betrieb/folge.ts `lage().frei`), höchstens `offenZahl`: Ein Gast im Block eines noch nicht
+ * begonnenen Laufs wartet (BETRIEB_ANNAHMEN.gastWartetAufSeinenBlock, 29.11.2026) – er steht in `waehlbar` hinter allen
+ * freien Starts, weil begonnene Läufe die ersten des Programms sind; so braucht die Sicht kein eigenes Feld.
  */
 export function freieFolge(bereich: SichtBereich | ZuschauerBereich): readonly SichtStart[] {
   if ('frei' in bereich) return bereich.frei
   const begonnen = new Set(bereich.begonnen)
-  return bereich.waehlbar.filter((s) => begonnen.has(s.punkt))
+  return bereich.waehlbar.filter((s) => begonnen.has(s.punkt)).slice(0, bereich.offenZahl)
 }
 
 /**

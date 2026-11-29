@@ -9,7 +9,7 @@
 // ersetzt durch BZ1–BZ5), V3 (22.11.2026, ersetzt V1/V2), Z1–Z7, Y1–Y3 – bestätigt 22.11.2026, U3 anders entschieden.
 // Die Runden 7–8 (R7-01…R7-52, R8-01…R8-42) hat er am 22.11.2026 beantwortet: Ein Eintrag mit „Bestätigt 22.11.2026
 // (Frage)“ gilt seitdem als bestätigt; „NICHT bestätigt 22.11.2026“ trägt seine Entscheidung, der Code gilt dort bis
-// zum Umbau (docs/entscheidungen.md „Antworten 22.11.2026 (Runden 7–8)“). Die Runden 9–13 (23.–27.11.2026) ebenso je
+// zum Umbau (docs/entscheidungen.md „Antworten 22.11.2026 (Runden 7–8)“). Die Runden 9–15 (23.–29.11.2026) ebenso je
 // Eintrag „Bestätigt <Datum> (Frage)“. Das veraltete „noch zu bestätigen“ an schon bestätigten Einträgen ist seit dem
 // 27.11.2026 (nach Runde 13) gestrichen: Offen ist nur noch, was hier „noch zu bestätigen“ oder „vom Nutzer zu
 // bestätigen“ trägt (docs/entscheidungen.md „Offen“). Die
@@ -1404,7 +1404,8 @@ export const WKR_ANNAHMEN = {
   /**
    * (T2, selber Befund) Anlegen ist NACHLAUFEND: Ein Start kommt erst in die Schlange des Anlegens, wenn er nicht mehr
    * „Im Boot“ ist – ein späterer Start wurde gezeigt, oder in seinem Punkt (Lauf, Runde) steht kein Start mehr aus
-   * (frei, zurückgestellt, „Boot fehlt“, nachzuholen – Prüfbefund 21.11.2026, vorher nur frei); der letzte Start eines
+   * (frei, zurückgestellt, „Boot fehlt“, nachzuholen – Prüfbefund 21.11.2026, vorher nur frei) und – seit 29.11.2026,
+   * {@link verspaetetImBoot} – auch sonst keiner frei ist bzw. ein späterer Lauf nach seinem Zeigen begonnen hat; der letzte Start eines
    * Laufs bleibt zwar auf der Tafel stehen, kommt aber zurück (Nutzer: „bzw. Lauf/Punkt endet“), damit das Anlegen-Gerät
    * ihn noch erfassen und die Liste abschließen kann. Die Matrix zeigt das Anlegen im Boot als „kommt noch“ (`spaeter`).
    * Den Rückstand vor „Nächster Start“ zählt das Anlegen des Starts auf der Tafel (`aktuell`) NIE – auch am Ende eines
@@ -2150,7 +2151,8 @@ export const WKR_ANNAHMEN = {
    * breiten Blöcke quer über den hochkant stehenden Parcours. Seitdem stehen hochkant nur die Ziffern an den Bojen
    * (`Nummer_*`, `A_Nummer_*`); Titel, Beschreibung, „Tempo - Runde“ und „Möwe-Parcour“ fehlen (wkr/bild.ts
    * nurBojenZiffern in inlineSvg). Quer (0°, 180°) bleibt aller Text. Beim Bau ausgelegt: auch das kleine „Tempo -
-   * Runde“ fällt hochkant weg (eine Regel für alle freien Texte statt einer Liste je Datei).
+   * Runde“ fällt hochkant weg (eine Regel für alle freien Texte statt einer Liste je Datei). Bestätigt 29.11.2026
+   * (R14-11 (2)).
    */
   bildHochkantNurZiffern: true,
   /**
@@ -2436,7 +2438,7 @@ export const WKR_ANNAHMEN = {
   // und „Anlegen“, Pfeile auf den freien Platz in BEIDEN Karten: „Hier beim Steg bitte noch das Boot und ggf. die
   // Co-Piloten mit anzeigen“; docs/entscheidungen.md „Ausgleichsgewicht am Steg“). Damit gilt R12-09 („WKR-Bögen und
   // Steg-Gerät ohne Co-Piloten“, bestätigt 27.11.2026) für das Steg-Gerät nicht mehr; die WKR-Bögen auf Papier bleiben
-  // ohne – ob auch sie Co-Piloten tragen sollen, ist für die nächste Fragenrunde notiert. Das Boot stand im Ernstfall
+  // ohne – so bestätigt 29.11.2026 (R14-12: Papier am Steg ohne Co-Piloten und ohne Boot). Das Boot stand im Ernstfall
   // schon auf der Karte (ListenStart.boot an jeder Liste), nur die Übung hatte keines (CP8). ---
   /**
    * (CP1) Zweite Datenschutz-Ausnahme neben AG1: Die Sicht der Steg-Liste trägt die Co-Piloten (Name, wie in der
@@ -2446,7 +2448,7 @@ export const WKR_ANNAHMEN = {
    * Starterliste und nie am Start – ist ein Co-Pilot selbst Starter (etwa einer höheren Klasse), geht sein Name als
    * Co-Pilot trotzdem hinaus (Prüfbefund 27.11.2026). Die Hinweise zum Gerätebetrieb (i18n `geraete.wasGeht`,
    * `listopt.geraete.daten`) nennen die Ausnahme. Welche Listen: diese Positionen – beim Bau ausgelegt 27.11.2026 (nur
-   * der Steg, wie der Nutzer schreibt; der Vorsteg nicht), vom Nutzer zu bestätigen.
+   * der Steg, wie der Nutzer schreibt; der Vorsteg nicht), bestätigt 29.11.2026 (R14-14 (1)).
    */
   coPilotListen: ['steg'] as readonly string[],
   /**
@@ -2455,7 +2457,7 @@ export const WKR_ANNAHMEN = {
    * Liste haben) – nicht an jedem Start wie Boot und Ausgleichsgewicht des Starters. So wiederholt sich kein Name auf der
    * Leitung, die Karte kennt auch die Klassen, die noch nicht in der Schlange stehen (Platz, CP7), und eine Korrektur
    * findet die Co-Piloten über die Klasse, auch wenn der Start nicht mehr in der Schlange steht. Beim Bau ausgelegt
-   * 27.11.2026 (der Auftrag schlug `ListenStart.coPiloten` vor), vom Nutzer zu bestätigen.
+   * 27.11.2026 (der Auftrag schlug `ListenStart.coPiloten` vor), bestätigt 29.11.2026 (R14-14 (1)).
    */
   coPilotJeKlasse: true,
   /**
@@ -2463,7 +2465,7 @@ export const WKR_ANNAHMEN = {
    * auf Papier auch der eingeteilte Co-Pilot nur mit Namen – auf der Liste „Ausgleichsgewichte“ bleibt sein Feld zum
    * Eintragen von Hand, am Gerät trägt niemand etwas ein. Hat eine Klasse keinen Co-Piloten mit Namen, fehlt sie (ganz
    * ohne: das Feld fehlt in der Sicht, die Karte zeigt nichts). Steht nur der Ersatz mit Namen, zeigt die Karte nur die
-   * Zeile „Ersatz …“. Beim Bau ausgelegt 27.11.2026, vom Nutzer zu bestätigen.
+   * Zeile „Ersatz …“. Beim Bau ausgelegt 27.11.2026, bestätigt 29.11.2026 (R14-14 (2)).
    */
   coPilotNurBenannt: true,
   /**
@@ -2472,7 +2474,7 @@ export const WKR_ANNAHMEN = {
    * nach AppState.coPilotAusgleich, gerundet auf AppState.ausgleichStufe wie ausgleichAmSteg). „Gewogen, keines nötig“
    * (der schwerste seiner Gruppe), auf 0 gerundet oder niemand seiner Gruppe gewogen: kein Wert auf der Leitung – die
    * Karte zeigt dann wie das Papier keine Klammer, und eine 0 verriete nur, wer der Schwerste ist. Nie das
-   * Körpergewicht. Beim Bau ausgelegt 27.11.2026, vom Nutzer zu bestätigen.
+   * Körpergewicht. Beim Bau ausgelegt 27.11.2026, bestätigt 29.11.2026 (R14-14 (3)).
    */
   coPilotAusgleichNurKlammer: true,
   /**
@@ -2486,14 +2488,14 @@ export const WKR_ANNAHMEN = {
    * Boot und Ausgleichsgewicht des Starters kennt die Karte dort nicht (sie stehen am Start der Sicht, und der ist weg);
    * dann steht auch keine Klammer hinter einem Co-Piloten, nur die Namen – sonst zeigte die Karte die Last des
    * Co-Piloten, die des Starters nicht (Prüfbefund 27.11.2026; WkrMaske `zeige.bekannt`). Beim Bau ausgelegt 27.11.2026,
-   * vom Nutzer zu bestätigen.
+   * bestätigt 29.11.2026 (R14-14 (4)).
    */
   coPilotKarte: true,
   /**
    * (CP6) Die Klammer mit dem Ausgleichsgewicht eines Co-Piloten steht nur im Teil „Ablegen“ (auch in der Korrektur nach
    * ihrem Teil) – wie das Ausgleichsgewicht des Starters (AG3, bestätigt 26.11.2026, R11-05): Beim Ablegen kommt das
    * Gewicht ins Boot, dort braucht der WKR die ganze Last; beim Anlegen ist es schon geladen, dort genügt, wer im Boot
-   * sitzt. Die Namen stehen in beiden Teilen. Beim Bau ausgelegt 27.11.2026, vom Nutzer zu bestätigen.
+   * sitzt. Die Namen stehen in beiden Teilen. Beim Bau ausgelegt 27.11.2026, bestätigt 29.11.2026 (R14-14 (3)).
    */
   coPilotAusgleichTeil: 'ab' as ListenTeil,
   /**
@@ -2504,8 +2506,8 @@ export const WKR_ANNAHMEN = {
    * derselben Rasterzelle (`co-pilot-platz`, visibility hidden, für Vorleser verborgen). So springen die Knöpfe darunter
    * weder beim Klassenwechsel noch beim Wechsel von Start 9 auf 10 (wie M5 bildschirmOhneNachrutschen), auch wenn ein
    * langer Name umbricht (nie abgeschnitten); in einer Klasse ohne Co-Piloten bleibt der Platz leer. Die Klammer bricht
-   * nie in sich um (wie `.co-pilot-ag` auf Papier). Beim Bau ausgelegt 27.11.2026, nach dem Prüfbefund umgebaut, vom
-   * Nutzer zu bestätigen.
+   * nie in sich um (wie `.co-pilot-ag` auf Papier). Beim Bau ausgelegt 27.11.2026, nach dem Prüfbefund umgebaut,
+   * bestätigt 29.11.2026 (R14-14 (5)).
    */
   coPilotZeilenFrei: true,
   /**
@@ -2515,7 +2517,7 @@ export const WKR_ANNAHMEN = {
    * die Gewichte von Co-Pilot und Ersatz in kg (`ersatz` fehlt = kein Ersatz, `null` = nicht gewogen), gerechnet durch
    * dieselbe Funktion wie am Bedienrechner („je Klasse“, Stufe 1 kg): Co-Pilot mit „(+6 kg)“ und schwererem Ersatz; nur
    * ein Co-Pilot; Ersatz „(+8 kg)“; Ersatz „(nicht gewogen)“. Nichts davon gespeichert. Ersetzt die Auslegung von W3.1
-   * („ohne Boot“, Plan docs/plan-wkr-w3.md §3.3). Beim Bau ausgelegt 27.11.2026, vom Nutzer zu bestätigen.
+   * („ohne Boot“, Plan docs/plan-wkr-w3.md §3.3). Beim Bau ausgelegt 27.11.2026, bestätigt 29.11.2026 (R14-14 (6)).
    */
   coPilotUebung: [
     { haupt: 64.2, ersatz: 70.5 },
@@ -2539,7 +2541,7 @@ export const WKR_ANNAHMEN = {
    * steigt, und die Sicht geht nur an die Geräte der Steg-Liste, nie an Tafel oder Zuschauer. Die Hinweise vor dem
    * Einschalten (`geraete.wasGeht`, `listopt.geraete.daten`) sagen das ausdrücklich. Folge: Bei „Namen: ohne“ (etwa einer
    * Jugendveranstaltung) gehen die Namen der Co-Piloten trotzdem verschlüsselt über den fremden Server. Beim Bau
-   * ausgelegt 27.11.2026 (Prüfbefund), vom Nutzer zu bestätigen – docs/entscheidungen.md „Offen“.
+   * ausgelegt 27.11.2026 (Prüfbefund), bestätigt 29.11.2026 (R14-13).
    */
   coPilotNamenVoll: true,
   // --- Höchstzahl je Code und Disq. nach dem 3. Versuch (Nutzer 24.11.2026 zur Maske „Knöpfe“: „Wenn man bei den 2. und
@@ -2617,7 +2619,8 @@ export const WKR_ANNAHMEN = {
   codeDanachPrellschutz: true,
 
   // --- Sprache am Gerät (Plan Sprachen 28.11.2026, docs/plan-sprachen.md §3.2 „Weg B“, Scheibe A7; SG1–SG6 beim Bau
-  // 28.11.2026, noch zu bestätigen – A-16 in i18n/sprachen.ts SPRACH_ANNAHMEN.maskeAufDemGeraet) ---
+  // 28.11.2026, bestätigt 29.11.2026 (R15-03, R15-13, R15-14) – A-16 in i18n/sprachen.ts
+  // SPRACH_ANNAHMEN.maskeAufDemGeraet) ---
   /**
    * (SG1) Die WKR-Maske spricht jede Sprache, die das Regelwerk anbietet (heute UIM de/en, DM nur de; mit Phase B unter
    * UIM alle zwölf) – übersetzt gerätelokal: Die Sicht trägt nur ihre eigene Sprache und dazu Regelwerk, Beschriftung
@@ -2625,7 +2628,7 @@ export const WKR_ANNAHMEN = {
    * in der gewählten Sprache und übernimmt NUR Texte (nach Kennung bzw. Code). Struktur, Codes, Punkte, `max`,
    * `danach`, Buchstaben kommen immer vom Host; was nicht trifft, behält den Text der Liste. `andere` (die eine zweite
    * Sprache auf der Leitung, bis 43 % der Sicht) entfällt; 0 Byte mehr für jede weitere Sprache, auch ohne Netz.
-   * 28.11.2026, noch zu bestätigen.
+   * 28.11.2026. Bestätigt 29.11.2026 (R15-03).
    */
   spracheAmGeraet: true,
   /** (SG1) Fassung der Listen-Sicht seit Weg B (wkr/sicht.ts LISTEN_SICHT_FASSUNG 15, mit `sv` 10). 28.11.2026. */
@@ -2635,17 +2638,17 @@ export const WKR_ANNAHMEN = {
    * Bogen und Rückfragen gleich (SP-05). Die Wahl unter „Mehr“ gilt für alle Listen des Geräts; die Sprache der Liste zu
    * wählen heißt „keine eigene Wahl“ (L5). Gemerkt wird jede Sprache mit Katalog (geraete/ablage.ts, isLocale). Neu beim
    * Bau: Solange noch keine Sicht da ist („Verbinde …“), spricht das Gerät die Sprache seiner Oberfläche (SP-10) statt
-   * fest Deutsch. 28.11.2026, noch zu bestätigen.
+   * fest Deutsch. 28.11.2026. Bestätigt 29.11.2026 (R15-03; ohne Sicht R15-05).
    */
   spracheVorgabeListe: true,
   /**
    * (SG3) Eigene Aufbauten (`eigen`): Das Gerät kennt sie nicht – übersetzt werden nur Fehlercodes und Disq.-Buchstaben
    * (sie hängen am Regelwerk) sowie Klasse, Bereich, Punkt und Starts; Spalten- und Bojenköpfe und der Name der Liste
    * bleiben in der Sprache der Liste. Weg A (der Host schickt bis zu zwei gewünschte Sprachen) bleibt die Reserve, falls
-   * eigene Aufbauten unter UIM wirklich vorkommen. 28.11.2026, noch zu bestätigen. Prüfbefund 28.11.2026: Gegenüber
-   * vorher (`andere` vom Host) ist das ein Verlust – unter UIM sah ein WKR in der anderen Sprache auch die Köpfe eines
+   * eigene Aufbauten unter UIM wirklich vorkommen. 28.11.2026, bestätigt 29.11.2026 (R15-13). Prüfbefund 28.11.2026:
+   * Gegenüber vorher (`andere` vom Host) ist das ein Verlust – unter UIM sah ein WKR in der anderen Sprache auch die Köpfe eines
    * eigenen Aufbaus übersetzt. Damit die gemischte Maske nicht wie ein Fehler aussieht, sagt „Mehr → Sprache“ es
-   * (Satz `eigene-koepfe`, Titel am Knopf; wkr/sprache.ts koepfeBleiben) – als Frage auf der Fragenseite.
+   * (Satz `eigene-koepfe`, Titel am Knopf; wkr/sprache.ts koepfeBleiben) – so bestätigt (R15-13).
    * Unbekanntes Beschriftungsschema `bs` (Host neuer) oder ein Kopf, den die Liste anders schrieb (andere Fassung der
    * Positionen): Spalten- und Bojenköpfe bleiben ebenso in der Sprache der Liste (SG4-Regel auch für die Köpfe).
    */
@@ -2655,21 +2658,59 @@ export const WKR_ANNAHMEN = {
    * mit „Versuche nacheinander“ alle Läufe, „Preliminary heat“) und die Starts („Attempt 1“) – gebaut aus `bogen.*` und
    * den Kennungen (Liste, Punkt, Lauf-Schlüssel). Ein Titel wechselt nur, wenn die Sprache der Liste ihn GENAU so
    * geschrieben hätte; ein von Hand vergebener Parcours-Name ist ein Eigenname und bleibt. Neu gegenüber `andere`, das
-   * nur Liste und Bereich übersetzte. 28.11.2026, noch zu bestätigen.
+   * nur Liste und Bereich übersetzte. 28.11.2026. Bestätigt 29.11.2026 (R15-03).
    */
   spracheTitelInMaskensprache: true,
   /**
    * (SG5, A-21) Übung in der Gerätesprache (Oberfläche des Geräts, SP-10): Die Liste beginnt in ihr, wenn das Regelwerk
    * sie anbietet, sonst in seiner (vorher immer seine, H5); das Regelwerk der Wahl folgt ihr, bis der WKR eines wählt
    * (wkr/uebung.ts uebungsRegelwerk: Deutsch → DM, sonst UIM). „Mehr → Sprache“ wirkt in der Übung sofort, auf demselben
-   * Weg wie bei einer echten Liste (die Übung baut dafür nichts neu). 28.11.2026, noch zu bestätigen.
+   * Weg wie bei einer echten Liste (die Übung baut dafür nichts neu). 28.11.2026. Bestätigt 29.11.2026 (R15-14).
    */
   spracheUebungGeraet: true,
   /**
    * (SG6) „Mehr → Sprache“ ist ein Raster aller Sprachen mit Katalog unter ihren Eigennamen (A-20), nicht nur der des
    * Regelwerks. Eine Sprache, die das Regelwerk nicht übersetzt (unter DM alle außer Deutsch), trägt den Satz „Codes und
    * Titel bleiben in der Sprache der Liste …“ als Titel und – gewählt – darunter (`nur-bedientexte`); die Bedientexte
-   * wechseln trotzdem. 28.11.2026, noch zu bestätigen.
+   * wechseln trotzdem. 28.11.2026. Bestätigt 29.11.2026 (R15-03).
    */
   spracheHinweisUnuebersetzt: true,
+  /**
+   * (VS2) Verspätete Starter (Nutzer 29.11.2026, Zitat bei BETRIEB_ANNAHMEN.verspaeteteStarter): „Bei der digitalen Eingabe
+   * am Gerät kommen die Werte von der Startliste. Hier wird der verspätete Starter übersprungen und später am Ende des 2.
+   * Laufs wieder angezeigt.“ Der Lauf-1-Start kommt mit seinem Zeigen am Ende von Lauf 2 in die Schlange jeder Liste,
+   * unter Lauf 1 – auch wenn die Liste Lauf 1 schon abgeschlossen hat: Ein Abschluss gilt den Starts, die bis dahin
+   * gezeigt waren. Ein GAST – gezeigt, nachdem ein späterer Lauf begonnen hatte („Lauf 2 beginnen“, BereichBetrieb.beginn,
+   * betrieb/folge.ts spaetereBeginne) –, der nach dem Abschluss gezeigt wird (bzw. am Vorsteg noch nicht gezeigt ist,
+   * `vorab`), kommt wieder aufs Gerät (wkr/schlange.ts Gast und `zu` über abschluss.ts abgeschlossenSeit). Prüfbefund
+   * 29.11.2026: vorher war Gast, wer nach irgendeinem Start eines späteren Laufs gezeigt wurde – nach einem gezielt
+   * gezeigten Start von Lauf 2 mitten in Lauf 1 (B-5) also jeder gewöhnliche Start danach. Seine Zeile wird dort ein
+   * Vorschlag „abgeschlossen“ wie die Wiederholung (WH8) – nie still in einen abgeschlossenen Lauf, ein Klick am
+   * Bedienrechner. Der Abschluss bleibt. Ein gewöhnlicher Start eines zu früh abgeschlossenen Laufs (gezeigt vor dem
+   * Beginn des nächsten) bleibt wie bisher draußen (Prüfbefund W1, 21.11.2026). Vorher fehlte auch der Gast auf dem
+   * Gerät, die Matrix zeigte ihn als Papier, und mit „Druck nach Modus“ gab es oft keinen Bogen. Auslegung 29.11.2026 – noch zu bestätigen (Frage: lieber den Abschluss lösen?).
+   */
+  verspaetetNachAbschluss: true,
+  /**
+   * (VS3, zu T2 {@link stegAnlegenNachlaufend}) Ein Start bleibt „Im Boot“, solange noch irgendein Start frei ist – nicht
+   * nur einer seines Punkts: Der letzte Lauf-2-Start vor dem Lauf 1 eines Verspäteten ist sonst schon im Anlegen, während
+   * er noch fährt (in seinem Punkt stand nichts mehr aus). „Lauf/Punkt endet“ heißt organisatorisch: Es folgt kein
+   * „Nächster Start“ mehr – oder ein späterer Lauf hat nach seinem Zeigen begonnen („Lauf 2 beginnen“): Dann ist er
+   * zurück, auch wenn in seinem Lauf noch ein Start zurückgestellt ist (Prüfbefund 29.11.2026: sonst hielten die Starts
+   * von Lauf 2 bzw. der zurückgestellte Verspätete den letzten Start von Lauf 1 „Im Boot“, das Anlegen-Gerät schloss
+   * Lauf 1 ohne Rückfrage – der laufende Punkt ist schon Lauf 2, R6-10 – an ihm vorbei ab, und nach dem nächsten Zeigen
+   * fehlte sein Anlegen auf Gerät, in der Matrix und im Abschluss). Nicht im Parallelslalom (Runden je Klasse für sich:
+   * frei ist dort fast immer ein Paar einer anderen Runde). Am Ende eines Laufs ohne Nachzügler ändert sich nichts
+   * (nichts ist frei). wkr/schlange.ts imBoot. 29.11.2026, noch zu bestätigen.
+   */
+  verspaetetImBoot: true,
+  /**
+   * (VS4, zu A2 {@link matrixStarts}) Die Matrix der WKR-Erfassung zeigt auch Gäste: Starts eines anderen Punkts, die
+   * gezeigt wurden, während der Punkt der Matrix lief (nach seinem Beginn, BereichBetrieb.beginn) – der Lauf 1 eines
+   * Verspäteten am Ende von Lauf 2 hat dort eine Spalte (Titel mit seinem Lauf, WkrMatrix.vue), sonst stünde er in keiner
+   * Matrix. Rückstand und Ampel zählen ihn ohnehin über die Schlange. Prüfbefund 29.11.2026: vorher ab dem ersten Start
+   * des Punkts – nach einem gezielt gezeigten Start von Lauf 2 mitten in Lauf 1 (B-5) stand der ganze Rest von Lauf 1 in
+   * der Matrix von Lauf 2. Nicht im Parallelslalom. wkr/lage.ts erfassungsLage. 29.11.2026, noch zu bestätigen.
+   */
+  verspaetetInDerMatrix: true,
 } as const

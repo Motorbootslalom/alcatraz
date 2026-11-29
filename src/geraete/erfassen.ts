@@ -1234,10 +1234,12 @@ export function oeffneErfassung(geraet: GekoppeltesGeraet, umgebung: ErfassenUmg
       const teil = aufgabe.teil ?? zeile.teil
       const sicht = inhalt.sichten[liste]
       // Am Tisch (W5.3) steht der Starter im Bestand, nicht in der Schlange.
-      const start: { startNr: string; klasse: string; seite?: 'A' | 'B' } | undefined = sicht
+      const start: { startNr: string; klasse: string; seite?: 'A' | 'B'; punkt?: WkrPunkt } | undefined = sicht
         ? [...sicht.schlange, ...sicht.danach, ...(sicht.bestand ?? [])].find((x) => x.key === zeile.s)
         : undefined
-      const punkt = sicht?.punkt?.id ?? null
+      // Der Punkt des Starts, sonst der der Sicht: Der Lauf 1 eines Verspäteten kommt am Ende von Lauf 2 (Nutzer
+      // 29.11.2026, WKR_ANNAHMEN.verspaetetNachAbschluss) – seine Zeile gehört zu Lauf 1 (Vorschlag, wenn der zu ist).
+      const punkt = start?.punkt ?? sicht?.punkt?.id ?? null
       const eintrag = werteVon(liste, punkt, zeile.s)
       const vorher = (f: string) => vorherVon(eintrag, liste, teil, f)
       // „Nicht gestartet · Disq. X“ (24.11.2026, NG1) ist eine gewöhnliche Zeile – die Maske gibt X im Disq.-Feld.

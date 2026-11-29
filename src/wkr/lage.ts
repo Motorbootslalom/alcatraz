@@ -1,6 +1,6 @@
 import type { AppState, BereichId, KeineZeitGrund, PunktId, StartRef, WkrModus, WkrPunkt, WkrStatus } from '../types'
 import type { Konfig } from '../config/konfig'
-import { betriebVon, giltAuf, lage as bereichsLage, liesRef } from '../betrieb/folge'
+import { beginnVon, betriebVon, giltAuf, istParallel, lage as bereichsLage, liesRef } from '../betrieb/folge'
 import { erfasstKennung, listenFelder, werteVon, type Feld, type ListenTeil } from '../lib/eingaben'
 import { abschluesseVon, punktVonRef, TEILE } from './abschluss'
 import { WKR_ANNAHMEN } from './annahmen'
@@ -391,16 +391,27 @@ export function durchfahrtVon(stand: AppState, konfig: Konfig, bereich: BereichI
  */
 export function erfassungsLage(stand: AppState, konfig: Konfig, bereich: BereichId, geraete: readonly GeraetAngabe[], jetzt: number, starts: 'punkt' | 'alle' = 'punkt'): ErfassungsLage {
   const listen = listenDerVeranstaltung(stand, konfig).filter((l) => l.bereich === bereich)
-  const laeuft = bereichsLage(stand, bereich).laufend !== null
+  const bl = bereichsLage(stand, bereich)
+  const laeuft = bl.laufend !== null
   const punkt = matrixPunkt(stand, bereich)
   const gesehen = new Set<string>()
   let spalten: MatrixStart[] = []
-  for (const g of betriebVon(stand, bereich).gezeigt) {
+  const b = betriebVon(stand, bereich)
+  // Gäste (verspätete Starter, Nutzer 29.11.2026, WKR_ANNAHMEN.verspaetetInDerMatrix): Ein Start eines anderen Punkts, der
+  // gezeigt wurde, nachdem dieser Punkt begonnen hatte – der Lauf 1 eines Verspäteten in Lauf 2 –, ist eine Spalte mit
+  // seinem eigenen Punkt. Sonst stünde er in keiner Matrix, solange Lauf 2 läuft. Prüfbefund 29.11.2026: ab dem Beginn
+  // („Lauf 2 beginnen“, BereichBetrieb.beginn), nicht ab dem ersten Start des Punkts – nach einem gezielt gezeigten Start
+  // von Lauf 2 mitten in Lauf 1 (B-5) stand sonst der ganze Rest von Lauf 1 in der Matrix von Lauf 2. Nicht im
+  // Parallelslalom (Runden je Klasse für sich).
+  const seit = punkt !== null && WKR_ANNAHMEN.verspaetetInDerMatrix && !istParallel(bereich) ? beginnVon(b, punkt) : null
+  for (const g of b.gezeigt) {
     const ref = liesRef(g.ref)
+    const eigen = punktVonRef(stand, g.ref)
     // Ein abgebrochener Versuch (R11-11) ist keine Spalte; die Wiederholung bekommt ihre mit dem neuen Zeigen.
-    if (!ref || g.abgebrochen || gesehen.has(g.ref) || punkt === null || punktVonRef(stand, g.ref) !== punkt) continue
+    if (!ref || g.abgebrochen || gesehen.has(g.ref) || punkt === null || eigen === null) continue
+    if (eigen !== punkt && (seit === null || g.zeit < seit)) continue
     gesehen.add(g.ref)
-    spalten.push({ key: g.ref, nummern: nummernVon(stand, ref), punkt, zeit: g.zeit })
+    spalten.push({ key: g.ref, nummern: nummernVon(stand, ref), punkt: eigen, zeit: g.zeit })
   }
   if (starts === 'punkt') spalten = spalten.slice(-WKR_ANNAHMEN.matrixStarts)
   // Vorab-Spalten: die Starts, die eine Liste mit Eintrag schon vor dem Zeigen sieht (Vorsteg; Steg-Ablegen seit dem
@@ -413,7 +424,7 @@ export function erfassungsLage(stand: AppState, konfig: Konfig, bereich: Bereich
     }
   }
   const R = stand.anzeige.wkrRueckstand
-  const aufTafel = bereichsLage(stand, bereich).aktuell?.key ?? null
+  const aufTafel = bl.aktuell?.key ?? null
   // Parcours-Ampel (P-03, AM5): Der gezeigte Start zählt auf Parcours-Listen erst, wenn er durchgefahren ist.
   const durch = durchfahrtVon(stand, konfig, bereich).durch
   const lagen = listen.map((liste): ListenLage => {

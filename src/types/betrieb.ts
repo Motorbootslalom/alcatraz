@@ -79,6 +79,12 @@ export type PaarSeite = 'a' | 'b'
 export interface BereichBetrieb {
   /** Ausdrücklich begonnene Punkte („Lauf 2 beginnen“), als Menge; freigegeben wird nach Punkt. */
   begonnen: PunktId[]
+  /**
+   * Wann jeder begonnene Punkt begonnen wurde (Zeit der Action BETRIEB_BEGINNEN; Prüfbefund 29.11.2026, verspätete
+   * Starter, betrieb/folge.ts spaetereBeginne): Was danach gezeigt wird, fährt organisatorisch im späteren Lauf, wer
+   * davor gezeigt war, ist mit dem Beginn zurück. Fehlt bei Punkten, die ohne Zeit begonnen wurden – sie zählen dort nicht.
+   */
+  beginn?: Partial<Record<PunktId, number>>
   /** Verlauf der Anzeige; der letzte Eintrag steht „im Boot“. */
   gezeigt: GezeigterStart[]
   /** E2, „ab hier einsteigen“: erledigt, aber nie gezeigt (keine Messung). Kennungen (`refKey`). */

@@ -198,7 +198,7 @@ function betriebUmgehaengt(current: AppState, neu: readonly string[]): Betrieb {
 /**
  * Text → Teil eines Dateinamens: klein, ohne Umlaute und Sonderzeichen. Die Zerlegung (NFKD) nimmt die Zeichen der
  * Akzente ab („Č“ → „c“, „ő“ → „o“); ł und đ haben keine Zerlegung und würden sonst zu „-“ (A-19, Plan Sprachen
- * 28.11.2026, noch zu bestätigen: „Łódź“ → „lodz“, „Đakovo“ → „dakovo“). Die übrigen Buchstaben der zwölf Sprachen
+ * 28.11.2026, bestätigt R15-18 (5): „Łódź“ → „lodz“, „Đakovo“ → „dakovo“). Die übrigen Buchstaben der zwölf Sprachen
  * zerlegen sich von selbst (slug-Test).
  */
 export function slug(text: string): string {

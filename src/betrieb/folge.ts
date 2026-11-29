@@ -9,7 +9,7 @@ import { nichtGestartet } from '../lib/erfassung'
 import { festeRunden, parallelListen } from '../lib/parallelBogen'
 import { attemptSchluessel } from '../lib/parallelSchluessel'
 import { BETRIEB_ANNAHMEN } from './annahmen'
-import { abgleich, planPartner, zeigerIn } from './schritte'
+import { abgleich, bloeckeIn, planPartner, zeigerIn } from './schritte'
 
 // Die Folge der Starts im Betrieb – rein, ohne DOM und ohne Store. Sie wird nie gespeichert, sondern
 // immer aus dem Stand abgeleitet (BETRIEB_ANNAHMEN.folgeAbgeleitet): je Parcours die Folge der
@@ -611,7 +611,7 @@ export interface BereichLage {
    * in der Folge. Starts nicht begonnener Punkte zählen dazu, auch vor dem Zeiger: Sie warten auf ihren Punkt.
    */
   offen: FolgeEintrag[]
-  /** Die offenen Starts begonnener Punkte; der erste ist der Nächste. */
+  /** Die offenen Starts begonnener Punkte (ohne Gäste, die auf ihren Block warten, 29.11.2026); der erste ist der Nächste. */
   frei: FolgeEintrag[]
   /** Nicht erledigt, begonnener Punkt, vor dem Zeiger: Nachmeldung, entferntes X, verpasster Lauf. Nie von selbst der Nächste. */
   nachzuholen: FolgeEintrag[]
@@ -630,6 +630,50 @@ export interface BereichLage {
   vorziehen: boolean
   /** Der erste offene Start, dessen Punkt begonnen ist (BETRIEB_ANNAHMEN.freigabeNachPunkt); `null` am Ende eines Punkts. */
   naechster: FolgeEintrag | null
+}
+
+/**
+ * Gäste, die auf ihren Block warten (BETRIEB_ANNAHMEN.gastWartetAufSeinenBlock): Starts, die in der Folge im Block eines
+ * anderen Punkts stehen (betrieb/schritte.ts bloeckeIn), dessen Lauf noch nicht begonnen ist. Nur mit Umstellungen
+ * (`an`: Schnappschuss, nicht im Parallelslalom) – sonst steht jeder Start im Block seines Punkts.
+ */
+function gastWartet(folge: readonly FolgeEintrag[], punkte: readonly PunktId[], begonnen: ReadonlySet<PunktId>, an: boolean): Set<string> {
+  const out = new Set<string>()
+  if (!an || !BETRIEB_ANNAHMEN.gastWartetAufSeinenBlock) return out
+  const block = bloeckeIn(folge, punkte)
+  folge.forEach((e, i) => {
+    const p = punkte[block[i]]
+    if (p !== undefined && p !== e.punkt && !begonnen.has(p)) out.add(e.key)
+  })
+  return out
+}
+
+/** Wann ein Punkt begonnen wurde (BereichBetrieb.beginn); `null` = nicht begonnen oder ohne Zeit. */
+export function beginnVon(b: Pick<BereichBetrieb, 'begonnen' | 'beginn'>, punkt: PunktId): number | null {
+  const z = b.beginn?.[punkt]
+  return b.begonnen.includes(punkt) && typeof z === 'number' ? z : null
+}
+
+/**
+ * Die Beginn-Zeiten der begonnenen Punkte, die im Programm NACH einem Punkt stehen (Punkte ohne Zeit fehlen) – für
+ * verspätete Starter (Nutzer 29.11.2026, BETRIEB_ANNAHMEN.verspaeteteStarter; WKR_ANNAHMEN VS2/VS3): Ein Start, gezeigt
+ * nach dem Beginn eines späteren Laufs, ist dort Gast (der Lauf 1 eines Verspäteten in Lauf 2); ein Start, nach dessen
+ * Zeigen ein späterer Lauf begonnen wurde, ist organisatorisch zu Ende gefahren. Prüfbefund 29.11.2026: maßgeblich ist
+ * der Beginn („Lauf 2 beginnen“) – nicht das erste Zeigen eines Starts des späteren Laufs (ein gezielt gezeigter Start
+ * von Lauf 2 mitten in Lauf 1, B-5, machte sonst jeden gewöhnlichen Start danach zum Gast) und nicht der Block der Folge
+ * (an der Grenze gehört ein Gast zum Block davor, S-9: der Lauf 1 eines Verspäteten gleich nach dem ersten Start von
+ * Lauf 2 wäre keiner). Im Parallelslalom keine – die Runden laufen je Klasse für sich, umgestellt wird dort nicht.
+ */
+export function spaetereBeginne(stand: AppState, bereich: BereichId): (punkt: string) => number[] {
+  if (istParallel(bereich)) return () => []
+  const b = betriebVon(stand, bereich)
+  const punkte = programm(stand, bereich)
+  const zeiten = punkte.map((p) => beginnVon(b, p))
+  const rang = new Map<string, number>(punkte.map((p, i) => [p, i]))
+  return (punkt) => {
+    const r = rang.get(punkt)
+    return r === undefined ? [] : zeiten.slice(r + 1).filter((z): z is number => z !== null)
+  }
 }
 
 /**
@@ -729,7 +773,11 @@ export function lage(stand: AppState, bereich: BereichId): BereichLage {
       if (i > erster) offen.splice(erster, 0, ...offen.splice(i, 1))
     }
   }
-  const frei = offen.filter((e) => begonnenMenge.has(e.punkt))
+  // Organisatorisch (Nutzer 29.11.2026, BETRIEB_ANNAHMEN.gastWartetAufSeinenBlock): Ein Start, den die Bedienung in den Block
+  // eines späteren, noch nicht begonnenen Laufs gesetzt hat („Verschieben … nach Lauf 2“ für den Lauf 1 eines
+  // Verspäteten), wartet auf diesen Lauf – sonst wäre er gleich nach dem Ende seines eigenen der Nächste.
+  const wartet = gastWartet(folge, punkte, begonnenMenge, b.reihenfolge !== null && !jeRunde)
+  const frei = offen.filter((e) => begonnenMenge.has(e.punkt) && !wartet.has(e.key))
   const naechster = frei[0] ?? null
   const naechsterPunkt = punkte.find((p) => !begonnenMenge.has(p)) ?? null
   // Der laufende Punkt: der letzte begonnene im Programm. Im Parallelslalom (BETRIEB_ANNAHMEN.parallelRundenFuerSich)

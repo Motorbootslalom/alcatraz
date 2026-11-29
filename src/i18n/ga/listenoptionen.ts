@@ -30,7 +30,7 @@ export default {
   'wkr.languageAllParallel': 'Baineann “Teanga gach bileoige …” leis an dá thábla, ráschúrsaí A agus B freisin.',
   // Sätze ohne Aufzählung genau zweier Sprachen (Plan Sprachen §1.5, 28.11.2026): Das Regelwerk kann mehr anbieten.
   // Ausnahme Aushang der Codes: eigene Sprache unter Einstellungen → Listen (SP-01, Nutzer 28.11.2026).
-  'wkr.languageNote': 'Le hais gach ainm tá teanga a bhileoige mar chód gearr, dátheangach le “+EN” (mar shampla DE+EN): in aghaidh an liosta agus an chúrsa, mar go suíonn grúpa ar leith ar gach cúrsa, agus do na haicmí agus na hiarrachtaí go léir. Is í teanga an leabhair rialacha ({language}) an réamhshocrú; priontáiltear na liostaí eile inti – seachas fógra na gcód nuair atá teanga dá chuid féin aige faoi Socruithe → Liostaí.',
+  'wkr.languageNote': 'Le hais gach ainm tá teanga a bhileoige mar chód gearr, dátheangach le “+EN” (mar shampla DE+EN): in aghaidh an liosta agus an chúrsa, mar go suíonn grúpa ar leith ar gach cúrsa, agus do na haicmí agus na hiarrachtaí go léir. Is í teanga an leabhair rialacha ({language}) an réamhshocrú; priontáiltear na liostaí eile inti – seachas na seicliostaí agus fógra na gcód, a socraítear a dteanga faoi Socruithe → Liostaí.',
   'wkr.parallel.title': 'Slalom comhthreomhar: ráschúrsa A agus B',
   // „sa slalom“ verlangte „sa tslalom“ (t vor s nach sa) – darum der Doppelpunkt vorn.
   'wkr.parallel.intro': 'Slalom comhthreomhar: cé atá ag gach bileog – am, pontún agus cúrsa in aghaidh an ráschúrsa. Tá teanga na bileoige in aice leis an ainm, in aghaidh an ráschúrsa agus an liosta – ar leith ón ainliú.',
@@ -72,13 +72,16 @@ export default {
   'listopt.note': 'Taispeánann na torthaí an bunús mar ghiorrúchán nuair atá ceann socraithe. Mura bhfuil giorrúchán ann, taispeántar an t-ainm iomlán.',
   // Die Namen der Sprachen stehen nicht im Katalog: Eigennamen aus i18n/sprachen.ts sprachName (A-20, 28.11.2026).
   'listopt.language': 'Teanga na liostaí',
-  'listopt.language.rule': 'Priontáiltear gach liosta i dteanga an leabhair rialacha {rulebook}: {language} – is cuma cén teanga atá sa chomhéadan. Baineann sé seo le liostaí na dtiománaithe, liostaí meáchain, liosta an réamhphontúin, na torthaí, na seicliostaí agus – mura roghnaítear a mhalairt – fógra na gcód.',
+  'listopt.language.rule': 'Priontáiltear gach liosta i dteanga an leabhair rialacha {rulebook}: {language} – is cuma cén teanga atá sa chomhéadan. Baineann sé seo le liostaí na dtiománaithe, liostaí meáchain, liosta an réamhphontúin, na torthaí agus – mura roghnaítear a mhalairt – fógra na gcód.',
   'listopt.language.sheets': 'Maidir le bileoga oifigigh rása, is féidir an teanga a roghnú in aghaidh na bileoige agus an chúrsa – aon teanga de chuid an leabhair rialacha, dátheangach le Béarla freisin:',
   'listopt.language.sheetsFixed': 'Priontáiltear bileoga oifigigh rása sa teanga seo freisin: níl téacsanna an leabhair rialacha ach sa teanga seo.',
   // Sprache des Aushangs der Codes (SP-01, Nutzer 28.11.2026); „fógra na gcód“ wie lists.kind.codes („code notice“).
   'listopt.codes.sprache': 'Teanga d’fhógra na gcód',
   'listopt.codes.sprache.regelwerk': 'de réir an leabhair rialacha ({language})',
   'listopt.codes.sprache.hint': 'Crochtar fógra na gcód ag an bpontún do thiománaithe agus d’oifigigh rása – i dteanga náisiúnta más mian leat, ina haonar nó le Béarla, agus mar an gcéanna sa leabhrán torthaí. Fanann na torthaí, liostaí na dtiománaithe agus liostaí meáchain i dteanga an leabhair rialacha.',
+  'listopt.runsheet.sprache': 'Teanga na seicliostaí',
+  'listopt.runsheet.sprache.oberflaeche': 'ar nós an chomhéadain ({language})',
+  'listopt.runsheet.sprache.hint': 'Fanann na seicliostaí leis an bhfoireann torthaí agus ní dhéantar iad a fhoilsiú: mura roghnaítear a mhalairt, priontáiltear iad i dteanga an chomhéadain má thairgeann an leabhar rialacha í, nó i dteanga an leabhair rialacha murach sin. Is féidir aon teanga den leabhar rialacha a roghnú.',
   // „Form“ = cruth, nicht „leagan amach“ (das ist im Glossar der Aufbau).
   'listopt.runsheet': 'Cruth na seicliostaí',
   'listopt.runsheet.seite': 'líne amháin in aghaidh an leathanaigh (bosca chun tosaigh)',

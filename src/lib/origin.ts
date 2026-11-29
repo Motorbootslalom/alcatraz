@@ -81,7 +81,7 @@ export interface HerkunftAnzeige {
  *
  * Nationen sind international (Entscheidung des Nutzers vom 15.11.2026): Auf einer englischen
  * Liste steht ein erkannter Staat mit seinem englischen Namen („Litauen“ → „Lithuania“) bzw.
- * seinem Kürzel – nie der deutsche Name. Seit 28.11.2026 (SP-07, noch zu bestätigen) gilt das für
+ * seinem Kürzel – nie der deutsche Name. Seit 28.11.2026 (SP-07, bestätigt 29.11.2026 R15-04) gilt das für
  * jede Sprache: Eine tschechische Tafel zeigt „Německo“ (domain/flaggen.ts flaggenName). Nur in der
  * Sprache, in der eingetragen wird (SPRACH_ANNAHMEN.herkunftWieEingetragen, Deutsch), steht er, wie
  * er eingetragen ist. Wertungslisten unter UIM bleiben englisch (SP-01) bzw. beim IOC-Kürzel.

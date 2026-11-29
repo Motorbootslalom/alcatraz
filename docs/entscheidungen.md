@@ -251,7 +251,7 @@ Belege zusätzlich als Kommentar an der Umsetzung.
 - 2026-11-21 · N · WKR-Bögen zusätzlich nach Position: „Die Sortierung muss so sein, dass man die Listen für die WKR
   ohne Sortieren verteilen kann … zusätzlich muss nach Position sortiert werden.“ Druckfolge Parcours → Position (Liste
   in der Reihenfolge des Aufbaus, dahinter die zusätzlichen) → zeitliche Folge der Verzahnung; Parallelslalom
-  Racecourse → Position → Runde. Ausgelegt, noch zu bestätigen: innen erst alle Klassen im 1. Lauf (Klassen in der
+  Racecourse → Position → Runde. Ausgelegt, bestätigt 29.11.2026 (R14-11 (1)): innen erst alle Klassen im 1. Lauf (Klassen in der
   Startfolge), dann der 2. Lauf – wie der Betrieb („Lauf 2 beginnen“ je Parcours); umstellbar auf „je Klasse alle Läufe“
   (`WKR_DRUCKFOLGE.innen`). Laufzettel bleiben je Parcours, Klasse und Lauf; Seitenzahlen je Bogen unverändert; keine
   Leerseiten zwischen Positionen nötig (jede Vorderseite hat ihre eigene Rückseite bzw. ist einseitig); die Druckdatei
@@ -723,7 +723,7 @@ Belege zusätzlich als Kommentar an der Umsetzung.
   eine späte Zeile dazu wird abgelehnt; auf dem anderen Racecourse gilt der Versuch weiter. Titel „Vorlauf · 1. Versuch ·
   Wiederholung“ bzw. „Preliminary heat · Attempt 1 · Repeat“ (`sv` bleibt 7). Die Wertung nimmt den wiederholten Attempt
   wie jeden anderen; der Re-run bei Gleichstand und „Runde gedruckt (fest)“ bleiben unberührt (die Paarung ändert sich
-  nie). Beim Bau ausgelegt, vom Nutzer zu bestätigen: WHP1–WHP6 (unter „Offen“). Nicht Teil dieses Schritts: das
+  nie). Beim Bau ausgelegt, bestätigt 29.11.2026: WHP1–WHP6 (R14-01 bis R14-04). Nicht Teil dieses Schritts: das
   Auslösen vom Freigabe-Handy (R13-01, R13-06, nächster Eintrag). → `state/reducer/erfassung.ts` WIEDERHOLUNG_AUSFALL `nur`,
   `state/reducer/betrieb.ts` mitWiederholung/BETRIEB_EINREIHEN, `betrieb/folge.ts` abgebrochenAuf/wiederholtNur/
   gefahreneSeiten, `GezeigterStart.nur`, `wkr/versuch.ts` listenSeite, `components/betrieb/AusfallWahl.vue`,
@@ -743,7 +743,7 @@ Belege zusätzlich als Kommentar an der Umsetzung.
   nicht abgemeldet ist, und lehnt sonst mit Grund ab („Für diesen Start gibt es keine Wiederholung …“, „Der Starter ist
   abgemeldet – keine Wiederholung …“). Die Wahl steht dafür in jeder öffentlichen Sicht (`sv` 8); die Abgemeldeten
   unter den gefahrenen Starts bekommt nur das Handy des Bereichs über die Freigabe-Gruppe (fv 3), zum Ausgrauen. Beim
-  Bau ausgelegt, vom Nutzer zu bestätigen: WH11–WH13 (unter „Offen“). → `geraete/aufgaben.ts`
+  Bau ausgelegt, bestätigt 29.11.2026: WH11–WH13 (R14-05, R14-06). → `geraete/aufgaben.ts`
   STARTFREIGABE_WIEDERHOLUNG/erlaubteWiederholung, `geraete/host.ts` nimmAn/verteileFreigabe, `betrieb/folge.ts`
   gefahreneStarts/ausfallGrund/ausfallGesperrt, `betrieb/sicht.ts` (sv 8), `wkr/freigabe.ts` `ausfallGesperrt`,
   `components/betrieb/GeraetFreigabe.vue`, `BETRIEB_ANNAHMEN` WH3, WH4, WH11–WH13, startfreigabeRechte
@@ -763,10 +763,10 @@ Belege zusätzlich als Kommentar an der Umsetzung.
   Pflicht); stimmt sie nicht mehr, ändert sich nichts, das Handy liest „Inzwischen hat sich dort etwas geändert – bitte
   die Anzeige prüfen.“ – vorher traf eine Nachricht aus dem Funkloch die inzwischen am Bedienrechner gezeigte
   Wiederholung selbst; die offene Rückfrage schließt sich, sobald ihr Start nicht mehr so unter den gefahrenen steht
-  (WH14, neu, zu bestätigen). (6) Datenschutz-Aussagen nachgezogen: Abmeldungen (nur die Abgemeldeten unter den
+  (WH14, neu; bestätigt 29.11.2026, R14-06 (4)). (6) Datenschutz-Aussagen nachgezogen: Abmeldungen (nur die Abgemeldeten unter den
   gefahrenen Starts, nur in der Freigabe-Gruppe des Bereichs) gehen über die Leitung – Text vor dem Einschalten
-  (`geraete.wasGeht`), `geraete/CLAUDE.md`, Projektkarte, Leitungs-Test (WH12, zu bestätigen). Nicht umgebaut, zur
-  Entscheidung (WH11, unter „Offen“): `gefahren` hält alle Starter begonnener Läufe den ganzen Tag in der Sicht der
+  (`geraete.wasGeht`), `geraete/CLAUDE.md`, Projektkarte, Leitungs-Test (WH12; bestätigt R14-06 (1)). Nicht umgebaut, zur
+  Entscheidung (WH11; entschieden 29.11.2026, R14-05: bleibt so): `gefahren` hält alle Starter begonnener Läufe den ganzen Tag in der Sicht der
   Tafel-Links. Die Nutzer-Doku (docs/funktionen.md, betrieb.md, parallelslalom.md, de und en) zieht ein eigener Schritt
   nach. → `betrieb/folge.ts` faehrtNoch/giltAuf, `state/reducer/erfassung.ts`, `wkr/schlange.ts`, `wkr/lage.ts`
   durchfahrtVon, `wkr/ampel.ts` laufLage, `geraete/aufgaben.ts` bereinigeWiederholung/erlaubteWiederholung (`konflikt`),
@@ -1530,7 +1530,7 @@ den 4 Parcours-Himmelsrichtungen.“ Gebaut 24.11.2026 (`WKR_ANNAHMEN` UK1–UK6
   Parcours im Hochformat ist?“ – Die Zeichnungen sind quer angelegt; um ±90° gedreht legten sich Titel und
   Fahrweg-Beschreibung (aufrecht nach BL4) quer über den Parcours. **Hochkant nur die Ziffern an den Bojen**, alle
   übrigen Texte der Zeichnung (Titel, Beschreibung, „Tempo - Runde“, „Möwe-Parcour“) ausgeblendet; quer (0°, 180°)
-  bleibt alles. Beim Bau ausgelegt (zu bestätigen): auch „Tempo - Runde“ fällt hochkant weg. → `wkr/bild.ts`
+  bleibt alles. Beim Bau ausgelegt, bestätigt 29.11.2026 (R14-11 (2)): auch „Tempo - Runde“ fällt hochkant weg. → `wkr/bild.ts`
   nurBojenZiffern, `WKR_ANNAHMEN.bildHochkantNurZiffern`, Test `wkr/bild.test.ts` „BL8“
 - 2026-11-24 · Prüfbefunde (UK4–UK6, BL1, BL6) – UK4, BL1 und BL6 bestätigt 26.11.2026 (R11-30 (4), (5), (8)), UK5
   und UK6 (in der Fassung von UK7) bestätigt 27.11.2026 (R12-17):
@@ -1831,6 +1831,110 @@ Beim Umbau ausgelegt und vom Nutzer zu bestätigen – Liste unter „Offen“, 
 Vorgabe geben, welche Boote wiederholen (WHP2)? Und zur Entscheidung (WH11): Die Wahl der gefahrenen Starts hält die
 Starter begonnener Läufe den ganzen Tag in der Sicht der Tafel-Links. Nicht gefragt und weiter offen: die Sonderfälle
 der Startfolge an der Start-Freigabe (für Runde 14 vorgesehen) und einzelne ältere Kleinigkeiten (unter „Offen“).
+Alles davon am 29.11.2026 beantwortet (Runde 14, nächster Abschnitt).
+
+### Antworten 29.11.2026 (Runden 14 und 15)
+
+Antworten des Nutzers auf die Fragenseite, Runde 14 (R14-01…R14-14: Wiederholung nach Ausfall im Parallelslalom und
+vom Freigabe-Handy, Sonderfälle der Startfolge, Koppeln, ältere Kleinigkeiten zu Bögen und Zeichnung, Boot und
+Co-Piloten am Steg-Gerät) und Runde 15 (R15-01…R15-18: Sprachen). Alle mit „ja“ beantwortet bis auf R14-11 (ohne Wahl,
+nur eine Notiz – die zwei Festlegungen gelten als bestätigt) und R15-01 („anders“: die Laufzettel). Im Code steht an
+jeder bestätigten Auslegung „Bestätigt 29.11.2026 (R1x-yy)“ (`BETRIEB_ANNAHMEN`, `WKR_ANNAHMEN`, `SPRACH_ANNAHMEN`,
+`WKR_DRUCKFOLGE`, dazu die Kommentare an den Stellen selbst), in den Abschnitten oben ebenso.
+
+**Bestätigt (Runde 14):**
+
+- R14-01 · Keine Vorgabe, welche Boote im Parallelslalom wiederholen: Die Rückfrage bietet jedes Mal „Nur … (Parcours
+  A)“, „Nur … (Parcours B)“ und „Beide wiederholen“ an, ohne Vorauswahl; der Knopf ist die Bestätigung (WHP2).
+- R14-02 · Der 2. Attempt wartet nicht von selbst; „Als Nächster“, „Ans Ende der Runde“ und „Jetzt zeigen“ nehmen ihn
+  hinter der Wiederholung mit (nur nach dem Vorlauf), „Zurückstellen“ keine wartende Wiederholung (WHP5).
+- R14-03 · Wiederholt nur ein Boot: das andere „–“, es behält Werte, Haken, Papier-Vermerk und Abschluss; der
+  abgebrochene Attempt bleibt mit beiden Booten im Boot bis zum nächsten Start; neuer Start nur auf den Listen des
+  wiederholenden Boots, Ampel nur über dessen Listen; die Matrix-Spalte fehlt bis zum neuen Zeigen; angeboten werden nur
+  Boote, die in diesem Attempt fuhren (WHP2–WHP4).
+- R14-04 · Wertung wie jeder Attempt, Re-run, Paarung und „Runde gedruckt (fest)“ unberührt; ein abgemeldetes Boot
+  gesperrt, das andere darf; ein zweiter Ausfall ersetzt die gemerkten Werte, „Doch keine Wiederholung“ nimmt nur den
+  letzten zurück; mit X kommt nur das andere Boot zurück bzw. der Start entfällt; Titel „· Wiederholung“ / „· Repeat“,
+  Verlauf mit allen wiederholenden Startnummern (WHP1, WHP3, WHP6, WH10).
+- R14-05 · Die Wahl „Wiederholung (Ausfall) …“ (`gefahren`) bleibt in der Sicht der Start-Freigabe und jedes
+  Anzeigetafel-Links, nicht des Zuschauer-Links: alle gefahrenen Starts der begonnenen Läufe bzw. Runden, den ganzen Tag.
+  Damit ist die offene Entscheidung zu WH11 getroffen: Es bleibt wie gebaut.
+- R14-06 · Abmeldungen nur zum Ausgrauen und nur an die Freigabe-Handys des Parcours; Prüfung am Bedienrechner mit Grund
+  als Satz; schon ausgelöst: „Nichts geändert“; verspätet: „Inzwischen hat sich dort etwas geändert …“, die offene
+  Rückfrage schließt sich still; X nach dem Ausfall: Start entfällt, „Papier ab“ ab der Wiederholung, Verlauf mit
+  Startnummer (WH4, WH12–WH14).
+- R14-07 · Startfolge: jedes X des Laufs lässt den Start entfallen; Starts nicht begonnener Läufe warten; gezielt zeigen
+  geht für jeden offenen Start; angefangene Versuche werden zu Ende gefahren; Umstellen nur mit festgeschriebener
+  Verzahnung (abgemeldetNurDurchX, nichtBegonneneWarten, zeigenJederOffene, angebrochenFaehrtZuEnde,
+  schritteNurFestgeschrieben).
+- R14-08 · „Boot fehlt“ und Verschieben (bootFehltVorNachzuholen, klassenImLaufendenPunkt, bloeckeJePunkt,
+  haltenImBlock, unberuehrtePunkteFolgenVerzahnung; Ziehen in der Startliste nach den Regeln von „Verschieben …“,
+  ziehenInDerStartliste).
+- R14-09 · Zeit bis zum Vorsteg, Runden des Parallelslaloms je Klasse für sich, Start-Freigabe ab einer
+  festgeschriebenen Runde, Kennung eines Paares laut Plan (vorstegVorDenStegStarts, parallelRundenFuerSich,
+  parallelRundenAlsPunkte, parallelLeereSeite).
+- R14-10 · Koppeln: Geräte-Code nur mit vorher geöffnetem Koppel-Link; Nachfragen mit wachsendem Abstand bis 5 min, eine
+  späte Antwort koppelt noch; ein neuer Code setzt die Rechte eines bekannten Handys neu; das Restrisiko beim Betreiber
+  des Servers ist hingenommen (koppelnZeiten, gekoppelteGeraete).
+- R14-12 · Die WKR-Bögen auf Papier am Steg bleiben ohne Co-Piloten und ohne Boot (R12-09 gilt für Papier weiter).
+- R14-13 · Die Einstellung „Namen“ der Anzeigetafel gilt nicht für die Co-Piloten am Steg-Gerät (CP10).
+- R14-14 · Boot und Co-Piloten am Steg-Gerät, wie gebaut (CP1–CP8).
+
+**R14-11** · Zwei ältere Kleinigkeiten: (1) innerhalb einer Position erst alle Klassen im 1. Lauf, dann im 2.
+(`WKR_DRUCKFOLGE.innen`); (2) hochkant nur die Ziffern an den Bojen, auch „Tempo - Runde“ fällt weg (BL8). Ohne Wahl,
+beide gelten als bestätigt. Dazu die Notiz: „Wichtig ist, dass es möglich sein muss, dass einzelne Starter unabhängig von
+der eigentlichen Position starten können. Also Starter, die später kommen, die dann den Lauf 1 am Ende von Lauf 2 machen
+[…]. Bei den klassischen Papierzettel bleibt dafür die Zeile frei. Bei der digitalen Eingabe am Gerät kommen die Werte
+von der Startliste. Hier wird der verspätete Starter übersprungen und später am Ende des 2. Lauf wieder angezeigt. Lauf
+1, 2 und 3 ist also einmal organisatorisch gemeint und beziehen sich auf die Mehrheit der Starter.“ Gebaut 29.11.2026:
+Der Ablauf geht an der Start-Freigabe ohne neuen Knopf (Zurückstellen, dann „Ans Ende des Laufs“ bzw. „Verschieben …
+Nach Lauf 2“); Tafel und Startliste zeigen den Start mit seinem eigenen Lauf, die Papierbögen bleiben unverändert; ein
+Start im Block eines späteren Laufs wartet, bis dieser begonnen hat (VS1); auf dem WKR-Gerät kommt der Verspätete auch
+nach dem Abschluss seines Laufs wieder, seine Zeile wird Vorschlag (VS2–VS4). Zu bestätigen – unter „Offen“.
+
+**Anders entschieden (Runde 15):**
+
+- R15-01 · Nur WKR-Bögen, WKR-Gerät, Anzeigetafel, Zuschauerliste und Aushang der Codes in einer Landessprache, alles
+  andere in der Sprache des Regelwerks? Nutzer: „Die Laufzettel würde ich in der default die UI Sprache nehmen und
+  ansonsten auswählbar.“ Gebaut 29.11.2026: Einstellung „Sprache der Laufzettel“ (AppState.laufzettelSprache, nur wo das
+  Regelwerk mehr als eine Sprache anbietet). „Wie die Oberfläche“ (Vorgabe) heißt: die Oberflächensprache dessen, der
+  druckt, wenn das Regelwerk sie als Einzelsprache mit Katalog anbietet, sonst die Sprache des Regelwerks – unter der DM
+  immer Deutsch, unter UIM mit englischer Oberfläche wie bisher Englisch. Zwei Rechner mit verschiedener Oberfläche
+  drucken ohne Wahl verschiedene Zettel; gewollt, der Laufzettel wird nicht ausgehängt. Wählbar jede Einzelsprache des
+  Regelwerks, auch seine eigene; keine Paare „L + English“ (ein Katalog je Zettel, Platz der gemessenen A5-Hälfte). Das
+  Übrige von R15-01 gilt. → `SPRACH_ANNAHMEN.laufzettelVorgabe`, `lib/listensprache.ts` laufzettelSprachen
+
+**Bestätigt (Runde 15):**
+
+- R15-02 · Datum je Sprache, die Uhrzeit dahinter ohne Komma (nur Deutsch „12.11.2026, 23:02“), Dezimalzeichen je
+  Sprache, Lesen aller üblichen Schreibweisen; gespeichert wird immer gleich (A-3, A-4, A-5).
+- R15-03 · WKR-Maske: Vorgabe die Sprache der Liste, aus „X + English“ wird X; „Mehr → Sprache“ zeigt alle dreizehn,
+  die Wahl gilt für das ganze Gerät; übersetzt wird auf dem Gerät (A-16, SG1, SG2, SG4, SG6).
+- R15-04 · Eine Tafel-Sprache für alle Geräte; Ländernamen übersetzt außer auf Deutsch, eigene Kennungen (England,
+  Schottland) außerhalb von Deutsch englisch (SP-06, SP-07, A-17, `wahlNurWennAngeboten`).
+- R15-05 · Ohne gespeicherte Wahl die erste Browsersprache mit Katalog, sonst Englisch; Rückfall fehlender Texte
+  englisch, dann deutsch; kleine Sprachwahl auf Geräten ohne Bedienrechner (SP-09, A-6, SP-10).
+- R15-06 · Jede Sprache vollständig, neue Texte sofort in alle dreizehn, höchstens 5 % wörtliche Kopien (A-24).
+- R15-07 · Stil und Unübersetztes nach Glossar (A-22). Der Nutzer kennt Muttersprachler aus dem Motorbootslalom, die
+  gegenlesen können – das Gegenlesen ist offen (SP-12).
+- R15-08 · Was sich unter Arabisch spiegelt und was nie; der Kopf des WKR-Bogens spiegelt sich mit, die Tabelle der Tore
+  nicht; Ziffern 0–9; der Hauptknopf bleibt unter dem Daumen (RTL1–RTL3, RTL7, RTL8).
+- R15-09 · Legende Zeile für Zeile in der Richtung ihrer Sprache, Paare und Werte mit Schutzzeichen (RTL4, RTL9, RTL10).
+- R15-10 · Der Titel einer Zeile der Bojen-Maske bleibt links (RTL2).
+- R15-11 · „Start“ arabisch „الانطلاق“, in allen anderen Sprachen „Start“ (A-22, `glossar/ar.yaml`).
+- R15-12 · alcatraz.html wird nicht mehr vorab geladen, nur bei Bedarf (SP-16, `scripts/offline-speicher.ts`).
+- R15-13 · Eigene Aufbauten: nur der englische Name; am Gerät bleiben ihre Köpfe in der Sprache der Liste, mit Satz
+  unter „Mehr → Sprache“ (A-18, SG3).
+- R15-14 · Das Regelwerk der Übung folgt der Gerätesprache, bis der Race official eines wählt (A-21, SG5).
+- R15-15 · Der Zeilenkopf der Bojen-Maske darf umbrechen („Branka“ / „1“); die Übersetzungen kürzen dafür nicht.
+- R15-16 · Tschechisch: course = „parkur“, racecourse = „trať“ (`glossar/cs.yaml`).
+- R15-17 · Geschlecht außer auf Deutsch M/F/D/n/a, Excel-Spaltenköpfe immer deutsch (A-13).
+- R15-18 · Folge der Sprachwahl mit Flaggen, Arabisch zuletzt; englische Adressen; Sortierung nach deutscher Regel;
+  Anleitung in der Oberflächensprache; Dateinamen ohne Sonderzeichen; „Vorlauf – Wiederholung / Preliminary heat –
+  Re-run“; Silbentrennung nach der Sprache des Textes (A-20, RTL6, A-7, A-14, A-8, A-19, A-11, A-23).
+
+Nicht gefragt und weiter offen: die neuen Auslegungen zu den verspäteten Startern (VS1–VS4) und zur Sprache der
+Laufzettel, einzelne technische Auslegungen der Sprachen und BL5 (unter „Offen“).
 
 ## Sprachen (28./29.11.2026)
 
@@ -1851,8 +1955,9 @@ lv, et, fi, ga, ar).
   Landesprache und nur in Landesprachen.“ Entschieden: Einstellung „Sprache des Code-Aushangs“ (nur wo das Regelwerk mehr
   als eine Sprache anbietet), „L + English“ und „L“; weiter ein A4-Blatt. Die übrigen Listen bleiben unter UIM englisch.
 - **Beispielansicht der WKR-Listen** gibt es in jeder Sprache der Einteilung.
-- **Tokenverbrauch:** Nutzer (29.11.2026): Token sparen; Ausgaben kürzen, große Dateien nicht ganz lesen, Bilder nur
-  ansehen, wo nötig. Gilt für die Arbeit an den Sprachen.
+- **Laufzettel** (R15-01): Nutzer: „Die Laufzettel würde ich in der default die UI Sprache nehmen und ansonsten
+  auswählbar.“ Entschieden: Vorgabe „wie die Oberfläche“, wählbar jede Einzelsprache des Regelwerks, keine Paare
+  (Abschnitt „Antworten 29.11.2026 (Runden 14 und 15)“). Die übrigen Festlegungen der Runde 15 sind dort bestätigt.
 
 ## Entschieden, noch nicht umgesetzt (Stand 2026-11-21)
 
@@ -1887,105 +1992,34 @@ Der Code weicht hier noch ab. Vor dem Umsetzen kurz mit dem Nutzer bestätigen, 
 
 ## Offen
 
-- **Sprachen: zu bestätigende Auslegungen** (28./29.11.2026). Beim Bau ausgelegt, vom Nutzer zu bestätigen:
-  `SPRACH_ANNAHMEN` (`src/i18n/sprachen.ts`, u. a. SP-01 Aushang, SP-03 Doku, SP-04 Datum, SP-05 Maske, SP-06 Tafel) und
-  SG1–SG6 (`src/wkr/annahmen.ts`, Sprache am Gerät). Die Übersetzungen sind maschinell, ohne Muttersprachler.
-  **Fragen in Runde 15.**
+- **Verspätete Starter** (Nutzer 29.11.2026, Notiz zu R14-11: „Lauf 1, 2 und 3 ist also organisatorisch gemeint … Wann
+  aber ein einzelner Starter seine 3 Läufe absolviert, ist dann eine Frage der Starterliste im Betrieb.“). Der Ablauf
+  Zurückstellen → Lauf 2 → „Ans Ende des Laufs“ ging schon; beim Nachspielen (betrieb/verspaetet.test.ts,
+  geraete/wkr.test.ts) gebaut und vom Nutzer zu bestätigen: VS1 `BETRIEB_ANNAHMEN.gastWartetAufSeinenBlock` (ein Lauf-1-
+  Start „nach Lauf 2“ verschoben wartet auf Lauf 2, statt gleich nach Lauf 1 der Nächste zu sein), VS2
+  `WKR_ANNAHMEN.verspaetetNachAbschluss` (der Gast kommt auch nach dem Abschluss von Lauf 1 wieder aufs Gerät, seine
+  Zeile wird Vorschlag – Frage: lieber den Abschluss lösen?), VS3 `verspaetetImBoot` (Steg-Anlegen wartet, solange noch
+  ein Start frei ist), VS4 `verspaetetInDerMatrix` (Gast-Spalte in der Matrix). Papierbögen unverändert.
+  Prüfbefunde 29.11.2026 (umgebaut): Gast ist, wer nach dem BEGINN eines späteren Laufs gezeigt wird (neu
+  `BereichBetrieb.beginn`, die Zeit von „Lauf 2 beginnen“) – nicht mehr nach dessen erstem gezeigten Start (ein gezielt
+  vorgezogener Start von Lauf 2 mitten in Lauf 1 machte sonst jeden gewöhnlichen Start danach zum Gast, auch in der
+  Matrix). „Im Boot“ endet mit „Lauf 2 beginnen“ (sonst schloss das Anlegen-Gerät Lauf 1 ohne Rückfrage am letzten
+  Start vorbei ab und dessen Anlegen ging verloren – auch mit einem zurückgestellten Verspäteten in Lauf 1).
 
-- **Wiederholung nach Ausfall – Umbau nach Runde 13** (27.11.2026, R13-01, R13-02, R13-06; Abschnitt „Betrieb und
-  Offline“). Beim Bau ausgelegt bzw. nach den Prüfbefunden nachgezogen, vom Nutzer zu bestätigen:
-  - Parallelslalom (`BETRIEB_ANNAHMEN` WHP1–WHP6, WH10):
-    - WHP2: Die Rückfrage hat keine Vorgabe dafür, welche Boote wiederholen. Sie fragt jedes Mal mit „Nur 101
-      (Parcours A)“, „Nur 102 (Parcours B)“ oder „Beide wiederholen“, und der Knopf ist zugleich die Bestätigung.
-      **Frage für die nächste Runde:** Soll es eine Vorgabe geben, nur das ausgefallene Boot oder beide?
-    - WHP2: Fuhr in diesem Versuch nur ein Boot (Dummy, gelöscht, X), wird nur dieses angeboten. Nach einer
-      Wiederholung nur von A bietet ein weiterer Ausfall desselben Attempts nur noch A an.
-    - WHP3: Wiederholt nur ein Boot, steht das andere unter „Wiederholung offen“, auf Anzeigetafel, Start-Freigabe und
-      Zuschauerliste als „–“ (wie eine leere Seite, ohne Grund). Es fährt nicht noch einmal und behält Werte, Haken, P
-      der Pausen und Abschlüsse seines Racecourse.
-    - WHP3: Der abgebrochene Versuch bleibt im Boot mit beiden Booten stehen, bis der nächste Start kommt.
-    - WHP3: Haben beide Boote wiederholt und hat eines inzwischen X, holt „Doch keine Wiederholung“ nur die Werte des
-      anderen zurück (beim Bau ausgelegt, nicht als Befund gemeldet).
-    - WHP4: Nur die Listen des Racecourse, dessen Boot wiederholt, bekommen eine neue Geräte-Kennung. Eine späte Zeile
-      dort wird mit `versuch-abgebrochen` abgelehnt. Auf dem anderen Racecourse gilt der Versuch weiter: Eine späte
-      Zeile wird übernommen, und die Wiederholung erscheint dort weder in der Schlange noch vorab noch unter „danach“.
-    - WHP4: Die Spalte des Paares in der Matrix der WKR-Erfassung fehlt wie im Manövrieren bis zum neuen Zeigen, auch
-      mit der Zelle des Boots, das nicht wiederholt.
-    - WHP5: „Als Nächster“ und „Ans Ende der Runde“ nehmen mit der Wiederholung den Attempt mit, der im Plan direkt
-      dahinter steht und noch nicht gezeigt ist (planPartner, also nur nach dem Vorlauf). Begründung: Regel 960
-      Pkt. 4.4, der 1. Attempt ist der frühere Start. „Zurückstellen“ nimmt eine wartende Wiederholung nicht mit.
-    - WHP5: Der 2. Attempt wartet nicht von selbst. Wird vor dem Einreihen „Nächster Start“ getippt, kommt er vor der
-      Wiederholung.
-    - WHP6: Titel „· Wiederholung“ bzw. „· Repeat“ am Paar. `sv` bleibt 7, weil sich die Form der Sicht nicht ändert.
-      Die Zuschauersicht zeigt die Wiederholung nur im Titel.
-    - WHP6: Der Verlauf nennt die Startnummern der wiederholenden Boote (bei beiden „E01 / E02“), die Klasse nur, wenn
-      sie für alle gleich ist, dazu Runde und Attempt.
-    - WHP1: Die Wertung nimmt den wiederholten Attempt wie jeden anderen, weil er in denselben Zellen steht. Re-run bei
-      Gleichstand und „Runde gedruckt (fest)“ bleiben unberührt, die Paarung ändert sich nie.
-    - WH10 im Parallelslalom je Boot: Ist ein Boot abgemeldet, sind seine Seite und „Beide wiederholen“ gesperrt, das
-      andere Boot darf wiederholen. Der Reducer ändert nichts, wenn ein gewähltes Boot abgemeldet ist.
-    - Ein zweiter Ausfall desselben Paares ersetzt alle gemerkten verworfenen Werte des ersten, auch die des anderen
-      Boots. „Doch keine Wiederholung“ nimmt danach nur den letzten Abbruch zurück, mit dessen Booten.
-  - Freigabe-Handy (`BETRIEB_ANNAHMEN` WH11–WH14):
-    - WH11 (wiederholungWahlInSicht): Die Wahl `gefahren` steht seit `sv` 8 in jeder öffentlichen Sicht, also auch
-      auf den Lese-Links der Anzeigetafel. Das sind schon gefahrene Starts der laufenden Läufe, ohne Werte, Gründe
-      oder Abmeldungen; nicht in der Zuschauersicht. Grund: Das Handy liest nur diese Sicht, und die Freigabe-Gruppe
-      darf keine Starternamen tragen (A9).
-    - WH12 (wiederholungHandyAbmeldungen): Das Handy bekommt Abmeldungen nur zum Ausgrauen. Gemeint sind die IDs der
-      Abgemeldeten unter den gefahrenen Starts seines Bereichs, über die Freigabe-Gruppe
-      (FreigabeErfassung.ausfallGesperrt, fv 3). Nie alle Abmeldungen, nie in der öffentlichen Sicht, nie an Geräte
-      anderer Bereiche.
-    - WH13 (wiederholungHandyPruefung): Der Host prüft gegen den vollen Stand und lehnt mit Grund ab: `nicht-erlaubt`
-      (fremder oder unbekannter Bereich), `nicht-gezeigt` (nicht unter den gefahrenen Starts; im Parallelslalom auch
-      „Nur …“ für ein Boot, das nicht fuhr), `abgemeldet`. Ein Start, der schon auf seine Wiederholung wartet, geht
-      durch und ändert nichts („Nichts geändert“). „Doch keine Wiederholung“ prüft nur den Bereich; wartet der Start
-      nicht mehr, ebenfalls „Nichts geändert“.
-    - WH14 (wiederholungGebunden): Auslösen und „Doch keine Wiederholung“ tragen die Zahl der Abbrüche, die die
-      Start-Freigabe zeigte; stimmt sie nicht mehr, ändert sich nichts und das Handy liest „Inzwischen hat sich dort
-      etwas geändert …“ (`konflikt`). Die offene Rückfrage schließt sich still, ohne Hinweis (beim Bau ausgelegt,
-      nicht als Befund gemeldet).
-  - **Zur Entscheidung** (Befund 8, WH11): `gefahren` in der Gruppe ko hält alle Starter begonnener Läufe bzw. Runden
-    den ganzen Tag in der Startertabelle der Tafel-Links (Name nach der Namensregel, Herkunft, Klasse). Nicht umgebaut,
-    weil es eine fachliche Entscheidung ist. Begrenzen auf die jüngsten Starts widerspräche R12-18 (4) („alle, Rest über
-    die Suche“); „Läufe, die gerade laufen“ ist mehrdeutig, weil ein begonnener Lauf nie endet; möglich wäre auch, die
-    Wahl nur über eine eigene Gruppe an die Freigabe-Handys zu schicken. Der Nutzer muss wählen.
-  - Prüfbefunde ohne eigene Frage (Eintrag 27.11.2026 „nach den Prüfbefunden nachgezogen“, (4) und (7)): „Papier ab“
-    ab der Wiederholung nimmt nur sie und Späteres; der Verlauf nennt die Startnummer. Dazu WH4: Fährt in dem Start
-    niemand mehr (X nach dem Ausfall), entfällt er, und „Doch keine Wiederholung“ ändert nichts (`betrieb/folge.ts`
-    faehrtNoch).
-  - Nicht mehr offen: R13-15 (1) und (2) („Passt“) sind in WH4 und WH8 als bestätigt vermerkt. WH3 ist nach den
-    Zitaten R13-01 und R13-06 umgeschrieben und heißt `wiederholungAnDerStartFreigabe`; am Bedienrechner bleiben
-    „Betrieb zurücksetzen“, „Auf allen Parcours zeigen“ und die Einstellungen, wie in R13-06 bestätigt.
-  - Nicht mehr offen: Die Nutzer-Doku (Befund 7) beschreibt die Wiederholung vom Freigabe-Handy und im
-    Parallelslalom seit 27.11.2026 (docs/betrieb.md, funktionen.md, parallelslalom.md, feldtest.md, je de und en).
-- **Betrieb am Wettkampftag** (E1–E4, ab 16.11.2026, Abschnitt „Betrieb und Offline“): Messung, Wartezeiten,
-  Zuschauerliste, Parallelslalom im Betrieb und Umstellen an der Start-Freigabe sind am 27.11.2026 bestätigt (R13-09
-  bis R13-13, R13-15 (3)–(7)). Weiter „noch zu bestätigen“ in `BETRIEB_ANNAHMEN` – die Sonderfälle der Startfolge an
-  der Start-Freigabe, für Runde 14 vorgesehen: abgemeldetNurDurchX (nur ein X in einer Disq.-Zelle des Laufs lässt
-  den Start entfallen), angebrochenFaehrtZuEnde, zeigenJederOffene (auch Zurückgestellte und „Boot fehlt“),
-  nichtBegonneneWarten, bootFehltVorNachzuholen, bloeckeJePunkt, haltenImBlock, unberuehrtePunkteFolgenVerzahnung,
-  klassenImLaufendenPunkt, schritteNurFestgeschrieben, parallelRundenFuerSich, parallelRundenAlsPunkte (Betrieb ab einer festgeschriebenen
-  Runde) und parallelLeereSeite (Kennung eines Paares laut Plan, K8); dazu vorstegVorDenStegStarts (Zeit bis zum
-  Vorsteg) und in ziehenInDerStartliste die Regeln des Ablegens (vor/hinter, was nicht gezogen wird).
+- **Sprachen: nicht eigens gefragt** (28./29.11.2026; Runde 15 beantwortet, Abschnitt „Antworten 29.11.2026“). Weiter
+  „noch zu bestätigen“ in `SPRACH_ANNAHMEN` (`src/i18n/sprachen.ts`): A-1 (drei Module), A-2 (Zahlformen nach Intl),
+  A-10 (Ablage der Übersetzungen), A-12 (Prüfung je Sprache), A-15 und RTL5 (Ländererkennung in allen Sprachen, auch
+  arabisch), die Folge der Wahlen des Code-Aushangs („L + English“ vor „L“, SP-01) und zur Sprache der Laufzettel
+  (R15-01, gebaut 29.11.2026) „keine Paare“ und die Folge der Wahlen; dazu SP-03 (übrige Doku nur deutsch und
+  englisch) und SP-08 (Menünamen der Positionen je Sprache). Die Übersetzungen sind maschinell: Gegenlesen durch
+  Muttersprachler offen (SP-12; der Nutzer kennt welche, R15-07).
+
 - **Mehrgeräte-Betrieb über ntfy** (E5–E8): gebaut, aber nur gegen einen nachgebauten Server geprüft; offen ist der
   Feldtest ([feldtest.md](feldtest.md)). Die Auslegungen von E6–E8 sind bestätigt (R11-15 bis R11-24, R13-06 bis
-  R13-08, R13-15 (8)). Nicht eigens gefragt, in `BETRIEB_ANNAHMEN` koppelnZeiten und gekoppelteGeraete weiter „noch zu
-  bestätigen“ (technische Einzelheiten): der Geräte-Code nur mit Koppel-Link, das Wiederholen mit wachsendem Abstand
-  samt später Antwort, das Hingenommene zum Betreiber des ntfy-Servers, ein neuer Code für ein schon gebundenes Gerät,
-  das Schreibfenster.
-- **Steg-Gerät mit Boot und Co-Piloten** (27.11.2026, Abschnitt „Ausgleichsgewicht am Steg“): CP1–CP8 und CP10 beim
-  Bau ausgelegt, vom Nutzer zu bestätigen (CP5 und CP7 nach dem Prüfbefund 27.11.2026 geändert). **Fragen für die
-  nächste Runde:** (1) Sollen auch die WKR-Bögen auf Papier (Steg) die Co-Piloten tragen, wie seit 27.11.2026 das
-  Steg-Gerät? R12-09 sagte für beide „ohne“; der neue Wunsch nennt nur den Steg am Gerät. (2) Soll die Einstellung
-  „Namen“ der Anzeigetafel (voll, gekürzt, ohne) auch für die Co-Piloten am Steg gelten? Gebaut ist „nein“ (CP10): Sie
-  stehen vollständig, wie in der Besetzung eingetragen – der WKR soll prüfen, wer ins Boot steigt. Beispiel: Bei einer
-  Jugendveranstaltung mit „Namen: ohne“ gehen trotzdem die vollen Namen der Co-Piloten verschlüsselt über den fremden
-  ntfy-Server an die Geräte der Steg-Liste (nie an Tafel oder Zuschauer); die Hinweise vor dem Einschalten sagen das.
-- **Ältere, nie eigens gefragte Auslegungen:** die Folge innerhalb einer Position beim Druck der WKR-Bögen (erst alle
-  Klassen im 1. Lauf; Abschnitt „Listen und Druck“, `lib/wkrListen.ts` WKR_DRUCKFOLGE.innen); zur Lage der Zeichnung
-  BL5 (das Schema dreht nicht – erscheint nur als Rückfall ohne Parallel-Zeichnung, bewusst nicht gefragt) und BL8
-  (hochkant nur die Ziffern an den Bojen, auch „Tempo - Runde“ fällt weg; `WKR_ANNAHMEN` bildLageOhneSchema,
-  bildHochkantNurZiffern).
+  R13-08, R13-15 (8), R14-10). Nicht eigens gefragt (technisch, `BETRIEB_ANNAHMEN.gekoppelteGeraete`): das
+  Schreibfenster.
+- **Ältere, nie eigens gefragte Auslegung:** BL5 (das Schema dreht nicht – erscheint nur als Rückfall ohne
+  Parallel-Zeichnung, bewusst nicht gefragt; `WKR_ANNAHMEN.bildLageOhneSchema`).
 - PARALLEL_ANNAHMEN (`lib/parallelErgebnis.ts`, alle bestätigt 24.11.2026) und EINZEL_FESTLEGUNGEN
   (`lib/einzelwertung.ts`) legen aus, wo Regel 960 schweigt; bei neuer Auskunft der UIM dort umstellen und diese Liste
   anpassen.

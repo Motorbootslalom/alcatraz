@@ -6,7 +6,7 @@ import ListsView from './ListsView.vue'
 import { createStore, storeKey, type Store } from '../state/store'
 import { emptyState } from '../state/reducer'
 import { leseCode } from '../lib/qr'
-import { setLocale } from '../i18n'
+import { setLocale, tIn } from '../i18n'
 import type { ClassId, Starter } from '../types'
 import { logoFolge, setzeTestLogos } from '../testHilfen'
 
@@ -154,6 +154,8 @@ describe('Listen: Laufzettel', () => {
 
   it('UIM: zwei Versuche – Knoten und die Schritte des letzten Laufs auf dem Zettel des zweiten, englisch', async () => {
     store.dispatch({ type: 'LOAD_STATE', state: { ...store.state.value, regelwerk: 'uim-2026', laufCount: 2, starters: starter(['1', '3', '4', '5']) } })
+    // Englische Oberfläche: Die Vorgabe „wie die Oberfläche“ (R15-01, 29.11.2026) gibt den englischen Zettel wie bisher.
+    setLocale('en')
     const wrapper = ansicht(store)
     await laufzettel(wrapper)
     await waehle(wrapper, 'klasse', '3')
@@ -172,8 +174,45 @@ describe('Listen: Laufzettel', () => {
       'Overall results printed',
       'Overall results checked',
     ])
-    // Deutsche Oberfläche ändert daran nichts; bei deutscher Listensprache gäbe es den deutschen Text des Regelwerks.
+    // Der Wortlaut des Regelwerks gilt nur in seiner Sprache; ein deutscher Zettel hätte den deutschen Text.
     expect(schritte(erster)).not.toContain(schritte(zweiter)[3])
+    wrapper.unmount()
+  })
+
+  it('Sprache der Laufzettel (R15-01, Nutzer 29.11.2026): englische Oberfläche wie bisher; gewählt Tschechisch oder Arabisch (rtl)', async () => {
+    store.dispatch({ type: 'LOAD_STATE', state: { ...store.state.value, regelwerk: 'uim-2026', laufCount: 2 } })
+    setLocale('en')
+    const wrapper = ansicht(store)
+    await laufzettel(wrapper)
+    await waehle(wrapper, 'klasse', '4')
+    await waehle(wrapper, 'lauf', '1')
+    const blatt = () => zettel(wrapper)[0]
+    const schritte = () => blatt().findAll('.lz-schritte li').map((li) => li.text())
+    const bild = () => ({ ruecken: ruecken(wrapper), titel: blatt().find('.lz-titel').text(), zeilen: zeilen(blatt()), schritte: schritte(), dir: blatt().attributes('dir') })
+    // Ohne Wahl, englische Oberfläche: der Zettel wie bisher.
+    expect(store.state.value.laufzettelSprache).toBe('oberflaeche')
+    const englisch = bild()
+    expect(englisch).toMatchObject({ ruecken: ['Class 4 | Attempt 1 | Course 2'], titel: 'Checklist · Hafenpokal 2026', dir: 'ltr' })
+    expect(englisch.schritte[0]).toBe("Print results sorted by race number (stapled to the race officials' sheets)")
+    for (const sprache of ['cs', 'ar'] as const) {
+      store.dispatch({ type: 'SET_LAUFZETTEL_SPRACHE', sprache })
+      await nextTick()
+      const b = bild()
+      // Titel, Rücken, Listen und Schritte in der gewählten Sprache; Arabisch von rechts nach links.
+      expect(b.titel).toBe(`${tIn(sprache, 'runsheet.title')} · Hafenpokal 2026`)
+      expect(b.ruecken[0].split(' | ').slice(0, 2)).toEqual([tIn(sprache, 'common.class', { id: '4' }), tIn(sprache, 'lists.wkr.runN', { n: 1 })])
+      expect(b.schritte[0]).toBe(tIn(sprache, 'runsheet.step.byNumber'))
+      expect(b.dir).toBe(sprache === 'ar' ? 'rtl' : 'ltr')
+      // Dieselben Kästchen, andere Namen der Listen.
+      expect(b.zeilen).toHaveLength(englisch.zeilen.length)
+      expect(b.zeilen).not.toEqual(englisch.zeilen)
+      // Die Bedienung bleibt in der Sprache der Oberfläche.
+      expect(wrapper.find('.list-kinds button[data-kind="laufzettel"]').text()).toBe('Checklists')
+    }
+    // Zurück auf „wie die Oberfläche“: wieder genau der englische Zettel.
+    store.dispatch({ type: 'SET_LAUFZETTEL_SPRACHE', sprache: 'oberflaeche' })
+    await nextTick()
+    expect(bild()).toEqual(englisch)
     wrapper.unmount()
   })
 
@@ -208,7 +247,7 @@ describe('Listen: Laufzettel', () => {
     wrapper.unmount()
   })
 
-  it('Fenstertitel beim Drucken: Listenart, Auswahl und Veranstaltung in der Sprache der Oberfläche; der Zettel in der des Regelwerks', async () => {
+  it('Fenstertitel beim Drucken: Listenart, Auswahl und Veranstaltung in der Sprache der Oberfläche; der Zettel in seiner eigenen', async () => {
     vi.stubGlobal('print', vi.fn())
     // Gedruckt wird erst mit festgeschriebener Verzahnung (ListsView.test.ts).
     store.dispatch({ type: 'SET_VERZAHNUNG_LOCK', locked: true })
@@ -231,11 +270,15 @@ describe('Listen: Laufzettel', () => {
     await wrapper.find('button.primary').trigger('click')
     expect(document.title).toMatch(/^Checklists - Class 4 - Attempt 1 - Hafenpokal 2026 - /)
     window.dispatchEvent(new Event('afterprint'))
-    // UIM: Der Zettel ist englisch – auch bei deutscher Oberfläche.
+    // UIM: ohne Wahl folgt der Zettel der Oberfläche (R15-01, Nutzer 29.11.2026), hier also deutsch …
     setLocale('de')
     store.dispatch({ type: 'SET_REGELWERK', regelwerk: 'uim-2026' })
     await nextTick()
     await waehle(wrapper, 'lauf', '1')
+    expect(zettel(wrapper)[0].find('.lz-titel').text()).toBe('Laufzettel · Hafenpokal 2026')
+    // … mit der Wahl „English“ ist er englisch – auch bei deutscher Oberfläche.
+    store.dispatch({ type: 'SET_LAUFZETTEL_SPRACHE', sprache: 'en' })
+    await nextTick()
     // „Versuche direkt nacheinander“ ist unter UIM eine Option und nicht vorgewählt.
     expect(store.state.value.versucheNacheinander).toBe(false)
     expect(wrapper.find('.list-kinds button[data-kind="laufzettel"]').text()).toBe('Laufzettel')

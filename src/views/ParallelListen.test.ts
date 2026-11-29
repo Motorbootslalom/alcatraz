@@ -7,7 +7,7 @@ import WkrEinteilung from '../components/WkrEinteilung.vue'
 import { createStore, storeKey, type Store } from '../state/store'
 import { meldeScan, scanBeenden } from '../lib/scan'
 import { vergissAlles } from '../lib/merken'
-import { setLocale } from '../i18n'
+import { setLocale, tIn } from '../i18n'
 import type { ClassId, Starter } from '../types'
 import { logoFolge, ohneLogos, seitenKoepfe, setzeTestLogos } from '../testHilfen'
 
@@ -379,11 +379,14 @@ describe('Parallelslalom: Listen, Laufzettel, Einteilung und Erfassung des Vorla
     expect(klein.findAll('tbody td').map((z) => z.text()).join('|')).not.toContain('final')
     start.unmount()
 
+    // Die Laufzettel folgen ohne Wahl der Oberfläche (R15-01, 29.11.2026) – hier englisch wie die übrigen Listen.
+    setLocale('en')
     const lz = await listen('laufzettel')
     const zettel = lz.findAll('.laufzettel').filter((z) => z.attributes('data-zettel')!.startsWith('parallel|small|'))
     expect(zettel.map((z) => z.attributes('data-zettel'))).toEqual(['parallel|small|A', 'parallel|small|B'])
     expect(zettel.map((z) => z.find('.lz-klasse').text())).toEqual(['Small final', 'Small final'])
     lz.unmount()
+    setLocale('de')
 
     const erg = await listen('ergebnis')
     const titel = erg.findAll('.erg-kopf-titel').map((t) => t.text())
@@ -403,6 +406,8 @@ describe('Parallelslalom: Listen, Laufzettel, Einteilung und Erfassung des Vorla
 
   it('Laufzettel: je Runde zwei, einer je Racecourse mit den Kästchen seiner Listen; die Schritte nur auf A', async () => {
     store.dispatch({ type: 'SET_VERZAHNUNG_LOCK', locked: true })
+    // Englische Oberfläche: Die Vorgabe „wie die Oberfläche“ (R15-01, 29.11.2026) gibt die englischen Zettel wie bisher.
+    setLocale('en')
     const wrapper = await listen('laufzettel')
     const zettel = wrapper.findAll('.laufzettel')
     expect(zettel.map((z) => z.attributes('data-zettel'))).toEqual(['parallel|pre|A', 'parallel|pre|B'])
@@ -414,6 +419,16 @@ describe('Parallelslalom: Listen, Laufzettel, Einteilung und Erfassung des Vorla
     // Zettel B sagt, wo die Schritte stehen (Entscheidung 16.11.2026); A braucht den Verweis nicht.
     expect(zettel[1].find('.lz-verweis').text()).toBe('Scoring: see the checklist for Racecourse A')
     expect(zettel[0].find('.lz-verweis').exists()).toBe(false)
+    // Gewählt Tschechisch bzw. Arabisch (R15-01): Runde, Racecourse und Verweis in der Sprache, Arabisch von rechts nach links.
+    for (const sprache of ['cs', 'ar'] as const) {
+      store.dispatch({ type: 'SET_LAUFZETTEL_SPRACHE', sprache })
+      await nextTick()
+      const z = wrapper.findAll('.laufzettel')
+      expect(z.map((x) => x.find('.lz-klasse').text())).toEqual([tIn(sprache, 'parallel.round.pre'), tIn(sprache, 'parallel.round.pre')])
+      expect(z.map((x) => x.find('.lz-parcours').text())).toEqual([tIn(sprache, 'parallel.parcoursA'), tIn(sprache, 'parallel.parcoursB')])
+      expect(z[1].find('.lz-verweis').text()).toBe(tIn(sprache, 'runsheet.stepsElsewhere', { zettel: tIn(sprache, 'parallel.parcoursA') }))
+      expect(z.map((x) => x.attributes('dir'))).toEqual(sprache === 'ar' ? ['rtl', 'rtl'] : ['ltr', 'ltr'])
+    }
     wrapper.unmount()
   })
 

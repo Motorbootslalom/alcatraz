@@ -25,7 +25,7 @@ export default {
   'wkr.languageAllParallel': '„Svi zapisnici na …” vrijedi za obje tablice, i za stazu A i B.',
   // Sätze ohne Aufzählung genau zweier Sprachen (Plan Sprachen §1.5, 28.11.2026): Das Regelwerk kann mehr anbieten.
   // Ausnahme Aushang der Codes: eigene Sprache unter Einstellungen → Listen (SP-01, Nutzer 28.11.2026).
-  'wkr.languageNote': 'Uz svako ime stoji jezik njegova zapisnika kao kratica, dvojezično s „+EN” (npr. HR+EN): za svaku listu i poligon, jer na svakom poligonu sjedi zasebna skupina, te za sve klase i pokušaje. Zadan je jezik pravilnika ({language}); na njemu se ispisuju i ostale liste – osim oglasa sa šiframa kada pod Postavke → Liste ima vlastiti jezik.',
+  'wkr.languageNote': 'Uz svako ime stoji jezik njegova zapisnika kao kratica, dvojezično s „+EN” (npr. HR+EN): za svaku listu i poligon, jer na svakom poligonu sjedi zasebna skupina, te za sve klase i pokušaje. Zadan je jezik pravilnika ({language}); na njemu se ispisuju i ostale liste – osim kontrolnih lista i oglasa sa šiframa, čiji se jezik bira pod Postavke → Liste.',
   'wkr.parallel.title': 'Paralelni slalom: staza A i B',
   // „Fahrweg“ (en „course“) ist hier die Liste des Durchfahrens, nicht ein Parcours der Verzahnung („poligon“): „prolaz“.
   'wkr.parallel.intro': 'Tko u paralelnom slalomu sjedi za kojim zapisnikom – za svaku stazu vrijeme, ponton i prolaz. Jezik zapisnika stoji uz ime, za svaku stazu i listu – odvojeno od manevriranja.',
@@ -68,7 +68,7 @@ export default {
   'listopt.note': 'Liste rezultata prikazuju pripadnost kao kraticu ako je zadana. Bez kratice stoji puni naziv.',
   // Die Namen der Sprachen stehen nicht im Katalog: Eigennamen aus i18n/sprachen.ts sprachName (A-20, 28.11.2026).
   'listopt.language': 'Jezik lista',
-  'listopt.language.rule': 'Sve liste ispisuju se na jeziku pravilnika {rulebook}: {language} – neovisno o jeziku sučelja. To vrijedi za liste vozača, liste vaganja, listu ulaza na ponton, liste rezultata, kontrolne liste i – ako nije drukčije odabrano – za oglas sa šiframa.',
+  'listopt.language.rule': 'Sve liste ispisuju se na jeziku pravilnika {rulebook}: {language} – neovisno o jeziku sučelja. To vrijedi za liste vozača, liste vaganja, listu ulaza na ponton, liste rezultata i – ako nije drukčije odabrano – za oglas sa šiframa.',
   'listopt.language.sheets': 'Za sudačke zapisnike jezik se može odabrati za svaki zapisnik i poligon – bilo koji jezik pravilnika, i dvojezično s engleskim:',
   'listopt.language.sheetsFixed': 'I sudački zapisnici ispisuju se na tom jeziku: pravilnik ima svoje tekstove samo na njemu.',
   // Sprache des Aushangs der Codes (SP-01, Nutzer 28.11.2026); „oglas sa šiframa“ – „šifra“ nach Glossar penalty_code
@@ -76,6 +76,9 @@ export default {
   'listopt.codes.sprache': 'Jezik oglasa sa šiframa',
   'listopt.codes.sprache.regelwerk': 'kao pravilnik ({language})',
   'listopt.codes.sprache.hint': 'Oglas sa šiframa visi na pontonu za vozače i suce – po želji na nacionalnom jeziku, samostalno ili s engleskim, i isto tako u biltenu rezultata. Liste rezultata, liste vozača i liste vaganja ostaju na jeziku pravilnika.',
+  'listopt.runsheet.sprache': 'Jezik kontrolnih lista',
+  'listopt.runsheet.sprache.oberflaeche': 'kao sučelje ({language})',
+  'listopt.runsheet.sprache.hint': 'Kontrolne liste ostaju kod obrade rezultata i ne objavljuju se: ako nije drukčije odabrano, ispisuju se na jeziku sučelja ako ga pravilnik nudi, inače na jeziku pravilnika. Može se odabrati bilo koji jezik pravilnika.',
   'listopt.runsheet': 'Oblik kontrolnih lista',
   'listopt.runsheet.seite': 'jedan redak po stranici (kvadratić sprijeda)',
   'listopt.runsheet.liste': 'jedan redak po zapisniku (kvadratići jedan do drugoga)',

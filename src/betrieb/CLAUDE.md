@@ -128,6 +128,13 @@ start release.
   trägt ihn trotzdem (`aktuell.key`, ohne Eintrag in `starter`): Sonst passte `vorher` nie und „Nächster Start“ hinge.
 - Entfallen heißt allein: ein X in einer Disq-Zelle des Laufs, Steg oder Vorsteg (lib/erfassung.ts nichtGestartet,
   dieselbe Frage wie die Wertung); `abgemeldet` filtert nicht.
+- Verspätete Starter (Nutzer 29.11.2026, BETRIEB_ANNAHMEN.verspaeteteStarter/gastWartetAufSeinenBlock, VS1): Zurückstellen
+  → Lauf 2 → EINREIHEN `ende` (= Ende des laufenden) trägt; ein Gast im Block eines NICHT begonnenen Laufs ist nicht frei
+  (folge.ts gastWartet über schritte.ts bloeckeIn, nur mit Schnappschuss, nie Parallel). Die Sicht hat dafür kein Feld:
+  prognose.ts freieFolge nimmt höchstens `offenZahl` (begonnene Läufe stehen vorn). Test betrieb/verspaetet.test.ts.
+  BETRIEB_BEGINNEN merkt die Zeit (BereichBetrieb.`beginn`, Prüfbefund 29.11.2026): folge.ts beginnVon/spaetereBeginne
+  sagen den WKR-Listen, wer Gast ist (gezeigt nach dem Beginn eines späteren Laufs – nicht nach dessen erstem Start, B-5)
+  und wann der Start „Im Boot“ zurück ist (wkr/schlange.ts imBoot, lage.ts Gast-Spalten). Nie im Parallelslalom.
 - „Nachzuholen“ = überholt: Punkt begonnen und dahinter ein Erledigtes seines oder eines späteren begonnenen Punkts
   (Parallelslalom: nur seiner Runde)
   (ohne Umstellung = vor dem Zeiger); nie von selbst der Nächste. Starts nicht begonnener Punkte warten, auch vor dem

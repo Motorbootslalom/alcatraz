@@ -1521,3 +1521,43 @@ describe('Wiederholung nach Ausfall Ende zu Ende (Nutzer 26.11.2026, R11-11)', (
     expect(s.state.value.wkr.rueckfragen).toEqual([])
   })
 })
+
+describe('Verspäteter Starter Ende zu Ende (Nutzer 29.11.2026; BETRIEB_ANNAHMEN VS1, WKR_ANNAHMEN VS2)', () => {
+  it('Lauf 1 übersprungen und am Gerät abgeschlossen; am Ende von Lauf 2 kommt der Lauf-1-Start wieder – Vorschlag unter Lauf 1', async () => {
+    const { s, h } = await bedienrechner()
+    const { e } = await wkrHandy(h, [{ art: 'liste', liste: TOR }])
+    await bis(() => s.state.value.wkr.listen[TOR]?.modus === 'digital')
+    // Lauf 1: e1 fährt, k1 fehlt – „Zurückstellen“ (der Nächste der Sicht, wie die Start-Freigabe); e2 und k2 fahren.
+    zeige(s)
+    const k1 = sichtOeffentlich(s.state.value).bereiche.find((x) => x.id === P1)!.offen[0].key
+    s.dispatch({ type: 'BETRIEB_ZURUECKSTELLEN', bereich: P1, ref: k1 })
+    zeige(s)
+    zeige(s)
+    const lauf1 = s.state.value.betrieb.bereiche[P1].gezeigt.map((g) => g.ref)
+    expect(lauf1).not.toContain(k1)
+    // Das Gerät hat k1 nie in der Schlange, erfasst die drei und schließt Lauf 1 ab.
+    await bis(() => lauf1.every((k) => e.schlange.value[TOR]?.some((x) => x.key === k)))
+    expect(e.schlange.value[TOR].map((x) => x.key)).not.toContain(k1)
+    const zeilen = lauf1.map((k) => e.schicke(TOR, { s: k, zellen: {} })!)
+    await bis(() => zeilen.every((z) => e.stufen.value[z]?.stufe === 'uebernommen'))
+    const a = e.schliesseAb(TOR, 'lauf:1', WKR_NAME, false)!
+    await bis(() => e.abschluesse.value.find((x) => x.id === a)?.stufe === 'angenommen')
+    // Lauf 2: k1 ist da – sein Lauf 1 „ans Ende des Laufs“; Lauf 2 fährt er an seinem Platz.
+    s.dispatch({ type: 'BETRIEB_BEGINNEN', bereich: P1, punkt: 'lauf:2' })
+    zeige(s)
+    s.dispatch({ type: 'BETRIEB_EINREIHEN', bereich: P1, ref: k1, wo: 'ende' })
+    for (let i = 0; i < 4; i++) zeige(s)
+    expect(aktuell(s.state.value).key).toBe(k1)
+    // Wieder auf dem Gerät, als Start von Lauf 1; die Zeile wird Vorschlag „abgeschlossen“ – nie still.
+    await bis(() => !!e.schlange.value[TOR]?.some((x) => x.key === k1))
+    const z = e.schicke(TOR, { s: k1, zellen: { [FELD]: '5' } })!
+    await bis(() => e.stufen.value[z]?.stufe === 'vorschlag')
+    expect(werte(s.state.value, 'k1')[FELD]).toBeUndefined()
+    expect(s.state.value.wkr.vorschlaege).toMatchObject([{ ref: k1, lauf: LAUF, starter: 'k1', grund: 'abgeschlossen' }])
+    // Der Bedienrechner übernimmt: Werte unter Lauf 1, der Abschluss mit dem Namen bleibt.
+    s.dispatch({ type: 'WKR_VORSCHLAG', id: s.state.value.wkr.vorschlaege[0].id, wahl: 'uebernehmen' })
+    expect(werte(s.state.value, 'k1')[FELD]).toBe('5')
+    expect(werte(s.state.value, 'k1', 'manoevrieren/2')[FELD]).toBeUndefined()
+    expect(s.state.value.wkr.abschluss[TOR]['lauf:1']).toMatchObject({ name: WKR_NAME })
+  })
+})

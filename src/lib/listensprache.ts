@@ -4,7 +4,7 @@ import { useStore } from '../state/store'
 import { REGELWERK_INFOS, resolveRegelwerkId } from '../config/konfig'
 import { bietetSprache, sprachenFuer, teileSprache, type SprachEintrag } from '../config/sprache'
 import type { KuerzelNorm } from '../domain/kuerzel'
-import type { AppState, CodesSprache, Sprache } from '../types'
+import type { AppState, CodesSprache, LaufzettelSprache, Sprache } from '../types'
 
 // Die Sprache der gedruckten Listen – an EINER Stelle. Wer die Listensprache braucht, fragt
 // hier und nicht `locale`: Die Sprache der Oberfläche gehört zum Gerät, die der Listen zur
@@ -12,14 +12,17 @@ import type { AppState, CodesSprache, Sprache } from '../types'
 //
 // Es gibt zwei Arten von Listen, und für jede eine Antwort:
 //
-// - Alle Listen außer den Wettkampfrichter-Bögen und dem Aushang der Codes (Starter-, Gewichts-,
-//   Vorsteg- und Wertungslisten, Laufzettel) stehen in der Sprache des Regelwerks: DM deutsch,
+// - Alle Listen außer den Wettkampfrichter-Bögen, dem Aushang der Codes und den Laufzetteln (Starter-,
+//   Gewichts-, Vorsteg- und Wertungslisten) stehen in der Sprache des Regelwerks: DM deutsch,
 //   UIM englisch. Ein Aushang gehört zur Ausschreibung – er darf nicht davon abhängen, in welcher
 //   Sprache gerade jemand das Programm bedient. Die Sprache steht im YAML des Regelwerks
 //   (`listenSprache`), nicht hier: `regelwerkSprache`, `listenLocale`.
 // - Der Aushang der Codes hat EINE Sprache für die Veranstaltung (`codesSprache` im Stand, Nutzer
 //   28.11.2026, SP-01): ohne Wahl die des Regelwerks, sonst eine Landessprache allein oder mit
 //   Englisch – er hängt am Steg, wo Fahrer und Wettkampfrichter ihn lesen: `codesSpracheFuer`.
+// - Die Laufzettel (R15-01, Nutzer 29.11.2026) stehen ohne Wahl in der Sprache der Oberfläche, soweit das Regelwerk
+//   sie anbietet, sonst in der des Regelwerks; wählbar ist jede Einzelsprache des Regelwerks (`laufzettelSprache` im
+//   Stand). Sie bleiben bei der Auswertung, werden nicht ausgehängt: `laufzettelSpracheFuer`.
 // - Die Wettkampfrichter-Bögen haben ihre Sprache je Parcours und Liste (`wkrSprachen` im
 //   Stand, gebaut wie die WKR-Einteilung): Am Steg sitzt, wer da ist – die eine Position braucht
 //   den Bogen in der Sprache des Regelwerks, die andere in ihrer Landessprache, eine dritte
@@ -100,7 +103,32 @@ export function codesSpracheFuer(stand: Pick<AppState, 'regelwerk'> & Partial<{ 
   return wahl !== undefined && wahl !== 'regelwerk' && codesSprachen(stand.regelwerk).includes(wahl) ? wahl : regelwerkSprache(stand.regelwerk)
 }
 
-/** Die Sprache des Regelwerks: die aller Listen außer den Bögen und dem Aushang der Codes, für diese die Vorgabe. */
+/**
+ * Die Wahlen der Sprache der Laufzettel unter einem Regelwerk außer „wie die Oberfläche“ (R15-01, Nutzer 29.11.2026,
+ * SPRACH_ANNAHMEN.laufzettelVorgabe): jede Einzelsprache, die das Regelwerk anbietet – auch seine eigene, damit sich
+ * Englisch unter UIM bei anderer Oberfläche wählen lässt –, nur mit Katalog (die Texte des Zettels kommen aus ihm), in der
+ * Folge der Sprachwahl. Keine Paare. Unter der DM nur Deutsch, unter UIM alle Sprachen mit Katalog.
+ */
+export function laufzettelSprachen(regelwerk: string): Locale[] {
+  return angeboteneSprachen(regelwerk)
+    .map((s) => s.id)
+    .filter((s): s is Locale => teileSprache(s).length === 1 && isLocale(s))
+}
+
+/**
+ * Die Sprache der Laufzettel zum Stand und zur Sprache der Oberfläche (R15-01): die gewählte, wenn das Regelwerk sie
+ * anbietet ({@link laufzettelSprachen}); sonst – auch ohne Wahl – die der Oberfläche, wenn es sie anbietet, sonst die
+ * des Regelwerks. Eine gemerkte, nicht angebotene Wahl bleibt im Stand und gilt wieder, sobald das Regelwerk
+ * zurückwechselt (SPRACH_ANNAHMEN.wahlNurWennAngeboten). Rein: Die Oberfläche kommt als Wert herein.
+ */
+export function laufzettelSpracheFuer(stand: Pick<AppState, 'regelwerk'> & Partial<{ laufzettelSprache: LaufzettelSprache }>, oberflaeche: Locale): Locale {
+  const angeboten = laufzettelSprachen(stand.regelwerk)
+  const wahl = stand.laufzettelSprache
+  if (wahl !== undefined && wahl !== 'oberflaeche' && (angeboten as readonly string[]).includes(wahl)) return wahl as Locale
+  return angeboten.includes(oberflaeche) ? oberflaeche : regelwerkSprache(stand.regelwerk)
+}
+
+/** Die Sprache des Regelwerks: die aller Listen außer den Bögen, dem Aushang der Codes und den Laufzetteln, für diese die Vorgabe. */
 export function regelwerkSprache(regelwerk: string): Locale {
   return infoVon(regelwerk)?.listenSprache ?? 'de'
 }

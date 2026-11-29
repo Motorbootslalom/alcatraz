@@ -1,5 +1,6 @@
 import type { ClassId } from './starter'
 import type { Sprache } from './bogen'
+import type { SprachCode } from '../i18n/sprachen'
 
 // Einstellungen der Veranstaltung und ihrer Listen: Herkunft, Art der Veranstaltung, WKR-Einteilung und
 // -Sprachen, Besetzung je Klasse, Form der Laufzettel, Logos der Listen.
@@ -71,6 +72,15 @@ export type CoPiloten = Partial<Record<ClassId, CoPilotPaar>>
 export type CoPilotAusgleich = 'klasse' | 'alle'
 
 export type LaufzettelLayout = 'seite' | 'liste'
+
+/**
+ * Sprache der Laufzettel (R15-01, Nutzer 29.11.2026: „Die Laufzettel würde ich in der default die UI Sprache nehmen und
+ * ansonsten auswählbar.“, SPRACH_ANNAHMEN.laufzettelVorgabe): `oberflaeche` = die Sprache der Oberfläche, wenn das
+ * Regelwerk sie anbietet, sonst die des Regelwerks (unter der DM also immer Deutsch); sonst eine Einzelsprache des
+ * Regelwerks, nie ein Paar. Gespeichert wird jede Sprache aus SPRACH_CODES; ob sie gilt, sagt lib/listensprache.ts
+ * laufzettelSpracheFuer (sonst gilt die Vorgabe). Eine Einstellung: Sie reist in Sicherung und Vorlage mit.
+ */
+export type LaufzettelSprache = 'oberflaeche' | SprachCode
 
 /**
  * Wie die Klassen auf einem gemeinsamen WKR-Bogen stehen (Clubmeisterschaft, Wunsch des Nutzers vom 24.11.2026):

@@ -634,6 +634,70 @@ describe('Einstellungen: Sprache des Code-Aushangs (SP-01, Nutzer 28.11.2026)', 
   })
 })
 
+describe('Einstellungen: Sprache der Laufzettel (R15-01, Nutzer 29.11.2026)', () => {
+  let store: Store
+
+  beforeEach(() => {
+    localStorage.clear()
+    setLocale('de')
+    store = createStore()
+  })
+  afterEach(() => setLocale('de'))
+
+  const feld = (wrapper: ReturnType<typeof settings>) => wrapper.find('select[data-feld="laufzettel-sprache"]')
+  const wahlen = (wrapper: ReturnType<typeof settings>) => feld(wrapper).findAll('option').map((o) => [o.attributes('value'), o.text()])
+
+  it('nur unter einem Regelwerk mit mehr als einer Sprache – unter der DM nie', async () => {
+    const wrapper = settings(store)
+    expect(feld(wrapper).exists()).toBe(false)
+    store.dispatch({ type: 'SET_REGELWERK', regelwerk: 'uim-2026' })
+    await nextTick()
+    expect(feld(wrapper).exists()).toBe(true)
+    expect(wrapper.find(`label[for="${feld(wrapper).attributes('id')}"]`).text()).toBe('Sprache der Laufzettel')
+    store.dispatch({ type: 'SET_REGELWERK', regelwerk: 'dm-2026' })
+    await nextTick()
+    expect(feld(wrapper).exists()).toBe(false)
+    wrapper.unmount()
+  })
+
+  it('zur Wahl: „wie die Oberfläche“ (mit dem, was sie ergibt), dann jede Einzelsprache des Regelwerks – keine Paare', async () => {
+    store.dispatch({ type: 'SET_REGELWERK', regelwerk: 'uim-2026' })
+    const wrapper = settings(store)
+    // Aus LOCALES gerechnet (das Regelwerk bietet jede Sprache mit Katalog an, regelwerke.test.ts), auch Englisch.
+    const name = (id: string) => SPRACHDATEN[id as keyof typeof SPRACHDATEN].endonym
+    expect(wahlen(wrapper)).toEqual([['oberflaeche', 'wie die Oberfläche (Deutsch)'], ...LOCALES.map((l) => [l.id, name(l.id)])])
+    expect(wahlen(wrapper).map(([id]) => id)).toEqual(expect.arrayContaining(['de', 'en', 'cs', 'ar']))
+    expect(wahlen(wrapper).some(([id]) => id!.includes('+'))).toBe(false)
+    // Unter englischer Oberfläche nennt die Vorgabe Englisch; die Eigennamen bleiben.
+    setLocale('en')
+    await nextTick()
+    expect(wahlen(wrapper)[0]).toEqual(['oberflaeche', 'as the interface (English)'])
+    expect(wahlen(wrapper)).toContainEqual(['cs', 'Čeština'])
+    wrapper.unmount()
+  })
+
+  it('setzt den Stand; die Wahl übersteht einen Abstecher zur DM und reist in der Vorlage mit', async () => {
+    store.dispatch({ type: 'SET_REGELWERK', regelwerk: 'uim-2026' })
+    const wrapper = settings(store)
+    const wahl = () => (feld(wrapper).element as HTMLSelectElement).value
+    expect(wahl()).toBe('oberflaeche')
+    await feld(wrapper).setValue('cs')
+    expect([store.state.value.laufzettelSprache, wahl()]).toEqual(['cs', 'cs'])
+    await feld(wrapper).setValue('oberflaeche')
+    expect(store.state.value.laufzettelSprache).toBe('oberflaeche')
+    // Unter der DM gilt sie nicht (reducer.test.ts), der Stand behält sie – zurück bei der UIM steht sie wieder da.
+    store.dispatch({ type: 'SET_LAUFZETTEL_SPRACHE', sprache: 'ar' })
+    store.dispatch({ type: 'SET_REGELWERK', regelwerk: 'dm-2026' })
+    store.dispatch({ type: 'SET_REGELWERK', regelwerk: 'uim-2026' })
+    await nextTick()
+    expect([store.state.value.laufzettelSprache, wahl()]).toEqual(['ar', 'ar'])
+    // Die Wahl reist in der Vorlage mit (eine Einstellung, keine Personendaten).
+    const vorlage = makeFile('vorlage', store.state.value, '2026-11-29T00:00:00.000Z')
+    expect(vorlage.kind === 'vorlage' && vorlage.settings.laufzettelSprache).toBe('ar')
+    wrapper.unmount()
+  })
+})
+
 describe('Einstellungen: Streichläufe „nach Regel“ je Regelwerk', () => {
   let store: Store
 

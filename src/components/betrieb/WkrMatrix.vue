@@ -8,7 +8,7 @@ import { adresse } from '../../lib/router'
 import { useUhr } from '../../lib/uhr'
 import { listenFelder, werteVon } from '../../lib/eingaben'
 import { liesRef } from '../../betrieb/folge'
-import { erfassungsLage, tischLage, type Ampel, type ListenGeraet, type ListenLage, type Zelle } from '../../wkr/lage'
+import { erfassungsLage, tischLage, type Ampel, type ListenGeraet, type ListenLage, type MatrixStart, type Zelle } from '../../wkr/lage'
 import { liesListe, startAufListe } from '../../wkr/liste'
 import { WKR_ANNAHMEN } from '../../wkr/annahmen'
 import { useGeraeteHost } from '../../geraete/host'
@@ -61,6 +61,16 @@ const punkt = computed(() => {
   const b = gewaehlt.value
   return p && b ? punktVon(b, p) : null
 })
+/**
+ * Titel einer Gast-Spalte (verspäteter Starter, WKR_ANNAHMEN.verspaetetInDerMatrix): ihr eigener Lauf – sonst stünde
+ * „102“ zweimal ohne Unterschied da (Lauf 2 an seinem Platz, Lauf 1 am Ende).
+ */
+function gastTitel(s: MatrixStart): string | undefined {
+  const b = gewaehlt.value
+  if (!b || !s.punkt || s.punkt === lage.value?.punkt) return undefined
+  const p = punktVon(b, s.punkt)
+  return p ? punktText(p) : undefined
+}
 /** Startnummer(n) im Boot – wenn der Start eine Spalte ist. */
 const imBoot = computed(() => {
   const key = gewaehlt.value?.aktuell?.key
@@ -194,7 +204,7 @@ function zumEingang(): void {
                 class="wkr-start"
                 :class="{ vorab: s.vorab, aktuell: s.key === gewaehlt?.aktuell?.key }"
                 :data-start="s.key"
-                :title="s.vorab ? t('betrieb.wkr.spalte.vorab') : undefined"
+                :title="s.vorab ? t('betrieb.wkr.spalte.vorab') : gastTitel(s)"
               >
                 {{ s.nummern.join('/') }}
               </th>
