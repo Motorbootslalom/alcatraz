@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { emptyState, reducer } from './reducer'
 import { normalisiereSprachen } from '../lib/einteilung'
-import { wkrSpracheFuer } from '../lib/listensprache'
+import { codesSpracheFuer, wkrSpracheFuer } from '../lib/listensprache'
 import type { ClassId, Starter } from '../types'
 import { testLogo, testSvgLogo } from '../testHilfen'
 
@@ -424,6 +424,21 @@ describe('Listenoptionen: Seitenaufteilung, Bojen-Seiten, Sprache', () => {
     expect(wkrSpracheFuer(cs, 'par_1', 'steg')).toBe('de')
     expect(wkrSpracheFuer(setze(zellen('par_1', 'steg'), 'cs+en' as never), 'par_1', 'steg')).toBe('de')
     expect(setze(zellen('par_1', 'steg'), 'cs+de' as never).wkrSprachen).toEqual({})
+  })
+
+  it('Sprache des Code-Aushangs (SP-01, 28.11.2026): jede Sprache und jedes Paar „X + English“; Unbrauchbares ändert nichts', () => {
+    const setze = (sprache: string, von = emptyState()) => reducer(von, { type: 'SET_CODES_SPRACHE', sprache: sprache as never })
+    expect(emptyState().codesSprache).toBe('regelwerk')
+    for (const sprache of ['cs', 'cs+en', 'ar+en', 'de', 'regelwerk']) expect(setze(sprache, setze('ar')).codesSprache).toBe(sprache)
+    // Unverändert = derselbe Stand; Unbekanntes (keine Sprache, zwei Landessprachen, Englisch zuerst) ebenso.
+    const cs = setze('cs+en')
+    expect(setze('cs+en', cs)).toBe(cs)
+    for (const unbrauchbar of ['fr', 'cs+de', 'en+cs', '', 'Regelwerk']) expect(setze(unbrauchbar, cs), unbrauchbar).toBe(cs)
+    // Gespeichert wird jede Sprache, die es gibt – unter der DM gilt sie nicht (lib/listensprache.ts codesSpracheFuer).
+    const dm = reducer(cs, { type: 'SET_REGELWERK', regelwerk: 'dm-2026' })
+    expect(dm.codesSprache).toBe('cs+en')
+    expect(codesSpracheFuer(dm)).toBe('de')
+    expect(codesSpracheFuer(reducer(dm, { type: 'SET_REGELWERK', regelwerk: 'uim-2026' }))).toBe('cs+en')
   })
 
   it('Sprache der Bögen folgt den Parcours: Schnellauswahl hängt um, ein entfernter Parcours nimmt seine mit', () => {

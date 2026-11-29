@@ -17,7 +17,9 @@ bestätigen“):
   config/sprache.ts und config/validate.ts; seit Scheibe A7 `maskeAufDemGeraet` (A-16, WKR-Gerät nach Weg B, im
   Einzelnen wkr/annahmen.ts SG1–SG6) und `uebungInGeraetesprache` (A-21, wkr/uebung.ts uebungsRegelwerk); seit Scheibe
   A8 `stilDerUebersetzung` (A-22, was unübersetzt bleibt → pruefung.ts) und `silbentrennungMitLang` (A-23) – damit
-  stehen A-1 … A-24 alle da; seit Scheibe A9 RTL1–RTL10, unten „Schreibrichtung“). Hier steht eine Sprache schon, bevor
+  stehen A-1 … A-24 alle da; seit Scheibe A9 RTL1–RTL10, unten „Schreibrichtung“; seit Scheibe B2 `codesAushangVorgabe`
+  (SP-01: Aushang der Codes in einer Landessprache wählbar, Nutzer 28.11.2026 – liest state/reducer/listen.ts und
+  emptyState; Texte listopt.codes.sprache* in listenoptionen.ts)). Hier steht eine Sprache schon, bevor
   es ihren Katalog gibt. Seit Scheibe A9 (28.11.2026) auch: richtungVon(sprache) (Paar → erster Teil, die EINE Quelle
   für `dir`), mitRtlTeil, BIDI_ISOLIERT/bidiIsoliert (FSI … PDI), wertImText(sprache, wert) (ein Code/eine Zeit im
   Satz: rtl isoliert, sonst unverändert – RTL9), RICHTUNGS_MARKE/zeileInRichtung(sprache, zeile) (LRM/RLM vor einer

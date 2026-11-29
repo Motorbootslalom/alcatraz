@@ -36,7 +36,8 @@ Modulstart zusammengeführt und über die reine, memoisierte `configFor()` aufge
   i18n-Schlüsseln `bogen.*`, Rundennamen über rundenName/parallel.round.* – A-11; alle über `paar(sprache, text,
   trenner)`: hat das Paar einen Teil von rechts nach links („ar+en“), steht jeder Teil in Bidi-Isolierung FSI … PDI –
   Scheibe A9, SPRACH_ANNAHMEN RTL4; jedes andere Paar Zeichen für Zeichen wie vorher, Test sprache.test.ts
-  „Gleichstand“; wertAnhaengen(text, wert) hängt einen Wert in den letzten isolierten Teil – RTL9), `pokal.ts` (pokalRegeln, pokalWert).
+  „Gleichstand“; uebersetztBlock bei einem Teil von rechts nach links („ar“, „ar+en“) dagegen zeilenweise mit der
+  Marke der Richtung ihrer Quelle statt Isolierung – Hinweise des Code-Aushangs, RTL10, Scheibe B2; wertAnhaengen(text, wert) hängt einen Wert in den letzten isolierten Teil – RTL9), `pokal.ts` (pokalRegeln, pokalWert).
 
 ## Abläufe
 

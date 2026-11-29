@@ -4,7 +4,7 @@ import { nextTick } from 'vue'
 import SettingsView from './SettingsView.vue'
 import { downloadText, makeFile } from '../persistenz/backup'
 import { createStore, storeKey, type Store } from '../state/store'
-import { setLocale, SPRACHDATEN } from '../i18n'
+import { isLocale, LOCALES, setLocale, SPRACHDATEN } from '../i18n'
 import { configFor } from '../config/konfig'
 import type { RawAufbau } from '../config/schema'
 import { LogoFehler, verkleinereLogo } from '../lib/logoBild'
@@ -558,6 +558,78 @@ describe('Einstellungen: Wettkampfrichter-Listen', () => {
     store.dispatch({ type: 'SET_WKR_LEERZEILEN', anzahl: 5 })
     const vorlage = makeFile('vorlage', store.state.value, '2026-11-13T00:00:00.000Z')
     expect(vorlage.kind === 'vorlage' && vorlage.settings).toMatchObject({ wkrRueckseite: true, wkrLeerzeilen: 5 })
+    wrapper.unmount()
+  })
+})
+
+describe('Einstellungen: Sprache des Code-Aushangs (SP-01, Nutzer 28.11.2026)', () => {
+  let store: Store
+
+  beforeEach(() => {
+    localStorage.clear()
+    setLocale('de')
+    store = createStore()
+  })
+  afterEach(() => setLocale('de'))
+
+  const feld = (wrapper: ReturnType<typeof settings>) => wrapper.find('select[data-feld="codes-sprache"]')
+  const wahlen = (wrapper: ReturnType<typeof settings>) => feld(wrapper).findAll('option').map((o) => [o.attributes('value'), o.text()])
+
+  it('nur unter einem Regelwerk mit mehr als einer Sprache – unter der DM nie', async () => {
+    const wrapper = settings(store)
+    expect(feld(wrapper).exists()).toBe(false)
+    store.dispatch({ type: 'SET_REGELWERK', regelwerk: 'uim-2026' })
+    await nextTick()
+    expect(feld(wrapper).exists()).toBe(true)
+    expect(wrapper.find(`label[for="${feld(wrapper).attributes('id')}"]`).text()).toBe('Sprache des Code-Aushangs')
+    store.dispatch({ type: 'SET_REGELWERK', regelwerk: 'dm-2026' })
+    await nextTick()
+    expect(feld(wrapper).exists()).toBe(false)
+    wrapper.unmount()
+  })
+
+  it('zur Wahl: „wie das Regelwerk“, dann je Landessprache „L + English“ und „L“ allein – mit Eigennamen', async () => {
+    store.dispatch({ type: 'SET_REGELWERK', regelwerk: 'uim-2026' })
+    const wrapper = settings(store)
+    // Aus LOCALES gerechnet (das Regelwerk bietet jede Sprache mit Katalog an, regelwerke.test.ts): Kommt beim Eintragen
+    // eine Sprache dazu, wächst die Liste von selbst.
+    const landessprachen = LOCALES.map((l) => l.id).filter((id) => id !== 'en')
+    const name = (id: string) => SPRACHDATEN[id as keyof typeof SPRACHDATEN].endonym
+    expect(wahlen(wrapper)).toEqual([
+      ['regelwerk', 'wie das Regelwerk (English)'],
+      ...landessprachen.flatMap((l) => [
+        [`${l}+en`, `${name(l)} + English`],
+        [l, name(l)],
+      ]),
+    ])
+    // Seit Scheibe B1 mindestens Deutsch, Tschechisch und Arabisch, je allein und mit Englisch.
+    expect(wahlen(wrapper).map(([id]) => id)).toEqual(expect.arrayContaining(['de+en', 'de', 'cs+en', 'cs', 'ar+en', 'ar']))
+    expect(wahlen(wrapper)).toContainEqual(['ar+en', 'العربية + English'])
+    // Die Namen der Sprachen bleiben Eigennamen – auch unter englischer Oberfläche; nur „wie das Regelwerk“ wechselt.
+    setLocale('en')
+    await nextTick()
+    expect(wahlen(wrapper)[0]).toEqual(['regelwerk', 'as the rulebook (English)'])
+    expect(wahlen(wrapper)).toContainEqual(['cs+en', 'Čeština + English'])
+    wrapper.unmount()
+  })
+
+  it('setzt den Stand; eine gemerkte Sprache, die das Regelwerk nicht anbietet, zeigt „wie das Regelwerk“', async () => {
+    store.dispatch({ type: 'SET_REGELWERK', regelwerk: 'uim-2026' })
+    const wrapper = settings(store)
+    const wahl = () => (feld(wrapper).element as HTMLSelectElement).value
+    expect(wahl()).toBe('regelwerk')
+    await feld(wrapper).setValue('cs+en')
+    expect([store.state.value.codesSprache, wahl()]).toEqual(['cs+en', 'cs+en'])
+    await feld(wrapper).setValue('regelwerk')
+    expect(store.state.value.codesSprache).toBe('regelwerk')
+    // „ga“ gibt es als Sprache, das Regelwerk bietet es (noch) nicht an: gespeichert, aber nicht wirksam.
+    store.dispatch({ type: 'SET_CODES_SPRACHE', sprache: 'ga' })
+    await nextTick()
+    expect([store.state.value.codesSprache, wahl()]).toEqual(['ga', isLocale('ga') ? 'ga' : 'regelwerk'])
+    // Die Wahl reist in der Vorlage mit (eine Einstellung, keine Personendaten).
+    store.dispatch({ type: 'SET_CODES_SPRACHE', sprache: 'ar' })
+    const vorlage = makeFile('vorlage', store.state.value, '2026-11-28T00:00:00.000Z')
+    expect(vorlage.kind === 'vorlage' && vorlage.settings.codesSprache).toBe('ar')
     wrapper.unmount()
   })
 })

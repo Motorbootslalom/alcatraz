@@ -30,6 +30,14 @@ export type Einteilung = Record<string, Record<string, string>>
  */
 export type WkrSprachen = Record<string, Record<string, Sprache>>
 
+/**
+ * Sprache des Aushangs der Codes (Nutzer 28.11.2026, SP-01, SPRACH_ANNAHMEN.codesAushangVorgabe): `regelwerk` = die
+ * Sprache des Regelwerks (DM deutsch, UIM englisch, wie bis dahin), sonst eine Landessprache allein oder als Paar
+ * „X + English“. Gespeichert wird jede Sprache, die es gibt; ob sie gilt, sagt lib/listensprache.ts codesSpracheFuer
+ * nach dem Regelwerk (sonst wieder dessen Sprache). Eine Einstellung: Sie reist in Sicherung und Vorlage mit.
+ */
+export type CodesSprache = 'regelwerk' | Sprache
+
 /** Eine Angabe je Klasse als freier Text (Boot); eine Klasse ohne Angabe fehlt. */
 export type Besetzung = Partial<Record<ClassId, string>>
 

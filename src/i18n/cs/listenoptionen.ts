@@ -21,7 +21,7 @@ export default {
   'wkr.languageAllSame': 'Jazyk všech archů: {language}.',
   'wkr.languageAllParallel': '„Všechny archy na …“ platí pro obě tabulky, i pro trať A a B.',
   // Sätze ohne Aufzählung genau zweier Sprachen (Plan Sprachen §1.5, 28.11.2026): Das Regelwerk kann mehr anbieten.
-  'wkr.languageNote': 'Vedle každého jména je jazyk jeho archu jako krátký kód, dvojjazyčně s „+EN“ (např. CS+EN): pro každý seznam a parkur, protože na každém parkuru sedí vlastní skupina, a pro všechny kategorie a jízdy. Výchozí je jazyk pravidel ({language}); všechny ostatní seznamy se vždy tisknou v něm.',
+  'wkr.languageNote': 'Vedle každého jména je jazyk jeho archu jako krátký kód, dvojjazyčně s „+EN“ (např. CS+EN): pro každý seznam a parkur, protože na každém parkuru sedí vlastní skupina, a pro všechny kategorie a jízdy. Výchozí je jazyk pravidel ({language}); ostatní seznamy se tisknou v něm – kromě vývěsky kódů, má-li v Nastavení → Seznamy vlastní jazyk.',
   'wkr.parallel.title': 'Paralelní slalom: trať A a B',
   'wkr.parallel.intro': 'Kdo v paralelním slalomu sedí u kterého archu – pro každou trať seznamy času, mola a parkuru. Jazyk archu je vedle jména, pro každou trať a seznam – odděleně od manévrování.',
 
@@ -56,9 +56,12 @@ export default {
   'listopt.origin': 'Příslušnost na seznamech jezdců',
   'listopt.note': 'Výsledkové listiny ukazují příslušnost jako zkratku, je-li zadána. Bez zkratky je uveden celý název.',
   'listopt.language': 'Jazyk seznamů',
-  'listopt.language.rule': 'Všechny seznamy se tisknou v jazyce pravidel {rulebook}: {language} – bez ohledu na jazyk rozhraní. To platí pro seznamy jezdců, seznamy vážení, seznam pro vstup na molo, výsledkové listiny, průvodky a vývěsku kódů.',
+  'listopt.language.rule': 'Všechny seznamy se tisknou v jazyce pravidel {rulebook}: {language} – bez ohledu na jazyk rozhraní. To platí pro seznamy jezdců, seznamy vážení, seznam pro vstup na molo, výsledkové listiny, průvodky a – pokud není zvoleno jinak – vývěsku kódů.',
   'listopt.language.sheets': 'U archů rozhodčích lze jazyk zvolit pro každý arch a parkur – kterýkoli jazyk pravidel, i dvojjazyčně s angličtinou:',
   'listopt.language.sheetsFixed': 'I archy rozhodčích se tisknou v tomto jazyce: pravidla mají své texty jen v něm.',
+  'listopt.codes.sprache': 'Jazyk vývěsky kódů',
+  'listopt.codes.sprache.regelwerk': 'podle pravidel ({language})',
+  'listopt.codes.sprache.hint': 'Vývěska kódů visí u mola pro jezdce a rozhodčí – volitelně v národním jazyce, samostatně nebo s angličtinou, a stejně tak ve sborníku výsledků. Výsledkové listiny, seznamy jezdců a seznamy hmotností zůstávají v jazyce pravidel.',
   'listopt.runsheet': 'Podoba průvodek',
   'listopt.runsheet.seite': 'jeden řádek na stránku (políčko vpředu)',
   'listopt.runsheet.liste': 'jeden řádek na arch (políčka vedle sebe)',

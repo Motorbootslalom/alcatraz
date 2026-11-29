@@ -20,7 +20,7 @@ export default {
   'wkr.languageAllApply': 'Apply',
   'wkr.languageAllSame': 'All sheets are in {language}.',
   'wkr.languageAllParallel': '“Set all to …” applies to both tables, including racecourse A and B.',
-  'wkr.languageNote': 'Next to each name is the language of its sheet as a short code, bilingual with “+EN” (such as DE+EN): per list and course, because a separate group sits on each course, and for all classes and attempts. The default is the language of the rulebook ({language}); all other lists are always printed in it.',
+  'wkr.languageNote': 'Next to each name is the language of its sheet as a short code, bilingual with “+EN” (such as DE+EN): per list and course, because a separate group sits on each course, and for all classes and attempts. The default is the language of the rulebook ({language}); the other lists are printed in it – except the code notice when it has a language of its own under Settings → Lists.',
   'wkr.parallel.title': 'Parallel slalom: racecourse A and B',
   'wkr.parallel.intro': 'Who sits at which sheet in the parallel slalom – time, pontoon and course per racecourse. The language of the sheet is next to the name, per racecourse and list – separate from the manoeuvring.',
 
@@ -54,9 +54,13 @@ export default {
   'listopt.origin': 'Origin on lists of drivers',
   'listopt.note': 'Results show the origin as an abbreviation where one is set. Without one, the full name is shown.',
   'listopt.language': 'Language of the lists',
-  'listopt.language.rule': 'All lists are printed in the language of the rulebook {rulebook}: {language} – whatever the language of the interface. This applies to lists of drivers, weight lists, the pontoon entry list, results, checklists and the code notice.',
+  'listopt.language.rule': 'All lists are printed in the language of the rulebook {rulebook}: {language} – whatever the language of the interface. This applies to lists of drivers, weight lists, the pontoon entry list, results, checklists and – unless chosen otherwise – the code notice.',
   'listopt.language.sheets': 'For the race officials\' sheets the language can be chosen per sheet and course – any language of the rulebook, also bilingual with English:',
   'listopt.language.sheetsFixed': 'The race officials\' sheets are printed in this language too: the rulebook has its texts only in this language.',
+  // Sprache des Aushangs der Codes (SP-01, Nutzer 28.11.2026); „code notice“ wie lists.kind.codes.
+  'listopt.codes.sprache': 'Language of the code notice',
+  'listopt.codes.sprache.regelwerk': 'as the rulebook ({language})',
+  'listopt.codes.sprache.hint': 'The code notice hangs at the pontoon for drivers and race officials – optionally in a national language, alone or with English, and the same in the results booklet. Results, lists of drivers and weight lists stay in the language of the rulebook.',
   'listopt.runsheet': 'Layout of the checklists',
   'listopt.runsheet.seite': 'one line per page (box in front)',
   'listopt.runsheet.liste': 'one line per sheet (boxes side by side)',

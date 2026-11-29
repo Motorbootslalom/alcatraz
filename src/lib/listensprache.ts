@@ -2,9 +2,9 @@ import { computed, type ComputedRef } from 'vue'
 import { isLocale, SPRACH_ANNAHMEN, SPRACH_CODES, texteIn, type Locale, type SprachCode } from '../i18n'
 import { useStore } from '../state/store'
 import { REGELWERK_INFOS, resolveRegelwerkId } from '../config/konfig'
-import { bietetSprache, sprachenFuer, type SprachEintrag } from '../config/sprache'
+import { bietetSprache, sprachenFuer, teileSprache, type SprachEintrag } from '../config/sprache'
 import type { KuerzelNorm } from '../domain/kuerzel'
-import type { AppState, Sprache } from '../types'
+import type { AppState, CodesSprache, Sprache } from '../types'
 
 // Die Sprache der gedruckten Listen – an EINER Stelle. Wer die Listensprache braucht, fragt
 // hier und nicht `locale`: Die Sprache der Oberfläche gehört zum Gerät, die der Listen zur
@@ -12,11 +12,14 @@ import type { AppState, Sprache } from '../types'
 //
 // Es gibt zwei Arten von Listen, und für jede eine Antwort:
 //
-// - Alle Listen außer den Wettkampfrichter-Bögen (Starter-, Gewichts-, Vorsteg- und
-//   Wertungslisten, Laufzettel, Aushang der Codes) stehen in der Sprache des Regelwerks:
-//   DM deutsch, UIM englisch. Der Aushang gehört zur Ausschreibung – er darf nicht davon
-//   abhängen, in welcher Sprache gerade jemand das Programm bedient. Die Sprache steht im
-//   YAML des Regelwerks (`listenSprache`), nicht hier: `regelwerkSprache`, `listenLocale`.
+// - Alle Listen außer den Wettkampfrichter-Bögen und dem Aushang der Codes (Starter-, Gewichts-,
+//   Vorsteg- und Wertungslisten, Laufzettel) stehen in der Sprache des Regelwerks: DM deutsch,
+//   UIM englisch. Ein Aushang gehört zur Ausschreibung – er darf nicht davon abhängen, in welcher
+//   Sprache gerade jemand das Programm bedient. Die Sprache steht im YAML des Regelwerks
+//   (`listenSprache`), nicht hier: `regelwerkSprache`, `listenLocale`.
+// - Der Aushang der Codes hat EINE Sprache für die Veranstaltung (`codesSprache` im Stand, Nutzer
+//   28.11.2026, SP-01): ohne Wahl die des Regelwerks, sonst eine Landessprache allein oder mit
+//   Englisch – er hängt am Steg, wo Fahrer und Wettkampfrichter ihn lesen: `codesSpracheFuer`.
 // - Die Wettkampfrichter-Bögen haben ihre Sprache je Parcours und Liste (`wkrSprachen` im
 //   Stand, gebaut wie die WKR-Einteilung): Am Steg sitzt, wer da ist – die eine Position braucht
 //   den Bogen in der Sprache des Regelwerks, die andere in ihrer Landessprache, eine dritte
@@ -71,7 +74,33 @@ export function tafelSprachen(regelwerk: string): readonly Locale[] {
   return SPRACH_CODES.filter(gilt).filter(isLocale)
 }
 
-/** Die Sprache des Regelwerks: die aller Listen außer den Bögen, für diese die Vorgabe. */
+/**
+ * Die Wahlen der Sprache des Code-Aushangs unter einem Regelwerk außer „wie das Regelwerk“ (SP-01, Nutzer 28.11.2026:
+ * „Also Englisch + Landesprache und nur in Landesprachen.“): je Landessprache L, die das Regelwerk anbietet (jede
+ * Einzelsprache außer der zweiten jedes Paars, SPRACH_ANNAHMEN.paareMit – also auch Deutsch), zuerst „L + English“, dann
+ * „L“ allein, in der Folge der Sprachwahl; nur was das Regelwerk anbietet und nicht schon seine eigene Sprache ist (die
+ * steht als „wie das Regelwerk“ vorn). Unter der DM keine, unter UIM seit Scheibe B1 de+en, de, cs+en, cs, ar+en, ar.
+ */
+export function codesSprachen(regelwerk: string): Sprache[] {
+  const angeboten = angeboteneSprachen(regelwerk).map((s) => s.id)
+  const vorgabe = regelwerkSprache(regelwerk)
+  const landessprachen = angeboten.filter((s) => teileSprache(s).length === 1 && s !== SPRACH_ANNAHMEN.paareMit)
+  return landessprachen
+    .flatMap((l): Sprache[] => [`${l}+${SPRACH_ANNAHMEN.paareMit}` as Sprache, l])
+    .filter((s) => angeboten.includes(s) && s !== vorgabe)
+}
+
+/**
+ * Die Sprache des Aushangs der Codes zum Stand (SP-01): die gewählte, wenn das Regelwerk sie anbietet
+ * ({@link codesSprachen}), sonst – auch ohne Wahl – die des Regelwerks. Eine gemerkte, nicht angebotene Wahl bleibt im
+ * Stand und gilt wieder, sobald das Regelwerk zurückwechselt (SPRACH_ANNAHMEN.wahlNurWennAngeboten).
+ */
+export function codesSpracheFuer(stand: Pick<AppState, 'regelwerk'> & Partial<{ codesSprache: CodesSprache }>): Sprache {
+  const wahl = stand.codesSprache
+  return wahl !== undefined && wahl !== 'regelwerk' && codesSprachen(stand.regelwerk).includes(wahl) ? wahl : regelwerkSprache(stand.regelwerk)
+}
+
+/** Die Sprache des Regelwerks: die aller Listen außer den Bögen und dem Aushang der Codes, für diese die Vorgabe. */
 export function regelwerkSprache(regelwerk: string): Locale {
   return infoVon(regelwerk)?.listenSprache ?? 'de'
 }

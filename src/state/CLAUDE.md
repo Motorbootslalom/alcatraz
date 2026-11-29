@@ -115,7 +115,10 @@
   lib/listensprache.ts wkrSpracheFuer nach dem Regelwerk (SPRACH_ANNAHMEN.wahlNurWennAngeboten, Scheibe A6, 28.11.2026);
   migrate alteWkrSprachen übernimmt die alte eine Sprache nur, wenn das Regelwerk sie anbietet (waehlbar/bietetAn).
   Ebenso `anzeige.sprache`: normalisiereAnzeige nimmt jede aus SPRACH_CODES, betrieb/sicht.ts anzeigeSprache fällt
-  zurück (SP-06, A-17).
+  zurück (SP-06, A-17). Ebenso `codesSprache` (Sprache des Code-Aushangs, SP-01, 28.11.2026): SET_CODES_SPRACHE und
+  migrate nehmen `regelwerk` und jede Sprache/jedes Paar (reducer/listen.ts codesSpracheGueltig; Unbrauchbares: die
+  Action ändert nichts, migrate → `regelwerk`), lib/listensprache.ts codesSpracheFuer fällt zurück; reine Einstellung,
+  reist in Sicherung und Vorlage über `...settings`.
 - Beispieldaten-Actions (FILL_BEISPIELWERTE, FILL_BEISPIEL_BESETZUNG, FILL_BEISPIELGEWICHTE, FILL_BEISPIEL_BOOTE,
   FILL_BEISPIEL_CO_PILOTEN) bringen nur die `saat`; was gefüllt wird, rechnet der Reducer aus dem Stand (konfigVon,
   lib/besetzung.ts besetzungsKlassen/coPilotKlassen). Die Rückfrage vor dem Ersetzen stellt die Oberfläche

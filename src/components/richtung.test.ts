@@ -105,6 +105,8 @@ const NIE_GESPIEGELT: { datei: string; was: string; ist: (k: Knoten) => boolean 
   { datei: 'components/QrCode.vue', was: 'QR-Code', ist: (k) => hatKlasse(k, 'qr-code') },
   { datei: 'components/BlickErklaerung.vue', was: 'Zeichnung zum Blick auf den Parcours', ist: (k) => hatKlasse(k, 'blick-erklaerung') },
   { datei: 'components/ZuordnungImBild.vue', was: 'Zeichnung im Aufbau-Assistenten', ist: (k) => hatKlasse(k, 'zib-bild') },
+  // Seit der Sprache des Code-Aushangs (SP-01, 28.11.2026) kann der Aushang arabisch stehen – die Codes bleiben ltr.
+  { datei: 'components/CodesAushang.vue', was: 'Codes im Aushang', ist: (k) => hatKlasse(k, 'lg-code') },
 ]
 
 /** Wo `dir` innerhalb eines `dir="ltr"` (oder an der Wurzel) wieder der Sprache folgt – gebunden, nicht fest. */
@@ -118,6 +120,7 @@ const NACH_DER_SPRACHE: { datei: string; was: string; ist: (k: Knoten) => boolea
   // Gedruckt ohne ListenDokument: ohne eigenes dir erbten sie die Richtung der Oberfläche.
   { datei: 'components/LaufzettelBlatt.vue', was: 'Laufzettel', ist: (k) => hatKlasse(k, 'laufzettel') },
   { datei: 'components/CodesAushang.vue', was: 'Aushang der Codes', ist: (k) => hatKlasse(k, 'lg-blatt') },
+  { datei: 'components/CodesAushang.vue', was: 'Quelle des Aushangs (letzter Teil der Sprache)', ist: (k) => hatKlasse(k, 'lg-quelle') },
   { datei: 'components/anzeige/AnzeigeTafel.vue', was: 'Tafel', ist: (k) => hatKlasse(k, 'anzeige') },
   { datei: 'components/anzeige/AnzeigeBereich.vue', was: 'eine Bahn im Paar', ist: (k) => hatKlasse(k, 'anzeige-bahn') },
   { datei: 'components/zuschauer/ZuschauerListe.vue', was: 'Zuschauerliste', ist: (k) => hatKlasse(k, 'zuschauer-liste') },
@@ -365,6 +368,13 @@ describe('Hinweise der Legende auf einem Bogen von rechts nach links (RTL10)', (
     const regel = css.match(/\.bl-note:dir\(rtl\),\s*\.bl-note--2:dir\(rtl\) > div \{([^}]*)\}/)
     expect(regel?.[1]).toMatch(/unicode-bidi:\s*plaintext/)
     // Ohne :dir(rtl) nirgends – Bögen von links nach rechts bleiben, wie sie waren.
+    expect(css.match(/unicode-bidi:\s*plaintext/g)).toHaveLength(1)
+  })
+
+  it('styles/aushang.css ebenso für die Hinweise des Code-Aushangs (SP-01, 28.11.2026) – nur unter rtl', () => {
+    const css = readFileSync(join(SRC, 'styles/aushang.css'), 'utf8')
+    const regel = css.match(/\.lg-hinweis:dir\(rtl\),\s*\.lg-hinweise:dir\(rtl\) > li \{([^}]*)\}/)
+    expect(regel?.[1]).toMatch(/unicode-bidi:\s*plaintext/)
     expect(css.match(/unicode-bidi:\s*plaintext/g)).toHaveLength(1)
   })
 })

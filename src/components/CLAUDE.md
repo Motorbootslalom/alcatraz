@@ -28,7 +28,10 @@ Logik in src/lib (CLAUDE.md dort), Zustand nur per dispatch (Actions: src/state/
   darunter `<small data-rolle="ersatz">` + Ersatz, `data-co-pilot`, Ausgleichsgewicht `.co-pilot-ag` „(+3,5 kg)“ – R11-07,
   26.11.2026), TeamListen (Pkt. 3.7; Zelle `data-spalte="co-driver"` mit `.co-pilot-zeile` je Rolle, Ersatz mit
   `<small data-rolle="ersatz">`, fit-Klasse je Zeile ohne Vorsilbe gemessen – Prüfbefund 27.11.2026, app.css),
-  CodesAushang, ParallelStartlisten (über ListenDokument), DruckdateiListen. Laufzettel: LaufzettelListen (Seitenzahlen
+  CodesAushang (Sprache des Aushangs seit 28.11.2026 über lib/konfig.ts useCodesKonfig = AppState.codesSprache, SP-01;
+  zweisprachig je Code „Landessprache / English“ aus der Konfiguration; `data-sprache`, `dir` nach der Sprache, `.lg-code`
+  fest ltr, `.lg-quelle` nach ihrem Teil; in der Druckdatei derselbe Aushang), ParallelStartlisten (über ListenDokument),
+  DruckdateiListen. Laufzettel: LaufzettelListen (Seitenzahlen
   aus unsichtbaren BogenBlatt-Instanzen), LaufzettelBlatt, ParallelLaufzettel (Zettel A und B), ParallelMessung.
 - Erfassung `erfassung/`: ErfassungTabelle (dispatch SET_EINGABEN; Bojenzellen über sanitizeBuoy je Taste, ab fünf
   Zeichen `.erf-feld--boje-lang` 72 px („5, J, D“, R7-14 22.11.2026); AppDialog vor dem Löschen eines verdeckten X am
@@ -427,7 +430,8 @@ Logik in src/lib (CLAUDE.md dort), Zustand nur per dispatch (Actions: src/state/
   `sicht.sprache`, WkrGeraet und jede `.wkr-spalte` die Maskensprache, ListenDokument je Seite und BogenSeite/
   BogenRueckseite je Blatt die Listensprache (Kopf- und Fußzelle und die Zwischenüberschrift `bt-zwischen` des Bogens
   wieder nach ihr), LaufzettelBlatt und CodesAushang nach IHRER Sprache (ohne eigenes `dir` erbten sie die der
-  Oberfläche). Was am Parcours hängt oder Zahlen zeigt, trägt FEST `dir="ltr"` mit Kommentar: Bogen-Tabelle, BogenBild,
+  Oberfläche; CodesAushang seit Scheibe B2 auch arabisch: Codes `.lg-code` fest ltr, Hinweise zeilenweise RTL10 über
+  styles/aushang.css). Was am Parcours hängt oder Zahlen zeigt, trägt FEST `dir="ltr"` mit Kommentar: Bogen-Tabelle, BogenBild,
   ErfassungTabelle samt Rollrahmen `.erf-rahmen`, ZeitZelle, WkrTabelle samt `.wkr-tabelle-rahmen` (ein Rollrahmen von
   rechts nach links begänne am Ende der Tabelle), WkrBojen, WkrWegUmschalter, in WkrDisqOrt jede `.wkr-bojen-zeile`
   (Prüfbefund 28.11.2026; Überschrift, Satz und „Keine Boje“ in der Maskensprache; jedes Raster mit `gridColumn` aus

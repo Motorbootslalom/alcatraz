@@ -3,7 +3,7 @@ import { useStore } from '../state/store'
 import { locale } from '../i18n'
 import { configFor, type Konfig } from '../config/konfig'
 import type { AppState, Sprache } from '../types'
-import { useListenSprache, wkrSpracheAller, wkrSpracheFuer } from './listensprache'
+import { codesSpracheFuer, useListenSprache, wkrSpracheAller, wkrSpracheFuer } from './listensprache'
 
 /**
  * Die Konfiguration zum Stand der Veranstaltung: Regelwerk, eigene Aufbauten und Bezeichnung
@@ -11,10 +11,10 @@ import { useListenSprache, wkrSpracheAller, wkrSpracheFuer } from './listensprac
  * ein Wechsel des Regelwerks oder ein neuer eigener Aufbau wirkt von selbst überall, ohne
  * dass eine Ansicht etwas neu laden müsste.
  *
- * Die Sprache ist die des Regelwerks (lib/listensprache.ts): für Wertungslisten, Laufzettel,
- * den Aushang der Codes und die Namen der Listen in den Einstellungen und der WKR-Einteilung.
- * Nur die Wettkampfrichter-Bögen selbst haben ihre Sprache je Parcours und Liste – siehe
- * {@link useBogenKonfig}.
+ * Die Sprache ist die des Regelwerks (lib/listensprache.ts): für Wertungslisten, Laufzettel
+ * und die Namen der Listen in den Einstellungen und der WKR-Einteilung. Die Wettkampfrichter-Bögen
+ * haben ihre Sprache je Parcours und Liste – siehe {@link useBogenKonfig} –, der Aushang der Codes
+ * seine eigene ({@link useCodesKonfig}).
  *
  * `oberflaeche`: für die Erfassung. Sie ist Bedienung, gedruckt wird dort nichts – ihre
  * Spaltenköpfe stehen wie alles um sie herum in der Sprache der Oberfläche, soweit das
@@ -60,6 +60,18 @@ export function useBogenKonfig(): (typeId: string, parcoursId: string | undefine
 export function useAuswahlKonfig(): (typeId: string, parcoursIds: readonly string[]) => Konfig {
   const { state } = useStore()
   return (typeId, parcoursIds) => konfigIn(state.value, wkrSpracheAller(state.value, parcoursIds, typeId))
+}
+
+/**
+ * Die Konfiguration des Aushangs der Codes (SP-01, Nutzer 28.11.2026) – im Reiter „Listen“ und in der Druckdatei: wie
+ * {@link useKonfig}, aber in der Sprache, die für den Aushang gewählt ist (lib/listensprache.ts codesSpracheFuer: ohne
+ * Wahl die des Regelwerks, sonst eine Landessprache allein oder als Paar „X + English“). `sprache` ist die geltende –
+ * für die Schreibrichtung des Blatts.
+ */
+export function useCodesKonfig(): { sprache: ComputedRef<Sprache>; konfig: ComputedRef<Konfig> } {
+  const { state } = useStore()
+  const sprache = computed(() => codesSpracheFuer(state.value))
+  return { sprache, konfig: computed(() => konfigIn(state.value, sprache.value)) }
 }
 
 const konfigIn = (stand: Pick<AppState, 'regelwerk' | 'beschriftung' | 'eigeneAufbauten'>, sprache: Sprache) =>

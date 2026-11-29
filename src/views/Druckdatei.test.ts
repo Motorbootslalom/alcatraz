@@ -8,6 +8,7 @@ import { vergissAlles } from '../lib/merken'
 import { setLocale } from '../i18n'
 import type { ClassId, Starter } from '../types'
 import { logoFolge, setzeTestLogos } from '../testHilfen'
+import { pageHeightMm, printableHeightPx } from '../lib/paging'
 
 // Die Druckdatei: Starterliste, Mannschaftswertungen, Codes und Wertungslisten in einem Druck.
 // Alle Starter und Vereine sind erfunden.
@@ -282,6 +283,56 @@ describe('Druckdatei', () => {
     window.dispatchEvent(new Event('afterprint'))
     expect(print).toHaveBeenCalledTimes(1)
     wrapper.unmount()
+  })
+
+  it('Aushang der Codes in der Sprache des Aushangs (SP-01, 28.11.2026) – die übrigen Teile bleiben englisch', async () => {
+    store.dispatch({ type: 'SET_REGELWERK', regelwerk: 'uim-2026' })
+    store.dispatch({ type: 'SET_CODES_SPRACHE', sprache: 'cs+en' })
+    fahre(store, '1')
+    const wrapper = await druckdatei(store)
+    const codes = () => wrapper.find('.druckdatei-teil[data-teil="codes"] .lg-blatt')
+    expect(codes().attributes('data-sprache')).toBe('cs+en')
+    expect(dokumente(wrapper).find((d) => d.startsWith('codes:'))).toContain('codes: Legenda: penalizace a diskvalifikace / Legend: penalties and disqualifications')
+    expect(codes().find('[data-tabelle="disq"]').text()).toContain('Nestartoval / Did not start')
+    expect(dokumente(wrapper).find((d) => d.startsWith('starter:'))).toMatch(/^starter: List of drivers/)
+    // Arabisch mit Englisch: das Blatt von rechts nach links, die Codes von links nach rechts.
+    store.dispatch({ type: 'SET_CODES_SPRACHE', sprache: 'ar+en' })
+    await fertig(wrapper)
+    expect([codes().attributes('data-sprache'), codes().attributes('dir')]).toEqual(['ar+en', 'rtl'])
+    expect(codes().find('.lg-code').attributes('dir')).toBe('ltr')
+    wrapper.unmount()
+  })
+
+  it('doppelseitig: Der Aushang zählt seine Seiten aus der gemessenen Höhe – auch zweisprachig länger als ein Blatt', async () => {
+    // Der Aushang trägt keine Seitenzahl; der Browser bricht ihn zwischen den Zeilen um. Im Druck (Chromium, PDF,
+    // 28.11.2026) passt er auf ein A4-Blatt: DM, UIM englisch, cs, cs+en, ar, ar+en je eine Seite. Wird er länger, folgt
+    // ihm bei zwei Seiten keine leere Rückseite – hier mit der Höhe, die der Browser messen würde.
+    store.dispatch({ type: 'SET_REGELWERK', regelwerk: 'uim-2026' })
+    store.dispatch({ type: 'SET_CODES_SPRACHE', sprache: 'ar+en' })
+    fahre(store, '1')
+    let hoehe = 0
+    const echt = Element.prototype.getBoundingClientRect
+    const spion = vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function (this: Element) {
+      if (!this.classList.contains('sheet-section') || !this.closest('[data-teil="codes"]')) return echt.call(this)
+      return { x: 0, y: 0, top: 0, left: 0, width: 700, height: hoehe, right: 700, bottom: hoehe, toJSON: () => ({}) } as DOMRect
+    })
+    const seite = printableHeightPx(pageHeightMm('portrait'))
+    try {
+      for (const [blaetter, leer] of [
+        [0.9, true],
+        [1.4, false],
+      ] as const) {
+        hoehe = blaetter * seite
+        const wrapper = await druckdatei(store)
+        await wrapper.find('input[data-feld="doppelseitig"]').setValue(true)
+        await fertig(wrapper)
+        expect(teile(wrapper)[0]).toBe('codes')
+        expect(wrapper.find('.druckdatei-teil[data-teil="codes"] .leere-rueckseite').exists(), `${blaetter} Blatt`).toBe(leer)
+        wrapper.unmount()
+      }
+    } finally {
+      spion.mockRestore()
+    }
   })
 
   it('UIM: Die Blätter sind englisch; der Reiter heißt bei englischer Oberfläche „Results booklet“', async () => {

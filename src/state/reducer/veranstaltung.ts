@@ -12,6 +12,7 @@ import { anzeigeVorgabe, betriebLeer } from './betrieb'
 import { wkrLeer } from './wkr'
 import { istTag } from '../../lib/datum'
 import { AUSGLEICH_STUFE_VORGABE } from '../../domain/gewicht'
+import { SPRACH_ANNAHMEN } from '../../i18n/sprachen'
 
 export type VeranstaltungAenderung =
   | { type: 'SET_EVENT'; patch: Partial<Pick<AppState, 'eventName' | 'eventJahr' | 'laufCount'>> }
@@ -71,6 +72,8 @@ export function emptyState(): AppState {
     wkrTeilenAb: 0,
     beschriftung: DEFAULT_BESCHRIFTUNG,
     wkrSprachen: {},
+    // Der Aushang der Codes in der Sprache des Regelwerks, wie bis zum 28.11.2026 (SP-01).
+    codesSprache: SPRACH_ANNAHMEN.codesAushangVorgabe,
     tor5MitParcours: false,
     zusatzListen: {},
     laufzettelLayout: 'seite',

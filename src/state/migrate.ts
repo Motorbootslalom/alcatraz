@@ -1,7 +1,7 @@
 import type { AppState, ClassId, OriginMode, Sprache, Starter } from '../types'
 import { CLASS_IDS } from '../domain/classes'
 import { SCHEMA_VERSION } from '../types'
-import { emptyState, gemeinsamFolgeWert, laufzettelLayoutWert, meisterschaftGemeinsamWert, leerzeilenZahl, normalisiereAnzeige, normalisiereBetrieb, normalisiereWkr, streichlaeufeWert, teilenAbZahl, zeilenJeSeiteZahl } from './reducer'
+import { codesSpracheWert, emptyState, gemeinsamFolgeWert, laufzettelLayoutWert, meisterschaftGemeinsamWert, leerzeilenZahl, normalisiereAnzeige, normalisiereBetrieb, normalisiereWkr, streichlaeufeWert, teilenAbZahl, zeilenJeSeiteZahl } from './reducer'
 import { aufbauOf, beschriftungOf, hasParallel, PARALLEL, regelwerkOf } from '../config/catalog'
 import { normalisiereZusatzListen } from '../lib/listen'
 import { ID_MUSTER } from '../config/eigene'
@@ -155,6 +155,10 @@ export function migrate(raw: unknown, optionen: { oberflaeche?: string } = {}): 
       loaded.wkrSprachen === undefined ? alteWkrSprachen(alteSprache, regelwerk, eigeneAufbauten, optionen.oberflaeche) : loaded.wkrSprachen,
       parcoursIds,
     ),
+    // Fehlt in Ständen vor dem 28.11.2026 (SP-01): der Aushang der Codes in der Sprache des Regelwerks wie bis dahin;
+    // Unbrauchbares ebenso. Eine Sprache, die das Regelwerk nicht anbietet, bleibt (wie wkrSprachen) – sie gilt nur
+    // nicht (lib/listensprache.ts codesSpracheFuer).
+    codesSprache: codesSpracheWert(loaded.codesSprache),
     // Fehlen in Ständen vor diesen Optionen: getrennte Listen, die Vorgabe des Regelwerks
     // (damit die Knoten-Liste), Laufzettel mit einer Zeile je Seite.
     tor5MitParcours: loaded.tor5MitParcours === true,

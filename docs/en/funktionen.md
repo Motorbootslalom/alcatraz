@@ -68,7 +68,8 @@ does not know it. Devices with a read or pairing link and the practice of the ra
 selector of their own (in the bar at the bottom, or above the practice choice); it only sets the texts of the device,
 never the display board, the spectator list or the race official form.
 The lists follow the rulebook, not the user interface (`listenSprache`: DM German, UIM English).
-Only the race officials' sheets can be chosen per list and racecourse – in any language the rulebook offers, also
+The exceptions are the [code notice](#code-notice) (one choice for the event, since 28.11.2026) and the race officials'
+sheets. These can be chosen per list and racecourse – in any language the rulebook offers, also
 bilingual with English (“Deutsch + English”, never two national languages together) –, and only where it offers more
 than one (under UIM today Deutsch, English, Deutsch + English; under the DM only German). The choice is made in the race
 official assignment next to each name, because a group of its own sits at each racecourse (`src/lib/listensprache.ts`,
@@ -964,6 +965,15 @@ type of its own.
 
 A list type of its own: all penalty and disqualification codes of the rulebook with their source on one A4 sheet
 (`src/components/CodesAushang.vue`).
+
+Its language is set under Settings → Lists → “Language of the code notice” (user, 28.11.2026: English plus national
+language, and national language only). The choices are “as the rulebook” (the default, English under UIM) and, for
+each national language of the rulebook, that language alone or together with English (“Čeština + English”). The choice
+only exists where the rulebook offers more than one language, so never under the DM. Bilingual, each code shows both
+texts on one line (“Nestartoval / Did not start”), sentences stand one below the other. An Arabic notice runs from
+right to left, the codes from left to right, English lines aligned left. The results booklet shows the notice in the
+same language. Results, lists of drivers and weight lists stay in the language of the rulebook. The notice fits on one
+A4 sheet even when bilingual (checked on 28.11.2026 with Czech and Arabic, each alone and with English).
 
 ### Results booklet
 

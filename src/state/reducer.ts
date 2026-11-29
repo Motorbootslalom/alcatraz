@@ -39,6 +39,7 @@ export {
   zeilenJeSeiteZahl,
   teilenAbZahl,
   laufzettelLayoutWert,
+  codesSpracheWert,
   gemeinsamFolgeWert,
   meisterschaftGemeinsamWert,
 } from './reducer/listen'
@@ -294,6 +295,7 @@ function wendeAn(state: AppState, action: Action): AppState {
     case 'SET_WKR_SEITEN':
     case 'SET_BESCHRIFTUNG':
     case 'SET_WKR_SPRACHE':
+    case 'SET_CODES_SPRACHE':
     case 'SET_WKR_LEERZEILEN_SEITE':
     case 'SET_LAUFZETTEL_LAYOUT':
     case 'SET_PARALLEL_ZEBRA':

@@ -124,6 +124,7 @@ Laden: persistenz/storage.ts bzw. backup.ts → state/migrate.ts migrate() → L
 | Sprache der WKR-Bögen | lib/listensprache.ts wkrSpracheFuer(stand, parcoursId, typeId) (gemerkte Wahl gilt nur, wenn angeboten), angeboteneSprachen/bietetAn/waehlbar (Einzelsprachen + Paare „X+en“ aus config/sprache.ts sprachenFuer); lib/konfig.ts useBogenKonfig; Rückfall Regelwerkssprache (A-17) |
 | Beispielansicht der Bögen | components/WkrVorschau.vue (Name nur Anzeige); Parallel: lib/parallelBogen.ts musterRundenBoegen |
 | Druckdatei | lib/druckdatei.ts DRUCKDATEI_TEILE/druckdateiFolge; components/DruckdateiListen.vue |
+| Sprache des Code-Aushangs (Nutzer 28.11.2026, SP-01: „Englisch + Landesprache und nur in Landesprachen“) | AppState.codesSprache (`regelwerk` \| Sprache; SET_CODES_SPRACHE in state/reducer/listen.ts codesSpracheGueltig/-Wert, migrate) → lib/listensprache.ts codesSprachen (je Landessprache „L+en“, „L“)/codesSpracheFuer (Rückfall Regelwerkssprache) → lib/konfig.ts useCodesKonfig → components/CodesAushang.vue (auch in der Druckdatei; `data-sprache`, `dir`, `.lg-code` ltr, `.lg-quelle` nach dem letzten Teil); SettingsView `codes-sprache` (nur `waehlbar`), i18n listopt.codes.sprache*; rtl-Hinweise config/sprache.ts uebersetztBlock + styles/aushang.css (RTL10); SPRACH_ANNAHMEN.codesAushangVorgabe; Tests views/Listenoptionen.test.ts, SettingsView.test.ts, Druckdatei.test.ts |
 | Neue Ansicht/Reiter | lib/adressen.ts VIEWS/ADRESSEN; App.vue `<main>`; i18n nav.* (<id>/allgemein.ts) |
 | Länder, Kürzel, Flaggen | domain/staaten.ts (STAAT_NAMEN, staatNameVomBrowser), kuerzel.ts, flaggen.ts (Erkennung in allen SPRACH_CODES, A-15); flaggen/bilder.ts; YAML `laenderKuerzel`; Name auf Tafel/Listen in ihrer Sprache außer SPRACH_ANNAHMEN.herkunftWieEingetragen (lib/origin.ts, SP-07) |
 | Starterfeld/Importspalte | types/starter.ts Starter → migrate.ts normalizeStarter → import/tsv.ts HEADER_ALIASES, Export |
@@ -215,8 +216,9 @@ Laden: persistenz/storage.ts bzw. backup.ts → state/migrate.ts migrate() → L
   re-run, O.O.D. Deutsch: „Wertungslisten“, „Mannschaftswertung“, „Ausgleichsgewicht“.
 - Listensprache folgt dem Regelwerk (DM deutsch, UIM englisch), nicht der Oberfläche; WKR-Bögen je Liste und Parcours
   (Racecourse), AppState.wkrSprachen wie die Einteilung; Erfassung = Oberfläche. Eine Landessprache (Plan Sprachen
-  28.11.2026, noch zu bestätigen) nur für WKR-Bögen, WKR-Gerät, Anzeigetafel und Zuschauerliste (SP-01); Wertungs-,
-  Starter-, Gewichtslisten, Laufzettel, Aushang, Druckdatei bleiben unter UIM englisch. Bietet das Regelwerk eine
+  28.11.2026, noch zu bestätigen) nur für WKR-Bögen, WKR-Gerät, Anzeigetafel, Zuschauerliste (SP-01) und – Nutzer
+  28.11.2026 – den Aushang der Codes (AppState.codesSprache, auch in der Druckdatei); Wertungs-, Starter-,
+  Gewichtslisten, Laufzettel und die übrige Druckdatei bleiben unter UIM englisch. Bietet das Regelwerk eine
   Sprache nicht an, gilt seine (A-17). Zweisprachig nur Paare „X + English“, X zuerst (wie de+en), nie zwei
   Landessprachen (Nutzer 28.11.2026, A-9).
 - Alle sichtbaren Texte über i18n: Schlüssel in JEDEM Katalog `<id>/<bereich>.ts` – alle Sprachordner unter src/i18n/

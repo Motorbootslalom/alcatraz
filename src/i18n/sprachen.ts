@@ -419,6 +419,23 @@ export const SPRACH_ANNAHMEN = {
    */
   tafelImmer: ['en'] as readonly SprachCode[],
   /**
+   * (SP-01) Welche Listen unter UIM in einer Landessprache stehen. Vorschlag vom 28.11.2026: wählbar nur WKR-Bögen,
+   * WKR-Gerät, Anzeigetafel und Zuschauerliste; alle übrigen in der Sprache des Regelwerks. Geändert für den Aushang
+   * der Codes vom Nutzer am 28.11.2026: „Der Code Aushang sollte möglichst auch in anderen Sprachen verfügbar sein. Also
+   * Englisch + Landesprache und nur in Landesprachen.“ – also EINE Wahl für den Aushang (AppState.codesSprache; im
+   * Reiter „Listen“ und in der Druckdatei, die ihn zeichnet): „wie das Regelwerk“ (der Wert hier, die Vorgabe – unter
+   * UIM English, unter der DM Deutsch wie bisher) und je Landessprache L des Regelwerks (jede Einzelsprache außer
+   * `paareMit`, auch Deutsch) „L + English“ und „L“ allein (lib/listensprache.ts codesSprachen; Paare wie A-9, Namen über
+   * sprachName). Zu sehen nur, wo das Regelwerk mehr als eine Sprache anbietet (views/SettingsView.vue, wie `waehlbar`) –
+   * unter der DM nie. Eine gemerkte Sprache, die das Regelwerk nicht (mehr) anbietet, gilt nicht (codesSpracheFuer, wie
+   * `wahlNurWennAngeboten`). Zweisprachig steht je Code und Überschrift „Landessprache / English“ auf einer Zeile, Sätze
+   * untereinander – wie die Legende der zweisprachigen Bögen; von rechts nach links mit Codes von links nach rechts und
+   * jeder Zeile der Hinweise in der Richtung ihrer Sprache (RTL10). Wertungs-, Starter-, Gewichts-, Team- und
+   * Ausgleichslisten und die Laufzettel bleiben in der Sprache des Regelwerks (Regel 209: Nationalität englisch bzw.
+   * IOC-Kürzel). Gebaut 28.11.2026, die Wahl des Aushangs entschieden, Folge der Wahlen noch zu bestätigen.
+   */
+  codesAushangVorgabe: 'regelwerk' as const,
+  /**
    * (A-18) Eigene Aufbauten: Der Assistent fragt weiter nur den englischen Titel (`titelEn`, „Englischer Name“); auf
    * Listen jeder weiteren Sprache gilt für eine frei benannte Position die Kette `rueckfall` (Englisch, sonst
    * Deutsch). EN_TITEL_FEHLT bleibt ein Hinweis und nur für Englisch; für die übrigen Sprachen meldet die Prüfung bei

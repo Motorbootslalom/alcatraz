@@ -41,6 +41,10 @@ und hört auf den Handscanner. Ansichten lesen `state.value`, ändern nur per di
   `co-pilot-ausgleich` (SET_CO_PILOT_AUSGLEICH, R11-07; Namen und Gewichte im Block „Besetzung“ der Veranstaltung).
   Gemeinsame WKR-Bögen (R11-03, 26.11.2026; lib/wkrListen.ts gemeinsameBoegen): Meisterschaft `wkr-meisterschaft-gemeinsam`
   (aus ↔ gleich) und `wkr-meisterschaft-papier` (gleich ↔ alle), Club `wkr-club-gemeinsam`; `wkr-gemeinsam-folge` für beide.
+  Sprache des Code-Aushangs (Nutzer 28.11.2026, SP-01): `codes-sprache` unter dem Hinweis `listen-sprache` (Panel
+  „Listen“), nur bei `spracheWaehlbar` (unter der DM nie) → SET_CODES_SPRACHE; Wahlen „wie das Regelwerk“ +
+  lib/listensprache.ts codesSprachen (je Landessprache „L + English“, „L“, Eigennamen über sprachName), eine gemerkte,
+  nicht angebotene zeigt die Auswahl als „wie das Regelwerk“; Texte listopt.codes.sprache*.
   Anzeigetafel: data-feld `anzeige-*` → SET_ANZEIGE; `anzeige-sprache` bietet „wie die Listen“ + lib/listensprache.ts
   tafelSprachen (SP-06, 28.11.2026) und zeigt eine gemerkte, nicht angebotene Sprache als „wie die Listen“ (A-17; der
   Stand behält sie); Sprungziel `#/einstellungen?anzeigetafel`; nur UIM

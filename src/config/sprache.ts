@@ -1,6 +1,6 @@
 import type { ParallelRunde, Sprache } from '../types'
 import { rundenName } from '../planung/parallelRunden'
-import { BIDI_ISOLIERT, bidiIsoliert, mitRtlTeil, SPRACH_ANNAHMEN, SPRACH_CODES, sprachName, type SprachCode } from '../i18n/sprachen'
+import { BIDI_ISOLIERT, bidiIsoliert, mitRtlTeil, SPRACH_ANNAHMEN, SPRACH_CODES, sprachName, zeileInRichtung, type SprachCode } from '../i18n/sprachen'
 import { tIn, type Locale, type MessageKey, type Params } from '../i18n/kern'
 
 // Sprachen der Listen und Fehlertexte (Plan Sprachen 28.11.2026, Scheibe A5). Ein Regelwerk nennt in `sprachen`, was es
@@ -77,12 +77,17 @@ export type TextTabelle = { de: string } & Partial<Record<SprachCode, string>>
  * Englisch, dann Deutsch) – ein Loch auf einem tschechischen Bogen zeigt Englisch, die Sprache des Regelwerks.
  */
 function textIn(teil: SprachCode, texte: TextTabelle): string {
+  return quelleIn(teil, texte).text
+}
+
+/** Wie {@link textIn}, mit der Sprache, aus der der Text kommt (nach der Kette A-6 – auch Englisch als Rückfall). */
+function quelleIn(teil: SprachCode, texte: TextTabelle): { quelle: SprachCode; text: string } {
   for (const s of [teil, ...SPRACH_ANNAHMEN.rueckfall]) {
-    if (s === GRUNDSPRACHE) return texte.de
+    if (s === GRUNDSPRACHE) return { quelle: s, text: texte.de }
     const text = texte[s]
-    if (text) return text
+    if (text) return { quelle: s, text }
   }
-  return texte.de
+  return { quelle: GRUNDSPRACHE, text: texte.de }
 }
 
 /**
@@ -128,9 +133,21 @@ export function uebersetzt(sprache: Sprache, texte: TextTabelle): string {
   return paar(sprache, (teil) => textIn(teil, texte), aufEinerZeile)
 }
 
-/** Wie {@link uebersetzt}, für ganze Sätze: zweisprachig untereinander. */
+/**
+ * Wie {@link uebersetzt}, für ganze Sätze: zweisprachig untereinander.
+ *
+ * Hat die Sprache einen Teil von rechts nach links („ar“, „ar+en“), trägt jede Zeile vorn die Marke der Richtung IHRER
+ * Quelle (i18n zeileInRichtung, RTL10 – seit 28.11.2026 auch für den Aushang der Codes, SP-01) statt der
+ * Bidi-Isolierung je Teil: Die Hinweise des Aushangs lesen sie mit `unicode-bidi: plaintext` (styles/aushang.css), eine
+ * englische Zeile – Übersetzung oder Rückfall A-6 – steht dann von links nach rechts und links bündig, wie auf den
+ * Bögen (config/build.ts, Hinweise der Legende). Jede Sprache von links nach rechts bleibt Zeichen für Zeichen.
+ */
 export function uebersetztBlock(sprache: Sprache, texte: TextTabelle): string {
-  return paar(sprache, (teil) => textIn(teil, texte), () => '\n')
+  if (!mitRtlTeil(sprache)) return paar(sprache, (teil) => textIn(teil, texte), () => '\n')
+  const [erste, zweite] = teileSprache(sprache).map((teil) => quelleIn(teil, texte))
+  // Gleicher Text in beiden Teilen (Übersetzung fehlt): nur einmal, wie in `paar`.
+  const teile = zweite && zweite.text !== erste.text ? [erste, zweite] : [erste]
+  return teile.flatMap(({ quelle, text }) => text.split('\n').map((zeile) => zeileInRichtung(quelle, zeile))).join('\n')
 }
 
 /**

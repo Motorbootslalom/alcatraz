@@ -30,10 +30,31 @@ nach Phase A und vor Phase B:
   dort dreht sich höchstens die Schrift. Paare „العربية + English“ mit Bidi-Isolierung je Teil.
 - Die VAE kommen als Land in die Beispieldaten (SP-14).
 
+**Aushang der Codes in der Landessprache – NACHTRAG 3, Nutzer 28.11.2026 abends:** „Der Code Aushang sollte möglichst
+auch in anderen Sprachen verfügbar sein. Also Englisch + Landesprache und nur in Landesprachen.“ → SP-01 ändert sich
+für den Aushang der Codes (Reiter Listen → „Aushang der Codes“ und derselbe Aushang in der Druckdatei). Gebaut in
+Scheibe B2 (28.11.2026):
+- Eine Einstellung der Veranstaltung „Sprache des Code-Aushangs“ (`AppState.codesSprache`: `'regelwerk'` oder eine
+  Sprache bzw. ein Paar; Action SET_CODES_SPRACHE in state/reducer/listen.ts, migrate mit Rückfall auf `'regelwerk'`)
+  in den Einstellungen unter „Listen“ bei der Sprache der Listen – nur, wo das Regelwerk mehr als eine Sprache anbietet,
+  unter der DM also nie. Zur Wahl: „wie das Regelwerk“ (Vorgabe; unter UIM English) und je Landessprache L des
+  Regelwerks (auch Deutsch) „L + English“ und „L“ allein (lib/listensprache.ts codesSprachen). Eine gemerkte Sprache,
+  die das Regelwerk nicht (mehr) anbietet, gilt nicht (codesSpracheFuer), bleibt aber im Stand.
+- CodesAushang (und damit die Druckdatei) nimmt die Konfiguration in dieser Sprache (lib/konfig.ts useCodesKonfig):
+  zweisprachig je Code „Landessprache / English“ auf einer Zeile, Sätze untereinander – wie die Legende der
+  zweisprachigen Bögen. Arabisch: Blatt rtl, Codes ltr, jede Zeile der Hinweise in der Richtung ihrer Sprache (RTL10,
+  config/sprache.ts uebersetztBlock, styles/aushang.css), die Quelle in der Richtung ihres Teils.
+- Er passt weiter auf ein A4-Blatt: geprüft in Chromium (PDF wie beim Drucken) mit DM, UIM englisch, cs, cs+en, ar,
+  ar+en – je eine Seite. Er zählt keine Seiten (keine Seitenzahl); die Druckdatei misst seine Höhe für die leere
+  Rückseite.
+- Wertungs-, Starter-, Gewichts-, Team- und Ausgleichslisten und die Laufzettel bleiben unter UIM englisch (Regel 209).
+  Auslegung: SPRACH_ANNAHMEN.codesAushangVorgabe (SP-01).
+
 **Entscheidungen zum Bau (Claude, 28.11.2026, „noch zu bestätigen“, Fragen kommen auf die Fragenseite):** Alle
 Vorschläge SP-01, SP-03 bis SP-12, SP-14 bis SP-16 und die Auslegungen A-1 bis A-24 sowie SG1–SG6 werden SO gebaut,
 wie unten vorgeschlagen. Im Einzelnen: Landessprache wählbar für WKR-Bögen, WKR-Gerät, Anzeigetafel, Zuschauerliste;
-Wertungs-/Starter-/Gewichtslisten, Laufzettel, Aushang, Druckdatei bleiben unter UIM englisch (SP-01); README je
+Wertungs-/Starter-/Gewichtslisten, Laufzettel, Druckdatei bleiben unter UIM englisch (SP-01; den Aushang der Codes
+macht NACHTRAG 3 wählbar); README je
 Sprache mit eigenen Bildern, übrige Doku bleibt de+en (SP-03); Datum nach Tabelle, ga iso (SP-04); Maske: Vorgabe
 Sprache der Liste (SP-05); eine Tafel-Sprache, unter UIM alle zwölf (SP-06); Staatennamen auf Tafel/Zuschauer übersetzt
 (SP-07); `menue` übersetzt (SP-08); unbekannte Browsersprache → en (SP-09); Geräte bekommen eine kleine Sprachwahl

@@ -45,7 +45,7 @@
 }
 
 .lg-tabelle caption {
-  text-align: left;
+  text-align: start;
   font-weight: 700;
   padding-bottom: 0.5mm;
 }
@@ -74,7 +74,7 @@
 .lg-punkte {
   width: 8mm;
   font-weight: 700;
-  text-align: right;
+  text-align: end;
 }
 
 .lg-titel {
@@ -92,9 +92,21 @@
 
 .lg-hinweise {
   margin: 0;
-  padding-left: 4mm;
+  padding-inline-start: 4mm;
   font-size: 8pt;
   white-space: pre-line;
+}
+
+/* Ein Aushang von rechts nach links („ar“, „ar+en“; Sprache des Code-Aushangs, SP-01, 28.11.2026): jede Zeile der
+   Hinweise in der Richtung ihrer Sprache, wie die Hinweise der Bögen (styles/bogen.css .bl-note, RTL10).
+   config/sprache.ts uebersetztBlock setzt vorn die Marke ihrer Quelle, `plaintext` liest sie je Zeile (pre-line: jeder
+   Umbruch beginnt einen eigenen Absatz der Schreibrichtung) und richtet die Zeile an ihrem Anfang aus – eine englische
+   Zeile steht so links bündig von links nach rechts, nicht als „.combined be can Penalties“. Die Quelle bekommt ihr
+   `dir` in CodesAushang.vue. Nur unter rtl: jeder Aushang von links nach rechts bleibt Pixel für Pixel, wie er war. */
+.lg-hinweis:dir(rtl),
+.lg-hinweise:dir(rtl) > li {
+  unicode-bidi: plaintext;
+  text-align: start;
 }
 
 /* Schmale Fenster: die Fehlerblöcke untereinander statt in zwei zu engen Spalten. */
@@ -108,7 +120,7 @@
   }
 
   .lg-kopf .list {
-    border-right: none;
+    border-inline-end: none;
     border-bottom: 2px solid var(--blatt-linie);
   }
 }

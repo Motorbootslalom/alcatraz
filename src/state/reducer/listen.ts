@@ -1,10 +1,12 @@
 // Listen und Druck: WKR-Bögen (Leerzeilen, Seiten, Rückseite, Sprache, Namen, Besetzung), Beschriftung, Laufzettel, Herkunft, Zebra,
 // Logos.
 
-import type { AppState, ClassId, CoPilotAusgleich, CoPilotRolle, LaufzettelLayout, LogoBild, LogoSeite, Sprache, WkrGemeinsamFolge, WkrMeisterschaftGemeinsam } from '../../types'
+import type { AppState, ClassId, CodesSprache, CoPilotAusgleich, CoPilotRolle, LaufzettelLayout, LogoBild, LogoSeite, Sprache, WkrGemeinsamFolge, WkrMeisterschaftGemeinsam } from '../../types'
 import { setzeName, setzeSprache, type WkrZelle } from '../../lib/einteilung'
 import { coPilotAusgleichWert, setzeBesetzung, setzeCoPilotGewicht, setzeCoPilotName } from '../../lib/besetzung'
 import { beschriftungOf } from '../../config/catalog'
+import { isSprache } from '../../config/sprache'
+import { SPRACH_ANNAHMEN } from '../../i18n/sprachen'
 import { LOGO_HOEHE_VORGABE_MM, logoHoeheZahl, logoWert } from '../../lib/logo'
 
 export type ListenAenderung =
@@ -52,6 +54,12 @@ export type ListenAenderung =
    * Regelwerks.
    */
   | { type: 'SET_WKR_SPRACHE'; zellen: readonly WkrZelle[]; sprache: Sprache | null }
+  /**
+   * Sprache des Aushangs der Codes (SP-01, Nutzer 28.11.2026): `regelwerk` oder eine Sprache bzw. ein Paar „X + English“.
+   * Gespeichert wird jede Sprache, die es gibt – ob sie unter dem Regelwerk gilt, entscheidet erst
+   * lib/listensprache.ts codesSpracheFuer. Unbrauchbares ändert nichts.
+   */
+  | { type: 'SET_CODES_SPRACHE'; sprache: CodesSprache }
   /** Leerzeilen je Seite auf gemeinsamen Bögen (Clubmeisterschaft, Papier sparen); `null` = Vorgabe. */
   | { type: 'SET_WKR_LEERZEILEN_SEITE'; anzahl: number | null }
   | { type: 'SET_LAUFZETTEL_LAYOUT'; layout: LaufzettelLayout }
@@ -106,6 +114,20 @@ export function gemeinsamFolgeWert(x: unknown): WkrGemeinsamFolge {
 /** Eine gültige Art gemeinsamer Bögen bei einer Meisterschaft; sonst die Vorgabe „aus“ (je Klasse ein Bogen, wie vor dem 26.11.2026). */
 export function meisterschaftGemeinsamWert(x: unknown): WkrMeisterschaftGemeinsam {
   return x === 'gleich' || x === 'alle' ? x : 'aus'
+}
+
+/**
+ * Eine Sprache des Code-Aushangs, wie sie gespeichert wird (SP-01, 28.11.2026): `regelwerk` oder jede Sprache bzw. jedes
+ * Paar, das es gibt (config/sprache.ts isSprache) – auch eines, das das Regelwerk gerade nicht anbietet (dann gilt es
+ * nicht, lib/listensprache.ts codesSpracheFuer, bleibt aber für den Rückweg stehen); sonst `undefined`.
+ */
+export function codesSpracheGueltig(x: unknown): CodesSprache | undefined {
+  return x === 'regelwerk' || isSprache(x) ? x : undefined
+}
+
+/** Wie {@link codesSpracheGueltig}, für migrate(): Unbrauchbares oder Fehlendes wird die Vorgabe „wie das Regelwerk“. */
+export function codesSpracheWert(x: unknown): CodesSprache {
+  return codesSpracheGueltig(x) ?? SPRACH_ANNAHMEN.codesAushangVorgabe
 }
 
 /** Eine gültige Form der Laufzettel; sonst die Vorgabe „eine Zeile je Seite“. */
@@ -169,6 +191,12 @@ export function wendeListenAn(state: AppState, action: ListenAenderung): AppStat
     case 'SET_WKR_SPRACHE': {
       const wkrSprachen = setzeSprache(state.wkrSprachen, action.zellen, action.sprache)
       return wkrSprachen === state.wkrSprachen ? state : { ...state, wkrSprachen }
+    }
+
+    case 'SET_CODES_SPRACHE': {
+      // Unbrauchbares ändert nichts: Eine verirrte Action soll keine gemerkte Wahl zurücksetzen.
+      const codesSprache = codesSpracheGueltig(action.sprache)
+      return codesSprache === undefined || codesSprache === state.codesSprache ? state : { ...state, codesSprache }
     }
 
     case 'SET_WKR_LEERZEILEN_SEITE':

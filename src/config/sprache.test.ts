@@ -86,11 +86,19 @@ describe('Zusammensetzen je Teil (A-6, A-11)', () => {
 describe('Bidi-Isolierung in Paaren mit einer Sprache von rechts nach links (Scheibe A9, RTL4)', () => {
   const FSI = '\u2068'
   const PDI = '\u2069'
+  const LRM = '\u200E'
+  const RLM = '\u200F'
   const tor = { de: 'Tor 1', en: 'Gate 1', ar: 'بوابة 1' }
 
   it('„ar+en“: jeder Teil für sich isoliert, Trenner dazwischen offen; einsprachig nichts', () => {
     expect(uebersetzt('ar+en', tor)).toBe(`${FSI}بوابة 1${PDI} / ${FSI}Gate 1${PDI}`)
-    expect(uebersetztBlock('ar+en', { de: 'Satz.', en: 'Sentence.', ar: 'جملة.' })).toBe(`${FSI}جملة.${PDI}\n${FSI}Sentence.${PDI}`)
+    // Sätze untereinander: jede Zeile mit der Marke der Richtung ihrer Quelle statt isoliert (RTL10, seit dem Aushang der
+    // Codes in der Landessprache, SP-01, 28.11.2026) – die Hinweise lesen sie mit `unicode-bidi: plaintext`.
+    expect(uebersetztBlock('ar+en', { de: 'Satz.', en: 'Sentence.', ar: 'جملة.' })).toBe(`${RLM}جملة.\n${LRM}Sentence.`)
+    expect(uebersetztBlock('ar', { de: 'Satz.', en: 'Sentence.', ar: 'جملة.' })).toBe(`${RLM}جملة.`)
+    // Fehlt der arabische Text, steht die englische Zeile einmal – von links nach rechts, auch auf einem arabischen Aushang.
+    expect(uebersetztBlock('ar+en', { de: 'Satz.', en: 'Sentence.' })).toBe(`${LRM}Sentence.`)
+    expect(uebersetztBlock('ar', { de: 'Satz.', en: 'Zeile 1.\nZeile 2.' })).toBe(`${LRM}Zeile 1.\n${LRM}Zeile 2.`)
     // Der Trenner sieht den Text ohne die Zeichen: „ / “ im ersten Teil ergibt „ · “ wie bisher.
     expect(uebersetzt('ar+en', { de: 'Tor 1 / 3', en: 'Gate 1 / 3', ar: 'بوابة 1 / 3' })).toBe(`${FSI}بوابة 1 / 3${PDI} · ${FSI}Gate 1 / 3${PDI}`)
     // Allein steht eine Sprache in der Richtung ihrer Liste (dir am Bogen) – ohne Zeichen.

@@ -66,7 +66,8 @@ nicht, Englisch. Geräte mit Lese- oder Koppel-Link und die Übung der WKR-Maske
 der Leiste unten bzw. über der Wahl der Übung); sie stellt nur die Texte des Geräts, nie die Anzeigetafel, die
 Zuschauerliste oder die WKR-Maske.
 Die Listen folgen dem Regelwerk, nicht der Oberfläche (`listenSprache`: DM deutsch, UIM englisch).
-Nur die Wettkampfrichter-Bögen lassen sich je Liste und Parcours wählen – in jeder Sprache, die das Regelwerk anbietet,
+Ausnahmen sind der [Aushang der Codes](#aushang-der-codes) (eine Wahl für die Veranstaltung, seit 28.11.2026) und die
+Wettkampfrichter-Bögen. Diese lassen sich je Liste und Parcours wählen – in jeder Sprache, die das Regelwerk anbietet,
 auch zweisprachig mit Englisch („Deutsch + English“, nie zwei Landessprachen zusammen) –, und nur, wo es mehr als eine
 anbietet (unter UIM heute Deutsch, English, Deutsch + English; unter der DM nur Deutsch). Gewählt wird in der
 WKR-Einteilung neben jedem Namen, weil auf jedem Parcours eine eigene Gruppe sitzt (`src/lib/listensprache.ts`,
@@ -946,6 +947,15 @@ Startnummer, nach Klasse und unter Regel 960 „Parallel-Slalom“
 
 Eine eigene Listenart: alle Fehler- und Disqualifikations-Codes des Regelwerks mit Quelle auf einem A4-Blatt
 (`src/components/CodesAushang.vue`).
+
+Seine Sprache steht unter Einstellungen → Listen → „Sprache des Code-Aushangs“ (Nutzer 28.11.2026: „Englisch +
+Landesprache und nur in Landesprachen“). Zur Wahl stehen „wie das Regelwerk“ (die Vorgabe, unter UIM English) und für
+jede Landessprache des Regelwerks die Sprache allein oder zusammen mit Englisch („Čeština + English“). Die Wahl gibt
+es nur, wo das Regelwerk mehr als eine Sprache anbietet, unter der DM also nie. Zweisprachig steht jeder Code mit
+beiden Texten auf einer Zeile („Nestartoval / Did not start“), Sätze stehen untereinander. Ein arabischer Aushang steht
+von rechts nach links, die Codes von links nach rechts, englische Zeilen links bündig. Die Druckdatei zeigt den Aushang
+in derselben Sprache. Wertungs-, Starter- und Gewichtslisten bleiben in der Sprache des Regelwerks. Der Aushang passt
+auch zweisprachig auf ein A4-Blatt (geprüft 28.11.2026 mit Tschechisch und Arabisch, je allein und mit Englisch).
 
 ### Druckdatei
 

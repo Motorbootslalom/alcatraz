@@ -12,6 +12,7 @@ import { setLocale } from '../i18n'
 import { angeboteneSprachen } from '../lib/listensprache'
 import { SPRACH_CODES } from '../i18n/sprachen'
 import { isSprache } from '../config/sprache'
+import { configFor } from '../config/konfig'
 import type { AppState, ClassId, Sprache, Starter } from '../types'
 
 // Listenoptionen aus dem Fehlerpunkte-Prototyp: Seitenaufteilung, Bezeichnung der
@@ -113,6 +114,152 @@ describe('Listen: Aushang der Codes', () => {
     store.dispatch({ type: 'SET_REGELWERK', regelwerk: 'dm-2026' })
     await nextTick()
     expect(titel()).toBe('Legende: Fehlerpunkte und Disqualifikationen')
+    wrapper.unmount()
+  })
+})
+
+describe('Listen: Aushang der Codes in einer Landessprache (SP-01, Nutzer 28.11.2026)', () => {
+  // „Der Code Aushang sollte möglichst auch in anderen Sprachen verfügbar sein. Also Englisch + Landesprache und nur in
+  // Landesprachen.“ – geprüft mit den echten Texten von Tschechisch und Arabisch (eingetragen seit Scheibe B1).
+  const UNSICHTBAR = /[\u200E\u200F\u2066-\u2069]/
+  const ohneMarken = (t: string) => t.replace(/[\u200E\u200F\u2066-\u2069]/g, '')
+  const legende = (regelwerk: string, sprache: Sprache) => configFor({ regelwerk, sprache }).getLegende()
+  /** Was das Blatt zeigt, in derselben Form wie die Konfiguration. */
+  function gezeigt(wrapper: VueWrapper) {
+    const b = wrapper.find('.lg-blatt')
+    return {
+      titel: b.find('.sheet-title-box .list').text(),
+      quelle: b.find('.lg-quelle').text(),
+      ueberschriften: b.findAll('h3').map((h) => h.text()),
+      gruppen: b.findAll('.lg-raster .lg-tabelle').map((tab) => ({
+        title: tab.find('caption').text(),
+        rows: tab.findAll('tr').map((tr) => tr.findAll('td').map((td) => td.text())),
+      })),
+      disq: b.findAll('[data-tabelle="disq"] tr').map((tr) => tr.findAll('td').map((td) => td.text())),
+      hinweis: (b.find('.lg-hinweis').element as HTMLElement | undefined)?.textContent ?? '',
+      hinweise: b.findAll('.lg-hinweise li').map((li) => li.element.textContent ?? ''),
+    }
+  }
+  /** Was die Konfiguration in dieser Sprache sagt – das Blatt zeigt genau das (Texte ohne Rand-Leerzeichen). */
+  function erwartet(regelwerk: string, sprache: Sprache) {
+    const l = legende(regelwerk, sprache)
+    return {
+      titel: l.texte.titel,
+      quelle: l.quelle ?? '',
+      ueberschriften: [l.texte.fehlercodes, ...(l.direkt.length > 0 ? [l.texte.ohneCode] : []), l.texte.disq],
+      gruppen: l.gruppen.map((g) => ({ title: g.title, rows: g.rows.map((r) => [r.code, r.text, String(r.punkte)]) })),
+      disq: l.disq.map((d) => [d.code, d.text]),
+      hinweis: l.fehlerHinweis ?? '',
+      hinweise: l.hinweise,
+    }
+  }
+  async function codes(mehr: Partial<AppState>) {
+    lade(store, mehr)
+    const wrapper = listen(store)
+    await art(wrapper, 'codes')
+    return wrapper
+  }
+  const blatt = (wrapper: VueWrapper) => wrapper.find('.lg-blatt')
+
+  it('ohne Wahl wie bisher: DM deutsch, UIM englisch – von links nach rechts, ohne unsichtbare Zeichen', async () => {
+    for (const [regelwerk, sprache] of [
+      ['dm-2026', 'de'],
+      ['uim-2026', 'en'],
+    ] as const) {
+      const wrapper = await codes({ regelwerk })
+      expect(blatt(wrapper).attributes('data-sprache'), regelwerk).toBe(sprache)
+      expect(blatt(wrapper).attributes('dir'), regelwerk).toBe('ltr')
+      expect(blatt(wrapper).find('.lg-quelle').attributes('dir'), regelwerk).toBe('ltr')
+      expect(gezeigt(wrapper), regelwerk).toEqual(erwartet(regelwerk, sprache))
+      expect(blatt(wrapper).text(), regelwerk).not.toMatch(UNSICHTBAR)
+      wrapper.unmount()
+    }
+  })
+
+  it('Tschechisch allein: Überschriften, Codes, Disq. und Hinweise tschechisch – die übrigen Listen bleiben englisch', async () => {
+    const wrapper = await codes({ regelwerk: 'uim-2026', codesSprache: 'cs' })
+    expect(blatt(wrapper).attributes('data-sprache')).toBe('cs')
+    expect(blatt(wrapper).attributes('dir')).toBe('ltr')
+    const g = gezeigt(wrapper)
+    expect(g).toEqual(erwartet('uim-2026', 'cs'))
+    expect(g.titel).toBe('Legenda: penalizace a diskvalifikace')
+    expect(g.ueberschriften[0]).toBe('Kódy penalizace (sekundy)')
+    expect(g.disq).toContainEqual(['X', 'Nestartoval'])
+    expect(g.hinweise).toContain('Trestné sekundy se přičítají k ujetému času.')
+    // Kein Englisch auf dem einsprachigen Blatt (außer Namen wie „UIM Circuit Rulebook“ in der Quelle).
+    expect([g.titel, ...g.ueberschriften, ...g.gruppen.flatMap((x) => x.rows.map((r) => r[1])), ...g.disq.map((d) => d[1])].join(' ')).not.toMatch(/penalties|Did not start|Penalty/)
+    // Der Aushang hat seine eigene Sprache: Starter- und Wertungslisten, Laufzettel bleiben in der des Regelwerks.
+    await art(wrapper, 'starter')
+    expect(wrapper.find('.sheet-cols th').text()).toBe('No.')
+    await art(wrapper, 'laufzettel')
+    expect(wrapper.find('.laufzettel .lz-lauf').text()).toBe('Attempt 1')
+    wrapper.unmount()
+  })
+
+  it('Tschechisch + English: je Code beide Texte, die Landessprache zuerst; Sätze untereinander', async () => {
+    const wrapper = await codes({ regelwerk: 'uim-2026', codesSprache: 'cs+en' })
+    expect(blatt(wrapper).attributes('data-sprache')).toBe('cs+en')
+    const g = gezeigt(wrapper)
+    expect(g).toEqual(erwartet('uim-2026', 'cs+en'))
+    expect(g.titel).toBe('Legenda: penalizace a diskvalifikace / Legend: penalties and disqualifications')
+    expect(g.disq).toContainEqual(['X', 'Nestartoval / Did not start'])
+    // Jeder Code trägt den tschechischen und den englischen Text, in dieser Folge.
+    const cs = legende('uim-2026', 'cs').gruppen.flatMap((x) => x.rows.map((r) => r.text))
+    const en = legende('uim-2026', 'en').gruppen.flatMap((x) => x.rows.map((r) => r.text))
+    expect(g.gruppen.flatMap((x) => x.rows.map((r) => r[1]))).toEqual(cs.map((t, i) => (t === en[i] ? t : `${t} / ${en[i]}`)))
+    // Hinweise: erst tschechisch, darunter englisch; die Quelle einmal, englisch (wie bisher „de+en“).
+    expect(g.hinweis.split('\n')).toEqual([legende('uim-2026', 'cs').fehlerHinweis, legende('uim-2026', 'en').fehlerHinweis])
+    expect(g.quelle).toBe(legende('uim-2026', 'en').quelle)
+    // Ein Paar von links nach rechts bleibt Zeichen für Zeichen ohne unsichtbare Zeichen.
+    expect(blatt(wrapper).text()).not.toMatch(UNSICHTBAR)
+    wrapper.unmount()
+  })
+
+  it('Arabisch allein: von rechts nach links, die Codes von links nach rechts', async () => {
+    const wrapper = await codes({ regelwerk: 'uim-2026', codesSprache: 'ar' })
+    expect(blatt(wrapper).attributes('dir')).toBe('rtl')
+    expect(blatt(wrapper).find('.lg-quelle').attributes('dir')).toBe('rtl')
+    const codeZellen = blatt(wrapper).findAll('.lg-code')
+    expect(codeZellen.length).toBeGreaterThan(10)
+    for (const c of codeZellen) expect(c.attributes('dir'), c.text()).toBe('ltr')
+    const g = gezeigt(wrapper)
+    expect(g.titel).toBe('مفتاح الرموز: الجزاءات وحالات الاستبعاد')
+    expect({ ...g, hinweis: ohneMarken(g.hinweis), hinweise: g.hinweise.map(ohneMarken) }).toEqual({
+      ...erwartet('uim-2026', 'ar'),
+      hinweis: ohneMarken(legende('uim-2026', 'ar').fehlerHinweis ?? ''),
+      hinweise: legende('uim-2026', 'ar').hinweise.map(ohneMarken),
+    })
+    // Jede Zeile der Hinweise mit der Marke ihrer Richtung (RTL10) – hier alle arabisch.
+    for (const h of [g.hinweis, ...g.hinweise]) expect(h.startsWith('\u200F'), h).toBe(true)
+    wrapper.unmount()
+  })
+
+  it('Arabisch + English: Seite rtl, je Code beide Teile isoliert; englische Zeilen und die Quelle ltr', async () => {
+    const wrapper = await codes({ regelwerk: 'uim-2026', codesSprache: 'ar+en' })
+    expect(blatt(wrapper).attributes('data-sprache')).toBe('ar+en')
+    expect(blatt(wrapper).attributes('dir')).toBe('rtl')
+    for (const c of blatt(wrapper).findAll('.lg-code')) expect(c.attributes('dir')).toBe('ltr')
+    const g = gezeigt(wrapper)
+    expect(g).toEqual(erwartet('uim-2026', 'ar+en'))
+    const ar = legende('uim-2026', 'ar').disq.find((d) => d.code === 'X')!.text
+    expect(g.disq).toContainEqual(['X', `\u2068${ar}\u2069 / \u2068Did not start\u2069`])
+    // Hinweise untereinander: die arabische Zeile mit RLM, die englische mit LRM – so steht sie links bündig ltr.
+    const [arabisch, englisch] = g.hinweis.split('\n')
+    expect(arabisch).toBe(`\u200F${legende('uim-2026', 'ar').fehlerHinweis!.replace(/^\u200F/, '')}`)
+    expect(englisch).toBe(`\u200E${legende('uim-2026', 'en').fehlerHinweis}`)
+    // Die Quelle nennt das Rulebook englisch und steht von links nach rechts.
+    expect(g.quelle).toBe(legende('uim-2026', 'en').quelle)
+    expect(blatt(wrapper).find('.lg-quelle').attributes('dir')).toBe('ltr')
+    wrapper.unmount()
+  })
+
+  it('unter der DM gilt die Wahl nicht: deutsch, wie bisher; zurück unter UIM gilt sie wieder', async () => {
+    const wrapper = await codes({ regelwerk: 'dm-2026', codesSprache: 'cs+en' })
+    expect(blatt(wrapper).attributes('data-sprache')).toBe('de')
+    expect(gezeigt(wrapper)).toEqual(erwartet('dm-2026', 'de'))
+    store.dispatch({ type: 'SET_REGELWERK', regelwerk: 'uim-2026' })
+    await nextTick()
+    expect(blatt(wrapper).attributes('data-sprache')).toBe('cs+en')
     wrapper.unmount()
   })
 })
@@ -370,7 +517,12 @@ describe('Einstellungen: Listenoptionen', () => {
     // Name der Vorgabe aus SPRACHDATEN, die Kürzel ohne Aufzählung genau zweier Sprachen (28.11.2026).
     expect(wrapper.find('#wkr-einteilung [data-hinweis="wkr-sprache"]').text()).toContain('Vorgabe ist die Sprache des Regelwerks (English)')
     expect(wrapper.find('#wkr-einteilung [data-hinweis="wkr-sprache"]').text()).toContain('zweisprachig mit „+EN“')
-    const zeile = (parcours: string, liste: string) => wahl(parcours, liste).element.closest('tr')!.querySelector('th[scope="row"]')!.textContent
+    // Seit der eigenen Sprache des Code-Aushangs (SP-01, Nutzer 28.11.2026) stehen nicht mehr ALLE übrigen Listen in
+    // der Sprache des Regelwerks – der Hinweis nennt die Ausnahme und wo sie gewählt wird.
+    expect(wrapper.find('#wkr-einteilung [data-hinweis="wkr-sprache"]').text()).toContain('außer dem Aushang der Codes')
+    expect(wrapper.find('#wkr-einteilung [data-hinweis="wkr-sprache"]').text()).toContain('Einstellungen → Listen')
+    expect(wrapper.find('#wkr-einteilung [data-hinweis="wkr-sprache"]').text()).not.toContain('immer in ihr')
+    const zeile =(parcours: string, liste: string) => wahl(parcours, liste).element.closest('tr')!.querySelector('th[scope="row"]')!.textContent
     expect(zeile('par_1', 'steg')).toBe('Pontoon')
     await wahl('par_1', 'steg').setValue('de+en')
     // Nur dieser Parcours: Auf Parcours 2 sitzt eine andere Gruppe.

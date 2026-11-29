@@ -7,6 +7,7 @@ import type { AnzeigeEinstellungen, Betrieb } from './betrieb'
 import type { WkrStand } from './wkr'
 import type {
   Besetzung,
+  CodesSprache,
   CoPilotAusgleich,
   CoPiloten,
   Einteilung,
@@ -260,11 +261,18 @@ export interface AppState extends PlanState {
    * 28.11.2026 alle SPRACH_CODES, A-9) –, und auf jedem Parcours sitzt eine eigene Gruppe
    * (Entscheidung des Nutzers vom 15.11.2026). Fehlt ein Eintrag, gilt die Sprache des
    * Regelwerks (`listenSprache` im YAML). Wirkt nur, wo das Regelwerk jeden Teil der Wahl anbietet
-   * (sonst seine Sprache, A-17); die Wahl bleibt sonst stehen. Alle übrigen Listen stehen immer in
-   * der Sprache des Regelwerks (lib/listensprache.ts). Eine Einstellung: Sie reist auch in der Vorlage mit – dort mit den
-   * Parcours der Vorlage, an deren Kennungen sie hängt.
+   * (sonst seine Sprache, A-17); die Wahl bleibt sonst stehen. Alle übrigen Listen stehen in der Sprache des
+   * Regelwerks (lib/listensprache.ts) – außer dem Aushang der Codes ({@link AppState.codesSprache}). Eine Einstellung:
+   * Sie reist auch in der Vorlage mit – dort mit den Parcours der Vorlage, an deren Kennungen sie hängt.
    */
   wkrSprachen: WkrSprachen
+  /**
+   * Sprache des Aushangs der Codes (Reiter „Listen“ → „Aushang der Codes“, auch in der Druckdatei), Nutzer 28.11.2026:
+   * „Der Code Aushang sollte möglichst auch in anderen Sprachen verfügbar sein. Also Englisch + Landesprache und nur in
+   * Landesprachen.“ ({@link CodesSprache}, SP-01). `regelwerk` (Vorgabe) = die Sprache des Regelwerks. Wirkt nur, wo
+   * das Regelwerk die Wahl anbietet (lib/listensprache.ts codesSpracheFuer); die Wahl bleibt sonst stehen.
+   */
+  codesSprache: CodesSprache
   /**
    * „Tor 5 übernimmt die Parcoursüberwachung“: Eine Person beobachtet die Einfahrt in Tor 5
    * und den Fahrweg auf einer Liste, die eigene Parcoursliste entfällt (config/kombi.ts).

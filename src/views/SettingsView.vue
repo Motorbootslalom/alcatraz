@@ -9,7 +9,7 @@ import { downloadText, filename, makeFile, parseFile, type FileKind } from '../p
 import { loadLegacyVerzahnung } from '../persistenz/storage'
 import { BESCHRIFTUNGEN, sollgewichtOf } from '../config/catalog'
 import { AUSGLEICH_STUFE_MAX, AUSGLEICH_STUFE_MIN, AUSGLEICH_STUFEN, gewichtText, parseAusgleichStufe } from '../domain/gewicht'
-import { laenderKuerzelFuer, regelwerkSprache, tafelSprachen, waehlbar } from '../lib/listensprache'
+import { codesSprachen, laenderKuerzelFuer, regelwerkSprache, tafelSprachen, waehlbar } from '../lib/listensprache'
 import { useEvent } from '../lib/event'
 import { pruefeKlassen } from '../import/klassenPruefung'
 import { useKonfig } from '../lib/konfig'
@@ -25,7 +25,7 @@ import { verlustBeimErsetzen } from '../lib/eingabenVerlust'
 import { formatDateTime, sprachName, t, tn, locale } from '../i18n'
 import { adresse, sprungziel } from '../lib/router'
 import { starterfeldFest } from '../lib/eingaben'
-import type { AnzeigeEinstellungen, AnzeigeNamen, AnzeigeSprache, ClassId, OriginStyle, ErgebnisFassung, ErgebnisNamen, LaufzettelLayout, ParallelAnordnung, WkrGemeinsamFolge } from '../types'
+import type { AnzeigeEinstellungen, AnzeigeNamen, AnzeigeSprache, ClassId, CodesSprache, OriginStyle, ErgebnisFassung, ErgebnisNamen, LaufzettelLayout, ParallelAnordnung, WkrGemeinsamFolge } from '../types'
 import { bereicheZumStand } from '../betrieb/folge'
 import { messungen, messwerteAlsVorgabe, startabstandZeilen, type StartabstandZeile } from '../betrieb/prognose'
 import { BETRIEB_ANNAHMEN } from '../betrieb/annahmen'
@@ -272,6 +272,12 @@ const LAUFZETTEL_LAYOUTS: LaufzettelLayout[] = ['seite', 'liste']
 // das Regelwerk mehr als eine anbietet (UIM; lib/listensprache.ts waehlbar).
 const spracheWaehlbar = computed(() => waehlbar(state.value.regelwerk))
 const listenSprache = computed(() => regelwerkSprache(state.value.regelwerk))
+// Sprache des Aushangs der Codes (SP-01, Nutzer 28.11.2026: „Also Englisch + Landesprache und nur in Landesprachen.“):
+// „wie das Regelwerk“ und je Landessprache des Regelwerks „L + English“ und „L“ (lib/listensprache.ts codesSprachen).
+// Zu sehen nur, wo die Sprache der Bögen wählbar ist – unter der DM nie. Eine gemerkte Sprache, die das Regelwerk nicht
+// anbietet, gilt nicht (codesSpracheFuer): Die Auswahl zeigt dann „wie das Regelwerk“, der Stand behält sie.
+const codesWahlen = computed<CodesSprache[]>(() => ['regelwerk', ...codesSprachen(state.value.regelwerk)])
+const codesSpracheWahl = computed<CodesSprache>(() => (codesWahlen.value.includes(state.value.codesSprache) ? state.value.codesSprache : 'regelwerk'))
 // Gemeinsame Bögen mehrerer Klassen (lib/wkrListen.ts gemeinsameBoegen): bei der Clubmeisterschaft immer, bei einer
 // Meisterschaft auf Wunsch (R11-03, 26.11.2026). Sie teilen sich die Leerzeilen je Seite (lib/bogen.ts): mit „Papier
 // sparen“ und, seit 24.11.2026, immer, wenn die Klassen in der Startfolge stehen – dort gibt es kein Ende einer Klasse.
@@ -471,6 +477,25 @@ function takeLegacy() {
       </template>
       <template v-else>{{ t('listopt.language.sheetsFixed') }}</template>
     </p>
+
+    <!-- Sprache des Aushangs der Codes (SP-01): nur, wo das Regelwerk mehr als eine Sprache anbietet. -->
+    <div v-if="spracheWaehlbar" class="row" style="align-items: flex-end; gap: 20px; margin-top: 12px">
+      <div class="field" style="min-width: 240px">
+        <label :for="`${id}-codes-sprache`">{{ t('listopt.codes.sprache') }}</label>
+        <select
+          :id="`${id}-codes-sprache`"
+          class="input"
+          data-feld="codes-sprache"
+          :value="codesSpracheWahl"
+          @change="dispatch({ type: 'SET_CODES_SPRACHE', sprache: ($event.target as HTMLSelectElement).value as CodesSprache })"
+        >
+          <option v-for="s in codesWahlen" :key="s" :value="s">
+            {{ s === 'regelwerk' ? t('listopt.codes.sprache.regelwerk', { language: sprachName(listenSprache) }) : sprachName(s) }}
+          </option>
+        </select>
+      </div>
+      <p class="note" style="flex: 1; min-width: 220px; margin: 0">{{ t('listopt.codes.sprache.hint') }}</p>
+    </div>
 
     <!-- Laufzettel: wie im Prototyp eine Zeile je Seite, oder dichter eine Zeile je Liste. -->
     <div class="row" style="align-items: flex-end; gap: 20px; margin-top: 12px">
