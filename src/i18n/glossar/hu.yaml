@@ -113,6 +113,32 @@ stil:
     („Trať – {klasse}“). (5) Was der Code setzt, nicht im Text vorwegnehmen: Silbentrennung, Richtung (Bidi),
     Dezimalzeichen, Isolierung lateinischer Namen im arabischen Satz.
 
+# Seite des Glossars (glossar/<id>.md) und Hinweis oben in README.<id>.md – in der Landessprache; das Englische daneben
+# setzt src/i18n/glossarSeite.ts (Nutzer 29.11.2026: „in Landessprache und in Englisch. Deutsch sollte in den anderen
+# Sprachen nicht auftauchen“). Entwurf eines Agenten, von einem zweiten geprüft – ohne Muttersprachler (SP-12). Nach
+# jeder Änderung: npm run glossar:seiten. `readme`: genau ein Link auf ({formular}) und einer auf ({glossar}).
+seite:
+  titel: "Szójegyzék"
+  einleitung: >-
+    Ez az oldal az Alcatraz magyar fordításának szakkifejezéseit sorolja fel – azokat a szavakat, amelyeket az
+    alkalmazás, a versenybírói lapok, a versenybírói eszközök és a kijelzőtábla mindenhol használ. A fordítás gépi úton
+    készült, és anyanyelvi beszélő még nem ellenőrizte. A ⚠ jelű kifejezések bizonytalanok: kérjük, először ezeket
+    ellenőrizze. Az alkalmazás minden szövege ezt a listát követi, így egy itt elvégzett javítás sok helyen érvényesül.
+  unsicher: "bizonytalan"
+  korrektur: "Javítási javaslat küldése"
+  kurz: "Rövid alak"
+  bedeutung: "Jelentés (angolul)"
+  gruppen:
+    rulebook: "Szabályzat (az UIM 960. szabálya)"
+    organisation: "Rendezvényszervezés"
+    bedienung: "Az alkalmazás kezelése"
+    unveraendert: "Változatlan marad"
+  unveraendertSatz: >-
+    Ezek a szavak minden nyelven ugyanazok maradnak.
+  readme: >-
+    Ez a fordítás gépi úton készült, és ideiglenes. Segítsen a tökéletesítésében: [javasoljon javítást]({formular}),
+    vagy ellenőrizze a [szakkifejezések szójegyzékét]({glossar}).
+
 begriffe:
   # -------------------------------------------------------------------------------------------------------------------
   # Rulebook (Regel 960) – englisch fest, hier die ungarische Entsprechung

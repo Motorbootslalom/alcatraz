@@ -163,6 +163,32 @@ stil:
     Bojen-Maske und auf den Bögen neben „النهاية“ – im arabischen Bild fremd; seitdem „الانطلاق“ (Begriff start,
     Entscheidung Claude 28.11.2026, bestätigt 29.11.2026, R15-11).
 
+# Seite des Glossars (glossar/<id>.md) und Hinweis oben in README.<id>.md – in der Landessprache; das Englische daneben
+# setzt src/i18n/glossarSeite.ts (Nutzer 29.11.2026: „in Landessprache und in Englisch. Deutsch sollte in den anderen
+# Sprachen nicht auftauchen“). Entwurf eines Agenten, von einem zweiten geprüft – ohne Muttersprachler (SP-12). Nach
+# jeder Änderung: npm run glossar:seiten. `readme`: genau ein Link auf ({formular}) und einer auf ({glossar}).
+seite:
+  titel: "مسرد المصطلحات"
+  einleitung: >-
+    تسرد هذه الصفحة المصطلحات الفنية في الترجمة العربية لبرنامج Alcatraz – أي الكلمات التي يستخدمها التطبيق واستمارات
+    الحكم وأجهزة الحكم ولوحة العرض في كل مكان. تمت الترجمة آليًا ولم يراجعها متحدث أصلي بعد. المصطلحات التي تحمل الرمز ⚠
+    غير مؤكدة: يُرجى مراجعتها أولًا. تتبع جميع نصوص التطبيق هذه القائمة، ولذلك فإن تصحيحًا واحدًا هنا يُحسّن مواضع
+    كثيرة.
+  unsicher: "غير مؤكد"
+  korrektur: "اقتراح تصحيح"
+  kurz: "الصيغة المختصرة"
+  bedeutung: "المعنى (بالإنجليزية)"
+  gruppen:
+    rulebook: "اللائحة (قاعدة UIM رقم 960)"
+    organisation: "تنظيم الفعالية"
+    bedienung: "استخدام التطبيق"
+    unveraendert: "دون تغيير"
+  unveraendertSatz: >-
+    تبقى هذه الكلمات كما هي في جميع اللغات.
+  readme: >-
+    هذه الترجمة آلية ومؤقتة – نرحب بالمساعدة في تحسينها: [اقتراح تصحيح]({formular}) أو مراجعة [مسرد المصطلحات
+    الفنية]({glossar}).
+
 begriffe:
   # -------------------------------------------------------------------------------------------------------------------
   # Rulebook (Regel 960)

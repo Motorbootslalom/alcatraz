@@ -108,6 +108,33 @@ stil:
     („Trať – {klasse}“). (5) Was der Code setzt, nicht im Text vorwegnehmen: Silbentrennung, Richtung (Bidi),
     Dezimalzeichen, Isolierung lateinischer Namen im arabischen Satz.
 
+# Seite des Glossars (glossar/<id>.md) und Hinweis oben in README.<id>.md – in der Landessprache; das Englische daneben
+# setzt src/i18n/glossarSeite.ts (Nutzer 29.11.2026: „in Landessprache und in Englisch. Deutsch sollte in den anderen
+# Sprachen nicht auftauchen“). Entwurf eines Agenten, von einem zweiten geprüft – ohne Muttersprachler (SP-12). Nach
+# jeder Änderung: npm run glossar:seiten. `readme`: genau ein Link auf ({formular}) und einer auf ({glossar}).
+seite:
+  titel: "Słowniczek"
+  einleitung: >-
+    Na tej stronie zebrano terminy fachowe polskiego tłumaczenia aplikacji Alcatraz – słowa używane wszędzie w
+    aplikacji, na arkuszach sędziów, na urządzeniach sędziów i na tablicy informacyjnej. Tłumaczenie wykonano maszynowo
+    i nie sprawdził go jeszcze rodzimy użytkownik języka. Terminy oznaczone ⚠ są niepewne: proszę sprawdzić je w
+    pierwszej kolejności. Wszystkie teksty aplikacji są zgodne z tą listą, więc jedna poprawka tutaj ulepsza tekst w
+    wielu miejscach.
+  unsicher: "niepewne"
+  korrektur: "Zaproponuj poprawkę"
+  kurz: "Forma skrócona"
+  bedeutung: "Znaczenie (po angielsku)"
+  gruppen:
+    rulebook: "Regulamin (przepis UIM 960)"
+    organisation: "Organizacja zawodów"
+    bedienung: "Obsługa aplikacji"
+    unveraendert: "Bez zmian"
+  unveraendertSatz: >-
+    Te słowa pozostają takie same w każdym języku.
+  readme: >-
+    To tłumaczenie zostało wykonane maszynowo i jest tymczasowe. Pomoc w jego ulepszeniu jest mile widziana: można
+    [zaproponować poprawkę]({formular}) albo sprawdzić [słowniczek terminów fachowych]({glossar}).
+
 begriffe:
   # -------------------------------------------------------------------------------------------------------------------
   # Rulebook (Regel 960)

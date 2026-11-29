@@ -112,6 +112,32 @@ stil:
     („Trať – {klasse}“). (5) Was der Code setzt, nicht im Text vorwegnehmen: Silbentrennung, Richtung (Bidi),
     Dezimalzeichen, Isolierung lateinischer Namen im arabischen Satz.
 
+# Seite des Glossars (glossar/<id>.md) und Hinweis oben in README.<id>.md – in der Landessprache; das Englische daneben
+# setzt src/i18n/glossarSeite.ts (Nutzer 29.11.2026: „in Landessprache und in Englisch. Deutsch sollte in den anderen
+# Sprachen nicht auftauchen“). Entwurf eines Agenten, von einem zweiten geprüft – ohne Muttersprachler (SP-12). Nach
+# jeder Änderung: npm run glossar:seiten. `readme`: genau ein Link auf ({formular}) und einer auf ({glossar}).
+seite:
+  titel: "Sanasto"
+  einleitung: >-
+    Tällä sivulla luetellaan Alcatrazin suomenkielisen käännöksen termit – sanat, joita sovellus, tuomarilomakkeet,
+    tuomarilaitteet ja näyttötaulu käyttävät kaikkialla. Käännös on tehty koneellisesti, eikä äidinkielinen puhuja ole
+    vielä tarkistanut sitä. Termit, joiden kohdalla on ⚠, ovat epävarmoja: tarkista ne ensin. Kaikki sovelluksen tekstit
+    noudattavat tätä luetteloa, joten yksi tähän tehty korjaus parantaa monta kohtaa.
+  unsicher: "epävarma"
+  korrektur: "Ehdota korjausta"
+  kurz: "Lyhyt muoto"
+  bedeutung: "Merkitys (englanniksi)"
+  gruppen:
+    rulebook: "Sääntökirja (UIM:n sääntö 960)"
+    organisation: "Kilpailun järjestäminen"
+    bedienung: "Sovelluksen käyttö"
+    unveraendert: "Ennallaan pysyvät sanat"
+  unveraendertSatz: >-
+    Nämä sanat ovat samat kaikilla kielillä.
+  readme: >-
+    Tämä käännös on tehty koneellisesti ja on alustava. Auta parantamaan sitä: [ehdota korjausta]({formular}) tai
+    tarkista [termisanasto]({glossar}).
+
 begriffe:
   # -------------------------------------------------------------------------------------------------------------------
   # Rulebook

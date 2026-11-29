@@ -102,6 +102,32 @@ stil:
     („Trať – {klasse}“). (5) Was der Code setzt, nicht im Text vorwegnehmen: Silbentrennung, Richtung (Bidi),
     Dezimalzeichen, Isolierung lateinischer Namen im arabischen Satz.
 
+# Seite des Glossars (glossar/<id>.md) und Hinweis oben in README.<id>.md – in der Landessprache; das Englische daneben
+# setzt src/i18n/glossarSeite.ts (Nutzer 29.11.2026: „in Landessprache und in Englisch. Deutsch sollte in den anderen
+# Sprachen nicht auftauchen“). Entwurf eines Agenten, von einem zweiten geprüft – ohne Muttersprachler (SP-12). Nach
+# jeder Änderung: npm run glossar:seiten. `readme`: genau ein Link auf ({formular}) und einer auf ({glossar}).
+seite:
+  titel: "Terminu vārdnīca"
+  einleitung: >-
+    Šajā lapā ir uzskaitīti lietotnes Alcatraz latviešu tulkojuma termini – vārdi, kas visur tiek lietoti lietotnē,
+    tiesnešu protokolos, tiesnešu ierīcēs un uz tablo. Tulkojums ir veikts ar mašīntulkošanu, un dzimtās valodas
+    runātājs to vēl nav pārbaudījis. Ar ⚠ atzīmētie termini ir apšaubāmi: lūdzu, vispirms pārbaudiet tos. Visi lietotnes
+    teksti atbilst šim sarakstam, tāpēc viens labojums šeit uzlabo tekstu daudzās vietās.
+  unsicher: "apšaubāms"
+  korrektur: "Ieteikt labojumu"
+  kurz: "Īsā forma"
+  bedeutung: "Nozīme (angļu valodā)"
+  gruppen:
+    rulebook: "Noteikumi (UIM noteikums 960)"
+    organisation: "Sacensību organizēšana"
+    bedienung: "Darbs ar lietotni"
+    unveraendert: "Paliek nemainīgi"
+  unveraendertSatz: >-
+    Šie vārdi visās valodās paliek nemainīgi.
+  readme: >-
+    Šis tulkojums ir veikts ar mašīntulkošanu un ir provizorisks. Palīdziet to uzlabot: [iesakiet labojumu]({formular})
+    vai pārbaudiet [terminu vārdnīcu]({glossar}).
+
 begriffe:
   # -------------------------------------------------------------------------------------------------------------------
   # Rulebook (Regel 960)

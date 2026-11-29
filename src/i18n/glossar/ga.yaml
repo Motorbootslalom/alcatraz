@@ -115,6 +115,33 @@ stil:
     („Trať – {klasse}“). (5) Was der Code setzt, nicht im Text vorwegnehmen: Silbentrennung, Richtung (Bidi),
     Dezimalzeichen, Isolierung lateinischer Namen im arabischen Satz.
 
+# Seite des Glossars (glossar/<id>.md) und Hinweis oben in README.<id>.md – in der Landessprache; das Englische daneben
+# setzt src/i18n/glossarSeite.ts (Nutzer 29.11.2026: „in Landessprache und in Englisch. Deutsch sollte in den anderen
+# Sprachen nicht auftauchen“). Entwurf eines Agenten, von einem zweiten geprüft – ohne Muttersprachler (SP-12). Nach
+# jeder Änderung: npm run glossar:seiten. `readme`: genau ein Link auf ({formular}) und einer auf ({glossar}).
+seite:
+  titel: "Gluais"
+  einleitung: >-
+    Liostaítear ar an leathanach seo na téarmaí teicniúla atá san aistriúchán Gaeilge ar Alcatraz – na focail a
+    úsáideann an aip, bileoga na n-oifigeach rása, gléasanna na n-oifigeach rása agus an clár taispeána i ngach áit. Is
+    le meaisín a rinneadh an t-aistriúchán, agus níl sé seiceáilte fós ag cainteoir dúchais. Tá na téarmaí atá marcáilte
+    le ⚠ éiginnte: seiceáil iad sin ar dtús, le do thoil. Leanann téacsanna uile na haipe an liosta seo, mar sin
+    feabhsaíonn ceartúchán amháin anseo go leor áiteanna.
+  unsicher: "éiginnte"
+  korrektur: "Mol ceartúchán"
+  kurz: "Leagan gearr"
+  bedeutung: "Brí (i mBéarla)"
+  gruppen:
+    rulebook: "Leabhar rialacha (riail UIM 960)"
+    organisation: "Eagrú an imeachta"
+    bedienung: "Úsáid na haipe"
+    unveraendert: "Gan athrú"
+  unveraendertSatz: >-
+    Fanann na focail seo mar an gcéanna i ngach teanga.
+  readme: >-
+    Aistriúchán meaisín é seo agus is leagan sealadach é. Cabhraigh linn é a fheabhsú: [mol ceartúchán]({formular}) nó
+    seiceáil [gluais na dtéarmaí teicniúla]({glossar}).
+
 begriffe:
   # --- Rulebook ------------------------------------------------------------------------------------------------------
   driver:

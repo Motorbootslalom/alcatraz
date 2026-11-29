@@ -150,6 +150,32 @@ stil:
     penalizace“. „Odplutí OK ✓“/„Přistání OK ✓“ brechen nur das ✓ um (wie en/). Bildunterschrift der Zeichnung „Trať –
     {klasse}“. Übrige Bilder (Starter, Tafel, Bogen „cs + English“, Übung) ohne Überlauf und ohne deutsche Reste.
 
+# Seite des Glossars (glossar/<id>.md) und Hinweis oben in README.<id>.md – in der Landessprache; das Englische daneben
+# setzt src/i18n/glossarSeite.ts (Nutzer 29.11.2026: „in Landessprache und in Englisch. Deutsch sollte in den anderen
+# Sprachen nicht auftauchen“). Entwurf eines Agenten, von einem zweiten geprüft – ohne Muttersprachler (SP-12). Nach
+# jeder Änderung: npm run glossar:seiten. `readme`: genau ein Link auf ({formular}) und einer auf ({glossar}).
+seite:
+  titel: "Glosář"
+  einleitung: >-
+    Na této stránce jsou uvedeny odborné pojmy českého překladu aplikace Alcatraz – slova, která se používají všude v
+    aplikaci, na arších rozhodčích, na zařízeních rozhodčích a na informační tabuli. Překlad byl vytvořen strojově a
+    rodilý mluvčí ho zatím nezkontroloval. Pojmy označené ⚠ jsou nejisté: zkontrolujte je prosím jako první. Všechny
+    texty aplikace se řídí tímto seznamem, takže jedna oprava zde zlepší text na mnoha místech.
+  unsicher: "nejisté"
+  korrektur: "Navrhnout opravu"
+  kurz: "Zkrácený tvar"
+  bedeutung: "Význam (anglicky)"
+  gruppen:
+    rulebook: "Pravidla (pravidlo UIM 960)"
+    organisation: "Organizace závodu"
+    bedienung: "Ovládání aplikace"
+    unveraendert: "Beze změny"
+  unveraendertSatz: >-
+    Tato slova zůstávají ve všech jazycích stejná.
+  readme: >-
+    Tento překlad byl vytvořen strojově a je předběžný. Pomozte ho zlepšit: [navrhněte opravu]({formular}) nebo
+    zkontrolujte [glosář odborných pojmů]({glossar}).
+
 begriffe:
   # -------------------------------------------------------------------------------------------------------------------
   # Rulebook (Regel 960)

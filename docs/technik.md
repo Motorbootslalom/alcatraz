@@ -320,4 +320,7 @@ der Zeile in `ci.yml` passt (ohne Haken `0` = aus) und dass `deploy.yml` die Var
 
 Dreizehn Sprachen (de, en, cs, sk, pl, hr, hu, lt, lv, et, fi, ga, ar; Arabisch von rechts nach links). Glossar der
 Fachbegriffe je Sprache: `src/i18n/glossar/`. Prüfskript: `scripts/sprachen-bericht.ts` (`npm run sprachen:bericht`).
+Die lesbare Seite des Glossars je Sprache (`src/i18n/glossar/<id>.md`) und den Hinweis oben in `README.<id>.md`
+(Landessprache und Englisch, nie Deutsch) schreibt `npm run glossar:seiten` aus den YAML-Dateien; `glossar.test.ts`
+prüft, dass beide dem Stand entsprechen.
 Vorgehen „Neue Sprache“: `src/i18n/CLAUDE.md`. Auslegungen: `SPRACH_ANNAHMEN` (`src/i18n/sprachen.ts`).

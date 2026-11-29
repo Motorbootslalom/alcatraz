@@ -112,6 +112,32 @@ stil:
     („Trať – {klasse}“). (5) Was der Code setzt, nicht im Text vorwegnehmen: Silbentrennung, Richtung (Bidi),
     Dezimalzeichen, Isolierung lateinischer Namen im arabischen Satz.
 
+# Seite des Glossars (glossar/<id>.md) und Hinweis oben in README.<id>.md – in der Landessprache; das Englische daneben
+# setzt src/i18n/glossarSeite.ts (Nutzer 29.11.2026: „in Landessprache und in Englisch. Deutsch sollte in den anderen
+# Sprachen nicht auftauchen“). Entwurf eines Agenten, von einem zweiten geprüft – ohne Muttersprachler (SP-12). Nach
+# jeder Änderung: npm run glossar:seiten. `readme`: genau ein Link auf ({formular}) und einer auf ({glossar}).
+seite:
+  titel: "Sõnastik"
+  einleitung: >-
+    Sellel lehel on loetletud Alcatrazi eestikeelse tõlke terminid – sõnad, mida rakendus, kohtunikuprotokollid,
+    kohtunike seadmed ja tabloo kõikjal kasutavad. Tõlge on tehtud masintõlke abil ja emakeelena kõneleja pole seda veel
+    kontrollinud. Märgiga ⚠ tähistatud terminid on ebakindlad: palun kontrollige esmalt neid. Kõik rakenduse tekstid
+    järgivad seda loetelu, nii et üks siin tehtud parandus täiustab teksti paljudes kohtades.
+  unsicher: "ebakindel"
+  korrektur: "Tee parandusettepanek"
+  kurz: "Lühivorm"
+  bedeutung: "Tähendus (inglise keeles)"
+  gruppen:
+    rulebook: "Reeglistik (UIM-i reegel 960)"
+    organisation: "Võistluse korraldamine"
+    bedienung: "Rakenduse kasutamine"
+    unveraendert: "Jääb muutmata"
+  unveraendertSatz: >-
+    Need sõnad jäävad kõigis keeltes samaks.
+  readme: >-
+    See tõlge on tehtud masintõlke abil ja on esialgne. Aidake seda täiustada: [tehke parandusettepanek]({formular}) või
+    vaadake üle [terminite sõnastik]({glossar}).
+
 begriffe:
   # -------------------------------------------------------------------------------------------------------------------
   # Rulebook (Regel 960)

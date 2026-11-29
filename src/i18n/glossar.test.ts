@@ -5,6 +5,8 @@ import { join, relative } from 'node:path'
 import { load as yamlLoad } from 'js-yaml'
 import { istSprachCode, SPRACH_ANNAHMEN } from './sprachen'
 import { glossarBegriffe, type GlossarEintrag } from './pruefung'
+import { GLOSSAR_FORMULAR, glossarSeitePfad, README_MARKE_AUF, README_MARKE_ZU, readmePfad, SEITEN_FELDER, SEITEN_GRUPPEN } from './glossarSeite'
+import { glossarDateien } from '../../scripts/glossar-seiten'
 
 // Das Glossar der Übersetzungen (Plan Sprachen 28.11.2026, §5.3, Scheibe B0): src/i18n/glossar/begriffe.yaml nennt die
 // Begriffe einmal für alle Sprachen, glossar/<id>.yaml je Sprache die Übersetzung. Format im Kopf von begriffe.yaml;
@@ -16,19 +18,26 @@ const ORDNER = join(process.cwd(), 'src', 'i18n', 'glossar')
 const lies = (datei: string): unknown => yamlLoad(readFileSync(join(ORDNER, datei), 'utf8'))
 
 const roh = lies('begriffe.yaml') as { begriffe?: unknown }
-const eintraege = (Array.isArray(roh?.begriffe) ? roh.begriffe : []) as GlossarEintrag[]
+const eintraege = (Array.isArray(roh?.begriffe) ? roh.begriffe : []) as (GlossarEintrag & { erklaerungEn: string })[]
 const nachId = new Map(eintraege.map((e) => [e.id, e]))
 
 /** Die drei Arten des Belegs (Kopf von begriffe.yaml), dahinter frei ein Zusatz. */
 const BELEG = /^(Rulebook Regel \d|Organisation \(kein Rulebook-Wort\)|Bedienung)/
-const PFLICHT_TEXT = ['id', 'de', 'en', 'erklaerung', 'beleg'] as const
+const PFLICHT_TEXT = ['id', 'de', 'en', 'erklaerung', 'erklaerungEn', 'beleg'] as const
 const FELDER = new Set([...PFLICHT_TEXT, 'formen', 'kurzEn', 'kurz', 'unuebersetzt'])
 const SPRACH_FELDER = new Set(['text', 'stamm', 'kurz', 'hinweis'])
 
 const istText = (wert: unknown): wert is string => typeof wert === 'string' && wert.trim() !== ''
 
-/** Die Sprachdateien glossar/<id>.yaml (alles außer begriffe.yaml). */
-const sprachDateien = readdirSync(ORDNER).filter((n) => n !== 'begriffe.yaml')
+/** Die Sprachdateien glossar/<id>.yaml (alles außer begriffe.yaml; daneben liegen die erzeugten Seiten <id>.md). */
+const sprachDateien = readdirSync(ORDNER).filter((n) => n.endsWith('.yaml') && n !== 'begriffe.yaml')
+
+/**
+ * Deutsch auf den Seiten und im englischen Teil (Nutzer 29.11.2026: „Deutsch sollte in den anderen Sprachen nicht
+ * auftauchen“): Umlaute und ß gibt es im Englischen nicht, deutsche Anführungszeichen „…“ auch nicht – die Sprachen mit
+ * „…“ (cs, sk, pl, hr, hu, lt, lv, et) prüft das nur im englischen Teil. Dazu häufige deutsche Wörter.
+ */
+const DEUTSCH = /[äöüßÄÖÜ„]|\b(und|oder|nicht|der|die|das|ist|wird|eine?|für|mit|auf)\b/
 
 describe('Glossar: begriffe.yaml', () => {
   it('liest sich, rund 80–130 Begriffe', () => {
@@ -48,7 +57,16 @@ describe('Glossar: begriffe.yaml', () => {
       if (e.formen !== undefined) expect(Array.isArray(e.formen) && e.formen.every(istText), `${wo}: formen`).toBe(true)
       if (e.kurzEn !== undefined) expect(istText(e.kurzEn), `${wo}: kurzEn`).toBe(true)
       expect(Object.keys(e).filter((k) => !FELDER.has(k)), wo).toEqual([])
-      for (const wert of [e.de, e.en, e.erklaerung, ...(e.formen ?? [])]) expect(wert, wo).toBe(wert.normalize('NFC'))
+      for (const wert of [e.de, e.en, e.erklaerung, e.erklaerungEn, ...(e.formen ?? [])]) expect(wert, wo).toBe(wert.normalize('NFC'))
+    }
+  })
+
+  it('erklaerungEn: englisch, ohne Deutsch, eine Tabellenzelle (kein „|“), höchstens 450 Zeichen', () => {
+    // Die Bedeutung steht auf den Seiten glossar/<id>.md (glossarSeite.ts) – für Leser, die kein Deutsch lesen.
+    for (const e of eintraege) {
+      expect(e.erklaerungEn, e.id).not.toMatch(DEUTSCH)
+      expect(e.erklaerungEn, e.id).not.toContain('|')
+      expect(e.erklaerungEn.length, e.id).toBeLessThanOrEqual(450)
     }
   })
 
@@ -68,8 +86,10 @@ describe('Glossar: begriffe.yaml', () => {
 })
 
 describe('Glossar: Sprachdateien glossar/<id>.yaml', () => {
-  it('nur YAML, nie .ts – sonst hielten teile.test.ts und i18n.test.ts (./*/*.ts) den Ordner für eine Sprache', () => {
-    for (const datei of readdirSync(ORDNER)) expect(datei, datei).toMatch(/\.yaml$/)
+  it('nur YAML und die erzeugten Seiten, nie .ts – sonst hielten teile.test.ts und i18n.test.ts (./*/*.ts) den Ordner für eine Sprache', () => {
+    for (const datei of readdirSync(ORDNER)) expect(datei, datei).toMatch(/\.(yaml|md)$/)
+    const seiten = readdirSync(ORDNER).filter((n) => n.endsWith('.md'))
+    expect(seiten.sort()).toEqual(sprachDateien.map((n) => n.replace(/\.yaml$/, '.md')).sort())
   })
 
   it('jede Datei heißt nach einer Sprache aus SPRACHDATEN, nicht nach der Quelle oder der Vorlage', () => {
@@ -100,6 +120,54 @@ describe('Glossar: Sprachdateien glossar/<id>.yaml', () => {
         for (const wert of [text, eintrag.stamm, eintrag.kurz]) if (typeof wert === 'string') expect(wert, e.id).toBe(wert.normalize('NFC'))
         if (typeof eintrag.stamm === 'string') expect(text.toLocaleLowerCase(id), `${e.id}: Stamm im Text`).toContain(eintrag.stamm.toLocaleLowerCase(id))
       }
+    })
+
+    it(`${datei}: Block seite – jeder Text da, ohne Deutsch, README-Satz mit genau den zwei Links`, () => {
+      const seite = (lies(datei) as { seite?: Record<string, unknown> } | undefined)?.seite ?? {}
+      expect(Object.keys(seite).sort()).toEqual([...SEITEN_FELDER].sort())
+      const gruppen = (seite.gruppen ?? {}) as Record<string, unknown>
+      expect(Object.keys(gruppen).sort()).toEqual([...SEITEN_GRUPPEN].sort())
+      const texte = [...SEITEN_FELDER.filter((f) => f !== 'gruppen').map((f) => seite[f]), ...SEITEN_GRUPPEN.map((g) => gruppen[g])]
+      for (const t of texte) {
+        expect(istText(t), JSON.stringify(t)).toBe(true)
+        expect(String(t), String(t)).toBe(String(t).normalize('NFC'))
+        // Nur Wörter, kein „„“: das ist in acht Sprachen das richtige Anführungszeichen.
+        expect(String(t), String(t)).not.toMatch(/\b(und|oder|nicht|Übersetzung|Glossar|Korrektur)\b/)
+      }
+      const readme = String(seite.readme)
+      expect(readme.split('({formular})').length - 1, 'readme: ({formular}) genau einmal').toBe(1)
+      expect(readme.split('({glossar})').length - 1, 'readme: ({glossar}) genau einmal').toBe(1)
+      expect(readme.match(/\]\(\{(formular|glossar)\}\)/g)?.length, 'readme: zwei Links').toBe(2)
+    })
+  }
+})
+
+describe('Glossar: Seiten glossar/<id>.md und Hinweis in README.<id>.md (Nutzer 29.11.2026)', () => {
+  const dateien = glossarDateien()
+  const WURZEL = process.cwd()
+
+  it('jede Seite und jeder README-Hinweis entspricht dem Stand der YAML-Dateien (sonst: npm run glossar:seiten)', () => {
+    const abweichend = dateien.filter(({ pfad, inhalt }) => readFileSync(join(WURZEL, pfad), 'utf8') !== inhalt).map((d) => d.pfad)
+    expect(abweichend).toEqual([])
+  })
+
+  for (const datei of sprachDateien) {
+    const id = datei.replace(/\.yaml$/, '')
+    it(`${id}: README mit Hinweis in Landessprache und Englisch, Links auf Formular und Glossar; Seite ohne Deutsch`, () => {
+      const readme = readFileSync(join(WURZEL, readmePfad(id)), 'utf8')
+      const auf = readme.indexOf(README_MARKE_AUF)
+      const zu = readme.indexOf(README_MARKE_ZU)
+      expect(auf, 'Marken').toBeGreaterThan(0)
+      expect(zu).toBeGreaterThan(auf)
+      // Ganz oben: nach der Sprachleiste und dem Titel, vor dem ersten Absatz der README.
+      expect(readme.slice(0, auf).split('\n').filter((z) => z.trim() !== '' && !z.startsWith('<div')).length, 'Hinweis oben').toBeLessThanOrEqual(2)
+      const hinweis = readme.slice(auf, zu)
+      expect(hinweis.split(GLOSSAR_FORMULAR).length - 1, 'zweimal das Formular').toBe(2)
+      expect(hinweis.split(`](${glossarSeitePfad(id)})`).length - 1, 'zweimal das Glossar').toBe(2)
+      expect(hinweis).toContain('This translation was made by machine and is provisional.')
+      const seite = readFileSync(join(WURZEL, glossarSeitePfad(id)), 'utf8')
+      // Kein Deutsch: die Felder de, erklaerung und hinweis erscheinen nie (Stichprobe: deutsche Wörter der Erklärungen).
+      expect(seite).not.toMatch(/\b(Starter|Wettkampfrichter|Parcours|Steg|Lauf|Bedienrechner|Anzeigetafel)\b/)
     })
   }
 })

@@ -49,7 +49,9 @@ der Wahlen des Code-Aushangs und der Laufzettel, „keine Paare“ der Laufzette
 - `glossar/` (Scheibe B0, 28.11.2026) – KEINE Sprache und nie gebündelt (nur YAML, keine .ts; kein Import, kein Glob –
   glossar.test.ts wacht): `begriffe.yaml` = die Begriffe der Übersetzungen einmal für alle Sprachen (id, de, en,
   formen, kurzEn, erklaerung, beleg Rulebook/Organisation/Bedienung, kurz, unuebersetzt; Format im Kopf der Datei),
-  `<id>.yaml` je Sprache `stil` (Stilregeln, frei) und `begriffe.<id>: { text, stamm, kurz, hinweis }`.
+  `<id>.yaml` je Sprache `stil` (Stilregeln, frei), `seite` (Texte der Glossar-Seite und des README-Hinweises in der
+  Landessprache, 29.11.2026) und `begriffe.<id>: { text, stamm, kurz, hinweis }`; daneben die ERZEUGTEN Seiten `<id>.md`
+  (glossarSeite.ts + scripts/glossar-seiten.ts, `npm run glossar:seiten`; Englisch aus `erklaerungEn`, nie Deutsch).
 
 Nicht hier: Regelwerk-/Positionstexte (config/*.yaml, config/i18n/<id>.yaml). Die festen Texte der Bögen und der
 Legende dagegen schon (seit Scheibe A5, A-11: Bereich `bogen.*`, zusammengesetzt in config/sprache.ts bogenText/
@@ -197,9 +199,11 @@ Alle prüfen JEDEN Ordner `<id>/` – über `import.meta.glob` bzw. das Dateisys
    regelwerke.uim-2026 nach Code; Format im Kopf von config/i18n/en.yaml), dann `<id>` in config/aufbauten.yaml
    `sprachen` und in regelwerke/uim-2026.yaml `sprachen` (nur UIM; die DM bleibt deutsch). validate.test.ts meldet jede
    Lücke als MISSING_TEXT, regelwerke.test.ts nachziehen. Die Paare „<id>+en“ entstehen von selbst (A-9).
-5. README: `README.<id>.md` im Wurzelordner – kurz wie README.en.md, Hinweis „maschinell übersetzt, vorläufig,
-   Korrekturen willkommen“ mit Link auf die Issue-Vorlage `.github/ISSUE_TEMPLATE/uebersetzung.yml` (SP-12; eine neue
-   Sprache kommt dort in die Auswahl), „Mehr lesen“ auf docs/en/ (SP-03); erste Zeile die Sprachleiste (alle dreizehn
+5. README: `README.<id>.md` im Wurzelordner – kurz wie README.en.md; den Hinweis „maschinell übersetzt, vorläufig“ in
+   Landessprache und Englisch mit Links auf die Issue-Vorlage `.github/ISSUE_TEMPLATE/uebersetzung.yml` (SP-12, nur
+   englisch; eine neue Sprache kommt dort in die Auswahl) und auf die Glossar-Seite setzt `npm run glossar:seiten`
+   (Block `seite` in glossar/<id>.yaml, Nutzer 29.11.2026: nie Deutsch; beim ersten Mal ersetzt es die Zeile mit dem
+   Link aufs Formular), „Mehr lesen“ auf docs/en/ (SP-03); erste Zeile die Sprachleiste (alle dreizehn
    Eigennamen, verlinkt die eingetragenen, die eigene ohne Link); Bilder bis Phase C aus docs/bilder/en/ (dieselben
    Dateinamen wie README.md). Eine Sprache von rechts nach links (ar): die Sprachleiste bleibt davor, der Text steht in
    `<div dir="rtl" lang="<id>">` … `</div>` mit Leerzeilen davor und danach (sonst rendert GitHub kein Markdown darin);

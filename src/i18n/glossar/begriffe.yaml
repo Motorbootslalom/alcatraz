@@ -15,6 +15,8 @@
 #   - src/i18n/glossar.test.ts: Aufbau dieser Datei (Pflichtfelder, ids, kein englisches Suchwort doppelt) und jeder
 #     Datei glossar/<id>.yaml (nur bekannte ids, vollständig, `kurz` wo verlangt, Stamm im Text, Block `stil`).
 #   - Menschen und Agenten, die übersetzen oder prüfen (Erklärung, Beleg; Stilregeln in glossar/<id>.yaml).
+#   - scripts/glossar-seiten.ts (`npm run glossar:seiten`): die Seite glossar/<id>.md je Sprache für Muttersprachler,
+#     die prüfen (Landessprache und Englisch, nie Deutsch – Nutzer 29.11.2026), und der Hinweis oben in README.<id>.md.
 #
 # NICHT gebündelt: Kein Modul importiert diesen Ordner, kein import.meta.glob erfasst ihn – teile.test.ts, i18n.test.ts
 # und betrieb/meldungen.test.ts nehmen nur `./*/*.ts` bzw. `../i18n/*/betrieb.ts` (hier liegt nie eine .ts-Datei, sonst
@@ -27,6 +29,8 @@
 #   formen       (optional) weitere englische Formen, die der Bericht ebenso sucht (Mehrzahl, Partizip, Schreibweise)
 #   kurzEn       (optional) die englische Kurzform auf Spaltenköpfen/Knöpfen, wo es eine gibt („Pen.“, „MOB“)
 #   erklaerung   was gemeint ist – für Übersetzer ohne Fachwissen, mit den Fallen
+#   erklaerungEn dasselbe englisch, ohne Deutsch (29.11.2026) – steht als „Meaning“ auf den Seiten glossar/<id>.md
+#                (src/i18n/glossarSeite.ts, `npm run glossar:seiten`); was nur die deutsche Oberfläche betrifft, fehlt
 #   beleg        „Rulebook Regel 960 Pkt. …“ (bzw. Regel 209/317.01), „Organisation (kein Rulebook-Wort)“ oder
 #                „Bedienung“ – dahinter frei ein Zusatz
 #   kurz         true: steht auf Knöpfen, Reitern, Spaltenköpfen; glossar/<id>.yaml legt eine feste Kurzform fest
@@ -65,6 +69,9 @@ begriffe:
       Das Kind bzw. der Jugendliche, der das Boot im Wettbewerb fährt (unter UIM 6 bis 18 Jahre). Die deutsche
       Oberfläche sagt „Starter“; gemeint ist immer die Person, nie der einzelne Start. Nicht „Pilot“, nicht
       „Rennfahrer“.
+    erklaerungEn: >-
+      The child or young person who drives the boat in the competition (aged 6 to 18 under UIM). Always the person,
+      never a single start. Avoid words meaning “pilot” or “racing driver”.
     beleg: "Rulebook Regel 960 Pkt. 4.4 („Each driver shall have two attempts“)"
     kurz: false
     unuebersetzt: false
@@ -77,6 +84,10 @@ begriffe:
       Helfer am Parcours, der einen Abschnitt beobachtet (eine Position) und Fehler auf einem Bogen oder am Gerät
       einträgt. Deutsch kurz „WKR“ (Reiter, Bögen, „WKR-Liste“) – jede Sprache braucht dafür eine feste Kurzform. Nicht
       „judge“: Der „Protest Judge“ (Pkt. 3.6) ist eine andere Rolle und kommt in der App nicht vor.
+    erklaerungEn: >-
+      A helper at the racecourse who watches one section (a position) and enters penalties and disqualifications on a
+      sheet or on a device. Every language needs a fixed short form for tabs, sheets and buttons. Not “judge”: the
+      Protest Judge (point 3.6) is a different role and does not appear in the app.
     beleg: "Rulebook Regel 960 Pkt. 1 („all race officials must be familiar with the UIM Formula Future rules“)"
     kurz: true
     unuebersetzt: false
@@ -89,6 +100,10 @@ begriffe:
       Die Strecke mit Toren und Bojen, die ein Boot abfährt. Im Parallelslalom fahren zwei Boote gleichzeitig auf zwei
       gleichen Parcours „Racecourse A“ und „Racecourse B“. In Spaltenköpfen auch nur der Teil der Strecke („Gate 5 +
       racecourse“). Abgrenzen von „course“ (Parcours der Verzahnung).
+    erklaerungEn: >-
+      The track with gates and buoys that a boat drives; in the parallel slalom two boats drive at the same time on two
+      identical racecourses, “Racecourse A” and “Racecourse B”. In column headings it can also mean just a stretch of it
+      (“Gate 5 + racecourse”). Keep it apart from “course” (a course of the interleaving).
     beleg: "Rulebook Regel 960 Pkt. 4.4 („each running on a separate racecourse“)"
     kurz: true
     unuebersetzt: false
@@ -101,6 +116,10 @@ begriffe:
       Einer der an der Veranstaltung aufgebauten Parcours, auf die die Klassen verteilt werden („Course 1“, „Course
       2“). Wo das Englische „course“ und „racecourse“ trennt, trennt die Übersetzung auch; deutsch heißt beides
       „Parcours“. Ein von Hand vergebener Name eines Parcours ist ein Eigenname und bleibt.
+    erklaerungEn: >-
+      One of the courses set up at the event, to which the classes are assigned (“Course 1”, “Course 2”). Where English
+      distinguishes “course” from “racecourse”, the translation must distinguish them too. A name given to a course by
+      hand is a proper name and stays unchanged.
     beleg: "Rulebook Regel 960 Pkt. 4.3.2"
     kurz: false
     unuebersetzt: false
@@ -114,6 +133,10 @@ begriffe:
       Eine Fahrt eines Starters durch den Parcours. Im Manövrieren hat jeder zwei Versuche (der bessere zählt), im
       Parallelslalom zwei, die zusammengezählt werden. Falle: In den Fehlertexten heißt „2nd and 3rd attempt each
       element“ der zweite und dritte Anlauf an EINEM Element innerhalb einer Fahrt – dasselbe Wort, kein neuer Versuch.
+    erklaerungEn: >-
+      One drive of a driver through the racecourse. In manoeuvring each driver has two attempts and the better one
+      counts; in the parallel slalom the two are added together. Pitfall: “2nd and 3rd attempt each element” in the
+      penalty texts means the second and third try at ONE element within a single drive, not a new attempt.
     beleg: "Rulebook Regel 960 Pkt. 4.3.2 und 4.4 („Each driver shall have two attempts“)"
     kurz: true
     unuebersetzt: false
@@ -125,6 +148,9 @@ begriffe:
     erklaerung: >-
       Eine Aufgabe des Parcours (ein Tor, eine Bojengruppe, Mann-über-Bord). Wer ein Element neu anfahren muss, bekommt
       für den 2. und 3. Anlauf Strafpunkte, beim 4. die Disqualifikation D.
+    erklaerungEn: >-
+      One task on the racecourse (a gate, a group of buoys, the man-over-board manoeuvre). A driver who has to approach
+      an element again gets a penalty for the 2nd and 3rd try and disqualification D on the 4th.
     beleg: "Rulebook Regel 960 Pkt. 5.3 („2nd and 3rd attempt each element of the race course“)"
     kurz: false
     unuebersetzt: false
@@ -134,6 +160,8 @@ begriffe:
     en: manoeuvring
     erklaerung: >-
       Die erste Disziplin: Knoten binden und den Manövrier-Parcours fahren. Britische Schreibweise wie im Rulebook.
+    erklaerungEn: >-
+      The first discipline: tying knots and driving the manoeuvring racecourse. British spelling as in the Rulebook.
     beleg: "Rulebook Regel 960 Pkt. 4.3 („Manoeuvring consists of: Tying knots … Driving on the manoeuvring racecourse“)"
     kurz: false
     unuebersetzt: false
@@ -144,6 +172,9 @@ begriffe:
     erklaerung: >-
       Die zweite Disziplin (nur UIM): zwei Starter derselben Klasse fahren gleichzeitig auf zwei gleichen Parcours, im
       K.-o.-System über Vorlauf, Halbfinale und Finals.
+    erklaerungEn: >-
+      The second discipline (UIM only): two drivers of the same class drive at the same time on two identical
+      racecourses, in a knockout system through preliminary heat, semi-final and finals.
     beleg: "Rulebook Regel 960 Pkt. 4.4"
     kurz: true
     unuebersetzt: false
@@ -155,6 +186,9 @@ begriffe:
     erklaerung: >-
       Ein gewerteter Abschnitt der Meisterschaft – Manövrieren und Parallelslalom sind je eine Stage mit eigenen
       Punkten. Nicht „Bühne“ und nicht „Etappe“ im Sinn einer Strecke.
+    erklaerungEn: >-
+      A scored part of the championship: manoeuvring and the parallel slalom are each a stage with their own points. Not
+      a theatre stage and not a stage in the sense of a leg of a route.
     beleg: "Rulebook Regel 960 Pkt. 5.1 („Drivers must complete the relevant stage“) und 5.2.2"
     kurz: false
     unuebersetzt: false
@@ -166,6 +200,9 @@ begriffe:
     erklaerung: >-
       Eine Stufe des Parallelslaloms: Vorlauf, Halbfinale, Kleines Finale, Finale, Re-run. Nicht „Lauf“ (das ist ein
       Versuch, „attempt“).
+    erklaerungEn: >-
+      A round of the parallel slalom: preliminary heat, semi-final, small final, final or re-run. Do not use the word
+      for a single drive through the racecourse; that is an “attempt”.
     beleg: "Rulebook Regel 960 Pkt. 5.2.2"
     kurz: false
     unuebersetzt: false
@@ -176,6 +213,8 @@ begriffe:
     formen: [preliminary heats]
     erklaerung: >-
       Die erste Runde des Parallelslaloms; alle Starter einer Klasse fahren, die besten vier kommen ins Halbfinale.
+    erklaerungEn: >-
+      The first heat of the parallel slalom; all drivers of a class take part and the best four go on to the semi-final.
     beleg: "Rulebook Regel 960 Pkt. 5.2.2 („preliminary heat / semi-finals / finals“)"
     kurz: true
     unuebersetzt: false
@@ -187,6 +226,9 @@ begriffe:
     erklaerung: >-
       Die Runde der besten vier aus dem Vorlauf; danach fahren Platz 1 und 2 das Finale, Platz 3 und 4 das Kleine
       Finale.
+    erklaerungEn: >-
+      The heat of the best four from the preliminary heat; afterwards places 1 and 2 drive the final, places 3 and 4 the
+      small final.
     beleg: "Rulebook Regel 960 Pkt. 4.4 („Each semi-final participant shall again have two attempts“)"
     kurz: true
     unuebersetzt: false
@@ -198,6 +240,9 @@ begriffe:
     erklaerung: >-
       Die Runde um Platz 1 und 2 des Parallelslaloms. Im Englischen auch Teil von „semi-final“ und „small final“ –
       dort gilt der längere Begriff.
+    erklaerungEn: >-
+      The heat for 1st and 2nd place in the parallel slalom. In English the word is also part of “semi-final” and “small
+      final”; there the longer term applies.
     beleg: "Rulebook Regel 960 Pkt. 4.4 („compete for the 1st and 2nd place“) und 5.2.2"
     kurz: false
     unuebersetzt: false
@@ -209,6 +254,9 @@ begriffe:
     erklaerung: >-
       Eine Runde, die nach einem Gleichstand an der Grenze zum Weiterkommen noch einmal gefahren wird; danach zählt
       nur ihre Zeit. Nicht die Wiederholung nach einem Ausfall (das ist „repeat“) – beide brauchen verschiedene Wörter.
+    erklaerungEn: >-
+      A heat driven again after a tie at the qualifying cut-off; afterwards only its time counts. Not the repeat of a
+      start after a breakdown (“repeat”): the two need different words.
     beleg: "Rulebook Regel 960 Pkt. 5.2.6 („the drivers having the same time must re-run both attempts“)"
     kurz: true
     unuebersetzt: false
@@ -218,6 +266,8 @@ begriffe:
     en: qualified
     erklaerung: >-
       Vermerk auf der Wertungsliste des Vorlaufs: Dieser Starter fährt im Halbfinale.
+    erklaerungEn: >-
+      Note on the results of the preliminary heat: this driver goes on to the semi-final.
     beleg: "Rulebook Regel 960 Pkt. 4.4 („The four drivers having the highest score in each class shall participate in the semi-finals and finals“)"
     kurz: true
     unuebersetzt: false
@@ -229,6 +279,9 @@ begriffe:
     erklaerung: >-
       Zwei Bojen, zwischen denen das Boot durchfährt, nummeriert 1 bis 5 („Gate 5“ ist das tiefe Tor, in das das Boot
       mit ganzer Länge einfahren muss). Spaltenkopf der WKR-Bögen.
+    erklaerungEn: >-
+      Two buoys the boat passes between, numbered 1 to 5 (“Gate 5” is the deep gate the boat must enter with its full
+      length). Column heading on the race officials’ sheets.
     beleg: "Rulebook Regel 960 Pkt. 5.3 („Entering gate 5“)"
     kurz: true
     unuebersetzt: false
@@ -240,6 +293,9 @@ begriffe:
     erklaerung: >-
       Schwimmende Markierung des Parcours; jede Berührung kostet 5 Strafsekunden. Spaltenkopf („Buoy 1“) und Knopf der
       WKR-Maske.
+    erklaerungEn: >-
+      A floating marker on the racecourse; every touch costs 5 penalty seconds. Column heading (“Buoy 1”) and button in
+      the race official’s form on the device.
     beleg: "Rulebook Regel 960 Pkt. 5.3 („Touching of a buoy“)"
     kurz: true
     unuebersetzt: false
@@ -251,6 +307,9 @@ begriffe:
     erklaerung: >-
       Der Schwimmsteg, an dem das Boot ablegt (Start) und wieder anlegt (nach dem Ziel). Auch die WKR-Position und
       Liste „Steg“.
+    erklaerungEn: >-
+      The floating pontoon where the boat leaves (start) and moors again (after the finish). Also the name of a race
+      official position and its list.
     beleg: "Rulebook Regel 960 Pkt. 4.1 („leaving the starting pontoon“) und 4.1.1"
     kurz: true
     unuebersetzt: false
@@ -262,6 +321,9 @@ begriffe:
     erklaerung: >-
       Das Losfahren vom Steg zu Beginn eines Versuchs; Fehler dabei (erneute Stegberührung) stehen in einer eigenen
       Spalte. Deutsch kurz „AB“, englisch „Leav.“ – je Sprache eine Kurzform.
+    erklaerungEn: >-
+      Leaving the pontoon at the beginning of an attempt; faults here (touching the pontoon again) go in a column of
+      their own. English short form “Leav.”; every language needs its own short form.
     beleg: "Rulebook Regel 960 Pkt. 4.1 („right from the moment of leaving the starting pontoon“)"
     kurz: true
     unuebersetzt: false
@@ -272,6 +334,9 @@ begriffe:
     kurzEn: Moor.
     erklaerung: >-
       Das Anlegen am Steg nach dem Ziel, ohne Aufprall und im Stillstand. Deutsch kurz „AN“, englisch „Moor.“.
+    erklaerungEn: >-
+      Coming alongside the pontoon after the finish, without impact and at a standstill. English short form “Moor.”;
+      every language needs its own short form.
     beleg: "Rulebook Regel 960 Pkt. 4.1.1 („Mooring: After passing the finishing line a boat must approach the mooring pontoon“)"
     kurz: true
     unuebersetzt: false
@@ -284,6 +349,10 @@ begriffe:
       (1) Ein einzelner Start eines Starters in der Startfolge („Next start“, „Start 12“), (2) das Start-Tor bzw.
       „Start/Finish“ im Parcours. Auf den Bögen bleibt der Spaltenkopf „Start“ in jeder Sprache (A-22) – darum ist
       „Start“ die feste Kurzform jeder Sprache; in Sätzen übersetzen.
+    erklaerungEn: >-
+      (1) A single start of a driver in the starting order (“Next start”, “Start 12”); (2) the start gate or
+      “Start/Finish” on the racecourse. On the sheets the column heading “Start” stays unchanged in every language, so
+      “Start” is the fixed short form everywhere; in sentences, translate it.
     beleg: "Rulebook Regel 960 Pkt. 4.1"
     kurz: true
     unuebersetzt: false
@@ -295,6 +364,9 @@ begriffe:
     kurzEn: Fin.
     erklaerung: >-
       Die Ziellinie des Parcours (oft zusammen „Start/Finish“). Nicht „Ende“ im Sinn von fertig.
+    erklaerungEn: >-
+      The finishing line of the racecourse (often together as “Start/Finish”). Not “end” in the sense of done. English
+      short form “Fin.”.
     beleg: "Rulebook Regel 960 Pkt. 4.1.1 („After passing the finishing line“)"
     kurz: true
     unuebersetzt: false
@@ -306,6 +378,9 @@ begriffe:
     erklaerung: >-
       Manöver der Klassen 4 und 5: Ein Rettungsring wird an einer Marke aus dem Wasser gehoben. Die Abkürzung „MOB“
       steht nicht im Rulebook – jede Sprache bildet ihre eigene Kurzform für Spaltenköpfe.
+    erklaerungEn: >-
+      Manoeuvre of classes 4 and 5: a lifebuoy (“safety belt” in the Rulebook) is lifted out of the water at a marker.
+      The abbreviation “MOB” is not in the Rulebook; every language forms its own short form for column headings.
     beleg: "Rulebook Regel 960 Pkt. 5.3 („Boat goes backwards during the man-over-board manoeuvre“)"
     kurz: true
     unuebersetzt: false
@@ -317,6 +392,9 @@ begriffe:
     erklaerung: >-
       Der Rettungsring beim Mann-über-Bord. Das Rulebook schreibt „safety belt“ (einmal „lifebuoy“) – gemeint ist der
       Ring, kein Sicherheitsgurt. Übersetzen als Rettungsring.
+    erklaerungEn: >-
+      The lifebuoy used in the man-over-board manoeuvre. The Rulebook writes “safety belt” (once “lifebuoy”), but it
+      means the ring, not a seat belt or harness. Translate it as lifebuoy.
     beleg: "Rulebook Regel 960 Pkt. 5.3 (Wortlaut „safety belt“)"
     kurz: false
     unuebersetzt: false
@@ -328,6 +406,9 @@ begriffe:
     erklaerung: >-
       Seemannsknoten, die jeder Starter am Tisch binden muss (je höchstens 60 Sekunden); jeder fehlerhafte Knoten kostet
       5 Strafsekunden. Spaltenkopf „Knots pen.“ der Wertungsliste.
+    erklaerungEn: >-
+      Sailors’ knots that every driver has to tie at the table (at most 60 seconds each); every faulty knot costs 5
+      penalty seconds. Column heading “Knots pen.” on the results.
     beleg: "Rulebook Regel 960 Pkt. 4.3.1"
     kurz: true
     unuebersetzt: false
@@ -336,6 +417,8 @@ begriffe:
     de: Kreuzknoten
     en: reef knot
     erklaerung: Ein Knoten der Knoten-Liste (Spaltenkopf). Den Fachausdruck der Seefahrt der Sprache nehmen.
+    erklaerungEn: >-
+      One of the knots on the knot list (column heading). Use the nautical term of the language.
     beleg: "Rulebook Regel 960 Pkt. 4.3.1 („Reef knot; Bowline; Half-hitch; Clove-hitch“)"
     kurz: true
     unuebersetzt: false
@@ -344,6 +427,8 @@ begriffe:
     de: Palstek
     en: bowline
     erklaerung: Ein Knoten der Knoten-Liste (Spaltenkopf). Den Fachausdruck der Seefahrt der Sprache nehmen.
+    erklaerungEn: >-
+      One of the knots on the knot list (column heading). Use the nautical term of the language.
     beleg: "Rulebook Regel 960 Pkt. 4.3.1"
     kurz: true
     unuebersetzt: false
@@ -352,6 +437,8 @@ begriffe:
     de: Webleinstek
     en: clove-hitch
     erklaerung: Ein Knoten der Knoten-Liste (Spaltenkopf). Den Fachausdruck der Seefahrt der Sprache nehmen.
+    erklaerungEn: >-
+      One of the knots on the knot list (column heading). Use the nautical term of the language.
     beleg: "Rulebook Regel 960 Pkt. 4.3.1"
     kurz: true
     unuebersetzt: false
@@ -362,6 +449,9 @@ begriffe:
     erklaerung: >-
       Ein Knoten der Knoten-Liste: im Rulebook „Half-hitch“, die Zeichnung im Anhang zeigt ihn an einer Klampe, darum
       deutsch „Klampe“. Den Fachausdruck der Seefahrt der Sprache für den halben Schlag nehmen.
+    erklaerungEn: >-
+      One of the knots on the knot list: “Half-hitch” in the Rulebook, though the drawing in its annex shows it made
+      fast on a cleat. Use the nautical term of the language for the half hitch.
     beleg: "Rulebook Regel 960 Pkt. 4.3.1 und Anhang S. 288"
     kurz: true
     unuebersetzt: false
@@ -371,6 +461,9 @@ begriffe:
     en: sheet bend
     erklaerung: >-
       Knoten nur der DM (Regel 960 kennt ihn nicht); als Positionstext trotzdem in config/i18n/<id>.yaml zu übersetzen.
+    erklaerungEn: >-
+      A knot used only under the German championship rules (DM); Rule 960 does not include it. It still has to be
+      translated, because it appears as a column heading of the knot list.
     beleg: "Organisation (kein Rulebook-Wort) – nur DM-Reglement, config/i18n/en.yaml"
     kurz: true
     unuebersetzt: false
@@ -383,6 +476,9 @@ begriffe:
     erklaerung: >-
       Strafsekunden, die zur gefahrenen Zeit addiert werden (z. B. 5 je Bojenberührung). Deutsch „Fehlerpunkte“, die
       Einheit sind aber Sekunden. Spaltenkopf „Pen.“, Legende „penalties and disqualifications“.
+    erklaerungEn: >-
+      Penalty seconds added to the driven time (e.g. 5 per buoy touched); the unit is seconds, not points. Column
+      heading “Pen.”, legend “penalties and disqualifications”.
     beleg: "Rulebook Regel 960 Pkt. 5.3 „Penalties“"
     kurz: true
     unuebersetzt: false
@@ -394,6 +490,9 @@ begriffe:
     erklaerung: >-
       Zeit einschließlich der Strafsekunden – Spaltenkopf der Wertungslisten („Time incl. pen.“, „Best time incl. knots
       pen.“).
+    erklaerungEn: >-
+      Time including the penalty seconds: column heading on the results (“Time incl. pen.”, “Best time incl. knots
+      pen.”). Needs a short form like the English “incl. pen.”.
     beleg: "Rulebook Regel 960 Pkt. 5.2.1 („1st att. times including penalties“)"
     kurz: true
     unuebersetzt: false
@@ -406,6 +505,9 @@ begriffe:
     erklaerung: >-
       Ausschluss aus dem Versuch bzw. der Stage, gekennzeichnet mit einem Buchstaben (D, E, F, J, Q, X …), die
       Buchstaben bleiben. Kurzform „Disq.“ auf Bögen und Knöpfen – je Sprache eine eigene, gleich verwendete Abkürzung.
+    erklaerungEn: >-
+      Exclusion from the attempt or the stage, marked with a letter (D, E, F, J, Q, X …); the letters stay unchanged.
+      Short form “Disq.” on sheets and buttons: every language needs its own abbreviation, used the same way everywhere.
     beleg: "Rulebook Regel 960 Pkt. 5.3 und 5.2.2"
     kurz: true
     unuebersetzt: false
@@ -417,6 +519,9 @@ begriffe:
     erklaerung: >-
       Die gedruckte Liste je Klasse mit Zeiten, Strafen und Platz, die ausgehängt wird. Englisch heißt die Listenart
       „Results“ (deutsch „Wertungslisten“).
+    erklaerungEn: >-
+      The printed list per class with times, penalties and ranking that is posted on the notice board. In English this
+      type of list is called “Results”.
     beleg: "Rulebook Regel 960 Pkt. 5.2 „Results“"
     kurz: true
     unuebersetzt: false
@@ -428,6 +533,8 @@ begriffe:
     erklaerung: >-
       Das Ergebnis einer Klasse über alle Versuche bzw. Runden einer Stage (im Unterschied zur Liste eines einzelnen
       Versuchs).
+    erklaerungEn: >-
+      The result of a class across all attempts or heats of a stage, as opposed to the list of a single attempt.
     beleg: "Rulebook Regel 960 Pkt. 5.2.3 („manoeuvring overall UIM points“)"
     kurz: false
     unuebersetzt: false
@@ -439,6 +546,8 @@ begriffe:
     kurzEn: Rank.
     erklaerung: >-
       Die Platzierung auf einer Wertungsliste („Results sorted by ranking“, Spaltenkopf „Rank.“).
+    erklaerungEn: >-
+      The placing on a results list (“Results sorted by ranking”, column heading “Rank.”).
     beleg: "Rulebook Regel 960 Pkt. 5.2.1 („ranking, UIM points“)"
     kurz: true
     unuebersetzt: false
@@ -449,6 +558,9 @@ begriffe:
     erklaerung: >-
       Punkte nach Platz (400, 300, 225 …) für die Einzel- und die Mannschaftswertung. „UIM“ bleibt, „points“ wird
       übersetzt.
+    erklaerungEn: >-
+      Points by place (400, 300, 225 …) for the individual and the team competition. “UIM” stays unchanged; “points” is
+      translated.
     beleg: "Rulebook Regel 960 Pkt. 5.1 und Regel 317.01"
     kurz: true
     unuebersetzt: false
@@ -460,6 +572,9 @@ begriffe:
     erklaerung: >-
       Zwei oder mehr Starter mit gleichem Ergebnis; die Regel für den Stichentscheid legt die Reihenfolge fest („dead-
       heat rule“). Nicht „toter Lauf“ wörtlich, sondern das Sportwort für Gleichstand.
+    erklaerungEn: >-
+      Two or more drivers with the same result; the tie-break rule (“dead-heat rule”) decides their order. Do not
+      translate it literally: use the sports term for a tie.
     beleg: "Rulebook Regel 960 Pkt. 5.2.6 „Dead-heat situations“"
     kurz: false
     unuebersetzt: false
@@ -470,6 +585,9 @@ begriffe:
     erklaerung: >-
       Wertung der Herkunft (Verein, Bundesland, Land) über die UIM-Punkte der besten fünf Starter. Listenart und
       Reiter.
+    erklaerungEn: >-
+      Ranking of the origins (club, federal state, country) by the UIM points of their best five drivers. A type of list
+      and a tab.
     beleg: "Rulebook Regel 960 Pkt. 5.1 und 5.2.4 („Team competition“)"
     kurz: true
     unuebersetzt: false
@@ -479,6 +597,8 @@ begriffe:
     en: individual competition
     erklaerung: >-
       Wertung jedes Starters über beide Stages (Summe der UIM-Punkte aus Manövrieren und Parallelslalom).
+    erklaerungEn: >-
+      Ranking of each driver over both stages (sum of the UIM points from manoeuvring and parallel slalom).
     beleg: "Rulebook Regel 960 Pkt. 5.1 und 5.2.3"
     kurz: false
     unuebersetzt: false
@@ -489,6 +609,8 @@ begriffe:
     formen: [teams]
     erklaerung: >-
       Die Starter einer Herkunft (Nation, Bundesland, Verein); für die Mannschaftswertung mindestens fünf.
+    erklaerungEn: >-
+      The drivers of one origin (country, federal state, club); at least five for the team competition.
     beleg: "Rulebook Regel 960 Pkt. 3.7 und 5.1"
     kurz: false
     unuebersetzt: false
@@ -500,6 +622,9 @@ begriffe:
     kurzEn: Cl.
     erklaerung: >-
       Altersklasse der Starter (Dolphin, 1 bis 5; DM: E, 1 bis 7). Nicht Schulklasse oder Qualitätsstufe.
+    erklaerungEn: >-
+      Age class of the drivers (Dolphin, 1 to 5; under the German championship rules (DM): E, 1 to 7). Not a school
+      class or a quality grade. English short form “Cl.”.
     beleg: "Rulebook Regel 960 Pkt. 1 („Class Dolphin ages 6 – 7 years“)"
     kurz: true
     unuebersetzt: false
@@ -511,6 +636,9 @@ begriffe:
     erklaerung: >-
       Das Schlauchboot mit Motor, das der Veranstalter stellt; mehrere Klassen teilen sich ein Boot („small/large
       boat“, „boat missing“).
+    erklaerungEn: >-
+      The inflatable boat with an engine provided by the organiser; several classes share one boat (“small/large boat”,
+      “boat missing”).
     beleg: "Rulebook Regel 960 Pkt. 2 („Boats, engines and equipment“)"
     kurz: false
     unuebersetzt: false
@@ -522,6 +650,9 @@ begriffe:
     erklaerung: >-
       Erfahrene Begleitperson im Boot der Klassen Dolphin bis 3, vom Veranstalter gestellt. Deutsch „Co-Pilot“,
       englisch nach dem Rulebook „co-driver“.
+    erklaerungEn: >-
+      Experienced companion in the boat for classes Dolphin to 3, provided by the organiser. English follows the
+      Rulebook: “co-driver”.
     beleg: "Rulebook Regel 960 Pkt. 2 („A co-driver is mandatory for Classes Dolphin, 1 - 3“)"
     kurz: false
     unuebersetzt: false
@@ -534,6 +665,9 @@ begriffe:
     erklaerung: >-
       Die persönliche Nummer eines Starters (z. B. „E01“, „1-07“), auf Listen und Westen. Der englische Katalog sagt
       meist „race number“, manchmal „start number“ – gemeint ist dasselbe, je Sprache EIN Wort. Die Nummer selbst bleibt.
+    erklaerungEn: >-
+      A driver’s personal number (e.g. “E01”, “1-07”) on lists and vests. The English texts mostly say “race number”,
+      sometimes “start number”: both mean the same, so use ONE word per language. The number itself stays unchanged.
     beleg: "Rulebook Regel 960 Pkt. 3.7 („race number, name and surname“)"
     kurz: true
     unuebersetzt: false
@@ -545,6 +679,9 @@ begriffe:
     erklaerung: >-
       Gewicht, das ein leichter Starter mit ins Boot nimmt, bis er das Durchschnittsgewicht der Klasse erreicht. Das
       Rulebook sagt auch „ballast required“ – dasselbe.
+    erklaerungEn: >-
+      Weight a light driver takes into the boat to reach the average weight of the class. The Rulebook also says
+      “ballast required”, which is the same thing.
     beleg: "Rulebook Regel 960 Pkt. 3.7 („verified weight and ballast required“)"
     kurz: true
     unuebersetzt: false
@@ -555,6 +692,8 @@ begriffe:
     formen: [average weights]
     erklaerung: >-
       Das festgelegte Gewicht je Klasse (z. B. 26 kg für Dolphin), aus dem das Ausgleichsgewicht folgt.
+    erklaerungEn: >-
+      The fixed weight per class (e.g. 26 kg for Dolphin) from which the extra weight follows.
     beleg: "Rulebook Regel 960 Pkt. 3.7 („Statistical average weight“)"
     kurz: true
     unuebersetzt: false
@@ -564,6 +703,8 @@ begriffe:
     en: date of birth
     erklaerung: >-
       Spalte der Starterliste und des Imports; bestimmt die Klasse. Steht nie auf Wertungslisten.
+    erklaerungEn: >-
+      Column of the list of drivers and of the import; it determines the class. Never appears on results.
     beleg: "Rulebook Regel 960 Pkt. 3.7 („date of birth“)"
     kurz: true
     unuebersetzt: false
@@ -574,6 +715,9 @@ begriffe:
     erklaerung: >-
       Spalte der Starter- und Mannschaftsliste. Die Kürzel M/F bleiben in jeder Sprache (A-13: in Litauisch und
       Ungarisch hießen sie sonst das Gegenteil und kippten den Import).
+    erklaerungEn: >-
+      Column of the list of drivers and of the team list. The abbreviations M/F stay unchanged in every language (in
+      Lithuanian and Hungarian they would otherwise mean the opposite and break the import).
     beleg: "Rulebook Regel 960 Pkt. 3.7 („sex“)"
     kurz: true
     unuebersetzt: false
@@ -584,6 +728,9 @@ begriffe:
     erklaerung: >-
       Der Familienname. Falle: Die deutsche Oberfläche sagt nur „Name“ und meint den Nachnamen; „first name“ ist der
       Vorname.
+    erklaerungEn: >-
+      The family name, as opposed to the “first name” (the given name). Use the word for the family name, not the
+      general word for “name”.
     beleg: "Rulebook Regel 960 Pkt. 3.7 („name and surname“)"
     kurz: true
     unuebersetzt: false
@@ -594,6 +741,9 @@ begriffe:
     erklaerung: >-
       Die Nation eines Starters, auf UIM-Listen als IOC-Kürzel (GER, CZE) oder englischer Name. In der Oberfläche als
       Herkunft „Land“.
+    erklaerungEn: >-
+      A driver’s nation, shown on UIM lists as the IOC code (GER, CZE) or the English name. In the app it is the origin
+      “country”.
     beleg: "Rulebook Regel 209 „Posting of the results“ („The nationality of all drivers“)"
     kurz: false
     unuebersetzt: false
@@ -605,6 +755,9 @@ begriffe:
     erklaerung: >-
       Das Aushängen der Ergebnisse an der Tafel, höchstens eine Stunde nach dem letzten Starter, vom O.O.D.
       unterschrieben, mit Uhrzeit („time of posting“).
+    erklaerungEn: >-
+      Putting up the results on the notice board, at most one hour after the last driver, signed by the O.O.D. and
+      showing the time (“time of posting”).
     beleg: "Rulebook Regel 960 Pkt. 5.2 („must show the time of posting“)"
     kurz: false
     unuebersetzt: false
@@ -616,6 +769,9 @@ begriffe:
     erklaerung: >-
       Die Reihenfolge, in der die Starter fahren (aus der Verzahnung). Reiter „Startliste“ und Titel der
       Zuschauerliste.
+    erklaerungEn: >-
+      The order in which the drivers start (from the interleaving). Used for a tab and as the title of the spectator
+      list.
     beleg: "Rulebook Regel 960 Pkt. 4.3.2 („The jury can decide another starting order/system“)"
     kurz: true
     unuebersetzt: false
@@ -627,6 +783,9 @@ begriffe:
     erklaerung: >-
       Art der Veranstaltung mit Wertung nach Herkunft (Verein, Bundesland, Land). Gegenstück „club championship“
       (Clubmeisterschaft): ein einzelner Verein, ohne Herkunft und ohne Mannschaftswertung – dasselbe Wort mit Zusatz.
+    erklaerungEn: >-
+      Type of event with a ranking by origin (club, federal state, country). Its counterpart is the “club championship”:
+      a single club, without origin and without team competition, so the same word with an addition.
     beleg: "Rulebook Regel 960 Pkt. 5.1 („will be regarded as separate championships“)"
     kurz: false
     unuebersetzt: false
@@ -640,6 +799,8 @@ begriffe:
     formen: [small finals]
     erklaerung: >-
       Die Runde um Platz 3 und 4 des Parallelslaloms, vor dem Finale gefahren.
+    erklaerungEn: >-
+      The heat for 3rd and 4th place in the parallel slalom, driven before the final.
     beleg: "Organisation (kein Rulebook-Wort) – Regel 960 Pkt. 4.4 „compete for the 3rd and 4th place“, Name nach Entscheidung vom 15.11.2026"
     kurz: true
     unuebersetzt: false
@@ -650,6 +811,8 @@ begriffe:
     formen: [dropped attempts]
     erklaerung: >-
       Ein Versuch, der nicht zählt, weil nur der bessere gewertet wird (Manövrieren: zwei Versuche, einer gestrichen).
+    erklaerungEn: >-
+      An attempt that does not count because only the better one is scored (manoeuvring: two attempts, one dropped).
     beleg: "Organisation (kein Rulebook-Wort) – Regel 960 Pkt. 4.3.2 „Only the better attempt will be considered“"
     kurz: false
     unuebersetzt: false
@@ -660,6 +823,8 @@ begriffe:
     formen: [not scored]
     erklaerung: >-
       Entscheidung des O.O.D., eine abgebrochene Disziplin für eine Klasse nicht in die Wertung zu nehmen.
+    erklaerungEn: >-
+      A decision by the O.O.D. not to include an abandoned discipline in the scoring for a class.
     beleg: "Organisation (kein Rulebook-Wort) – Entscheidung des Nutzers vom 15.11.2026"
     kurz: false
     unuebersetzt: false
@@ -669,6 +834,8 @@ begriffe:
     en: did not start
     erklaerung: >-
       Ein Starter, der zu einem Versuch nicht antritt; eingetragen als Buchstabe X, der in jeder Sprache bleibt.
+    erklaerungEn: >-
+      A driver who does not turn up for an attempt; entered as the letter X, which stays unchanged in every language.
     beleg: "Organisation (kein Rulebook-Wort) – X steht in jedem Regelwerk (lib/abmeldung.ts)"
     kurz: true
     unuebersetzt: false
@@ -681,6 +848,10 @@ begriffe:
       Die Nummer eines Fehlers, die der WKR auf den Bogen schreibt (6, 2x6, 20); die Legende erklärt sie. Die Nummern
       bleiben, übersetzt wird das Wort. Falle: Im Gerätebetrieb gibt es auch den „Geräte-Code“ und den QR-Code –
       dasselbe englische Wort, dort gewöhnlich „Code“.
+    erklaerungEn: >-
+      The number of a fault that the race official writes on the sheet (6, 2x6, 20); the legend explains it. The numbers
+      stay, the word is translated. Pitfall: when devices are used there is also the device code and the QR code; same
+      English word, but there the everyday word for “code” fits.
     beleg: "Organisation (kein Rulebook-Wort) – Nummern aus der DM, Texte nach Regel 960 Pkt. 5.3"
     kurz: true
     unuebersetzt: false
@@ -692,6 +863,9 @@ begriffe:
     erklaerung: >-
       Die Planung, in der die Klassen so auf Parcours und Spuren verteilt werden, dass nach jedem Start das Boot
       wechselt; daraus entstehen Startnummern und Startfolge. Reiter der Oberfläche.
+    erklaerungEn: >-
+      The planning that spreads the classes over courses and lanes so that the boat changes after every start; race
+      numbers and starting order come from it. A tab of the app.
     beleg: "Organisation (kein Rulebook-Wort)"
     kurz: true
     unuebersetzt: false
@@ -703,6 +877,9 @@ begriffe:
     erklaerung: >-
       Eine Reihe in der Verzahnung, in der Klassenblöcke nacheinander starten („Lane A“, „Lane B“); mehrere Spuren
       wechseln sich ab. Kein Parcours und keine Bahn auf dem Wasser.
+    erklaerungEn: >-
+      A row in the interleaving in which blocks of classes start one after another (“Lane A”, “Lane B”); several lanes
+      alternate. Not a racecourse and not a lane on the water.
     beleg: "Organisation (kein Rulebook-Wort)"
     kurz: true
     unuebersetzt: false
@@ -713,6 +890,9 @@ begriffe:
     erklaerung: >-
       Reiter für den Ablauf am Wettkampftag (Start-Freigabe, Startliste, Geräte). Englisch vorläufig (Plan vom
       16.11.2026).
+    erklaerungEn: >-
+      The tab for running the competition day itself: start release, starting order and devices. As a tab label it needs
+      a short word. The English name is still provisional.
     beleg: "Organisation (kein Rulebook-Wort) – vorläufig"
     kurz: true
     unuebersetzt: false
@@ -723,6 +903,9 @@ begriffe:
     erklaerung: >-
       Die Bedienung, mit der der nächste Start freigegeben und auf der Anzeigetafel gezeigt wird (am Bedienrechner oder
       gekoppelten Handy). Englisch vorläufig.
+    erklaerungEn: >-
+      The control with which the next start is released and shown on the display board, either on the operating computer
+      or on a paired phone. Used on tabs and buttons, so a short form is needed. The English name is still provisional.
     beleg: "Organisation (kein Rulebook-Wort) – vorläufig (Plan vom 16.11.2026)"
     kurz: true
     unuebersetzt: false
@@ -734,6 +917,9 @@ begriffe:
     erklaerung: >-
       Der Bildschirm (zweites Fenster oder anderes Gerät), der den laufenden und die nächsten Starts zeigt. Nicht das
       Aushangbrett für Ergebnisse („notice board“).
+    erklaerungEn: >-
+      The screen (a second window or another device) that shows the current start and the next ones. Not the notice
+      board where the results are posted: the two need different words.
     beleg: "Organisation (kein Rulebook-Wort) – vorläufig (Plan vom 16.11.2026)"
     kurz: false
     unuebersetzt: false
@@ -744,6 +930,8 @@ begriffe:
     formen: [spectators]
     erklaerung: >-
       Startfolge mit Wartezeiten für Zuschauer und Familien, auf dem eigenen Handy über einen Link.
+    erklaerungEn: >-
+      The starting order with expected waiting times for spectators and families, opened on their own phones via a link.
     beleg: "Organisation (kein Rulebook-Wort) – vorläufig (Plan vom 16.11.2026)"
     kurz: false
     unuebersetzt: false
@@ -754,6 +942,9 @@ begriffe:
     erklaerung: >-
       Das Brett, an dem die Ergebnisse aushängen, und die öffentliche Fassung der Wertungsliste dafür (Gegenstück
       „Internal“). Nicht die Anzeigetafel.
+    erklaerungEn: >-
+      The board where the results are posted, and the public version of the results list made for it (its counterpart is
+      “Internal”). Not the display board. Used on buttons, so a short form is needed.
     beleg: "Organisation (kein Rulebook-Wort)"
     kurz: true
     unuebersetzt: false
@@ -764,6 +955,9 @@ begriffe:
     erklaerung: >-
       Der Platz vor dem Steg, an dem die nächsten Starter warten, bis sie ins Boot steigen („to pontoon entry in …“);
       auch eine WKR-Position mit eigener Liste.
+    erklaerungEn: >-
+      The place before the pontoon where the next drivers wait until they get into the boat (“to pontoon entry in …”).
+      It is also a race official position with its own sheet. Short form needed for buttons and column headings.
     beleg: "Organisation (kein Rulebook-Wort)"
     kurz: true
     unuebersetzt: false
@@ -776,6 +970,10 @@ begriffe:
       Zettel je Klasse und Versuch, der mit den Papierbögen wandert; darauf werden die Schritte der Auswertung
       abgehakt (gedruckt, erfasst, kontrolliert, ausgehängt). Falle: Englisch heißt auch die Prüfliste der Knoten am
       Gerät „checklist“ – dort darf die Sprache ein anderes Wort nehmen.
+    erklaerungEn: >-
+      The slip for each class and attempt that travels with the paper sheets; the scoring steps are ticked off on it
+      (printed, entered, checked, posted). Pitfall: in English the knot checklist on the device at the table is also
+      called “checklist”; your language may use a different word there.
     beleg: "Organisation (kein Rulebook-Wort)"
     kurz: true
     unuebersetzt: false
@@ -785,6 +983,8 @@ begriffe:
     en: results booklet
     erklaerung: >-
       Ein Dokument mit allen Wertungs- und Mannschaftslisten zum Drucken oder Verschicken.
+    erklaerungEn: >-
+      One document with all results lists and team competition lists, for printing or sending out.
     beleg: "Organisation (kein Rulebook-Wort)"
     kurz: false
     unuebersetzt: false
@@ -796,6 +996,9 @@ begriffe:
     erklaerung: >-
       Das gedruckte Formular einer WKR-Position, auf das der WKR Fehler und Disqualifikationen schreibt; am Gerät
       dieselbe Liste digital („race official list“).
+    erklaerungEn: >-
+      The printed list of one race official position, on which the race official writes penalty codes and
+      disqualifications. On a device the same list appears digitally as the “race official list”.
     beleg: "Organisation (kein Rulebook-Wort)"
     kurz: false
     unuebersetzt: false
@@ -806,6 +1009,9 @@ begriffe:
     formen: [positions]
     erklaerung: >-
       Ein Platz am Parcours, den ein WKR beobachtet (z. B. „Gate 1 / 3 / 5“, Steg); je Position ein Bogen.
+    erklaerungEn: >-
+      A place along the racecourse that one race official watches (e.g. “Gate 1 / 3 / 5”, the pontoon); there is one
+      sheet per position.
     beleg: "Organisation (kein Rulebook-Wort)"
     kurz: false
     unuebersetzt: false
@@ -816,6 +1022,9 @@ begriffe:
     formen: [setups]
     erklaerung: >-
       Welche Positionen und Bögen es für einen Parcours gibt und wer was beobachtet; vorgegebene Aufbauten und eigene.
+    erklaerungEn: >-
+      Which positions and sheets there are for a course and who watches what. The app offers predefined setups, and you
+      can make your own.
     beleg: "Organisation (kein Rulebook-Wort)"
     kurz: false
     unuebersetzt: false
@@ -825,6 +1034,8 @@ begriffe:
     en: course drawing
     erklaerung: >-
       Die Skizze des Parcours mit Toren und Bojen auf Bögen und am Gerät.
+    erklaerungEn: >-
+      The sketch of the racecourse with its gates and buoys, printed on the sheets and shown on the device.
     beleg: "Organisation (kein Rulebook-Wort)"
     kurz: false
     unuebersetzt: false
@@ -834,6 +1045,9 @@ begriffe:
     en: outward
     erklaerung: >-
       Der Teil des Parcours vom Start bis zur Wende (Knopf „OUTWARD“ der WKR-Maske, „outward run“).
+    erklaerungEn: >-
+      The part of the racecourse from the start to the turn (button “OUTWARD” on the race official’s form, “outward
+      run”). Short form needed for buttons.
     beleg: "Organisation (kein Rulebook-Wort)"
     kurz: true
     unuebersetzt: false
@@ -843,6 +1057,9 @@ begriffe:
     en: return
     erklaerung: >-
       Der Teil des Parcours von der Wende zum Ziel (Knopf „RETURN“). Nicht „zurückgeben“.
+    erklaerungEn: >-
+      The part of the racecourse from the turn to the finish (button “RETURN”). Not “return” in the sense of giving
+      something back. Short form needed for buttons.
     beleg: "Organisation (kein Rulebook-Wort)"
     kurz: true
     unuebersetzt: false
@@ -854,6 +1071,9 @@ begriffe:
     erklaerung: >-
       Links/rechts einer Boje bzw. die Bahn A oder B im Parallelslalom. Falle: Deutsch „Seite“ heißt auch die
       Druckseite („page“) – zwei verschiedene Wörter.
+    erklaerungEn: >-
+      Left or right of a buoy, or racecourse A or B in the parallel slalom. Not a printed page (“page”): the two need
+      different words.
     beleg: "Organisation (kein Rulebook-Wort)"
     kurz: false
     unuebersetzt: false
@@ -863,6 +1083,9 @@ begriffe:
     en: at the table
     erklaerung: >-
       Liste ohne Lauf: die Knoten werden an einem Tisch abgenommen, nicht auf dem Wasser.
+    erklaerungEn: >-
+      A race official list without an attempt: the drivers’ knots are checked at a table, not on the water. Short form
+      needed for buttons and labels.
     beleg: "Organisation (kein Rulebook-Wort)"
     kurz: true
     unuebersetzt: false
@@ -873,6 +1096,9 @@ begriffe:
     erklaerung: >-
       Das Messen der Fahrzeit (elektronisch oder mit Stoppuhr, „stopwatch“ – Spaltenköpfe „Stopwatch 1“) und die Liste
       dafür.
+    erklaerungEn: >-
+      Measuring the time of an attempt, electronically or by stopwatch (column headings such as “Stopwatch 1”), and the
+      sheet used for it.
     beleg: "Organisation (kein Rulebook-Wort)"
     kurz: false
     unuebersetzt: false
@@ -883,6 +1109,9 @@ begriffe:
     formen: [late entry]
     erklaerung: >-
       Starter, die nach dem Druck der Listen dazukommen; leere Zeilen dafür am Ende der Bögen.
+    erklaerungEn: >-
+      Drivers who join after the lists have been printed; blank rows for them are left at the end of the sheets. Short
+      form needed for labels.
     beleg: "Organisation (kein Rulebook-Wort)"
     kurz: true
     unuebersetzt: false
@@ -893,6 +1122,9 @@ begriffe:
     erklaerung: >-
       Das Wiegen der Starter (und Co-Piloten) vor dem Wettbewerb; Reiter der Oberfläche. Das Rulebook nennt das
       Ergebnis „verified weight“.
+    erklaerungEn: >-
+      Weighing the drivers (and co-drivers) before the competition; also a tab of the app, so a short form is needed.
+      The rulebook calls the result “verified weight”.
     beleg: "Organisation (kein Rulebook-Wort) – Regel 960 Pkt. 3.7 „verified weight“"
     kurz: true
     unuebersetzt: false
@@ -902,6 +1134,8 @@ begriffe:
     en: substitute
     formen: [substitutes]
     erklaerung: Ein zweiter Co-Pilot, der einspringt, wenn der erste ausfällt.
+    erklaerungEn: >-
+      A second co-driver who steps in if the first one cannot take part.
     beleg: "Organisation (kein Rulebook-Wort)"
     kurz: false
     unuebersetzt: false
@@ -913,6 +1147,9 @@ begriffe:
     erklaerung: >-
       Wofür ein Starter fährt: Verein, Bundesland oder Land – je nach Veranstaltung; bestimmt die Mannschaften. Nicht
       Abstammung oder Geburtsort.
+    erklaerungEn: >-
+      What a driver competes for: club, federal state or country, depending on the event; it decides the teams. Not
+      ancestry or place of birth.
     beleg: "Organisation (kein Rulebook-Wort)"
     kurz: false
     unuebersetzt: false
@@ -922,6 +1159,8 @@ begriffe:
     en: club
     formen: [clubs]
     erklaerung: Der Sportverein eines Starters (eine Art der Herkunft).
+    erklaerungEn: >-
+      The sports club of a driver (one kind of origin).
     beleg: "Organisation (kein Rulebook-Wort)"
     kurz: false
     unuebersetzt: false
@@ -933,6 +1172,9 @@ begriffe:
     erklaerung: >-
       Die Nation als Herkunft. Falle: Deutsch „Land“ heißt auch die Landseite des Parcours („Land 1“/„Wasser 1“ der
       Bojen) – dort ist das Ufer gemeint.
+    erklaerungEn: >-
+      The nation as origin. Not the land (shore) side of the racecourse in buoy labels such as “Land 1” and “Water 1”:
+      use a different word there.
     beleg: "Organisation (kein Rulebook-Wort) – auf UIM-Listen nach Regel 209"
     kurz: false
     unuebersetzt: false
@@ -944,6 +1186,9 @@ begriffe:
     erklaerung: >-
       Ein deutsches Bundesland als Herkunft (DM); in der Oberfläche kurz „State“ (Achtung: englisch „state“ heißt
       sonst auch „Stand“ der Daten).
+    erklaerungEn: >-
+      A German federal state as origin, used at German championships; the interface often shortens it to “State”.
+      Careful: elsewhere in the English interface “state” can also mean the saved state of the data.
     beleg: "Organisation (kein Rulebook-Wort)"
     kurz: false
     unuebersetzt: false
@@ -954,6 +1199,8 @@ begriffe:
     formen: [abbreviations]
     erklaerung: >-
       Kurzname einer Herkunft auf den Listen (GER, BY, Vereinskürzel).
+    erklaerungEn: >-
+      The short name of an origin on the lists, e.g. GER, CZE or a club abbreviation.
     beleg: "Organisation (kein Rulebook-Wort)"
     kurz: false
     unuebersetzt: false
@@ -964,6 +1211,8 @@ begriffe:
     formen: [events]
     erklaerung: >-
       Der Wettbewerb als Ganzes (Name, Datum, Ort, Regelwerk); Reiter der Oberfläche.
+    erklaerungEn: >-
+      The competition as a whole (name, date, venue, rulebook); also a tab of the app, so a short form is needed.
     beleg: "Organisation (kein Rulebook-Wort)"
     kurz: true
     unuebersetzt: false
@@ -975,6 +1224,9 @@ begriffe:
     erklaerung: >-
       Zwei Starter, die im Parallelslalom gleichzeitig auf Racecourse A und B fahren. Nicht verwechseln mit dem Verb
       „pair“ = ein Gerät koppeln (eigener Begriff „pairing“).
+    erklaerungEn: >-
+      Two drivers who start at the same time on racecourse A and B in the parallel slalom. Do not confuse with the verb
+      “pair” (connecting a device, see “pairing”).
     beleg: "Organisation (kein Rulebook-Wort) – Regel 960 Pkt. 4.4 „Two drivers from the same class shall start at the same time“"
     kurz: false
     unuebersetzt: false
@@ -987,6 +1239,10 @@ begriffe:
       Ein Start, der nach einem technischen Ausfall („breakdown“: Motor, Zeitnahme – nicht durch den Starter
       verschuldet) noch einmal gefahren wird; seine Werte werden verworfen. Nie dasselbe Wort wie „re-run“
       (Wiederholung nach Gleichstand im Parallelslalom).
+    erklaerungEn: >-
+      A start that is driven again after a technical breakdown (engine, timing – not the driver’s fault); the values of
+      the broken-off start are discarded. Never the same word as “re-run” (driven again after a tie in the parallel
+      slalom).
     beleg: "Organisation (kein Rulebook-Wort) – Entscheidung des Nutzers vom 26.11.2026"
     kurz: false
     unuebersetzt: false
@@ -997,6 +1253,8 @@ begriffe:
     formen: [messages]
     erklaerung: >-
       Ein Text, der auf der Anzeigetafel steht („Kurze Unterbrechung“, „Siegerehrung“); auch die Nachricht an Geräte.
+    erklaerungEn: >-
+      A text shown on the display board (e.g. “Lunch break”, “Prize-giving”); also a message sent to the devices.
     beleg: "Organisation (kein Rulebook-Wort)"
     kurz: false
     unuebersetzt: false
@@ -1009,6 +1267,10 @@ begriffe:
       Einen Starter aus der Veranstaltung nehmen, nachdem die Verzahnung feststeht (er zählt in jedem Versuch als X);
       „Take back withdrawal“ nimmt das zurück. Nicht dasselbe wie „sign off“ (ein WKR-Gerät gibt seine Liste ab) –
       deutsch beides „abmelden“, je Sprache zwei Wörter.
+    erklaerungEn: >-
+      To take a driver out of the event once the interleaving is locked; the driver then counts as X in every attempt.
+      “Take back withdrawal” undoes this. Not the same as “sign off” (a race official’s device gives up its list): your
+      language needs two different words.
     beleg: "Organisation (kein Rulebook-Wort)"
     kurz: false
     unuebersetzt: false
@@ -1021,6 +1283,9 @@ begriffe:
     en: data entry
     erklaerung: >-
       Das Abtippen der Bögen bzw. die Übernahme der Werte von den Geräten; Reiter der Oberfläche.
+    erklaerungEn: >-
+      Typing in the paper sheets, or taking over the values sent by the devices; also a tab of the app, so a short form
+      is needed.
     beleg: "Bedienung"
     kurz: true
     unuebersetzt: false
@@ -1032,6 +1297,9 @@ begriffe:
     erklaerung: >-
       Werte in die App oder auf einen Bogen schreiben. Falle: „Entering gate 5“ im Regelwerk heißt in das Tor
       EINFAHREN – dort nicht dieses Wort.
+    erklaerungEn: >-
+      To write values into the app or onto a sheet. Pitfall: in the rules, “entering gate 5” means driving into the gate
+      – do not use this word there.
     beleg: "Bedienung"
     kurz: false
     unuebersetzt: false
@@ -1043,6 +1311,9 @@ begriffe:
     erklaerung: >-
       Handy, Pad oder Rechner, das im Gerätebetrieb („device operation“: die bewusst eingeschaltete, verschlüsselte
       Verbindung über einen fremden Server) mit dem Bedienrechner verbunden ist (Tafel, Start-Freigabe, WKR-Liste).
+    erklaerungEn: >-
+      A phone, tablet or computer connected to the operating computer in device operation (the deliberately switched-on,
+      encrypted connection via a third-party server), e.g. as display board, start release or race official list.
     beleg: "Bedienung"
     kurz: false
     unuebersetzt: false
@@ -1053,6 +1324,8 @@ begriffe:
     formen: [control computer]
     erklaerung: >-
       Der Rechner, auf dem die Veranstaltung geführt wird; die Geräte verbinden sich mit ihm.
+    erklaerungEn: >-
+      The computer on which the event is run; the devices connect to it.
     beleg: "Bedienung"
     kurz: false
     unuebersetzt: false
@@ -1064,6 +1337,9 @@ begriffe:
     erklaerung: >-
       Ein Handy oder Pad mit dem Bedienrechner verbinden (QR-Code oder Geräte-Code), damit es eine Aufgabe bekommt.
       Knopf „Pair“. Nicht „Paar“ (pair) im Parallelslalom.
+    erklaerungEn: >-
+      Connecting a phone or tablet to the operating computer (by QR code or device code) so that it gets a task. Button
+      “Pair”, so a short form is needed. Not “pair” in the parallel slalom (two drivers).
     beleg: "Bedienung"
     kurz: true
     unuebersetzt: false
@@ -1074,6 +1350,9 @@ begriffe:
     formen: [read links]
     erklaerung: >-
       Ein Link (mit QR-Code), über den ein anderes Gerät die Tafel oder die Zuschauerliste nur ansieht.
+    erklaerungEn: >-
+      A link (with QR code) through which another device can view the display board or the spectator list, but not
+      change anything.
     beleg: "Bedienung"
     kurz: false
     unuebersetzt: false
@@ -1084,6 +1363,9 @@ begriffe:
     erklaerung: >-
       Der verschlüsselte Kanal einer Veranstaltung im Gerätebetrieb („End room“, „Leave room“). Falle: englisch „room“
       heißt auch Platz („needs less room“) – dort nicht dieses Wort.
+    erklaerungEn: >-
+      The encrypted channel of one event in device operation (“End room”, “Leave room”). Pitfall: English “room” also
+      means space (“needs less room”) – do not use this word there.
     beleg: "Bedienung"
     kurz: false
     unuebersetzt: false
@@ -1094,6 +1376,8 @@ begriffe:
     formen: [forms]
     erklaerung: >-
       Die Eingabe am WKR-Gerät in einer ihrer Arten (Knöpfe, Bojen, Bild, Tabelle, Prüfliste).
+    erklaerungEn: >-
+      The input screen on the race official’s device, in one of its kinds (buttons, buoys, picture, table, checklist).
     beleg: "Bedienung"
     kurz: false
     unuebersetzt: false
@@ -1104,6 +1388,9 @@ begriffe:
     formen: [practise]
     erklaerung: >-
       Die WKR-Maske zum Ausprobieren mit erfundenen Startern, ohne Netz und ohne Folgen. Band „PRACTICE“.
+    erklaerungEn: >-
+      The race official’s form for trying out with invented drivers, offline and without consequences (banner
+      “PRACTICE”). Short form needed.
     beleg: "Bedienung"
     kurz: true
     unuebersetzt: false
@@ -1114,6 +1401,8 @@ begriffe:
     formen: [trial]
     erklaerung: >-
       Ein kurzer Durchgang am gekoppelten Gerät, bevor es ernst wird – es wird nichts gesendet.
+    erklaerungEn: >-
+      A short run-through on a paired device before it counts for real; nothing is sent. Short form needed for buttons.
     beleg: "Bedienung"
     kurz: true
     unuebersetzt: false
@@ -1122,6 +1411,8 @@ begriffe:
     de: Rückgängig
     en: undo
     erklaerung: Knopf, der den letzten Tipp zurücknimmt.
+    erklaerungEn: >-
+      Button that takes back the last tap. Short form needed.
     beleg: "Bedienung"
     kurz: true
     unuebersetzt: false
@@ -1132,6 +1423,8 @@ begriffe:
     formen: [backups]
     erklaerung: >-
       Datei mit dem ganzen Stand der Veranstaltung (zum Wiederherstellen oder auf einen anderen Rechner).
+    erklaerungEn: >-
+      A file with the complete state of the event, for restoring it or moving it to another computer.
     beleg: "Bedienung"
     kurz: false
     unuebersetzt: false
@@ -1143,6 +1436,9 @@ begriffe:
     erklaerung: >-
       (1) Datei mit den Einstellungen einer Veranstaltung ohne Starter, (2) vorbereiteter Text einer Meldung, (3)
       Grundlage eines eigenen Aufbaus. Je Sprache möglichst ein Wort für alle drei.
+    erklaerungEn: >-
+      (1) A file with the settings of an event without drivers, (2) the prepared text of a message, (3) the basis of
+      your own setup. If possible, use one word for all three.
     beleg: "Bedienung"
     kurz: false
     unuebersetzt: false
@@ -1152,6 +1448,8 @@ begriffe:
     en: history
     erklaerung: >-
       Die Liste früherer Stände der Veranstaltung, zu denen man zurückkehren kann.
+    erklaerungEn: >-
+      The list of earlier states of the event that you can go back to.
     beleg: "Bedienung"
     kurz: false
     unuebersetzt: false
@@ -1162,6 +1460,9 @@ begriffe:
     formen: [sample]
     erklaerung: >-
       Erfundene Starter, Gewichte und Werte zum Ausprobieren; auch „Sample view“ (Beispielansicht der Bögen).
+    erklaerungEn: >-
+      Invented drivers, weights and values for trying out the app; also “Sample view”, a preview of what the sheets look
+      like.
     beleg: "Bedienung"
     kurz: false
     unuebersetzt: false
@@ -1171,6 +1472,8 @@ begriffe:
     en: print
     formen: [printed, printing]
     erklaerung: Listen und Bögen auf Papier ausgeben; Knopf „Print“.
+    erklaerungEn: >-
+      To put lists and sheets on paper; button “Print”, so a short form is needed.
     beleg: "Bedienung"
     kurz: true
     unuebersetzt: false
@@ -1181,6 +1484,8 @@ begriffe:
     formen: [pages]
     erklaerung: >-
       Eine gedruckte Seite einer Liste („Page 2“). Nicht die Seite einer Boje („side“).
+    erklaerungEn: >-
+      One printed page of a list (“Page 2”). Not the side of a buoy (“side”). Short form needed.
     beleg: "Bedienung"
     kurz: true
     unuebersetzt: false
@@ -1190,6 +1495,8 @@ begriffe:
     en: column
     formen: [columns]
     erklaerung: Spalte einer Liste, eines Bogens oder der Erfassung.
+    erklaerungEn: >-
+      A column of a list, of a sheet or of the data entry table.
     beleg: "Bedienung"
     kurz: false
     unuebersetzt: false
@@ -1198,6 +1505,8 @@ begriffe:
     de: Einstellungen
     en: settings
     erklaerung: Reiter mit allen Einstellungen der Listen und des Betriebs.
+    erklaerungEn: >-
+      The tab with all settings for the lists and for operation. Short form needed.
     beleg: "Bedienung"
     kurz: true
     unuebersetzt: false
@@ -1209,6 +1518,9 @@ begriffe:
     erklaerung: >-
       Etwas fest machen, damit Startnummern und Listen gültig bleiben (Verzahnung, Runde des Parallelslaloms,
       Starterfeld nach den ersten Ergebnissen); „Release print lock“ löst den Druck einer Runde.
+    erklaerungEn: >-
+      To fix something so that race numbers and lists stay valid: the interleaving, a heat of the parallel slalom, the
+      field of drivers after the first results. “Release print lock” frees a printed heat again.
     beleg: "Bedienung"
     kurz: false
     unuebersetzt: false
@@ -1222,6 +1534,9 @@ begriffe:
     erklaerung: >-
       Name der jüngsten Klasse unter UIM (6–7 Jahre). Bleibt überall „Dolphin“, nie übersetzt und nie „ME“; unter DM
       heißt sie „E“.
+    erklaerungEn: >-
+      The name of the youngest class under UIM (ages 6 to 7). It stays “Dolphin” in every language, never translated and
+      never “ME”; under the German championship rules (DM) the class is called “E”.
     beleg: "Rulebook Regel 960 Pkt. 1 („Class Dolphin ages 6 – 7 years“)"
     kurz: false
     unuebersetzt: true
@@ -1230,6 +1545,9 @@ begriffe:
     de: Formula Future
     en: Formula Future
     erklaerung: Name der UIM-Kategorie für Kinder und Jugendliche im Schlauchboot; Eigenname.
+    erklaerungEn: >-
+      The name of the UIM category for children and young people in inflatable boats; a proper name, so it stays
+      unchanged in every language.
     beleg: "Rulebook Regel 960 „Formula Future“ (Titel)"
     kurz: false
     unuebersetzt: true
@@ -1240,6 +1558,9 @@ begriffe:
     erklaerung: >-
       Der Leiter des Wettkampftags, der über Wiederholungen entscheidet und die Ergebnisse unterschreibt. Die
       Abkürzung bleibt; die Einstellungen erklären sie einmal.
+    erklaerungEn: >-
+      The Officer of the Day, who leads the competition day, decides on repeats and signs the results. The abbreviation
+      stays unchanged in every language; the settings explain it once.
     beleg: "Rulebook Regel 960 Pkt. 5.2 („All results must be signed by the O.O.D.“)"
     kurz: false
     unuebersetzt: true
@@ -1249,6 +1570,9 @@ begriffe:
     en: UIM
     erklaerung: >-
       Union Internationale Motonautique, der Weltverband; auch Name des Regelwerks in der App und Teil von „UIM points“.
+    erklaerungEn: >-
+      Union Internationale Motonautique, the world governing body; also the name of the rulebook in the app and part of
+      “UIM points”. Stays unchanged in every language.
     beleg: "Rulebook Regel 960 (UIM Circuit Rulebook)"
     kurz: false
     unuebersetzt: true
@@ -1259,6 +1583,9 @@ begriffe:
     erklaerung: >-
       Die dreibuchstabigen Länderkürzel des IOC (GER, CZE, LAT), mit denen UIM-Listen die Nation nennen; Kürzel und
       Wort bleiben.
+    erklaerungEn: >-
+      The three-letter country codes of the IOC (GER, CZE, LAT) with which UIM lists name the nation. Both the codes and
+      the abbreviation IOC stay unchanged.
     beleg: "Rulebook Regel 209 („a three letter abbreviation for the countries worldwide as listed by the IOC“)"
     kurz: false
     unuebersetzt: true
@@ -1270,6 +1597,10 @@ begriffe:
       Was der WKR in eine Zelle schreibt: Fehlercodes als Zahl („2x6“ = Code 6 zweimal) und Disqualifikationen als
       Großbuchstabe (A, D, E, F, J, Q, X; „O“ gibt es nie). Bleibt in jeder Sprache genau so, damit Bögen und
       Auswertung zusammenpassen.
+    erklaerungEn: >-
+      What a race official writes in a cell: penalty codes as numbers (“2x6” = code 6 twice) and disqualifications as
+      capital letters (A, D, E, F, J, Q, X; “O” is never used). They stay exactly the same in every language so that
+      sheets and scoring match.
     beleg: "Organisation (kein Rulebook-Wort) – config/i18n/en.yaml „bleiben in allen Sprachen gleich“"
     kurz: false
     unuebersetzt: true
@@ -1280,6 +1611,10 @@ begriffe:
     erklaerung: >-
       Kürzel in den Bojen-Spalten der Bögen: Richtung (H = Hinweg, R = Rückweg) und Seite (R/L, I = innen, A = außen).
       Bleiben in jeder Sprache gleich, damit die Listen zur Auswertung passen; die Legende erklärt sie in der Sprache.
+    erklaerungEn: >-
+      Letters in the buoy columns of the sheets: direction (H = outward, R = return) and side (R/L = right/left, I/A =
+      inner/outer). They stay the same in every language so that the lists match the scoring; the legend explains them
+      in each language.
     beleg: "Organisation (kein Rulebook-Wort) – config/i18n/en.yaml (Kopf), einstellungen.yaml"
     kurz: false
     unuebersetzt: true
@@ -1288,6 +1623,8 @@ begriffe:
     de: Σ (Summe)
     en: Σ
     erklaerung: Das Summenzeichen in Spaltenköpfen und Prüflisten – kein Wort, bleibt.
+    erklaerungEn: >-
+      The summation sign in column headings and checklists; not a word, so it stays unchanged.
     beleg: "Bedienung"
     kurz: false
     unuebersetzt: true
@@ -1299,6 +1636,9 @@ begriffe:
     erklaerung: >-
       Ein Platzhalter-Starter, der eine ungerade Zahl im Parallelslalom zu Paaren ergänzt. Bleibt „Dummy“ (A-22); in
       Sätzen darf die Sprache ihre Mehrzahl bilden.
+    erklaerungEn: >-
+      A placeholder driver that makes an odd number of drivers up into pairs in the parallel slalom. It stays “dummy” in
+      every language; in sentences your language may add its own plural ending.
     beleg: "Organisation (kein Rulebook-Wort) – Regel 960 kennt ihn nicht (lib/parallelBogen.ts)"
     kurz: false
     unuebersetzt: true
@@ -1307,6 +1647,8 @@ begriffe:
     de: Alcatraz
     en: Alcatraz
     erklaerung: Name dieser App; Eigenname.
+    erklaerungEn: >-
+      The name of this app; a proper name that stays unchanged in every language.
     beleg: "Bedienung"
     kurz: false
     unuebersetzt: true
@@ -1315,6 +1657,9 @@ begriffe:
     de: ntfy
     en: ntfy
     erklaerung: Name des fremden Nachrichtendienstes im Gerätebetrieb; Eigenname, klein geschrieben.
+    erklaerungEn: >-
+      The name of the third-party messaging service used in device operation; a proper name, always written in lower
+      case and never translated.
     beleg: "Bedienung"
     kurz: false
     unuebersetzt: true

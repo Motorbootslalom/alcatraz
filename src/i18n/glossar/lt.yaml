@@ -97,6 +97,32 @@ stil:
     („Trať – {klasse}“). (5) Was der Code setzt, nicht im Text vorwegnehmen: Silbentrennung, Richtung (Bidi),
     Dezimalzeichen, Isolierung lateinischer Namen im arabischen Satz.
 
+# Seite des Glossars (glossar/<id>.md) und Hinweis oben in README.<id>.md – in der Landessprache; das Englische daneben
+# setzt src/i18n/glossarSeite.ts (Nutzer 29.11.2026: „in Landessprache und in Englisch. Deutsch sollte in den anderen
+# Sprachen nicht auftauchen“). Entwurf eines Agenten, von einem zweiten geprüft – ohne Muttersprachler (SP-12). Nach
+# jeder Änderung: npm run glossar:seiten. `readme`: genau ein Link auf ({formular}) und einer auf ({glossar}).
+seite:
+  titel: "Terminų žodynas"
+  einleitung: >-
+    Šiame puslapyje pateikiami programos Alcatraz lietuviško vertimo terminai – žodžiai, kurie visur vartojami
+    programoje, teisėjų protokoluose, teisėjų įrenginiuose ir švieslentėje. Vertimas sukurtas mašininiu būdu, jo dar
+    nepatikrino gimtakalbis. Ženklu ⚠ pažymėti terminai abejotini: pirmiausia patikrinkite juos. Visi programos tekstai
+    remiasi šiuo sąrašu, todėl vienas pataisymas čia pagerina tekstą daugelyje vietų.
+  unsicher: "abejotinas"
+  korrektur: "Pasiūlyti pataisymą"
+  kurz: "Trumpoji forma"
+  bedeutung: "Reikšmė (anglų kalba)"
+  gruppen:
+    rulebook: "Taisyklės (UIM taisyklė 960)"
+    organisation: "Varžybų organizavimas"
+    bedienung: "Programos valdymas"
+    unveraendert: "Lieka nepakitę"
+  unveraendertSatz: >-
+    Šie žodžiai visomis kalbomis lieka tokie patys.
+  readme: >-
+    Šis vertimas sukurtas mašininiu būdu ir yra preliminarus. Padėkite jį patobulinti: [pasiūlykite
+    pataisymą]({formular}) arba patikrinkite [terminų žodyną]({glossar}).
+
 begriffe:
   # ---------------------------------------------------------------------------------------------------------------------
   # Rulebook (Regel 960)

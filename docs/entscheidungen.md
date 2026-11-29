@@ -1958,6 +1958,10 @@ lv, et, fi, ga, ar).
 - **Laufzettel** (R15-01): Nutzer: „Die Laufzettel würde ich in der default die UI Sprache nehmen und ansonsten
   auswählbar.“ Entschieden: Vorgabe „wie die Oberfläche“, wählbar jede Einzelsprache des Regelwerks, keine Paare
   (Abschnitt „Antworten 29.11.2026 (Runden 14 und 15)“). Die übrigen Festlegungen der Runde 15 sind dort bestätigt.
+- **Hilfe bei Übersetzungen** (29.11.2026): Nutzer: „Hier ist aber auch wichtig, dass die Beschreibung in Landesprache
+  und in Englisch ist. Deutsch sollte in den anderen Sprachen nicht auftauchen.“ Entschieden: Hinweis oben in jeder
+  README.<id>.md in der Landessprache und englisch, mit Links auf das Formular „Translation“ (nur noch englisch) und auf
+  das Glossar der Sprache als Seite `src/i18n/glossar/<id>.md` (erzeugt, Bedeutungen englisch, unsichere Begriffe ⚠).
 
 ## Entschieden, noch nicht umgesetzt (Stand 2026-11-21)
 

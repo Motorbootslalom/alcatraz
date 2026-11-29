@@ -113,6 +113,32 @@ stil:
     („Trať – {klasse}“). (5) Was der Code setzt, nicht im Text vorwegnehmen: Silbentrennung, Richtung (Bidi),
     Dezimalzeichen, Isolierung lateinischer Namen im arabischen Satz.
 
+# Seite des Glossars (glossar/<id>.md) und Hinweis oben in README.<id>.md – in der Landessprache; das Englische daneben
+# setzt src/i18n/glossarSeite.ts (Nutzer 29.11.2026: „in Landessprache und in Englisch. Deutsch sollte in den anderen
+# Sprachen nicht auftauchen“). Entwurf eines Agenten, von einem zweiten geprüft – ohne Muttersprachler (SP-12). Nach
+# jeder Änderung: npm run glossar:seiten. `readme`: genau ein Link auf ({formular}) und einer auf ({glossar}).
+seite:
+  titel: "Glosár"
+  einleitung: >-
+    Na tejto stránke sú uvedené odborné pojmy slovenského prekladu aplikácie Alcatraz – slová, ktoré sa všade používajú
+    v aplikácii, na hárkoch rozhodcov, na zariadeniach rozhodcov a na informačnej tabuli. Preklad bol vytvorený strojovo
+    a rodený hovoriaci ho zatiaľ neskontroloval. Pojmy označené ⚠ sú neisté: skontrolujte ich, prosím, ako prvé. Všetky
+    texty aplikácie sa riadia týmto zoznamom, takže jedna oprava tu zlepší text na mnohých miestach.
+  unsicher: "neisté"
+  korrektur: "Navrhnúť opravu"
+  kurz: "Skrátený tvar"
+  bedeutung: "Význam (po anglicky)"
+  gruppen:
+    rulebook: "Pravidlá (pravidlo UIM 960)"
+    organisation: "Organizácia podujatia"
+    bedienung: "Ovládanie aplikácie"
+    unveraendert: "Bez zmeny"
+  unveraendertSatz: >-
+    Tieto slová zostávajú vo všetkých jazykoch rovnaké.
+  readme: >-
+    Tento preklad bol vytvorený strojovo a je predbežný. Pomôžte ho zlepšiť: [navrhnite opravu]({formular}) alebo
+    skontrolujte [glosár odborných pojmov]({glossar}).
+
 begriffe:
   # -------------------------------------------------------------------------------------------------------------------
   # Rulebook

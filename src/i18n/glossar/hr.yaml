@@ -124,6 +124,32 @@ stil:
     („Trať – {klasse}“). (5) Was der Code setzt, nicht im Text vorwegnehmen: Silbentrennung, Richtung (Bidi),
     Dezimalzeichen, Isolierung lateinischer Namen im arabischen Satz.
 
+# Seite des Glossars (glossar/<id>.md) und Hinweis oben in README.<id>.md – in der Landessprache; das Englische daneben
+# setzt src/i18n/glossarSeite.ts (Nutzer 29.11.2026: „in Landessprache und in Englisch. Deutsch sollte in den anderen
+# Sprachen nicht auftauchen“). Entwurf eines Agenten, von einem zweiten geprüft – ohne Muttersprachler (SP-12). Nach
+# jeder Änderung: npm run glossar:seiten. `readme`: genau ein Link auf ({formular}) und einer auf ({glossar}).
+seite:
+  titel: "Pojmovnik"
+  einleitung: >-
+    Na ovoj stranici navedeni su stručni pojmovi hrvatskog prijevoda aplikacije Alcatraz – riječi koje se posvuda
+    upotrebljavaju u aplikaciji, na sudačkim zapisnicima, na uređajima sudaca i na semaforu. Prijevod je izrađen
+    strojno, a još ga nije provjerio izvorni govornik. Pojmovi označeni znakom ⚠ nesigurni su: provjerite ih najprije.
+    Svi tekstovi aplikacije slijede ovaj pojmovnik, pa jedan ispravak ovdje poboljšava tekst na mnogim mjestima.
+  unsicher: "nesigurno"
+  korrektur: "Predloži ispravak"
+  kurz: "Skraćeni oblik"
+  bedeutung: "Značenje (na engleskom)"
+  gruppen:
+    rulebook: "Pravilnik (UIM pravilo 960)"
+    organisation: "Organizacija natjecanja"
+    bedienung: "Korištenje aplikacije"
+    unveraendert: "Bez promjene"
+  unveraendertSatz: >-
+    Ove riječi ostaju iste na svim jezicima.
+  readme: >-
+    Ovaj je prijevod izrađen strojno i privremen je. Pomozite nam da ga poboljšamo: [predložite ispravak]({formular})
+    ili provjerite [pojmovnik stručnih izraza]({glossar}).
+
 begriffe:
   # -------------------------------------------------------------------------------------------------------------------
   # Rulebook (Regel 960) – englisch fest, hier die kroatische Entsprechung

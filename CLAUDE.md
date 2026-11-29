@@ -27,6 +27,7 @@ npm run test:geaendert                          # Tests zu nicht committeten Än
 npx vue-tsc -b                                  # Typen + im Code benutzte, in de.ts fehlende Schlüssel
 npx vitest run src/i18n                         # je Sprachordner: Schlüssel, Platzhalter, Zahlformen, NFC, Schrift, Kopien; Wächter „de oder en“
 npm run sprachen:bericht -- cs                  # Übersetzung durchsehen: Länge, Glossar, Uneinheitliches, Kopien (warnt nur; ohne Argument alle außer en)
+npm run glossar:seiten                          # Glossar-Seiten src/i18n/glossar/<id>.md + Hinweis in README.<id>.md aus den YAML-Dateien
 npx vitest run src/doku                         # README je Sprache, Sprachleisten, Bilder ≤ 250 KB, docs/bilder/<id>/ gleiche Namen
 npx vitest run src/config/kurzform -u           # Snapshot nach gewollter Positionsänderung erneuern
 npm run test:leise                              # volle Suite, nur Fehler + Zahlen – erst am Ende

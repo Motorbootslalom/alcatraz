@@ -328,3 +328,6 @@ Thirteen languages (de, en, cs, sk, pl, hr, hu, lt, lv, et, fi, ga, ar; Arabic i
 the technical terms per language: `src/i18n/glossar/`. Check script: `scripts/sprachen-bericht.ts`
 (`npm run sprachen:bericht`). Procedure “new language”: `src/i18n/CLAUDE.md`. Interpretations: `SPRACH_ANNAHMEN`
 (`src/i18n/sprachen.ts`).
+The readable glossary page per language (`src/i18n/glossar/<id>.md`) and the note at the top of `README.<id>.md`
+(national language and English, never German) are written by `npm run glossar:seiten` from the YAML files;
+`glossar.test.ts` checks that both are up to date.

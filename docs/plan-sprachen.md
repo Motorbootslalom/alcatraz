@@ -50,6 +50,19 @@ Scheibe B2 (28.11.2026):
 - Wertungs-, Starter-, Gewichts-, Team- und Ausgleichslisten und die Laufzettel bleiben unter UIM englisch (Regel 209).
   Auslegung: SPRACH_ANNAHMEN.codesAushangVorgabe (SP-01).
 
+**Hilfe bei der Übersetzung – NACHTRAG 4, Nutzer 29.11.2026:** Der Punkt mit dem Glossar kommt in die READMEs der
+Länder; „Hier ist aber auch wichtig, dass die Beschreibung in Landesprache und in Englisch ist. Deutsch sollte in den
+anderen Sprachen nicht auftauchen.“ Gebaut 29.11.2026:
+- Oben in jeder README.<id>.md (nicht de/en) der Hinweis „maschinell übersetzt, vorläufig“ in der Landessprache UND
+  englisch, mit Links auf das Formular für Korrekturen und auf das Glossar der Sprache.
+- Das Glossar als Seite für Menschen: `src/i18n/glossar/<id>.md` – Titel und Einleitung in Landessprache und englisch,
+  die Begriffe nach Rulebook, Organisation, Bedienung mit englischem Wort, Übersetzung, Kurzform und Bedeutung, unsichere
+  Begriffe mit ⚠ (aus `hinweis`), zuletzt was überall gleich bleibt. Die Bedeutung steht nur englisch (`erklaerungEn` in
+  begriffe.yaml); `de`, `erklaerung` und `hinweis` erscheinen nie. Texte der Landessprache im Block `seite` von
+  glossar/<id>.yaml; Seite und README-Hinweis schreibt `npm run glossar:seiten` (scripts/glossar-seiten.ts,
+  src/i18n/glossarSeite.ts), glossar.test.ts prüft den Stand.
+- Das Issue-Formular „Translation“ (SP-12) ist nur noch englisch; Einträge in jeder Sprache willkommen.
+
 **Entscheidungen zum Bau (Claude, 28.11.2026, „noch zu bestätigen“, Fragen kommen auf die Fragenseite):** Alle
 Vorschläge SP-01, SP-03 bis SP-12, SP-14 bis SP-16 und die Auslegungen A-1 bis A-24 sowie SG1–SG6 werden SO gebaut,
 wie unten vorgeschlagen. Im Einzelnen: Landessprache wählbar für WKR-Bögen, WKR-Gerät, Anzeigetafel, Zuschauerliste;
