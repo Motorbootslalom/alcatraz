@@ -37,6 +37,8 @@ export default {
     'A fejlécben az a név áll, amelyet a kategória pályáján ehhez a listához beosztottak – itt csak megjelenítésre. Ha senki sincs beosztva, a papírhoz hasonlóan az üres vonal látszik. A nevet csak itt lehet megadni:',
   'preview.class': 'Kategória',
   'preview.rows': 'Mintasorok',
+  'preview.sprache': 'Nyelv',
+  'preview.sprache.eingeteilt': 'a beosztás szerint',
   // „M“ wie „minta“ (Muster).
   'preview.numberPrefix': 'M',
   // Nach einer Zahl steht das Nomen in der Einzahl – beide Formen gleich (glossar/hu.yaml stil.zahlformen).

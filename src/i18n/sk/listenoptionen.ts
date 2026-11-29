@@ -37,6 +37,8 @@ export default {
     'V hlavičke je meno pridelené k zoznamu na trati danej triedy – tu len na zobrazenie. Ak nie je nikto pridelený, je tam ako na papieri prázdna čiara. Meno sa dá zadať len v časti',
   'preview.class': 'Trieda',
   'preview.rows': 'Ukážkové riadky',
+  'preview.sprache': 'Jazyk',
+  'preview.sprache.eingeteilt': 'podľa rozdelenia',
   // Wie M (Muster) bzw. S (Sample): U wie „ukážka“.
   'preview.numberPrefix': 'U',
   'preview.count': '{n} zoznam | {n} zoznamy | {n} zoznamov',

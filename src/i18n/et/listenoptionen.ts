@@ -41,6 +41,8 @@ export default {
     'Päises on nimi, mis on klassi parkuuril sellele protokollile määratud – siin ainult kuvamiseks. Kui kedagi pole määratud, on seal nagu paberil tühi joon. Nime saab sisestada ainult osas',
   'preview.class': 'Klass',
   'preview.rows': 'Näidisread',
+  'preview.sprache': 'Keel',
+  'preview.sprache.eingeteilt': 'jaotuse järgi',
   // „N“ wie „näidis“ (Muster): ein Buchstabe vor den Muster-Startnummern, kein Code.
   'preview.numberPrefix': 'N',
   'preview.count': '{n} protokoll | {n} protokolli',

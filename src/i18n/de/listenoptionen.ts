@@ -33,6 +33,8 @@ export default {
     'Im Kopf steht der Name, der für die Liste auf dem Parcours der Klasse eingeteilt ist – hier nur zur Anzeige. Ist niemand eingeteilt, steht wie auf dem Papier die leere Linie. Eintragen lässt sich der Name nur in der',
   'preview.class': 'Klasse',
   'preview.rows': 'Muster-Zeilen',
+  'preview.sprache': 'Sprache',
+  'preview.sprache.eingeteilt': 'wie eingeteilt',
   'preview.numberPrefix': 'M',
   'preview.count': '{n} Liste | {n} Listen',
   'preview.countParallel': '{n} Liste des Parallel-Slaloms | {n} Listen des Parallel-Slaloms',

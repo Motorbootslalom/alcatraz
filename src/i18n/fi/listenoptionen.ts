@@ -35,6 +35,8 @@ export default {
     'Otsikossa on nimi, joka on jaettu listalle luokan radalla – tässä vain näytettäväksi. Jos ketään ei ole jaettu, näkyy kuten paperilla tyhjä viiva. Nimen voi kirjata vain kohdassa',
   'preview.class': 'Luokka',
   'preview.rows': 'Esimerkkirivit',
+  'preview.sprache': 'Kieli',
+  'preview.sprache.eingeteilt': 'jaon mukaan',
   // „M“ wie „malli“ (Muster): „E“ läge zu nahe an den Startnummern der Klasse Dolphin (E01).
   'preview.numberPrefix': 'M',
   'preview.count': '{n} lista | {n} listaa',

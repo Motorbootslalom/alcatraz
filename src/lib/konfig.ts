@@ -53,6 +53,16 @@ export function useBogenKonfig(): (typeId: string, parcoursId: string | undefine
 }
 
 /**
+ * Die Konfiguration der Veranstaltung in einer frei gewählten Sprache der Bögen – für die Beispielansicht der Listen
+ * (components/WkrVorschau.vue, Nutzer 29.11.2026: „Die Beispiel WKR Listen sollen auch in den anderen Sprachen angezeigt
+ * werden können“). Ob das Regelwerk die Sprache anbietet, prüft der Aufrufer (lib/listensprache.ts bietetAn).
+ */
+export function useSprachKonfig(): (sprache: Sprache) => Konfig {
+  const { state } = useStore()
+  return (sprache) => konfigIn(state.value, sprache)
+}
+
+/**
  * Wie {@link useBogenKonfig}, für eine Auswahl, die eine Liste über mehrere Parcours
  * zusammenfasst: in der Sprache ihrer Bögen, wenn alle Parcours dieselbe haben, sonst in der
  * des Regelwerks (lib/listensprache.ts `wkrSpracheAller`).

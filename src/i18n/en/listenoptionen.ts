@@ -33,6 +33,8 @@ export default {
     'The head shows the name allocated to the list on the course of the class – for display only. If nobody is allocated, the blank line appears as on paper. Names can only be entered under',
   'preview.class': 'Class',
   'preview.rows': 'Sample rows',
+  'preview.sprache': 'Language',
+  'preview.sprache.eingeteilt': 'as assigned',
   'preview.numberPrefix': 'S',
   'preview.count': '{n} list | {n} lists',
   'preview.countParallel': '{n} parallel slalom list | {n} parallel slalom lists',

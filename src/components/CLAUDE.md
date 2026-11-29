@@ -15,7 +15,8 @@ Logik in src/lib (CLAUDE.md dort), Zustand nur per dispatch (Actions: src/state/
   bricht die Legende um – Prüfbefund 23.11.2026; styles/bogen.css, Test styles/blatt.test.ts); auf der Rückseite unter
   der Legende in eigener Höhe. Namensnennung im Fuß: nachweisZeile(seite.texte.sprache) – Sprache des Bogens. Beschreibung je Seite über lib/bogen.ts seiteMitBeschreibung.
   ParallelWkrListen zeigt wie WkrListen darunter ParcoursNachweis (no-print), wenn ein Bogen ein Bild trägt (bogenMitBild). Reiter: WkrListen, ParallelWkrListen,
-  WkrVorschau (nie gedruckt; UIM: auch Muster-Runde), WkrEinteilung (Name + Sprache je Parcours/Racecourse × Liste,
+  WkrVorschau (nie gedruckt; UIM: auch Muster-Runde; Sprache zum Ansehen `vorschau-sprache` = merke `vorschau.sprache`,
+  Wahlen wie WkrEinteilung, Vorgabe „wie eingeteilt“, lib/konfig.ts useSprachKonfig – Nutzer 29.11.2026), WkrEinteilung (Name + Sprache je Parcours/Racecourse × Liste,
   einteilungsZellen; Tabelle volle Breite, damit 2–3 Personen je Feld lesbar sind; Sprachen seit 28.11.2026 über
   lib/listensprache.ts angeboteneSprachen/waehlbar – nur die angebotenen, unter UIM seit B4 alle dreizehn Sprachen und die Paare „X+en“; je Zelle eine
   Auswahl mit Kürzeln `wkr-sprache|<parcours>|<liste>`, „Alle auf …“ eine Auswahl mit Eigennamen `wkr-sprache-alle` und

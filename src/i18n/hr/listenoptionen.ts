@@ -40,6 +40,8 @@ export default {
     'U zaglavlju stoji ime koje je za listu raspoređeno na poligonu klase – ovdje samo za prikaz. Ako nitko nije raspoređen, stoji prazna crta kao na papiru. Ime unesite samo u odjeljku',
   'preview.class': 'Klasa',
   'preview.rows': 'Ogledni retci',
+  'preview.sprache': 'Jezik',
+  'preview.sprache.eingeteilt': 'prema rasporedu',
   // „P“ wie „primjer“ (Beispiel); nicht „O“, das neben der 0 einer Startnummer verwechselt würde.
   'preview.numberPrefix': 'P',
   'preview.count': '{n} lista | {n} liste | {n} lista',

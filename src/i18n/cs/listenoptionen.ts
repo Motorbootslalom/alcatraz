@@ -34,6 +34,8 @@ export default {
     'V záhlaví je jméno přidělené k seznamu na parkuru dané kategorie – zde jen pro zobrazení. Není-li nikdo přidělen, je tam jako na papíře prázdná čára. Jméno lze zapsat jen v části',
   'preview.class': 'Kategorie',
   'preview.rows': 'Ukázkové řádky',
+  'preview.sprache': 'Jazyk',
+  'preview.sprache.eingeteilt': 'podle rozdělení',
   'preview.numberPrefix': 'U',
   'preview.count': '{n} seznam | {n} seznamy | {n} seznamů',
   'preview.countParallel': '{n} seznam paralelního slalomu | {n} seznamy paralelního slalomu | {n} seznamů paralelního slalomu',

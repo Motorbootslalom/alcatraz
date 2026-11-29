@@ -92,7 +92,9 @@ Herkunft (Verein, Bundesland, Land oder ohne), Regelwerk und Aufbau auf.
   das Boot der Klasse auch in der Vorlage (`src/lib/besetzung.ts`). Zu den Co-Piloten siehe
   [Co-Piloten und ihr Ausgleichsgewicht](#co-piloten-und-ihr-ausgleichsgewicht).
 - Die **Beispielansicht der Listen** steht hier und im Assistenten, unter UIM auch mit den Listen des
-  Parallelslaloms je Racecourse. Sie zeigt die Namen der Einteilung nur an.
+  Parallelslaloms je Racecourse. Sie zeigt die Namen der Einteilung nur an. Unter UIM lässt sich über „Sprache“ jede
+  Sprache der Einteilung ansehen, auch „Landessprache + English“ (Vorgabe: wie eingeteilt) – nur zum Ansehen, die
+  Einteilung bleibt.
 - Eigene Aufbauten entstehen unter „Einstellungen“ (Assistent und YAML-Austausch).
 - Am Ende der Ansicht stehen die [Beispieldaten](#beispieldaten).
 

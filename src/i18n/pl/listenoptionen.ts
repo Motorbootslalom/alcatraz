@@ -40,6 +40,8 @@ export default {
     'W nagłówku widnieje nazwisko przydzielone do listy na torze danej klasy – tylko do wyświetlenia. Jeśli nikt nie jest przydzielony, widnieje, jak na papierze, pusta linia. Nazwisko można wpisać tylko w sekcji',
   'preview.class': 'Klasa',
   'preview.rows': 'Przykładowe wiersze',
+  'preview.sprache': 'Język',
+  'preview.sprache.eingeteilt': 'zgodnie z przydziałem',
   // „P“ wie „przykładowy“ (deutsch „M“ wie Muster, englisch „S“ wie sample).
   'preview.numberPrefix': 'P',
   'preview.count': '{n} lista | {n} listy | {n} list',

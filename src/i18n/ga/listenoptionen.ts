@@ -44,6 +44,8 @@ export default {
     'Taispeántar i gceann an liosta an t-ainm atá sannta don liosta ar chúrsa na haicme – le taispeáint amháin. Mura bhfuil aon duine sannta, feictear an líne bhán mar a bhíonn ar pháipéar. Ní féidir ainmneacha a iontráil ach faoi',
   'preview.class': 'Aicme',
   'preview.rows': 'Rónna samplacha',
+  'preview.sprache': 'Teanga',
+  'preview.sprache.eingeteilt': 'de réir an leithdháilte',
   'preview.numberPrefix': 'S',
   // Nach einer Zahl die Einzahl; „liosta“ (l) zeigt keine geschriebene Mutation – alle fünf Formen gleich.
   'preview.count': '{n} liosta | {n} liosta | {n} liosta | {n} liosta | {n} liosta',

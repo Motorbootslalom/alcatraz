@@ -94,7 +94,9 @@ origin (club, state, country or none), rulebook and setup.
   the template; the boat of the class also in the template (`src/lib/besetzung.ts`). On the co-drivers see
   [Co-drivers and their extra weight](#co-drivers-and-their-extra-weight).
 - The **preview of the lists** (“What the lists look like”) is here and in the wizard, under UIM also with the lists
-  of the parallel slalom per racecourse. It only displays the names of the assignment.
+  of the parallel slalom per racecourse. It only displays the names of the assignment. Under UIM, “Language” shows the
+  sheets in any language of the assignment, also “national language + English” (default: as assigned) – for viewing
+  only, the assignment stays as it is.
 - Own setups are created under “Settings” (wizard and YAML exchange).
 - At the end of the view is the [sample data](#sample-data).
 

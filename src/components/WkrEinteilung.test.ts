@@ -238,6 +238,33 @@ describe('WKR-Einteilung: Beispielansicht der Listen', () => {
     wrapper.unmount()
   })
 
+  // Nutzer 29.11.2026: „Die Beispiel WKR Listen sollen auch in den anderen Sprachen angezeigt werden können. Also die
+  // Auswahl, die man bei den WKR Namen setzen kann.“ – nur zum Ansehen, die Einteilung bleibt.
+  it('zeigt die Bögen zum Ansehen in jeder Sprache der Einteilung – ohne die Einteilung zu ändern', async () => {
+    const wrapper = ansicht(store)
+    // Unter der DM gibt es nur Deutsch: keine Wahl.
+    expect(wrapper.find('select[data-feld="vorschau-sprache"]').exists()).toBe(false)
+    store.dispatch({ type: 'SET_REGELWERK', regelwerk: 'uim-2026' })
+    await nextTick()
+    const wahl = wrapper.find('select[data-feld="vorschau-sprache"]')
+    const werte = wahl.findAll('option').map((o) => o.attributes('value'))
+    // „wie eingeteilt“ zuerst, dann dieselben Sprachen und Paare wie in der WKR-Einteilung.
+    expect(werte[0]).toBe('')
+    expect(werte).toEqual(expect.arrayContaining(['de', 'en', 'de+en', 'cs', 'cs+en', 'ar', 'ar+en']))
+    await zeige(wrapper, 'steg')
+    expect(kopf(wrapper, 'steg').findAll('.bk-zelle')[1].text()).toBe('Class 5')
+    await wahl.setValue('cs+en')
+    expect(kopf(wrapper, 'steg').findAll('.bk-zelle')[1].text()).not.toBe('Class 5')
+    expect(kopf(wrapper, 'steg').findAll('.bk-zelle')[1].text()).toContain('Class 5')
+    await wahl.setValue('ar')
+    expect(wrapper.find('.wkr-vorschau .bogen[data-liste="steg"]').attributes('dir')).toBe('rtl')
+    // Die Einteilung bleibt unberührt.
+    expect(store.state.value.wkrSprachen ?? {}).toEqual({})
+    await wahl.setValue('')
+    expect(kopf(wrapper, 'steg').findAll('.bk-zelle')[1].text()).toBe('Class 5')
+    wrapper.unmount()
+  })
+
   it('eine Klasse ohne Parcours: Hinweis, im Kopf die leere Linie', async () => {
     const wrapper = ansicht(store)
     for (const p of store.state.value.parcoursList) store.dispatch({ type: 'REMOVE_PARCOURS', id: p.id })

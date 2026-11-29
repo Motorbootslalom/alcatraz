@@ -40,6 +40,8 @@ export default {
     'Galvenē ir vārds, kas norīkots sarakstam klases maršrutā – šeit tikai attēlošanai. Ja neviens nav norīkots, kā uz papīra ir tukša līnija. Vārdu var ievadīt tikai sadaļā',
   'preview.class': 'Klase',
   'preview.rows': 'Parauga rindas',
+  'preview.sprache': 'Valoda',
+  'preview.sprache.eingeteilt': 'pēc sadalījuma',
   // „P“ wie „paraugs“ (de „M“ wie Muster, en „S“ wie sample).
   'preview.numberPrefix': 'P',
   'preview.count': '{n} sarakstu | {n} saraksts | {n} saraksti',

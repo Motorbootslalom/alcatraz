@@ -35,6 +35,8 @@ export default {
     'Antraštėje rodomas vardas, paskirtas sąrašui klasės distancijoje – tik peržiūrai. Jei niekas nepaskirtas, kaip ir popieriuje matoma tuščia linija. Vardus galima įvesti tik skiltyje',
   'preview.class': 'Klasė',
   'preview.rows': 'Pavyzdinės eilutės',
+  'preview.sprache': 'Kalba',
+  'preview.sprache.eingeteilt': 'pagal paskirstymą',
   // Vorsilbe der Muster-Startnummern: „P“ wie „pavyzdys“ (en „S“ wie „sample“, de „M“ wie „Muster“).
   'preview.numberPrefix': 'P',
   'preview.count': '{n} sąrašas | {n} sąrašai | {n} sąrašų',

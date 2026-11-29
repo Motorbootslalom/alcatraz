@@ -37,6 +37,8 @@ export default {
     'يظهر في الرأس الاسم المعين للقائمة على مضمار الفئة – للعرض فقط. إذا لم يُعين أحد، يظهر السطر الفارغ كما على الورق. لا يمكن إدخال الاسم إلا في',
   'preview.class': 'الفئة',
   'preview.rows': 'أسطر تجريبية',
+  'preview.sprache': 'اللغة',
+  'preview.sprache.eingeteilt': 'حسب التوزيع',
   'preview.numberPrefix': 'S',
   'preview.count': '{n} قائمة | قائمة واحدة | قائمتان | {n} قوائم | {n} قائمةً | {n} قائمة',
   'preview.countParallel':

@@ -2,7 +2,9 @@
 import { computed, ref, useId } from 'vue'
 import { merke } from '../lib/merken'
 import { useStore } from '../state/store'
-import { useBogenKonfig, useKonfig } from '../lib/konfig'
+import { useBogenKonfig, useKonfig, useSprachKonfig } from '../lib/konfig'
+import { angeboteneSprachen, bietetAn, waehlbar } from '../lib/listensprache'
+import type { Sprache } from '../types'
 import { useEvent } from '../lib/event'
 import { bogenMitBild, listenFuerKlasse, musterZeilen, type BogenAuftrag, type BogenOptionen } from '../lib/bogen'
 import { parcoursVon, wkrName } from '../lib/einteilung'
@@ -56,7 +58,19 @@ const konfig = computed(() => props.konfig ?? eigeneKonfig.value)
 // würde. Der Entwurf im Assistenten bringt seine eigene Konfiguration mit; dort gilt die Sprache
 // des Regelwerks.
 const bogenKonfig = useBogenKonfig()
-const blattKonfig = (b: { typeId: string; parcoursId?: string }) => props.konfig ?? bogenKonfig(b.typeId, b.parcoursId)
+// Eine andere Sprache nur zum Ansehen (Nutzer 29.11.2026: „Die Beispiel WKR Listen sollen auch in den anderen Sprachen
+// angezeigt werden können. Also die Auswahl, die man bei den WKR Namen setzen kann.“): dieselben Sprachen und Paare wie
+// in der WKR-Einteilung, Vorgabe „wie eingeteilt“. Bedienauswahl – sie ändert die Einteilung nicht (lib/merken.ts, nicht
+// AppState). Eine gemerkte Sprache, die das Regelwerk nicht anbietet, gilt als „wie eingeteilt“.
+const sprachKonfig = useSprachKonfig()
+const spracheWahl = merke<Sprache | ''>('vorschau.sprache', '', { ueberNeuladen: true, gueltig: (w) => typeof w === 'string' })
+const sprachenWaehlbar = computed(() => !props.konfig && waehlbar(state.value.regelwerk))
+const SPRACHEN = computed(() => angeboteneSprachen(state.value.regelwerk))
+const ansichtsSprache = computed(() =>
+  sprachenWaehlbar.value && spracheWahl.value && bietetAn(state.value.regelwerk, spracheWahl.value) ? spracheWahl.value : null,
+)
+const blattKonfig = (b: { typeId: string; parcoursId?: string }) =>
+  props.konfig ?? (ansichtsSprache.value ? sprachKonfig(ansichtsSprache.value) : bogenKonfig(b.typeId, b.parcoursId))
 const aufbauId = computed(() => props.aufbauId ?? state.value.aufbau)
 const id = useId()
 
@@ -201,6 +215,19 @@ const { zoom } = useBogenZoom(stapel)
       <div class="field" style="width: 120px">
         <label :for="`${id}-zeilen`">{{ t('preview.rows') }}</label>
         <input :id="`${id}-zeilen`" class="input" type="number" min="0" :max="MAX_ZEILEN" :value="anzahl" @change="setzeAnzahl" />
+      </div>
+      <div v-if="sprachenWaehlbar" class="field">
+        <label :for="`${id}-sprache`">{{ t('preview.sprache') }}</label>
+        <select
+          :id="`${id}-sprache`"
+          class="input"
+          data-feld="vorschau-sprache"
+          :value="ansichtsSprache ?? ''"
+          @change="spracheWahl = ($event.target as HTMLSelectElement).value as Sprache | ''"
+        >
+          <option value="">{{ t('preview.sprache.eingeteilt') }}</option>
+          <option v-for="s in SPRACHEN" :key="s.id" :value="s.id">{{ s.name }}</option>
+        </select>
       </div>
       <p class="note wkr-vorschau-stand" role="status">
         {{ tn('preview.count', boegen.length) }}
