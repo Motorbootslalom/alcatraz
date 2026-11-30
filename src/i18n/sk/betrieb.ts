@@ -480,6 +480,7 @@ export default {
   'geraete.liste.keine': 'Nič nepovolené a žiadny zoznam – zariadenie len zobrazuje.',
   'geraete.liste.seit': 'spárované {zeit}',
   'geraete.liste.zuletzt': 'naposledy počuté {zeit}',
+  'geraete.liste.programmAnders': 'Na tomto zariadení je iná verzia programu ({geraet}, tu {hier}) – texty kódov sa môžu líšiť od papiera. Znova načítajte zariadenie alebo aktualizujte tento počítač.',
   'geraete.liste.entzogen': 'Nedávno odobraté: {namen}',
   'geraete.liste.listen': 'Zoznamy rozhodcov',
   'geraete.liste.liste.ohneMaske': 'Formulár príde – papier',

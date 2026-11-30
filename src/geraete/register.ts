@@ -33,6 +33,8 @@ export interface RegisterEintrag {
   typ?: GeraeteTyp
   /** Auf dem Gerät geänderte WKR-Namen je Liste (W3-13, WN2) – fehlt, solange keiner geändert ist. */
   wkrNamen?: Record<string, string>
+  /** Programmfassung aus der letzten Anmeldung (TX2, 30.11.2026); fehlt = unbekannt (Gerät mit älterem Programm). */
+  pf?: string
 }
 
 export interface EntzogenEintrag {
@@ -51,6 +53,7 @@ export function geraeteListe(raum: HostRaum): RegisterEintrag[] {
       ...(g.wartend !== undefined ? { wartend: g.wartend } : {}),
       ...(g.akku !== undefined ? { akku: g.akku } : {}),
       ...(g.typ !== undefined ? { typ: g.typ } : {}),
+      ...(g.pf !== undefined ? { pf: g.pf } : {}),
       ...(g.wkrNamen && Object.keys(g.wkrNamen).length > 0 ? { wkrNamen: { ...g.wkrNamen } } : {}),
     }))
     .sort((a, b) => a.name.localeCompare(b.name) || a.id.localeCompare(b.id))
@@ -138,6 +141,19 @@ export function setzeTyp(raum: HostRaum, id: string, typ: GeraeteTyp, nurWennFeh
   const g = raum.geraete[id]
   if (!g || g.typ === typ || (nurWennFehlt && g.typ !== undefined)) return false
   g.typ = typ
+  return true
+}
+
+/**
+ * Programmfassung aus der Anmeldung setzen (TX2, 30.11.2026) – bei jeder Anmeldung, auch der nach dem Neuladen: Ein
+ * Gerät, das inzwischen ein anderes Programm hat, meldet es so. Ohne `pf` fällt die alte weg (nichts Veraltetes zeigen).
+ * `false` ohne Eintrag oder unverändert.
+ */
+export function setzeProgramm(raum: HostRaum, id: string, pf: string | undefined): boolean {
+  const g = raum.geraete[id]
+  if (!g || g.pf === pf) return false
+  if (pf === undefined) delete g.pf
+  else g.pf = pf
   return true
 }
 

@@ -450,6 +450,7 @@ export default {
   'geraete.liste.keine': 'لا إذن ولا قائمة – الجهاز للعرض فقط.',
   'geraete.liste.seit': 'تم الإقران {zeit}',
   'geraete.liste.zuletzt': 'آخر إشارة {zeit}',
+  'geraete.liste.programmAnders': 'يعمل هذا الجهاز بإصدار مختلف من البرنامج ({geraet}، وهنا {hier}) – قد تختلف نصوص الرموز عن الورق. أعد تحميل الجهاز أو حدّث هذا الحاسوب.',
   'geraete.liste.entzogen': 'تم الإبطال مؤخرًا: {namen}',
   'geraete.liste.listen': 'قوائم الحكم',
   'geraete.liste.liste.ohneMaske': 'الواجهة لاحقًا – ورقي',

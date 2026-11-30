@@ -481,6 +481,7 @@ export default {
   'geraete.liste.keine': 'Gan aon chead agus gan liosta – ní dhéanann an gléas ach taispeáint.',
   'geraete.liste.seit': 'péireáilte {zeit}',
   'geraete.liste.zuletzt': 'cloiste go deireanach {zeit}',
+  'geraete.liste.programmAnders': 'Leagan eile den ríomhchlár ar an ngléas seo ({geraet}, anseo {hier}) – d’fhéadfadh téacsanna na gcód a bheith difriúil ón bpáipéar. Athlódáil an gléas nó nuashonraigh an ríomhaire seo.',
   'geraete.liste.entzogen': 'Cúlghairthe le déanaí: {namen}',
   'geraete.liste.listen': 'Liostaí oifigigh rása',
   'geraete.liste.liste.ohneMaske': 'Foirm le teacht – páipéar',

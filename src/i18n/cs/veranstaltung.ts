@@ -13,7 +13,7 @@ export default {
   'event.dateHintGeburtstag': 'Karta „Jezdci“ podle něj kontroluje oprávnění startovat podle narozenin přesně na den ({grenzen}) – jen jako upozornění, nic se neuzamyká. Pro ročníky narození dál platí rok.',
   'event.dateGrenzeAb': '{class} od {jahre}. narozenin',
   'event.dateGrenzeBis': '{class} jen před {jahre}. narozeninami',
-  'event.dateOtherYear': 'Datum spadá do roku {year}, závod do roku {eventYear}: ročníky narození se počítají podle roku {eventYear}, narozeniny podle data. Není jedno z toho špatně?',
+  'event.yearFromDate': 'Rok se řídí datem – pro jiný rok změňte nebo vymažte datum.',
   'event.kind': 'Druh',
   'event.kind.meisterschaft': 'Mistrovství',
   'event.kind.club': 'Klubové mistrovství',

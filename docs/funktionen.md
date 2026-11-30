@@ -91,8 +91,12 @@ Herkunft (Verein, Bundesland, Land oder ohne), Regelwerk und Aufbau auf.
 
 - **Datum** (24.11.2026): der erste Wettkampftag, freiwillig. Gebraucht wird es nur für die Warnung zur
   Starterlaubnis nach Geburtstag – mit Datum auf den Tag genau, in zwei Stufen (siehe
-  [Sperren und Prüfungen](#sperren-und-prüfungen)); die Jahrgänge rechnen mit dem Jahr. Liegt es in einem anderen
-  Jahr, sagt das ein Hinweis am Feld. Es steht in der Sicherung, nicht in der Vorlage.
+  [Sperren und Prüfungen](#sperren-und-prüfungen)); die Jahrgänge rechnen mit dem Jahr. Seit dem 30.11.2026 bestimmt
+  ein eingetragenes Datum das Jahr: Das Jahresfeld ist dann gesperrt („Das Jahr folgt dem Datum“), beides kann nicht
+  mehr auseinanderlaufen. Es steht in der Sicherung, nicht in der Vorlage.
+- **Jahr und Beispieldaten** (30.11.2026): Ändert sich das Jahr (von Hand oder über das Datum), wandern die
+  Geburtsdaten der Beispielstarter um dieselbe Zahl Jahre mit – sie passen so immer zu ihrer Klasse. Echte Starter
+  (von Hand, Import) bleiben, wie sie sind.
 - **Besetzung:** WKR-Einteilung, Boote und Co-Piloten je Klasse stehen im Block „Besetzung“.
   Die Namen der Wettkampfrichter und Namen und Gewichte der Co-Piloten stehen nur in der Sicherung, nie in der Vorlage;
   das Boot der Klasse auch in der Vorlage (`src/lib/besetzung.ts`). Zu den Co-Piloten siehe
@@ -1033,6 +1037,9 @@ Jeweils in Oberfläche und Reducer. Die Punkte mit Datum sind Entscheidungen vom
   Gehört es in eine andere Klasse, steht ein Vorschlag darunter: „In Klasse X anlegen“, „In Klasse X verschieben“,
   beim Excel-Import je Zeile „In Klasse X übernehmen“ und „Alle beheben“ (16.11.2026). Passt der Jahrgang in keine
   Klasse, nennt die Meldung die Jahrgänge, die überhaupt starten. Ohne Geburtsdatum fällt der Starter als „fehlt“ auf.
+  Seit dem 30.11.2026 auch ständig: Passt der Jahrgang eines Starters nicht (mehr) zu seiner Klasse – etwa nach einem
+  anderen Jahr der Veranstaltung –, zeigt die Klasse eine rote Marke „Jahrgang falsch: n“, einen Kasten mit jedem
+  Starter und „In Klasse X verschieben“ und am Geburtsdatum ein rotes „!“. Nur eine Warnung, gesperrt wird nichts.
 - **Starterlaubnis nach Geburtstag** (24.11.2026, zwei Stufen seit 26.11.2026; nur DM, Reglement C8: Klasse E ab dem
   6., Klasse 7 bis zum 27. Geburtstag; `geburtstagsGrenzen` im Regelwerk, Tage in `GEBURTSTAG_FENSTER`,
   `src/import/klassenPruefung.ts`): Warnung und Hinweis im Reiter „Starter“, die man übergehen kann – gesperrt,

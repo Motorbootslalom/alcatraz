@@ -400,6 +400,12 @@ Der Host (Bedienrechner) ist die einzige Wahrheit: Geräte bekommen nie den AppS
 
 ## Gerät-Feinschliff (Nutzer 21.11.2026, Plan docs/plan-antworten-runde3-6.md §5, WKR_ANNAHMEN GF5–GF8)
 
+- Programmfassung (Nutzer 30.11.2026, WKR_ANNAHMEN TX2): `hallo.pf` (protokoll.ts istProgrammFassung, freiwillig, keine
+  neue Fassung) = Commit des Geräts (gekoppelt.ts, LeseUmgebung.programm für Tests) bei jeder Anmeldung; host.ts →
+  register.ts setzeProgramm (ohne `pf` weg) → RegisterEintrag/GebundenesGeraet.`pf` (raum.ts prüft) → GeraeteListe.vue
+  `geraet-programm` gegen GeraeteHost.`programm` (HostUmgebung.programm, Vorgabe BUILD_COMMIT; optional, Host-Doppel
+  brauchen es nicht). Umgekehrt trägt die Sicht jeder Liste `pf` des Hosts (host.ts über wkr/sichtTexte.ts) –
+  GeraetFreigabe.vue warnt auf dem Gerät. Tests: views/BetriebKoppeln.test.ts „Programmfassung“, GeraetWkr.test.ts.
 - `hallo.typ` (protokoll.ts GERAETE_TYPEN handy|pad|rechner, freiwillig – keine neue Fassung): gekoppelt.ts schickt
   geraeteName.ts dieserTyp() (Finger + kurze Seite < 600 px = Handy, Finger = Pad, sonst Rechner; Tests:
   LeseUmgebung.typ). host.ts übernimmt sie beim ersten Koppeln (register.ts setzeTyp(…, nurWennFehlt)), der Bediener

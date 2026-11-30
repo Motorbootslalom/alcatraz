@@ -16,7 +16,7 @@ export default {
   // sein Nomen mit („1 kategória“, „Dolphin“), keine Endung am Platzhalter (glossar/hu.yaml stil.platzhalter).
   'event.dateGrenzeAb': '{class} – {jahre} éves kor betöltésétől',
   'event.dateGrenzeBis': '{class} – csak {jahre} éves kor betöltése előtt',
-  'event.dateOtherYear': 'A dátum éve {year}, a rendezvényé {eventYear}: a születési évek {eventYear} alapján, a születésnapok a dátum alapján számítanak. Valamelyik nem helyes?',
+  'event.yearFromDate': 'Az év a dátumot követi – más évhez módosítsa vagy törölje a dátumot.',
   'event.kind': 'Típus',
   'event.kind.meisterschaft': 'Bajnokság',
   'event.kind.club': 'Egyesületi bajnokság',

@@ -62,6 +62,8 @@ export interface LeseUmgebung {
   ablaufTaktMs?: number
   /** Art dieses Geräts für die Anmeldung (W3-25; Tests). Ohne: aus Bildschirm und Zeiger (geraeteName.ts dieserTyp). */
   typ?: GeraeteTyp
+  /** TX2 (30.11.2026): Programmfassung in der Anmeldung (`hallo.pf`); Vorgabe lib/build.ts BUILD_COMMIT, '' = ohne. */
+  programm?: string
 }
 
 export interface LeseGeraet {

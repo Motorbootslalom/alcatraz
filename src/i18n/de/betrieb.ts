@@ -461,6 +461,7 @@ export default {
   'geraete.liste.keine': 'Nichts freigegeben und keine Liste – das Gerät zeigt nur an.',
   'geraete.liste.seit': 'gekoppelt {zeit}',
   'geraete.liste.zuletzt': 'zuletzt gehört {zeit}',
+  'geraete.liste.programmAnders': 'Anderes Programm auf diesem Gerät ({geraet}, hier {hier}) – die Texte der Codes können vom Papier abweichen. Gerät neu laden bzw. diesen Rechner aktualisieren.',
   'geraete.liste.entzogen': 'Zuletzt entzogen: {namen}',
   'geraete.liste.listen': 'WKR-Listen',
   'geraete.liste.liste.ohneMaske': 'Maske folgt – Papier',

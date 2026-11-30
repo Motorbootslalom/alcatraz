@@ -9,7 +9,7 @@ import { geraeteHostKey, starteGeraeteHost, type GeraeteHost, type RaumInfo } fr
 import type { RegisterEintrag } from '../geraete/register'
 import type { WkrEingang, WkrHerkunft } from '../geraete/wkrEingang'
 import { listenKennung } from '../wkr/liste'
-import { oeffneKoppelLink, type GekoppeltesGeraet } from '../geraete/gekoppelt'
+import { oeffneGekoppelt, oeffneKoppelLink, type GekoppeltesGeraet } from '../geraete/gekoppelt'
 import { formatiereCode } from '../geraete/koppeln'
 import { liesKoppelLink, type KoppelLink } from '../geraete/paket'
 import type { Ablage } from '../geraete/ablage'
@@ -62,9 +62,9 @@ function handy(): Ablage {
   return { getItem: (k) => daten.get(k) ?? null, setItem: (k, v) => void daten.set(k, String(v)), removeItem: (k) => void daten.delete(k) }
 }
 
-async function offen() {
+async function offen(programm?: string) {
   const f = nachgebauterBrowser().fenster()
-  const h = starteGeraeteHost(store, { ablage: f.ablage, fenster: f.fenster, fuehrung: f.fuehrung, bus: f.bus, zeiten: SCHNELL, sammelnMs: 0, endeWartenMs: 2000, koppelTaktMs: 50 })
+  const h = starteGeraeteHost(store, { ablage: f.ablage, fenster: f.fenster, fuehrung: f.fuehrung, bus: f.bus, zeiten: SCHNELL, sammelnMs: 0, endeWartenMs: 2000, koppelTaktMs: 50, ...(programm !== undefined ? { programm } : {}) })
   hosts.push(h)
   const w = mount(BetriebView, { attachTo: document.body, global: { provide: { [storeKey as symbol]: store, [geraeteHostKey as symbol]: h } } })
   wrappers.push(w)
@@ -160,6 +160,8 @@ describe('Betrieb → Geräte: Koppeln', () => {
     expect(e.find<HTMLInputElement>('input[data-bereich="par_1"]').element.checked).toBe(true)
     expect(e.find<HTMLInputElement>('input[data-bereich="par_2"]').element.checked).toBe(false)
     expect(e.find('[data-teil="zuletzt"]').text()).toMatch(/zuletzt gehört \d\d:\d\d/)
+    // Dieselbe Programmfassung auf beiden Seiten (TX2): kein Hinweis.
+    expect(e.find('[data-teil="geraet-programm"]').exists()).toBe(false)
 
     // Bereiche: sofort auf dem Gerät.
     await e.find('input[data-bereich="par_2"]').setValue(true)
@@ -232,6 +234,37 @@ function mitDoppel(host: GeraeteHost): VueWrapper {
 }
 
 const eintrag = (id: string, name: string, aufgaben: Aufgabe[], typ?: RegisterEintrag['typ']): RegisterEintrag => ({ id, name, aufgaben, seit: 1, zuletzt: 1, ...(typ ? { typ } : {}) })
+
+describe('Betrieb → Geräte: Programmfassung der Geräte (Nutzer 30.11.2026, TX2)', () => {
+  it('Gerät meldet beim Koppeln und nach jedem Start seine Fassung; passt sie nicht, Hinweis mit beiden Kennungen', async () => {
+    const { h, w } = await offen('abc0000')
+    await w.find('[data-teil="koppeln-bereiche"] input[data-bereich="par_1"]').setValue(true)
+    await w.find('[data-action="koppeln-code"]').trigger('click')
+    await zeigt(() => !!h.raum.value?.koppeln.code)
+    const speicher = handy()
+    const r = oeffneKoppelLink(h.raum.value!.koppelLink, { ablage: speicher, zeiten: SCHNELL, ablaufTaktMs: 20, programm: 'def1111' })
+    if (!r.ok) throw new Error(r.code)
+    geraete.push(r.geraet)
+    await r.geraet.start()
+    r.geraet.koppeln('Steg Nord', h.raum.value!.koppeln.code!.wert)
+    await zeigt(() => w.find('.geraete-eintrag [data-teil="geraet-programm"]').exists())
+    const hinweis = w.find('.geraete-eintrag [data-teil="geraet-programm"]')
+    expect(hinweis.attributes('data-pf')).toBe('def1111')
+    expect(hinweis.text()).toContain('def1111')
+    expect(hinweis.text()).toContain('abc0000')
+    expect(h.raum.value!.geraete[0].pf).toBe('def1111')
+
+    // Nach einem Update meldet sich das Gerät beim nächsten Start mit der neuen Fassung – der Hinweis geht weg.
+    await zeigt(() => r.geraet.lage.value === 'gekoppelt' && r.geraet.offen.value.length === 0)
+    r.geraet.stop()
+    const neu = oeffneGekoppelt({ ablage: speicher, zeiten: SCHNELL, ablaufTaktMs: 20, programm: 'abc0000' })
+    if (!neu) throw new Error('keine Kopplung abgelegt')
+    geraete.push(neu)
+    await neu.start()
+    await zeigt(() => h.raum.value!.geraete[0].pf === 'abc0000')
+    expect(w.find('.geraete-eintrag [data-teil="geraet-programm"]').exists()).toBe(false)
+  })
+})
 
 describe('Betrieb → Geräte: WKR-Liste zuweisen (W3.2)', () => {
   it('Koppeln: Listen nach Parcours, ohne Maske gekennzeichnet; Code und QR mit Liste und Teil, „Für“ nennt beides', async () => {

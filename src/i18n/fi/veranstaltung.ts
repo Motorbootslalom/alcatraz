@@ -16,7 +16,7 @@ export default {
   // {class} = „Luokka 3“ bringt sein Nomen mit – darum Gedankenstrich statt einer Fügung, die eine Endung verlangte.
   'event.dateGrenzeAb': '{class} – {jahre} vuoden iästä alkaen',
   'event.dateGrenzeBis': '{class} – vain ennen {jahre} vuoden ikää',
-  'event.dateOtherYear': 'Päivämäärä on vuonna {year}, kilpailu vuonna {eventYear}: syntymävuodet lasketaan vuoden {eventYear} mukaan, syntymäpäivät päivämäärän mukaan. Onko jompikumpi väärin?',
+  'event.yearFromDate': 'Vuosi määräytyy päivämäärästä – muuta tai tyhjennä päivämäärä, jos haluat toisen vuoden.',
   'event.kind': 'Tyyppi',
   'event.kind.meisterschaft': 'Mestaruuskilpailu',
   'event.kind.club': 'Seuramestaruus',

@@ -14,7 +14,7 @@ export default {
   // {class} = „Klass 3“ bzw. „Dolphin“ im Nominativ; die Ordnungszahl regiert den Fall des Geburtstags.
   'event.dateGrenzeAb': '{class} alates {jahre}. sünnipäevast',
   'event.dateGrenzeBis': '{class} ainult enne {jahre}. sünnipäeva',
-  'event.dateOtherYear': 'Kuupäev on {year}. aastal, võistlus aga {eventYear}. aastal: sünniaastaid arvestatakse {eventYear}. aasta järgi, sünnipäevi kuupäeva järgi. Kas üks neist on vale?',
+  'event.yearFromDate': 'Aasta järgib kuupäeva – teise aasta jaoks muutke või tühjendage kuupäev.',
   'event.kind': 'Liik',
   'event.kind.meisterschaft': 'Meistrivõistlused',
   'event.kind.club': 'Klubi meistrivõistlused',

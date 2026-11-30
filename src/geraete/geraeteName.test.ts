@@ -62,6 +62,12 @@ describe('Art beim Koppeln (Nutzer 21.11.2026, W3-25, GF7)', () => {
     expect(liesGeraeteNachricht({ art: 'hallo', name: 'Handy', code: 'X', typ: 'toaster' })).toEqual({ art: 'hallo', name: 'Handy', code: 'X' })
   })
 
+  it('`hallo` trägt die Programmfassung freiwillig (TX2, 30.11.2026): ein Commit, Unbrauchbares fällt weg', () => {
+    expect(liesGeraeteNachricht({ art: 'hallo', name: 'Handy', code: '', pf: '64e7596+' })).toEqual({ art: 'hallo', name: 'Handy', code: '', pf: '64e7596+' })
+    for (const pf of ['', 'a b', 'x'.repeat(41), 7, '<script>'])
+      expect(liesGeraeteNachricht({ art: 'hallo', name: 'Handy', code: '', pf })).toEqual({ art: 'hallo', name: 'Handy', code: '' })
+  })
+
   it('`lebenszeichen` trägt WKR-Namen freiwillig (W3-13, WN2): getrimmt, Unbrauchbares fällt weg, das Lebenszeichen gilt weiter', () => {
     expect(liesGeraeteNachricht({ art: 'lebenszeichen', wartend: 0, namen: { a: ' Erika Muster ', b: '', c: 7, d: 'x'.repeat(61) } })).toEqual({ art: 'lebenszeichen', wartend: 0, namen: { a: 'Erika Muster' } })
     expect(liesGeraeteNachricht({ art: 'lebenszeichen', wartend: 1, namen: 'kaputt' })).toEqual({ art: 'lebenszeichen', wartend: 1 })

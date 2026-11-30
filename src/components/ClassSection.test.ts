@@ -4,6 +4,8 @@ import ClassSection from './ClassSection.vue'
 import { createStore, storeKey, type Store } from '../state/store'
 import { setLocale } from '../i18n'
 import type { Starter } from '../types'
+import { birthYearRange } from '../domain/classes'
+import { klassenFuerJahr } from '../import/klassenPruefung'
 
 // Sobald Ergebnisse erfasst sind, steht das Starterfeld fest: „Klasse leeren“ und das Hinzufügen
 // von Hand sind gesperrt; Angaben ändern geht weiter. Das × entfernt dann nicht mehr, sondern
@@ -261,6 +263,33 @@ describe('Jahrgang und Klasse', () => {
     expect(store.state.value.starters[0]).toMatchObject({ klasse: 'E', geburtsdatum: '2019-05-05', startNr: 'E01' })
     expect(wrapper.find('[data-hinweis="in-anderer-klasse"]').text()).toBe('Vor1 Nach1 steht jetzt in Klasse E, mit der Startnummer E01.')
     expect(wrapper.emitted('oeffne')).toEqual([['E']])
+    wrapper.unmount()
+  })
+
+  it('ständig sichtbar (30.11.2026): passt der Jahrgang nach einem anderen Jahr nicht mehr – Marke, Kasten, rotes Zeichen, „In Klasse X verschieben“', async () => {
+    // Ein echter Starter, passend für 2026; danach 2028: Sein Datum bleibt, der Jahrgang passt nicht mehr.
+    const [von] = birthYearRange('4', 2026)
+    store.dispatch({ type: 'UPDATE_STARTER', id: 'p1', patch: { geburtsdatum: `${von}-03-03` } })
+    let wrapper = ansicht()
+    expect(wrapper.find('[data-hinweis="jahrgang"]').exists()).toBe(false)
+    wrapper.unmount()
+    store.dispatch({ type: 'SET_EVENT', patch: { eventJahr: 2028 } })
+    expect(store.state.value.starters[0].geburtsdatum).toBe(`${von}-03-03`)
+    const ziel = klassenFuerJahr(von, 2028, ['E', '1', '2', '3', '4', '5', '6', '7'])[0]
+    expect(ziel).toBeDefined()
+    wrapper = ansicht()
+    expect(wrapper.find('[data-hinweis="jahrgang-zahl"]').text()).toBe('Jahrgang falsch: 1')
+    const kasten = wrapper.find('[data-hinweis="jahrgang"]')
+    const [neuVon, neuBis] = birthYearRange('4', 2028)
+    expect(kasten.text()).toContain(`Klasse 4 startet 2028 mit den Jahrgängen ${neuVon}–${neuBis}`)
+    expect(kasten.find('li[data-starter="p1"]').text()).toContain(`Vor1 Nach1: Jahrgang ${von} gehört in Klasse ${ziel}.`)
+    const marke = wrapper.find('[data-teil="geburtstag-marke"]')
+    expect([marke.attributes('data-stufe'), marke.attributes('data-jahrgang')]).toEqual(['warnung', 'falsch'])
+    // Keine Marke „Geburtstag“ dazu – der Jahrgang sagt schon mehr.
+    expect(wrapper.find('[data-hinweis="geburtstag-warnung-zahl"]').exists()).toBe(false)
+    await kasten.find('[data-action="jahrgang-verschieben"]').trigger('click')
+    expect(store.state.value.starters[0]).toMatchObject({ klasse: ziel, geburtsdatum: `${von}-03-03` })
+    expect(wrapper.emitted('oeffne')).toEqual([[ziel]])
     wrapper.unmount()
   })
 

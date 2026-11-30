@@ -11,7 +11,7 @@ import { LOGO_HOEHE_VORGABE_MM } from '../../lib/logo'
 import { anzeigeVorgabe, betriebLeer } from './betrieb'
 import { laeufeNachRegel } from './regelwerk'
 import { wkrLeer } from './wkr'
-import { istTag } from '../../lib/datum'
+import { istTag, verschiebeJahre } from '../../lib/datum'
 import { AUSGLEICH_STUFE_VORGABE } from '../../domain/gewicht'
 import { SPRACH_ANNAHMEN } from '../../i18n/sprachen'
 
@@ -32,6 +32,18 @@ export type VeranstaltungAenderung =
    * Gedruckte Bögen tragen die Kennung, sie darf sich danach nicht mehr ändern.
    */
   | { type: 'SET_KENNUNG'; kennung: string }
+
+/**
+ * Das Jahr der Veranstaltung setzen. Beispielstarter (Starter.beispiel) wandern um dieselbe Zahl Jahre mit, damit sie zu
+ * ihrer Klasse passen (Nutzer 30.11.2026: „Wichtig ist auch, dass die Beispieldaten dann auch zum ausgewählten Jahrgang
+ * passt.“); echte Starter bleiben – passt ihr Jahrgang nicht mehr, sagt es der Reiter „Starter“. Rein.
+ */
+function mitJahr(state: AppState, jahr: number): AppState {
+  if (!Number.isInteger(jahr) || jahr === state.eventJahr) return jahr === state.eventJahr ? state : { ...state }
+  const um = jahr - state.eventJahr
+  const starters = state.starters.some((s) => s.beispiel) ? state.starters.map((s) => (s.beispiel ? { ...s, geburtsdatum: verschiebeJahre(s.geburtsdatum, um) } : s)) : state.starters
+  return { ...state, eventJahr: jahr, starters }
+}
 
 /**
  * Zustand einer frisch angelegten Veranstaltung im Regelwerk `regelwerk` (unbekannt oder fehlend: die Vorgabe aus
@@ -131,14 +143,19 @@ export function emptyState(regelwerkWahl?: string): AppState {
 export function wendeVeranstaltungAn(state: AppState, action: VeranstaltungAenderung): AppState {
   switch (action.type) {
     case 'SET_EVENT': {
-      const next = { ...state, ...action.patch }
+      const { eventJahr, ...rest } = action.patch
+      const next = { ...state, ...rest }
       next.laufCount = Math.max(1, Math.min(9, Math.round(next.laufCount) || 1))
-      return next
+      // Ist ein Datum eingetragen, bestimmt es das Jahr (Nutzer 30.11.2026: „Das darf nicht abweichen.“) – ein anderes
+      // Jahr gilt dann nicht; die Ansicht sperrt das Feld ohnehin.
+      return eventJahr === undefined || state.eventDatum ? next : mitJahr(next, eventJahr)
     }
 
     case 'SET_EVENT_DATUM': {
       const datum = action.datum === '' || istTag(action.datum) ? action.datum : state.eventDatum
-      return datum === state.eventDatum ? state : { ...state, eventDatum: datum }
+      if (datum === state.eventDatum) return state
+      // Das Datum nimmt sein Jahr mit (Nutzer 30.11.2026) – samt der Beispielstarter, wie beim Ändern des Jahrs.
+      return datum ? mitJahr({ ...state, eventDatum: datum }, Number(datum.slice(0, 4))) : { ...state, eventDatum: datum }
     }
 
     case 'SET_EVENT_KIND': {

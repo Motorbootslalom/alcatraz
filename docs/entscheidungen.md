@@ -1956,8 +1956,21 @@ Laufzettel, einzelne technische Auslegungen der Sprachen und BL5 (unter „Offen
   (`sv` 13)
 - 2026-11-30 · N · Bedienrechner und Gerät gleichen ihre Programmfassung über den Commit ab (`pf` in der Sicht der
   Liste); passt sie nicht, warnt das Gerät in seiner Leiste mit beiden Kennungen und „Neu laden“ – nichts gesperrt.
-  → `lib/build.ts` programmPasst, `components/betrieb/GeraetFreigabe.vue`, WKR_ANNAHMEN TX2
+  Ebenso am Bedienrechner: Jedes gekoppelte Gerät nennt seinen Commit beim Koppeln und nach jedem Start (`hallo.pf`),
+  die Geräteliste zeigt je Gerät einen Hinweis. → `lib/build.ts` programmPasst, `components/betrieb/GeraetFreigabe.vue`,
+  `components/betrieb/GeraeteListe.vue`, `geraete/register.ts` setzeProgramm, WKR_ANNAHMEN TX2
 - 2026-11-30 · N · Der Text von H bleibt in der Kurzform vom 29.11.2026.
+
+### Jahr, Datum und Jahrgang (Entscheidung 30.11.2026)
+
+- 2026-11-30 · N · Ein eingetragenes Datum der Veranstaltung bestimmt das Jahr – beides darf nicht abweichen. Das
+  Jahresfeld ist dann gesperrt; der frühere leise Hinweis „Das Datum liegt in …“ entfällt. Ältere Stände werden beim
+  Laden angeglichen. → `state/reducer/veranstaltung.ts`, `views/EventView.vue`, `state/migrate.ts`
+- 2026-11-30 · N · Beispielstarter passen immer zum Jahr: Ändert es sich, wandern ihre Geburtsdaten mit (Kennzeichen
+  `Starter.beispiel`, nur aus den Beispieldaten; ein Import entfernt es). → `domain/generate.ts`, mitJahr in
+  `state/reducer/veranstaltung.ts`
+- 2026-11-30 · N · Der Jahrgang wird im Reiter „Starter“ ständig geprüft, nicht nur beim Bearbeiten: rote Marke,
+  Kasten mit „In Klasse X verschieben“, rotes „!“ am Datum; nur Warnung. → `components/ClassSection.vue`
 
 ## Sprachen (28./29.11.2026)
 

@@ -459,6 +459,7 @@ export default {
   'geraete.liste.keine': 'Nic nepovoleno a žádný seznam – zařízení jen zobrazuje.',
   'geraete.liste.seit': 'spárováno {zeit}',
   'geraete.liste.zuletzt': 'naposledy se ozvalo {zeit}',
+  'geraete.liste.programmAnders': 'Na tomto zařízení je jiná verze programu ({geraet}, zde {hier}) – texty kódů se mohou lišit od papíru. Znovu načtěte zařízení, nebo aktualizujte tento počítač.',
   'geraete.liste.entzogen': 'Naposledy odebráno: {namen}',
   'geraete.liste.listen': 'Seznamy rozhodčích',
   'geraete.liste.liste.ohneMaske': 'Formulář bude později – papír',

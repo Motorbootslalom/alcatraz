@@ -16,7 +16,7 @@ export default {
   // {class} = „Trieda 1“ bzw. „Dolphin“ im Nominativ am Satzanfang; {jahre} als Ordnungszahl mit Punkt.
   'event.dateGrenzeAb': '{class} od {jahre}. narodenín',
   'event.dateGrenzeBis': '{class} len pred {jahre}. narodeninami',
-  'event.dateOtherYear': 'Dátum patrí do roku {year}, podujatie do roku {eventYear}: ročníky narodenia sa počítajú podľa roku {eventYear}, narodeniny podľa dátumu. Nie je jedno z toho chybné?',
+  'event.yearFromDate': 'Rok sa riadi dátumom – pre iný rok zmeňte alebo vymažte dátum.',
   'event.kind': 'Druh',
   'event.kind.meisterschaft': 'Majstrovstvá',
   'event.kind.club': 'Klubové majstrovstvá',

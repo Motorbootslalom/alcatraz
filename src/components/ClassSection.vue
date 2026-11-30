@@ -17,7 +17,7 @@ import { formatDate, locale, t, tn } from '../i18n'
 import ManualAddForm from './ManualAddForm.vue'
 import AppDialog from './AppDialog.vue'
 import DatumFeld from './DatumFeld.vue'
-import { GEBURTSTAG_FENSTER, geburtsjahr, geburtstagsHinweise, jahrgaengeText, klassenFuerJahr, knappAmErstenTagAusserhalb, startendeJahrgaenge, type GeburtstagsHinweis, type GeburtstagsStufe } from '../import/klassenPruefung'
+import { GEBURTSTAG_FENSTER, geburtsjahr, geburtstagsHinweise, jahrgaengeText, klassenFuerJahr, knappAmErstenTagAusserhalb, pruefeKlassen, startendeJahrgaenge, type GeburtstagsHinweis, type GeburtstagsStufe, type KlassenFehler } from '../import/klassenPruefung'
 import { istTag } from '../lib/datum'
 import { klasseFest } from '../state/reducer'
 import { adresse } from '../lib/router'
@@ -71,7 +71,27 @@ const ohneDatum = computed(() => props.starters.filter((p) => !p.geburtsdatum).l
  * GEBURTSTAG_FENSTER) – je eine Marke im Kopf, je ein
  * Kasten, das Zeichen am Geburtsdatum in der stärksten Stufe des Starters. Beide bleiben übergehbar.
  */
-const geburtstag = computed(() => geburtstagsHinweise(props.starters, regelwerk.value.geburtstagsGrenzen, state.value.eventJahr, state.value.eventDatum))
+/**
+ * Jahrgang passt nicht zur Klasse – ständig sichtbar, nicht nur beim Bearbeiten (Nutzer 30.11.2026: „Bei der
+ * Startliste klappt der Alterscheck nur für die Klasse 7 mit über 27 Jahre. Die anderen Klassen Infos passen aber
+ * nicht.“ – etwa nach einem anderen Jahr der Veranstaltung oder einem Import). Rot wie die Warnung zum Geburtstag, nur
+ * übergehbar; ein Knopf verschiebt in die Klasse des Jahrgangs, solange die Klasse nicht feststeht. Wer so markiert ist,
+ * bekommt keinen Geburtstagshinweis dazu – der Jahrgang sagt schon mehr.
+ */
+const jahrgangFalsch = computed(() => pruefeKlassen(props.starters, state.value.eventJahr, regelwerk.value.klassen).fehler)
+const jahrgangJe = computed(() => new Map(jahrgangFalsch.value.map((f) => [f.starter.id, f])))
+const jahrgangText = (f: KlassenFehler) =>
+  f.passend[0]
+    ? t('starters.jahrgang.andereKlasse', { name: nameVon(f.starter), jahr: f.jahr, class: classLabel(f.passend[0]) })
+    : t('starters.jahrgang.keineKlasse', { name: nameVon(f.starter), jahr: f.jahr, years: jahrgaengeText(startendeJahrgaenge(state.value.eventJahr, regelwerk.value.klassen)) })
+const geburtstag = computed(() =>
+  geburtstagsHinweise(
+    props.starters.filter((p) => !jahrgangJe.value.has(p.id)),
+    regelwerk.value.geburtstagsGrenzen,
+    state.value.eventJahr,
+    state.value.eventDatum,
+  ),
+)
 const geburtstagJe = computed(() => {
   const je = new Map<string, GeburtstagsHinweis[]>()
   for (const h of geburtstag.value) je.set(h.starter.id, [...(je.get(h.starter.id) ?? []), h])
@@ -86,6 +106,12 @@ const geburtstagStufe = computed(() => {
   return je
 })
 const geburtstagZahl = (stufe: GeburtstagsStufe) => [...geburtstagStufe.value.values()].filter((s) => s === stufe).length
+/** Zeichen am Geburtsdatum: Jahrgang falsch (rot) oder die Stufe des Geburtstags. */
+const datumStufe = computed(() => {
+  const je = new Map(geburtstagStufe.value)
+  for (const id of jahrgangJe.value.keys()) je.set(id, 'warnung')
+  return je
+})
 const ohneEventDatum = computed(() => !istTag(state.value.eventDatum))
 const abstandText = (tage: number | null) =>
   tage === null ? '' : tage === 0 ? t('starters.geburtstag.abstand.am') : tn(tage < 0 ? 'starters.geburtstag.abstand.vor' : 'starters.geburtstag.abstand.nach', Math.abs(tage))
@@ -101,8 +127,11 @@ const geburtstagText = (h: GeburtstagsHinweis) =>
     abstand: abstandText(h.abstand),
     letzterTag: h.letzterTag ? formatDate(h.letzterTag) : '',
   })
-const geburtstagTitel = (p: Starter) => (geburtstagJe.value.get(p.id) ?? []).map(geburtstagText).join('\n') || undefined
-const geburtstagZelle = (p: Starter) => (geburtstagStufe.value.has(p.id) ? ['geburtstag-zelle', `geburtstag-zelle--${geburtstagStufe.value.get(p.id)}`] : [])
+const geburtstagTitel = (p: Starter) => {
+  const f = jahrgangJe.value.get(p.id)
+  return f ? jahrgangText(f) : (geburtstagJe.value.get(p.id) ?? []).map(geburtstagText).join('\n') || undefined
+}
+const geburtstagZelle = (p: Starter) => (datumStufe.value.has(p.id) ? ['geburtstag-zelle', `geburtstag-zelle--${datumStufe.value.get(p.id)}`] : [])
 /** Satz unter den Kästen: wie weit die zwei Stufen reichen (Zahlen aus GEBURTSTAG_FENSTER). */
 const geburtstagTagText = computed(() =>
   t('starters.geburtstag.tag', {
@@ -312,6 +341,24 @@ function verschiebe() {
   emit('oeffne', v.klasse)
 }
 
+/** Jahrgänge dieser Klasse im Jahr der Veranstaltung (Überschrift des Kastens „Jahrgang falsch“). */
+const jahrgangBereich = computed(() => birthYearRange(props.classId, state.value.eventJahr))
+
+/** „In Klasse X verschieben“ aus dem Kasten „Jahrgang falsch“ (30.11.2026): mit seinem Datum, wie beim Bearbeiten. */
+function verschiebeNachJahrgang(f: KlassenFehler) {
+  const ziel = f.passend[0]
+  if (!ziel || verschiebenGesperrt.value) return
+  const vorher = state.value
+  dispatch({ type: 'MOVE_STARTER_TO_CLASS', id: f.starter.id, klasse: ziel })
+  if (state.value === vorher) return
+  const neu = state.value.starters.find((p) => p.id === f.starter.id)
+  meldungenWeg()
+  woanders.value = neu?.startNr
+    ? t('starters.movedToNr', { name: nameVon(f.starter), class: classLabel(ziel), nr: neu.startNr })
+    : t('starters.movedTo', { name: nameVon(f.starter), class: classLabel(ziel) })
+  emit('oeffne', ziel)
+}
+
 /** Von Hand hinzugefügt – auf Wunsch in der Klasse, in die der Jahrgang gehört („In Klasse X anlegen“). */
 function hinzu(p: Starter) {
   meldungenWeg()
@@ -405,6 +452,7 @@ const MOVES = [
         <span class="title">{{ classLabel(classId) }}</span>
         <span class="count">{{ classLine }}</span>
         <span v-if="ohneDatum > 0" class="missing-badge" data-hinweis="ohne-datum">{{ tn('starters.birthdateMissingCount', ohneDatum) }}</span>
+        <span v-if="jahrgangFalsch.length > 0" class="geburtstag-badge geburtstag-badge--warnung" data-hinweis="jahrgang-zahl">{{ t('starters.jahrgang.badge', { n: jahrgangFalsch.length }) }}</span>
         <span v-if="geburtstagZahl('warnung') > 0" class="geburtstag-badge geburtstag-badge--warnung" data-hinweis="geburtstag-warnung-zahl">{{ tn('starters.geburtstag.badgeWarnung', geburtstagZahl('warnung')) }}</span>
         <span v-if="geburtstagZahl('hinweis') > 0" class="geburtstag-badge" data-hinweis="geburtstag-zahl">{{ tn('starters.geburtstag.badge', geburtstagZahl('hinweis')) }}</span>
         <span class="chevron pfeil-richtung">{{ open ? '▾' : '▸' }}</span>
@@ -483,6 +531,30 @@ const MOVES = [
       </div>
     </div>
     <p v-if="woanders" class="boat-banner ok" role="status" data-hinweis="in-anderer-klasse">{{ woanders }}</p>
+    <!-- Jahrgang falsch (30.11.2026): Warnung wie beim Geburtstag, dazu je Starter „In Klasse X verschieben“, solange erlaubt. -->
+    <div v-if="open && jahrgangFalsch.length > 0" class="geburtstag-hinweise" data-hinweis="jahrgang">
+      <div class="geburtstag-hinweis geburtstag-hinweis--warnung" data-stufe="warnung">
+        <strong>{{ t('starters.jahrgang.titel', { class: classLabel(classId), jahr: state.eventJahr, from: jahrgangBereich[0], to: jahrgangBereich[1] }) }}</strong>
+        <ul>
+          <li v-for="f in jahrgangFalsch" :key="f.starter.id" :data-starter="f.starter.id" data-stufe="warnung">
+            {{ jahrgangText(f) }}
+            <button
+              v-if="f.passend[0]"
+              type="button"
+              class="btn sm"
+              data-action="jahrgang-verschieben"
+              :data-klasse="f.passend[0]"
+              :disabled="!!verschiebenGesperrt"
+              :title="verschiebenGesperrt || undefined"
+              @click="verschiebeNachJahrgang(f)"
+            >
+              {{ t('starters.moveToClass', { class: classLabel(f.passend[0]) }) }}
+            </button>
+          </li>
+        </ul>
+        <p v-if="verschiebenGesperrt" class="note" data-hinweis="jahrgang-verschieben-gesperrt">{{ verschiebenGesperrt }}</p>
+      </div>
+    </div>
     <!-- Nur Warnung bzw. Hinweis (24.11.2026, zwei Stufen 26.11.2026): kein role="alert", kein Knopf – wer sie liest und den Starter lässt, muss nichts tun. -->
     <div v-if="open && geburtstag.length > 0" class="geburtstag-hinweise" data-hinweis="geburtstag">
       <div v-if="geburtstagWarnungen.length > 0" class="geburtstag-hinweis geburtstag-hinweis--warnung" data-stufe="warnung">
@@ -657,7 +729,7 @@ const MOVES = [
               <td v-if="state.originMode !== 'none'"><HerkunftText :anzeige="herkunftAnzeige(originOf(p, state.originMode), state.originMode, 'flagge-lang', {}, locale, true)" /></td>
               <td>{{ p.groesse || '–' }}</td>
               <td v-if="mitGeschlecht" data-spalte="geschlecht">{{ p.geschlecht ? geschlechtKuerzel(p.geschlecht, locale) : '–' }}</td>
-              <td :class="p.geburtsdatum ? geburtstagZelle(p) : 'cell-missing'" :title="geburtstagTitel(p)">{{ p.geburtsdatum ? formatDate(p.geburtsdatum) : t('starters.birthdateMissing') }}<span v-if="geburtstagStufe.has(p.id)" :class="['geburtstag-marke', `geburtstag-marke--${geburtstagStufe.get(p.id)}`]" data-teil="geburtstag-marke" :data-stufe="geburtstagStufe.get(p.id)" aria-hidden="true">!</span></td>
+              <td :class="p.geburtsdatum ? geburtstagZelle(p) : 'cell-missing'" :title="geburtstagTitel(p)">{{ p.geburtsdatum ? formatDate(p.geburtsdatum) : t('starters.birthdateMissing') }}<span v-if="datumStufe.has(p.id)" :class="['geburtstag-marke', `geburtstag-marke--${datumStufe.get(p.id)}`]" data-teil="geburtstag-marke" :data-stufe="datumStufe.get(p.id)" :data-jahrgang="jahrgangJe.has(p.id) ? 'falsch' : undefined" aria-hidden="true">!</span></td>
             </template>
             <td>
               <button

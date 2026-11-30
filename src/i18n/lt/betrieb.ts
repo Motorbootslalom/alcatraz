@@ -478,6 +478,7 @@ export default {
   'geraete.liste.keine': 'Nieko neleista ir nėra protokolo – įrenginys tik rodo.',
   'geraete.liste.seit': 'susietas {zeit}',
   'geraete.liste.zuletzt': 'paskutinį kartą girdėtas {zeit}',
+  'geraete.liste.programmAnders': 'Šiame įrenginyje veikia kita programos versija ({geraet}, čia {hier}) – kodų tekstai gali skirtis nuo popieriaus. Perkraukite įrenginį arba atnaujinkite šį kompiuterį.',
   'geraete.liste.entzogen': 'Neseniai atimtas leidimas: {namen}',
   'geraete.liste.listen': 'Teisėjų protokolai',
   'geraete.liste.liste.ohneMaske': 'Forma bus vėliau – popierius',

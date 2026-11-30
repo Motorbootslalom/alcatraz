@@ -475,6 +475,7 @@ export default {
   'geraete.liste.keine': 'Ei lähtölupaa eikä listaa – laite vain näyttää.',
   'geraete.liste.seit': 'pariliitetty {zeit}',
   'geraete.liste.zuletzt': 'viimeksi kuultu {zeit}',
+  'geraete.liste.programmAnders': 'Tässä laitteessa on eri ohjelmaversio ({geraet}, täällä {hier}) – koodien tekstit voivat poiketa paperista. Lataa laite uudelleen tai päivitä tämä tietokone.',
   'geraete.liste.entzogen': 'Lupa poistettu äskettäin: {namen}',
   'geraete.liste.listen': 'Tuomarilistat',
   'geraete.liste.liste.ohneMaske': 'Syöttönäkymä tulossa – paperi',

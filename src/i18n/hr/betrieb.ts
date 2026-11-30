@@ -484,6 +484,7 @@ export default {
   'geraete.liste.keine': 'Ništa nije odobreno i nema liste – uređaj samo prikazuje.',
   'geraete.liste.seit': 'uparen: {zeit}',
   'geraete.liste.zuletzt': 'zadnji kontakt: {zeit}',
+  'geraete.liste.programmAnders': 'Na ovom uređaju je druga verzija programa ({geraet}, ovdje {hier}) – tekstovi kodova mogu se razlikovati od papira. Ponovno učitajte uređaj ili ažurirajte ovo računalo.',
   'geraete.liste.entzogen': 'Nedavno oduzeto: {namen}',
   'geraete.liste.listen': 'Sudačke liste',
   'geraete.liste.liste.ohneMaske': 'Maska slijedi – papir',

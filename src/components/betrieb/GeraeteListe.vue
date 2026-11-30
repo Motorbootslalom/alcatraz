@@ -8,7 +8,8 @@ import { GERAETE_TYPEN } from '../../geraete/transport/protokoll'
 import type { RegisterEintrag } from '../../geraete/register'
 import { sichtOeffentlich } from '../../betrieb/sicht'
 import { useUhr } from '../../lib/uhr'
-import { t } from '../../i18n'
+import { locale, t, wertImText } from '../../i18n'
+import { BUILD_COMMIT, programmPasst } from '../../lib/build'
 import AppDialog from '../AppDialog.vue'
 import { uhrzeitText } from './texte'
 import { useListenWahl } from './wkrListenWahl'
@@ -52,6 +53,8 @@ import { erlaubteMasken, maskeAufGeraet, MASKEN_GEBAUT, vorgabeMaske, type Maske
  */
 const { state, dispatch } = useStore()
 const host = useGeraeteHost()
+/** Programmfassung dieses Rechners (TX2) – Vergleich mit `pf` aus der Anmeldung jedes Geräts. */
+const eigenesProgramm = host?.programm ?? BUILD_COMMIT
 const raum = computed(() => host?.raum.value ?? null)
 const geraete = computed(() => raum.value?.geraete ?? [])
 const entzogen = computed(() => raum.value?.entzogen ?? [])
@@ -172,6 +175,10 @@ function entziehe(): void {
             <span class="note" data-teil="zuletzt">{{ t('geraete.liste.zuletzt', { zeit: g.zuletzt ? uhrzeitText(g.zuletzt, jetzt) : '–' }) }}</span>
             <button type="button" class="btn danger sm" data-action="entziehen" @click="frageEntziehen = g">{{ t('geraete.entziehen') }}</button>
           </div>
+          <!-- TX2 (30.11.2026): Programmfassung aus der letzten Anmeldung passt nicht zu diesem Rechner. -->
+          <p v-if="!programmPasst(g.pf, eigenesProgramm)" class="geraete-programm" data-teil="geraet-programm" :data-pf="g.pf">
+            {{ t('geraete.liste.programmAnders', { geraet: wertImText(locale, g.pf ?? ''), hier: wertImText(locale, eigenesProgramm) }) }}
+          </p>
           <div class="segmented geraete-typ" role="group" :aria-label="t('geraete.liste.typ')" data-teil="geraet-typ">
             <button
               v-for="ty in GERAETE_TYPEN"

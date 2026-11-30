@@ -38,6 +38,19 @@ export function tageImMonat(jahr: number, monat: number): number {
   return [4, 6, 9, 11].includes(monat) ? 30 : 31
 }
 
+/**
+ * Ein Tag JJJJ-MM-TT um `jahre` Jahre verschoben – derselbe Tag im anderen Jahr; den 29. Februar gibt es dort nicht
+ * immer, dann der 28. Kein Tag (leer, unlesbar) bleibt, wie er ist. Für die Beispielstarter, die mit dem Jahr der
+ * Veranstaltung wandern (Nutzer 30.11.2026).
+ */
+export function verschiebeJahre(iso: string, jahre: number): string {
+  if (!istTag(iso) || jahre === 0) return iso
+  const jahr = Number(iso.slice(0, 4)) + jahre
+  const monat = Number(iso.slice(5, 7))
+  const tag = Math.min(Number(iso.slice(8, 10)), tageImMonat(jahr, monat))
+  return `${String(jahr).padStart(4, '0')}-${iso.slice(5, 7)}-${String(tag).padStart(2, '0')}`
+}
+
 /** Gibt es diesen Tag? Dann JJJJ-MM-TT, sonst `null`. */
 export function isoDatum(jahr: string, monat: number, tag: number): string | null {
   const j = Number(jahr)

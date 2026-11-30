@@ -111,12 +111,17 @@ export const GERAETE_TYPEN = ['handy', 'pad', 'rechner'] as const
 export type GeraeteTyp = (typeof GERAETE_TYPEN)[number]
 export const istGeraeteTyp = (v: unknown): v is GeraeteTyp => (GERAETE_TYPEN as readonly unknown[]).includes(v)
 
+/** Programmfassung (`hallo.pf`, TX2): ein Commit wie lib/build.ts BUILD_COMMIT („abc1234“, mit „+“ bei Änderungen). */
+export const istProgrammFassung = (v: unknown): v is string => typeof v === 'string' && /^[0-9A-Za-z._+-]{1,40}$/.test(v)
+
 export type GeraeteNachricht =
   /**
    * Anmeldung (E7): Geräte-Code oder QR-Token, Name des Geräts. Kommt meist über ein Koppel-Thema. `typ` seit
    * 21.11.2026 (W3-25): freiwillig – ein Host ohne das Feld liest die Anmeldung weiter, darum keine neue Fassung.
+   * `pf` seit 30.11.2026 (WKR_ANNAHMEN TX2): Programmfassung des Geräts (Commit, lib/build.ts BUILD_COMMIT) – die
+   * Geräteliste am Bedienrechner warnt, wenn sie nicht zu seiner passt; ebenso freiwillig, keine neue Fassung.
    */
-  | { art: 'hallo'; name: string; code: string; typ?: GeraeteTyp }
+  | { art: 'hallo'; name: string; code: string; typ?: GeraeteTyp; pf?: string }
   /** Eine Änderung, die der Host prüft und anwendet (W1: auch die WKR-Arten, geraete/aufgaben.ts WKR_ACTIONS). */
   | { art: 'action'; action: GeraeteAction }
   /**
@@ -166,7 +171,7 @@ export function liesGeraeteNachricht(wert: unknown): GeraeteNachricht | null {
   if (wert.art === 'hallo') {
     if (!istText(wert.name, 60) || !istText(wert.code, 200)) return null
     // Eine unbekannte Art fällt weg (Feld für Feld) – die Anmeldung selbst gilt weiter.
-    return { art: 'hallo', name: wert.name, code: wert.code, ...(istGeraeteTyp(wert.typ) ? { typ: wert.typ } : {}) }
+    return { art: 'hallo', name: wert.name, code: wert.code, ...(istGeraeteTyp(wert.typ) ? { typ: wert.typ } : {}), ...(istProgrammFassung(wert.pf) ? { pf: wert.pf } : {}) }
   }
   if (wert.art === 'action') {
     const action = wert.action

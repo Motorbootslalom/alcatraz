@@ -4024,6 +4024,19 @@ table.starters th .sortier-kopf.aktiv {
   margin-inline-start: auto;
 }
 
+/* TX2 (30.11.2026): Gerät mit anderer Programmfassung – deutlich, aber nur ein Hinweis (nichts gesperrt). */
+.geraete-programm {
+  margin: 6px 0 0;
+  padding: 4px 10px;
+  border: 1px solid var(--danger);
+  border-inline-start-width: 6px;
+  border-radius: 6px;
+  background: var(--danger-soft);
+  color: var(--text);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
 /* W2.2: Betrieb → WKR (components/betrieb/WkrMatrix.vue, WkrListeBedienung.vue, WkrEingang.vue). Nur Bildschirm;
    die Zeichen tragen die Bedeutung, Farbe ist nur Beigabe (bestehende Tokens, keine Listenfarben). */
 .wkr-matrix-kopf {

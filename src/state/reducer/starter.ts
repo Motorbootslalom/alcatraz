@@ -62,6 +62,13 @@ function mitStartern(state: AppState, starters: Starter[]): AppState {
   return { ...state, starters, eingaben: nurStarter(state.eingaben, ids), abgemeldet, abgemeldetBis, wkr: wkrNurStarter(state.wkr, ids) }
 }
 
+/** Ein Starter ohne Kennzeichen „Beispiel“ (Import: echte Daten). */
+function ohneBeispiel(s: Starter): Starter {
+  if (!s.beispiel) return s
+  const { beispiel: _, ...rest } = s
+  return rest
+}
+
 export function wendeStarterAn(state: AppState, action: StarterAenderung): AppState {
   switch (action.type) {
     case 'SET_WEIGHT':
@@ -92,8 +99,10 @@ export function wendeStarterAn(state: AppState, action: StarterAenderung): AppSt
 
     case 'IMPORT_STARTERS': {
       if (action.mode === 'replace') {
-        // Die Liste gilt als Ganzes: Es ist nicht mehr das Beispiel-Starterfeld.
-        return { ...mitStartern(state, mergeStarters(state.starters, action.starters, action.auswahlAusDatei ? 'datei' : 'bisher', new Set(action.nummerVomImport)).starters), beispielStarter: false }
+        // Die Liste gilt als Ganzes: Es ist nicht mehr das Beispiel-Starterfeld – auch kein wiedererkannter Starter bleibt
+        // ein Beispiel (sonst wanderte sein echtes Geburtsdatum mit dem Jahr, mitJahr).
+        const ersetzt = mergeStarters(state.starters, action.starters, action.auswahlAusDatei ? 'datei' : 'bisher', new Set(action.nummerVomImport)).starters.map(ohneBeispiel)
+        return { ...mitStartern(state, ersetzt), beispielStarter: false }
       }
       const seen = new Set(state.starters.map(dublettenSchluessel))
       return { ...state, starters: state.starters.concat(action.starters.filter((p) => !seen.has(dublettenSchluessel(p)))) }

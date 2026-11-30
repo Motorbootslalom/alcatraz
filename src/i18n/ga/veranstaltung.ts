@@ -13,7 +13,7 @@ export default {
   'event.dateHintGeburtstag': 'Leis an dáta, seiceálann an cluaisín “Tiománaithe” an cead chun tosú de réir lá breithe go dtí an lá ({grenzen}) – mar nóta amháin, ní chuirtear aon rud faoi ghlas. Áirítear na blianta breithe de réir na bliana fós.',
   'event.dateGrenzeAb': '{class} ó aois {jahre}',
   'event.dateGrenzeBis': '{class} roimh aois {jahre} amháin',
-  'event.dateOtherYear': 'Bliain an dáta: {year}; bliain na himeachta: {eventYear}. Áirítear na blianta breithe ó {eventYear}, na laethanta breithe ón dáta. An bhfuil ceann acu mícheart?',
+  'event.yearFromDate': 'Leanann an bhliain an dáta – chun an bhliain a athrú, athraigh nó glan an dáta.',
   'event.kind': 'Cineál',
   'event.kind.meisterschaft': 'Craobh',
   'event.kind.club': 'Craobh chlub',

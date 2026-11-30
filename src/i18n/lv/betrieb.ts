@@ -477,6 +477,7 @@ export default {
   'geraete.liste.seit': 'savienota pārī {zeit}',
   // „last heard“ als „pēdējais signāls“ – ohne Partizip, das nach dem Geschlecht von „ierīce“ wechseln müsste.
   'geraete.liste.zuletzt': 'pēdējais signāls {zeit}',
+  'geraete.liste.programmAnders': 'Šajā ierīcē ir cita programmas versija ({geraet}, šeit {hier}) – kodu teksti var atšķirties no papīra. Pārlādējiet ierīci vai atjauniniet šo datoru.',
   'geraete.liste.entzogen': 'Nesen atņemta atļauja: {namen}',
   'geraete.liste.listen': 'Tiesnešu saraksti',
   'geraete.liste.liste.ohneMaske': 'Veidlapa sekos – papīrs',

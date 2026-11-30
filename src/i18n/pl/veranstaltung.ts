@@ -14,7 +14,7 @@ export default {
   // Ordnungszahl vor „urodziny“ (Mehrzahl): „od 8. urodzin“, „przed 18. urodzinami“ – so passt jede Zahl ohne Zahlform.
   'event.dateGrenzeAb': '{class} od {jahre}. urodzin',
   'event.dateGrenzeBis': '{class} tylko przed {jahre}. urodzinami',
-  'event.dateOtherYear': 'Data przypada na rok {year}, zawody na rok {eventYear}: roczniki liczone są według roku {eventYear}, urodziny według daty. Czy któreś z nich jest błędne?',
+  'event.yearFromDate': 'Rok wynika z daty – aby zmienić rok, należy zmienić lub usunąć datę.',
   'event.kind': 'Rodzaj',
   'event.kind.meisterschaft': 'Mistrzostwa',
   'event.kind.club': 'Mistrzostwa klubu',

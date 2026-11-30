@@ -21,6 +21,10 @@ export default {
   // ohne „– … do: …“ (Review B3, 29.11.2026).
   'starters.addedIn': 'Pridané: {name} → {class}.',
   'starters.moveToClass': 'Presunúť do: {class}',
+  'starters.jahrgang.badge': 'Nesprávny ročník: {n}',
+  'starters.jahrgang.titel': 'Pozor, ročník nezodpovedá triede – v roku {jahr} štartujú v {class} ročníky {from}–{to}; nič nie je uzamknuté:',
+  'starters.jahrgang.andereKlasse': '{name}: ročník {jahr} patrí do {class}.',
+  'starters.jahrgang.keineKlasse': '{name}: ročník {jahr} nepatrí do žiadnej triedy – štartujú ročníky {years}.',
   'starters.moveToClassTitle': 'Prevezme dátum narodenia a presunie jazdca {name} do: {class} – štartujú tam ročníky {from}–{to}.',
   'starters.moveToClassNumber': 'Štartové číslo sa tam pridelí nanovo (ďalšie voľné číslo triedy).',
   'starters.movedTo': 'Presunuté: {name} → {class}.',

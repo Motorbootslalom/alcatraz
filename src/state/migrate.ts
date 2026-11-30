@@ -83,6 +83,8 @@ export function migrate(raw: unknown, optionen: { oberflaeche?: string } = {}): 
     starters,
     // Fehlt in Ständen vor dem Datum der Veranstaltung (24.11.2026); ein Tag, den es nicht gibt, ebenso.
     eventDatum: istTag(loaded.eventDatum) ? loaded.eventDatum : '',
+    // Ein Datum bestimmt das Jahr (Nutzer 30.11.2026: „Das darf nicht abweichen.“) – auch in älteren Ständen.
+    ...(istTag(loaded.eventDatum) ? { eventJahr: Number(loaded.eventDatum.slice(0, 4)) } : {}),
     // Fehlen in Ständen vor der Erfassung. Werte von Startern, die es nicht (mehr) gibt, entfallen.
     eingaben: nurStarter(normalisiereEingaben(loaded.eingaben), new Set(starters.map((p) => p.id))),
     // Fehlt in Ständen vor dem Abmelden; IDs ohne Starter entfallen.
@@ -481,6 +483,8 @@ function normalizeStarter(s: Starter): Starter {
     ...(istGeschlecht(s.geschlecht) ? { geschlecht: s.geschlecht } : {}),
     // Nur die Abwahl steht im Stand; alles andere heißt „zählt für die Pokalauswertung“.
     ...(s.pokal === false ? { pokal: false as const } : {}),
+    // Beispielstarter (30.11.2026): wandern mit dem Jahr der Veranstaltung; alles andere heißt „echt“.
+    ...(s.beispiel === true ? { beispiel: true as const } : {}),
   }
 }
 

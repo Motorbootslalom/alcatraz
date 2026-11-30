@@ -478,6 +478,7 @@ export default {
   'geraete.liste.keine': 'Nincs engedélyezés és nincs lista – az eszköz csak megjelenít.',
   'geraete.liste.seit': 'párosítva: {zeit}',
   'geraete.liste.zuletzt': 'utoljára jelentkezett: {zeit}',
+  'geraete.liste.programmAnders': 'Ezen az eszközön más programverzió fut ({geraet}, itt {hier}) – a kódok szövege eltérhet a papírtól. Töltse újra az eszközt, vagy frissítse ezt a számítógépet.',
   'geraete.liste.entzogen': 'Nemrég visszavonva: {namen}',
   'geraete.liste.listen': 'Versenybírói listák',
   'geraete.liste.liste.ohneMaske': 'Beviteli felület később – papír',

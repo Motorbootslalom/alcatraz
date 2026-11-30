@@ -2732,7 +2732,11 @@ export const WKR_ANNAHMEN = {
    * Fassung; ist der Bedienrechner älter, muss er aktualisiert werden). Nur eine Warnung, nichts gesperrt; ohne Kennung
    * auf einer Seite (Entwicklung ohne git, Übung) keine Warnung. Ein Commit mit „+“ (ungesicherte Änderungen) gilt nur
    * gleich sich selbst. Nutzer 30.11.2026: „Gerät und Bedienrechner kann sich über die Commit ID oder hash abgleichen
-   * und eine Warnung ausgegeben, wenn beides nicht zusammen passt.“
+   * und eine Warnung ausgegeben, wenn beides nicht zusammen passt.“ Ebenso am Bedienrechner (Nutzer 30.11.2026: „ja, am
+   * Bedienrechner auch anzeigen“): Jedes gekoppelte Gerät nennt seinen Commit in der Anmeldung (`hallo.pf`, beim Koppeln
+   * und nach jedem Start – geraete/gekoppelt.ts), der Host legt ihn im Register ab (register.ts setzeProgramm, ohne
+   * `pf` fällt der alte weg), die Geräteliste zeigt je Gerät `geraet-programm` mit beiden Kennungen (GeraeteListe.vue).
+   * Lese-Geräte (Tafel, Zuschauer) melden nichts und tragen keine Texte der Codes – dort keine Warnung.
    */
   programmAbgleich: true,
 } as const

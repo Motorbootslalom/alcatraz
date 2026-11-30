@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { emptyState, reducer } from './reducer'
+import { generateStarters } from '../domain/generate'
+import { klassenFuerJahr } from '../import/klassenPruefung'
 import { normalisiereSprachen } from '../lib/einteilung'
 import { codesSpracheFuer, laufzettelSprachen, laufzettelSpracheFuer, regelwerkFuerSprache, wkrSpracheFuer } from '../lib/listensprache'
 import type { ClassId, Starter } from '../types'
@@ -120,6 +122,28 @@ describe('reducer', () => {
     expect(manual.parcoursList[0].tracks).toBeDefined()
     expect(reducer(manual, { type: 'SET_PARCOURS_FACTOR', id: 'par_1', wechselFaktor: 3 }).parcoursList[0].tracks).toBeUndefined()
     expect(reducer(manual, { type: 'SET_PARCOURS_CLASSES', id: 'par_1', classIds: ['E'] }).parcoursList[0].tracks).toBeUndefined()
+  })
+
+  it('Jahr und Datum (Nutzer 30.11.2026): Beispielstarter wandern mit dem Jahr, echte nicht; ein Datum bestimmt das Jahr', () => {
+    const echt = starter('a', '1', '101', 'A')
+    let s = reducer({ ...emptyState(), eventJahr: 2026 }, { type: 'ADD_STARTERS', starters: [{ ...echt, geburtsdatum: '2017-05-05' }, { ...starter('b', '1', '102', 'B'), geburtsdatum: '2016-02-29', beispiel: true }], beispiel: true })
+    s = reducer(s, { type: 'SET_EVENT', patch: { eventJahr: 2027 } })
+    expect([s.eventJahr, s.starters[0].geburtsdatum, s.starters[1].geburtsdatum]).toEqual([2027, '2017-05-05', '2017-02-28'])
+    // Das Datum nimmt sein Jahr mit – samt Beispielstartern.
+    s = reducer(s, { type: 'SET_EVENT_DATUM', datum: '2029-06-12' })
+    expect([s.eventJahr, s.starters[0].geburtsdatum, s.starters[1].geburtsdatum]).toEqual([2029, '2017-05-05', '2019-02-28'])
+    // Mit Datum gilt kein anderes Jahr; ohne wieder.
+    expect(reducer(s, { type: 'SET_EVENT', patch: { eventJahr: 2030 } }).eventJahr).toBe(2029)
+    s = reducer(s, { type: 'SET_EVENT_DATUM', datum: '' })
+    expect(reducer(s, { type: 'SET_EVENT', patch: { eventJahr: 2030 } }).eventJahr).toBe(2030)
+    // Ein Import ersetzt das Feld: Kein wiedererkannter Starter bleibt ein Beispiel.
+    const importiert = reducer(s, { type: 'IMPORT_STARTERS', starters: [{ ...s.starters[1], id: 'neu' }], mode: 'replace' })
+    expect(importiert.starters.every((p) => p.beispiel === undefined)).toBe(true)
+  })
+
+  it('Beispieldaten tragen das Kennzeichen und passen zu ihrer Klasse im Jahr der Veranstaltung', () => {
+    const neu = generateStarters('3', 4, 2028, 'verein', [], undefined, undefined, false)
+    expect(neu.every((p) => p.beispiel === true && klassenFuerJahr(Number(p.geburtsdatum.slice(0, 4)), 2028, ['3']).includes('3'))).toBe(true)
   })
 
   it('Zurücksetzen ergibt eine leere Veranstaltung', () => {

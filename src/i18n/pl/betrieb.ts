@@ -486,6 +486,7 @@ export default {
   'geraete.liste.keine': 'Brak zezwolenia i listy – urządzenie tylko wyświetla.',
   'geraete.liste.seit': 'sparowano {zeit}',
   'geraete.liste.zuletzt': 'ostatni sygnał {zeit}',
+  'geraete.liste.programmAnders': 'Na tym urządzeniu działa inna wersja programu ({geraet}, tutaj {hier}) – teksty kodów mogą się różnić od papieru. Należy odświeżyć urządzenie lub zaktualizować ten komputer.',
   'geraete.liste.entzogen': 'Ostatnio odebrano: {namen}',
   'geraete.liste.listen': 'Listy sędziów',
   'geraete.liste.liste.ohneMaske': 'Formularz w przygotowaniu – papier',

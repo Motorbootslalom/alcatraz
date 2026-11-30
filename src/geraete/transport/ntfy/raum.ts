@@ -1,7 +1,7 @@
 import nacl from 'tweetnacl'
 import { fromBase64Url, isBase64Url, toBase64Url } from './codec'
 import { direktThema, geraeteThema, gruppenThema, istThema, normalisiereServer, zufallsThema } from '../../themen'
-import { DIREKT, istGeraetId, istGeraeteTyp, istGruppe, istOeffentlich, OEFFENTLICH, ZUSCHAUER, type GeraeteNachricht, type GeraeteTyp, type GruppenSchluessel } from '../protokoll'
+import { DIREKT, istGeraetId, istGeraeteTyp, istGruppe, istProgrammFassung, istOeffentlich, OEFFENTLICH, ZUSCHAUER, type GeraeteNachricht, type GeraeteTyp, type GruppenSchluessel } from '../protokoll'
 
 /**
  * Raum und Schlüssel für den Betrieb über ntfy (Vorbild tafel transport/ntfy/room.ts, 16.11.2026 neu geschrieben
@@ -52,6 +52,8 @@ export interface GebundenesGeraet {
   akku?: number
   /** Art des Geräts (W3-25, 21.11.2026): beim ersten Koppeln vom Gerät gemeldet, am Bedienrechner änderbar. */
   typ?: GeraeteTyp
+  /** Programmfassung aus der letzten Anmeldung (`hallo.pf`, TX2, 30.11.2026) – fehlt, wenn das Gerät keine nannte. */
+  pf?: string
   /**
    * WKR-Namen, die der WKR auf dem Gerät geändert hat, je Liste (Nutzer 21.11.2026, W3-13, WKR_ANNAHMEN WN2) – aus dem
    * letzten Lebenszeichen. Gerätelokal am Bedienrechner, nie im AppState (außer im Abschluss).
@@ -168,6 +170,7 @@ export function istHostRaum(wert: unknown): wert is HostRaum {
     if ((g.seit !== undefined && !istZahl(g.seit)) || (g.zuletzt !== undefined && !istZahl(g.zuletzt))) return false
     if ((g.wartend !== undefined && !istZahl(g.wartend)) || (g.akku !== undefined && !istZahl(g.akku))) return false
     if (g.typ !== undefined && !istGeraeteTyp(g.typ)) return false
+    if (g.pf !== undefined && !istProgrammFassung(g.pf)) return false
     if (g.wkrNamen !== undefined && (!istObjekt(g.wkrNamen) || !Object.values(g.wkrNamen).every((n) => typeof n === 'string' && n.length <= 60))) return false
   }
   if (wert.koppeln !== undefined && wert.koppeln !== null && !istObjekt(wert.koppeln)) return false

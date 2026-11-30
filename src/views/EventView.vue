@@ -72,8 +72,9 @@ const geburtstagsGrenzenText = computed(() => {
   }
   return teile.join(', ')
 })
-const datumJahr = computed(() => (state.value.eventDatum ? Number(state.value.eventDatum.slice(0, 4)) : null))
-const jahrPasstNicht = computed(() => datumJahr.value !== null && datumJahr.value !== state.value.eventJahr)
+// Ein eingetragenes Datum bestimmt das Jahr (Nutzer 30.11.2026: „Das darf nicht abweichen.“): Das Jahresfeld ist dann
+// gesperrt, der Reducer nimmt das Jahr aus dem Datum (state/reducer/veranstaltung.ts).
+const jahrAusDatum = computed(() => state.value.eventDatum !== '')
 
 function onNumber(field: 'eventJahr' | 'laufCount', e: Event) {
   const value = parseInt((e.target as HTMLInputElement).value, 10)
@@ -98,7 +99,16 @@ function onNumber(field: 'eventJahr' | 'laufCount', e: Event) {
       </div>
       <div class="field" style="width: 110px">
         <label for="ev-year">{{ t('event.year') }}</label>
-        <input id="ev-year" class="input" type="number" :value="state.eventJahr" @change="onNumber('eventJahr', $event)" />
+        <input
+          id="ev-year"
+          class="input"
+          type="number"
+          data-feld="event-jahr"
+          :value="state.eventJahr"
+          :disabled="jahrAusDatum"
+          :title="jahrAusDatum ? t('event.yearFromDate') : undefined"
+          @change="onNumber('eventJahr', $event)"
+        />
       </div>
       <div class="field" style="width: 150px">
         <label for="ev-datum">{{ t('event.date') }}</label>
@@ -159,7 +169,7 @@ function onNumber(field: 'eventJahr' | 'laufCount', e: Event) {
       <template v-if="geburtstagsGrenzenText">{{ t('event.dateHintGeburtstag', { grenzen: geburtstagsGrenzenText }) }}</template>
     </p>
     <p v-if="datumFehler" class="note" role="alert" data-hinweis="datum-fehler">{{ datumFehler }}</p>
-    <p v-else-if="jahrPasstNicht" class="note" data-hinweis="datum-jahr">{{ t('event.dateOtherYear', { year: datumJahr ?? '', eventYear: state.eventJahr }) }}</p>
+    <p v-else-if="jahrAusDatum" class="note" data-hinweis="jahr-aus-datum">{{ t('event.yearFromDate') }}</p>
     <div class="row" style="margin-top: 14px">
       <div class="field">
         <label>{{ t('event.rulebook') }}</label>

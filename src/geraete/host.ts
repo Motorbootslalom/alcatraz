@@ -37,6 +37,7 @@ import {
   benenne,
   beruehre,
   setzeTyp,
+  setzeProgramm,
   entzogeneListe,
   geraetAngaben,
   geraeteListe,
@@ -159,6 +160,11 @@ export interface GeraeteHost {
   readonly neueFassung: Readonly<Ref<boolean>>
   /** Den Hinweis auf die neue Fassung wegklicken (auch durch {@link ladeAlleNeu}). */
   fassungGesehen(): void
+  /**
+   * TX2 (30.11.2026): Programmfassung dieses Bedienrechners (Commit) – die Geräteliste vergleicht sie mit `pf` jedes
+   * Geräts. Optional, damit Host-Doppel der Tests ohne auskommen (dann lib/build.ts BUILD_COMMIT).
+   */
+  readonly programm?: string
   /** Heute an den ntfy-Server Gesendetes (geraete/kontingent.ts) – gerätelokal, alle Fenster. */
   readonly kontingent: Readonly<Ref<KontingentStand>>
   // --- W1 (21.11.2026): digitale WKR-Erfassung ---
@@ -885,6 +891,9 @@ export function starteGeraeteHost(store: HostStore, umgebung: HostUmgebung = {})
       // Art des Geräts (W3-25, GF7): nur beim ersten Koppeln – eine Korrektur am Bedienrechner bleibt.
       const typ = e.nachricht.typ
       if (typ) t.verwalte((r) => void setzeTyp(r, d.id, typ, true))
+      // Programmfassung (TX2): bei jeder Anmeldung – nach einem Update meldet das Gerät die neue.
+      const pf = e.nachricht.pf
+      t.verwalte((r) => void setzeProgramm(r, d.id, pf))
       // Der Geräte-Code gilt für EIN Gerät.
       if (d.weg === 'code') t.verwalte((r) => setzeKoppelStand(r, markiereBenutzt(koppelStandVon(r), jetzt)))
       // Dieses Fenster bekommt kein storage-Ereignis für das eigene Schreiben: Geräteliste hier selbst nachziehen.
@@ -1315,6 +1324,7 @@ export function starteGeraeteHost(store: HostStore, umgebung: HostUmgebung = {})
     neueFassung,
     kontingent,
     fassungGesehen: merkeFassung,
+    programm,
     ladeAlleNeu() {
       const a = aktiv
       if (!a || verbindung.value?.status !== 'verbunden') return 'nicht-verbunden'

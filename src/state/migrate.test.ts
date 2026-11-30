@@ -8,6 +8,13 @@ import { klassenStand } from '../lib/parallelStage'
 import { bietetAn, codesSpracheFuer, laufzettelSpracheFuer, wkrSpracheFuer } from '../lib/listensprache'
 
 describe('migrate', () => {
+  it('ein Datum der Veranstaltung bestimmt das Jahr; Beispielstarter behalten ihr Kennzeichen (30.11.2026)', () => {
+    expect(migrate({ starters: [], eventJahr: 2028, eventDatum: '2027-06-12' })!.eventJahr).toBe(2027)
+    expect(migrate({ starters: [], eventJahr: 2028, eventDatum: '' })!.eventJahr).toBe(2028)
+    const s = migrate({ starters: [{ id: 'a', klasse: '1', nachname: 'A', beispiel: true }, { id: 'b', klasse: '1', nachname: 'B', beispiel: 'ja' }] })!
+    expect(s.starters.map((p) => p.beispiel)).toEqual([true, undefined])
+  })
+
   it('Beispiel-Starterfeld: fehlt in älteren Ständen, gilt nur mit Startern', () => {
     const starters = [{ id: 'a', klasse: '1', nachname: 'A' }]
     expect(migrate({ starters })!.beispielStarter).toBe(false)

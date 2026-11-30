@@ -443,6 +443,7 @@ export default {
   'geraete.liste.keine': 'Nothing released and no list – the device only displays.',
   'geraete.liste.seit': 'paired {zeit}',
   'geraete.liste.zuletzt': 'last heard {zeit}',
+  'geraete.liste.programmAnders': 'Different program on this device ({geraet}, here {hier}) – the texts of the codes may differ from the paper. Reload the device or update this computer.',
   'geraete.liste.entzogen': 'Recently revoked: {namen}',
   'geraete.liste.listen': 'Race official lists',
   'geraete.liste.liste.ohneMaske': 'Form to follow – paper',

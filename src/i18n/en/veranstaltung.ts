@@ -13,7 +13,7 @@ export default {
   'event.dateHintGeburtstag': 'With it the “Drivers” tab checks the permission to start by birthday to the day ({grenzen}) – only as a note, nothing is locked. Years of birth still count by the year.',
   'event.dateGrenzeAb': '{class} from age {jahre}',
   'event.dateGrenzeBis': '{class} only before turning {jahre}',
-  'event.dateOtherYear': 'The date is in {year}, the event in the year {eventYear}: years of birth count from {eventYear}, birthdays from the date. Is one of them wrong?',
+  'event.yearFromDate': 'The year follows the date – to change the year, change or clear the date.',
   'event.kind': 'Type',
   'event.kind.meisterschaft': 'Championship',
   'event.kind.club': 'Club championship',

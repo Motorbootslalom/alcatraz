@@ -23,27 +23,33 @@ describe('Veranstaltung', () => {
   })
   afterEach(() => setLocale('de'))
 
-  it('Datum der Veranstaltung (24.11.2026): Textfeld nach Muster, leer erlaubt, leiser Hinweis bei anderem Jahr', async () => {
+  it('Datum der Veranstaltung (24.11.2026): Textfeld nach Muster, leer erlaubt; das Datum bestimmt das Jahr (30.11.2026)', async () => {
     const wrapper = mount(EventView, { global: { provide: { [storeKey as symbol]: store } } })
     const feld = wrapper.find('input[data-feld="event-datum"]')
+    const jahr = () => wrapper.find<HTMLInputElement>('input[data-feld="event-jahr"]')
     // Nie die Datumswahl des Browsers.
     expect(feld.attributes('type')).toBe('text')
     expect(feld.attributes('placeholder')).toBe('TT.MM.JJJJ')
+    expect(jahr().element.disabled).toBe(false)
     await feld.setValue('5.9.2026')
     expect(store.state.value.eventDatum).toBe('2026-09-05')
     expect((feld.element as HTMLInputElement).value).toBe('05.09.2026')
-    expect(wrapper.find('[data-hinweis="datum-jahr"]').exists()).toBe(false)
     // Ein Tag, den es nicht gibt: Meldung, der Stand bleibt.
     await feld.setValue('31.02.2026')
     expect(wrapper.find('[data-hinweis="datum-fehler"]').exists()).toBe(true)
     expect(store.state.value.eventDatum).toBe('2026-09-05')
-    // Anderes Jahr als die Veranstaltung: nur ein Hinweis, nichts wird angeglichen.
+    // Nutzer 30.11.2026: „Wenn ein Datum für den Wettkampf angegeben wird, muss das auch zur Jahresangabe passen. Das
+    // darf nicht abweichen.“ – das Datum nimmt sein Jahr mit, das Jahresfeld ist gesperrt und sagt warum.
     await feld.setValue('12.06.2027')
-    expect(store.state.value.eventDatum).toBe('2027-06-12')
-    expect(wrapper.find('[data-hinweis="datum-jahr"]').text()).toContain('2027')
-    expect(store.state.value.eventJahr).toBe(2026)
+    expect([store.state.value.eventDatum, store.state.value.eventJahr]).toEqual(['2027-06-12', 2027])
+    expect(jahr().element.disabled).toBe(true)
+    expect(jahr().element.value).toBe('2027')
+    expect(wrapper.find('[data-hinweis="jahr-aus-datum"]').text()).toContain('Das Jahr folgt dem Datum')
+    // Ohne Datum wieder frei; das Jahr bleibt.
     await feld.setValue('')
-    expect(store.state.value.eventDatum).toBe('')
+    expect([store.state.value.eventDatum, store.state.value.eventJahr]).toEqual(['', 2027])
+    expect(jahr().element.disabled).toBe(false)
+    expect(wrapper.find('[data-hinweis="jahr-aus-datum"]').exists()).toBe(false)
     wrapper.unmount()
   })
 

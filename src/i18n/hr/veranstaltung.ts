@@ -15,7 +15,7 @@ export default {
   'event.dateGrenzeAb': '{class} od {jahre}. rođendana',
   'event.dateGrenzeBis': '{class} samo do {jahre}. rođendana',
   // „godina {year}“ mit der Zahl im Nominativ, damit kein Fall an der gesprochenen Zahl hängt.
-  'event.dateOtherYear': 'Datum pada u godinu {year}, a natjecanje je u godini {eventYear}: godišta se računaju prema godini {eventYear}, rođendani prema datumu. Je li jedno od toga pogrešno?',
+  'event.yearFromDate': 'Godina slijedi datum – za drugu godinu promijenite ili izbrišite datum.',
   'event.kind': 'Vrsta',
   'event.kind.meisterschaft': 'Prvenstvo',
   'event.kind.club': 'Klupsko prvenstvo',

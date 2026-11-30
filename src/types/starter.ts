@@ -44,6 +44,12 @@ export interface Starter {
    * reist deshalb mit Sicherung und Teilnehmerdaten, nicht mit der Vorlage.
    */
   pokal?: false
+  /**
+   * Aus den Beispieldaten erzeugt (Nutzer 30.11.2026): Ändert sich das Jahr der Veranstaltung, wandert sein Geburtsdatum
+   * um dieselbe Zahl Jahre mit (state/reducer/veranstaltung.ts mitJahr) – so passen Beispielstarter immer zu ihrer
+   * Klasse. Echte Starter (von Hand, Import) tragen es nie; ein Import ersetzt das Feld ohne es.
+   */
+  beispiel?: true
 }
 
 /**

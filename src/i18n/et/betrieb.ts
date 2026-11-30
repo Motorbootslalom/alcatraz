@@ -481,6 +481,7 @@ export default {
   'geraete.liste.keine': 'Stardiluba pole antud ega protokolli – seade ainult näitab.',
   'geraete.liste.seit': 'seotud {zeit}',
   'geraete.liste.zuletzt': 'viimati kuuldud {zeit}',
+  'geraete.liste.programmAnders': 'Selles seadmes on teine programmiversioon ({geraet}, siin {hier}) – koodide tekstid võivad paberist erineda. Laadige seade uuesti või uuendage seda arvutit.',
   'geraete.liste.entzogen': 'Hiljuti ära võetud: {namen}',
   'geraete.liste.listen': 'Kohtunikuprotokollid',
   'geraete.liste.liste.ohneMaske': 'Vorm tuleb hiljem – paber',

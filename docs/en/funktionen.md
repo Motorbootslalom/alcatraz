@@ -93,8 +93,12 @@ origin (club, state, country or none), rulebook and setup.
 
 - **Date** (24.11.2026): the first day of competition, optional. It is only needed for the warning about permission to
   start by birthday – with a date exact to the day, in two levels (see [Locks and checks](#locks-and-checks)); the
-  years of birth are calculated with the year. If it lies in another year, a note at the field says so. It is kept in
-  the backup, not in the template.
+  years of birth are calculated with the year. Since 30.11.2026 an entered date determines the year: the year field is
+  then locked (“The year follows the date”), the two can no longer differ. It is kept in the backup, not in the
+  template.
+- **Year and sample data** (30.11.2026): When the year changes (by hand or through the date), the dates of birth of the
+  sample drivers move by the same number of years – so they always fit their class. Real drivers (by hand, import)
+  stay as they are.
 - **Assignments:** race official assignment, boats and co-drivers per class are in the block “Assignments”.
   The names of the race officials and the names and weights of the co-drivers are kept only in the backup, never in
   the template; the boat of the class also in the template (`src/lib/besetzung.ts`). On the co-drivers see
@@ -1056,7 +1060,9 @@ stated otherwise.
   If it belongs to another class, a suggestion appears below: “Add in class X”, “Move to class X”,
   in the Excel import per row “Import into class X” and “Fix all” (16.11.2026). If the year of birth fits no
   class, the message names the years of birth that start at all. Without a date of birth the driver stands out as
-  “missing”.
+  “missing”. Since 30.11.2026 also permanently: if a driver's year of birth does not (or no longer) fit the class – for
+  instance after another year of the event –, the class shows a red mark “Wrong year of birth: n”, a box with each
+  driver and “Move to class X”, and a red “!” at the date of birth. Only a warning, nothing is locked.
 - **Permission to start by birthday** (24.11.2026, two levels since 26.11.2026; DM only, Reglement C8: class E from
   the 6th, class 7 up to the 27th birthday; `geburtstagsGrenzen` in the rulebook, days in `GEBURTSTAG_FENSTER`,
   `src/import/klassenPruefung.ts`): a warning and a note in the “Drivers” tab that can be ignored – nothing is locked,

@@ -11,7 +11,7 @@ export default {
   'event.dateHintGeburtstag': 'Damit prüft der Reiter „Starter“ die Starterlaubnis nach Geburtstag auf den Tag genau ({grenzen}) – nur als Hinweis, gesperrt wird nichts. Für die Jahrgänge zählt weiter das Jahr.',
   'event.dateGrenzeAb': '{class} ab dem {jahre}. Geburtstag',
   'event.dateGrenzeBis': '{class} nur bis zum {jahre}. Geburtstag',
-  'event.dateOtherYear': 'Das Datum liegt in {year}, die Veranstaltung im Jahr {eventYear}: Die Jahrgänge rechnen mit {eventYear}, die Geburtstage mit dem Datum. Passt eines von beiden nicht?',
+  'event.yearFromDate': 'Das Jahr folgt dem Datum – für ein anderes Jahr das Datum ändern oder leeren.',
   'event.kind': 'Art',
   'event.kind.meisterschaft': 'Meisterschaft',
   'event.kind.club': 'Clubmeisterschaft',

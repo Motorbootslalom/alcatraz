@@ -1,4 +1,5 @@
 import { dieserTyp } from './geraeteName'
+import { BUILD_COMMIT } from '../lib/build'
 import { ref, shallowRef, type Ref, type ShallowRef } from 'vue'
 import { SICHT_FASSUNG } from '../betrieb/sicht'
 import { geraetAblage, ichOderNeu, liesKopplung, pruefeRaum, schreibeKopplung, type Ablage, type KoppelLage, type Kopplung, type RaumBezug } from './ablage'
@@ -181,6 +182,9 @@ function gekoppeltAus(paket: KoppelPaket, umgebung: LeseUmgebung, ablage: Ablage
   const kern = lesegeraetAus(paket, 'anzeige', umgebung, ablage, uhr, t)
   // Art des Geräts in jeder Anmeldung (W3-25, GF7) – der Host übernimmt sie nur beim ersten Koppeln.
   const typ = umgebung.typ ?? dieserTyp()
+  // Programmfassung in jeder Anmeldung (TX2, 30.11.2026) – die Geräteliste am Bedienrechner warnt bei einer anderen.
+  const pf = umgebung.programm ?? BUILD_COMMIT
+  const anmeldung = (name: string, code: string): GeraeteNachricht => ({ art: 'hallo', name, code, typ, ...(pf ? { pf } : {}) })
   let zuletztGesendet = uhr()
   const sendeJetzt = (nachricht: GeraeteNachricht) => {
     zuletztGesendet = uhr()
@@ -262,7 +266,7 @@ function gekoppeltAus(paket: KoppelPaket, umgebung: LeseUmgebung, ablage: Ablage
       // P-7: Ein bekanntes Gerät meldet sich nach jedem Start selbst – ohne Code. Der Host begrüßt es mit seinen
       // jetzigen Rechten und Schlüsseln (oder es ist inzwischen entzogen: dann kommt `entzogen` über d).
       if (lage.value === 'gekoppelt' && t.unbestaetigt().length === 0) {
-        sendeJetzt({ art: 'hallo', name: k.name, code: '', typ })
+        sendeJetzt(anmeldung(k.name, ''))
         aktualisiereOffen()
       }
     },
@@ -277,7 +281,7 @@ function gekoppeltAus(paket: KoppelPaket, umgebung: LeseUmgebung, ablage: Ablage
       // Eine frühere Anmeldung ohne Antwort (falscher Code) zuerst weg – sonst wartete die neue hinter ihr.
       t.verwirfAnmeldung()
       t.koppleUeber(thema)
-      sendeJetzt({ art: 'hallo', name, code: wert, typ })
+      sendeJetzt(anmeldung(name, wert))
       aktualisiereOffen()
       return 'gesendet'
     },

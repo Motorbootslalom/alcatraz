@@ -14,7 +14,7 @@ export default {
   'event.dateHintGeburtstag': 'بهذا التاريخ يتحقق تبويب «المتسابقون» من أهلية الانطلاق حسب يوم الميلاد بدقة ({grenzen}) – للتنبيه فقط، ولا يتم قفل أي شيء. أما سنوات الميلاد فتبقى محسوبة بالسنة.',
   'event.dateGrenzeAb': '{class} من سن {jahre}',
   'event.dateGrenzeBis': '{class} فقط قبل بلوغ سن {jahre}',
-  'event.dateOtherYear': 'يقع التاريخ في سنة {year}، والفعالية في سنة {eventYear}: تُحسب سنوات الميلاد من {eventYear}، وأيام الميلاد من التاريخ. هل أحدهما غير صحيح؟',
+  'event.yearFromDate': 'تتبع السنة التاريخ – لتغيير السنة غيّر التاريخ أو امسحه.',
   'event.kind': 'النوع',
   'event.kind.meisterschaft': 'بطولة',
   'event.kind.club': 'بطولة النادي',

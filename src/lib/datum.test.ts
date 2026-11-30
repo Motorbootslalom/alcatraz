@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { excelSeriennummer, liesDatum, tageImMonat } from './datum'
+import { excelSeriennummer, liesDatum, tageImMonat, verschiebeJahre } from './datum'
 
 // Datumsfelder ohne Datumswahl des Browsers (Entscheidung des Nutzers vom 15.11.2026): Gelesen
 // werden JJJJ-MM-TT, TT.MM.JJJJ und TT/MM/JJJJ – Schrägstrich immer Tag zuerst, nie Monat/Tag.
@@ -59,3 +59,15 @@ describe('excelSeriennummer', () => {
     expect(excelSeriennummer(43800.5)).toBeNull()
   })
 })
+
+describe('verschiebeJahre (Beispielstarter wandern mit dem Jahr, 30.11.2026)', () => {
+  it('derselbe Tag im anderen Jahr; der 29. Februar wird zum 28., wo es ihn nicht gibt; Leeres bleibt', () => {
+    expect(verschiebeJahre('2019-10-14', 2)).toBe('2021-10-14')
+    expect(verschiebeJahre('2019-10-14', -3)).toBe('2016-10-14')
+    expect(verschiebeJahre('2016-02-29', 1)).toBe('2017-02-28')
+    expect(verschiebeJahre('2016-02-29', 4)).toBe('2020-02-29')
+    expect(verschiebeJahre('', 2)).toBe('')
+    expect(verschiebeJahre('2019-10-14', 0)).toBe('2019-10-14')
+  })
+})
+

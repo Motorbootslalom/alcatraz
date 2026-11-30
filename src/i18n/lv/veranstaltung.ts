@@ -18,7 +18,7 @@ export default {
   // „no 6. dzimšanas dienas“ (ab dem 6. Geburtstag) passt mit Ordnungszahl zu jeder Zahl.
   'event.dateGrenzeAb': '{class} – no {jahre}. dzimšanas dienas',
   'event.dateGrenzeBis': '{class} – tikai pirms {jahre}. dzimšanas dienas',
-  'event.dateOtherYear': 'Datums ir {year}. gadā, sacensības – {eventYear}. gadā: dzimšanas gadi tiek rēķināti pēc {eventYear}. gada, dzimšanas dienas – pēc datuma. Vai kāds no abiem nav pareizs?',
+  'event.yearFromDate': 'Gads izriet no datuma – lai mainītu gadu, mainiet vai notīriet datumu.',
   'event.kind': 'Veids',
   'event.kind.meisterschaft': 'Čempionāts',
   'event.kind.club': 'Kluba čempionāts',

@@ -17,7 +17,7 @@ export default {
   // „nuo“/„iki“ steht „metų“ (Genitiv Mehrzahl) bei jeder Zahl, so braucht {jahre} keine Zahlform.
   'event.dateGrenzeAb': '{class} – nuo {jahre} metų',
   'event.dateGrenzeBis': '{class} – tik iki {jahre} metų',
-  'event.dateOtherYear': 'Data yra {year} m., o varžybos – {eventYear} m.: gimimo metai skaičiuojami pagal {eventYear} m., gimtadieniai – pagal datą. Ar viena iš šių reikšmių neteisinga?',
+  'event.yearFromDate': 'Metai nustatomi pagal datą – norėdami pakeisti metus, pakeiskite arba ištrinkite datą.',
   'event.kind': 'Rūšis',
   'event.kind.meisterschaft': 'Čempionatas',
   'event.kind.club': 'Klubo čempionatas',

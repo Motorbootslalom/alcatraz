@@ -233,6 +233,8 @@ export function generateStarter(
     // Folgt dem gewürfelten Vornamen – so lässt sich die Liste nach Regel 960, Pkt. 3.7 ausprobieren.
     // Unter der DM nicht: Dort fragt keine Liste danach, und die Spalte stünde sonst im Starter-Reiter.
     ...(mitGeschlecht ? { geschlecht: female ? ('F' as const) : ('M' as const) } : {}),
+    // Wandert mit dem Jahr der Veranstaltung (Nutzer 30.11.2026, state/reducer/veranstaltung.ts mitJahr).
+    beispiel: true,
   }
 }
 
