@@ -81,8 +81,11 @@ import { geraeteKennung, listenSeite } from './versuch'
  * (Regelwerk), `bs` (Beschriftung) und `eigen` (Liste aus einem eigenen Aufbau); `andere` (die eine zweite Sprache
  * seit 3) entfällt – das Gerät übersetzt selbst (wkr/sprache.ts sichtInSprache). Ein altes Gerät fände seine zweite
  * Sprache nicht mehr; zusammen mit `sv` 10 lädt es neu.
+ * 16 seit dem 30.11.2026 (Nutzer, WKR_ANNAHMEN TX1/TX2): Auf der Leitung fehlt `text` an Katalog-Einträgen und
+ * Disq.-Buchstaben – das Gerät füllt ihn aus seinem Programm (wkr/sichtTexte.ts) –, dazu `pf` (Programmfassung des
+ * Hosts). Ein altes Gerät zeigte leere Knöpfe; zusammen mit `sv` 13 lädt es neu.
  */
-export const LISTEN_SICHT_FASSUNG = 15
+export const LISTEN_SICHT_FASSUNG = 16
 
 /**
  * Hinweise des Bedienrechners an die Geräte einer Liste (Rückkanal, nur Codes und Startnummer): prüfen, Papier
@@ -298,6 +301,13 @@ export interface ListenSicht {
    * Co-Piloten mit Namen fehlen; ohne jeden fehlt das Feld.
    */
   coPiloten?: Partial<Record<ClassId, ListenCoPilot[]>>
+  /**
+   * Programmfassung des Hosts (Commit, lib/build.ts BUILD_COMMIT; seit Fassung 16, Nutzer 30.11.2026, TX2) – nur auf
+   * der Leitung gesetzt (wkr/sichtTexte.ts sichtOhneTexte), nie von {@link sichtListe}. Das Gerät nimmt die Texte der
+   * Codes aus SEINEM Programm und warnt, wenn `pf` nicht zu ihm passt (GeraetFreigabe.vue). Fehlt, wenn der Host seine
+   * Fassung nicht kennt (Entwicklung ohne git), und in der Übung.
+   */
+  pf?: string
 }
 
 export type MaskenJeKlasse = ListenSicht['klassen']

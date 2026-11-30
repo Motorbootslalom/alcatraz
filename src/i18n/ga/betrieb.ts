@@ -415,6 +415,7 @@ export default {
   'geraete.sehen.beendet': 'Dhún an ríomhaire rialaithe an seomra. Níl aon rud de fágtha ar an ngléas seo.',
   'geraete.sehen.hostAelter': 'Nuashonraigh an ríomhaire rialaithe: ritheann sé leagan níos sine ná an gléas seo. Go dtí sin fanann an taispeáint mar atá.',
   'geraete.sehen.hostNeuer': 'Ritheann an ríomhaire rialaithe leagan níos nuaí – tá an leathanach seo á nuashonrú. Mura dtarlaíonn aon rud, athlódáil, le do thoil.',
+  'geraete.sehen.programmAnders': 'Ritheann an ríomhaire rialaithe ({host}) agus an gléas seo ({geraet}) leaganacha éagsúla den ríomhchlár – d’fhéadfadh téacsanna na gcód a bheith difriúil ón bpáipéar. Nuashonraigh an dá cheann chuig an leagan céanna.',
   'geraete.sehen.neuLaden': 'Athlódáil',
   'geraete.sehen.fingerabdruck': 'Méarlorg {f}',
   'geraete.sehen.vollbild': 'Lánscáileán',

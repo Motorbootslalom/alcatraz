@@ -410,6 +410,7 @@ export default {
   'geraete.sehen.beendet': 'Vadības dators ir beidzis telpu. Šajā ierīcē no tās nekas nav palicis.',
   'geraete.sehen.hostAelter': 'Atjauniniet vadības datoru: tajā darbojas vecāka versija nekā šajā ierīcē. Līdz tam attēlojums paliek nemainīgs.',
   'geraete.sehen.hostNeuer': 'Vadības datorā darbojas jaunāka versija – šī lapa tiek atjaunināta. Ja nekas nenotiek, lūdzu, pārlādējiet.',
+  'geraete.sehen.programmAnders': 'Vadības datorā ({host}) un šajā ierīcē ({geraet}) darbojas dažādas programmas versijas – kodu teksti var atšķirties no papīra. Lūdzu, atjauniniet abus uz vienu versiju.',
   'geraete.sehen.neuLaden': 'Pārlādēt',
   'geraete.sehen.fingerabdruck': 'Pirkstu nospiedums {f}',
   'geraete.sehen.vollbild': 'Pilnekrāns',

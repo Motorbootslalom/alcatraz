@@ -27,6 +27,8 @@ import { WKR_ANNAHMEN } from './wkr/annahmen'
 import { maskeFuer } from './wkr/maske'
 import type { AppState } from './types'
 import { sollgewichtOf } from './config/catalog'
+import { configFor } from './config/konfig'
+import { BUILD_COMMIT } from './lib/build'
 
 /**
  * Handy-Maske „Knöpfe“ der WKR-Erfassung (W3.3, Plan docs/plan-wkr-w3.md §5/§7, 21.11.2026): Bedienrechner
@@ -85,7 +87,7 @@ function handy(): Ablage & { daten: Map<string, string> } {
   return { daten, getItem: (k) => daten.get(k) ?? null, setItem: (k, v) => void daten.set(k, String(v)), removeItem: (k) => void daten.delete(k) }
 }
 
-async function bedienrechner(start: AppState = wkrBetriebsStand(), bereich = P1) {
+async function bedienrechner(start: AppState = wkrBetriebsStand(), bereich = P1, programm?: string) {
   const state = shallowRef<AppState>({ ...start, kennung: 'MUSTERW33', geraeteServer: SERVER })
   let uhr = 10_000
   const dispatch = (action: Action) => {
@@ -94,7 +96,7 @@ async function bedienrechner(start: AppState = wkrBetriebsStand(), bereich = P1)
   }
   const { nachgebauterBrowser } = await import('./geraete/testBrowser')
   const f = nachgebauterBrowser().fenster()
-  const h = starteGeraeteHost({ state, dispatch }, { ablage: f.ablage, fenster: f.fenster, fuehrung: f.fuehrung, bus: f.bus, zeiten: SCHNELL, sammelnMs: 0, endeWartenMs: 2000, koppelTaktMs: 50 })
+  const h = starteGeraeteHost({ state, dispatch }, { ablage: f.ablage, fenster: f.fenster, fuehrung: f.fuehrung, bus: f.bus, zeiten: SCHNELL, sammelnMs: 0, endeWartenMs: 2000, koppelTaktMs: 50, ...(programm !== undefined ? { programm } : {}) })
   hosts.push(h)
   h.oeffne()
   await bis(() => h.verbindung.value?.status === 'verbunden')
@@ -192,8 +194,8 @@ async function klick(w: VueWrapper, selektor: string): Promise<void> {
 }
 
 /** Eine Liste am Handy, digital und mit einem gezeigten Start auf der Karte. */
-async function listeMitStart(typeId: string, mehr: Aufgabe[] = []) {
-  const r = await bedienrechner()
+async function listeMitStart(typeId: string, mehr: Aufgabe[] = [], programm?: string) {
+  const r = await bedienrechner(undefined, P1, programm)
   const l = liste(typeId)
   const g = await mitCode(r.h, [{ art: 'liste', liste: l }, ...mehr])
   await bis(() => r.state.value.wkr.listen[l]?.modus === 'digital')
@@ -2638,3 +2640,32 @@ describe('„Nicht gestartet · Disq. X“ (24.11.2026)', () => {
     expect(werte(st.state.value, st.s.starter)['katalog:stegAnlegen'] ?? '').toBe('')
   }, 20_000)
 })
+
+describe('Texte der Codes aus dem Programm des Geräts, Programmfassung (Nutzer 30.11.2026, TX1/TX2)', () => {
+  // Die Texte stehen nicht auf der Leitung (nachgebautes ntfy, echter Host) – die Knöpfe tragen sie trotzdem.
+  const text = (code: string) => configFor({ regelwerk: 'dm-2027' }).getLegende().gruppen.flatMap((g) => g.rows).find((r) => r.code === code)!.text
+  const buchstabe = (code: string) => configFor({ regelwerk: 'dm-2027' }).getAllDisqs().find((d) => d.code === code)!.text
+
+  it('gleiche Fassung: Knöpfe mit den Texten des Regelwerks, keine Warnung', async () => {
+    const { w } = await listeMitStart('tor5')
+    expect(w.find('[data-action="code"][data-code="1"]').text()).toContain(text('1'))
+    expect(w.find('[data-teil="programmfassung"]').exists()).toBe(false)
+  })
+
+  it.skipIf(!BUILD_COMMIT)('andere Fassung am Bedienrechner: Warnung mit beiden Kennungen und „Neu laden“, die Maske bleibt bedienbar', async () => {
+    const { w, state, s } = await listeMitStart('tor5', [], 'abc0000')
+    await zeigt(() => w.find('[data-teil="programmfassung"]').exists())
+    const hinweis = w.find('[data-teil="programmfassung"]')
+    expect([hinweis.attributes('data-host'), hinweis.attributes('data-geraet')]).toEqual(['abc0000', BUILD_COMMIT])
+    expect(hinweis.text()).toContain('abc0000')
+    expect(hinweis.find('[data-action="neu-laden"]').exists()).toBe(true)
+    // Nur eine Warnung: Texte aus dem Programm des Geräts, Abschicken geht.
+    expect(w.find('[data-action="code"][data-code="1"]').text()).toContain(text('1'))
+    await klick(w, '[data-action="code"][data-code="1"]')
+    await klick(w, '[data-action="disq"]')
+    expect(w.find('[data-action="disq-code"][data-code="P"]').text()).toContain(buchstabe('P'))
+    await klick(w, '[data-action="haupt"]')
+    await bis(() => werte(state.value, s.starter)['katalog:tor5'] === '1')
+  })
+})
+

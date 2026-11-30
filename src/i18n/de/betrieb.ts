@@ -395,6 +395,7 @@ export default {
   'geraete.sehen.beendet': 'Der Bedienrechner hat den Raum beendet. Auf diesem Gerät liegt nichts mehr davon.',
   'geraete.sehen.hostAelter': 'Bedienrechner aktualisieren: Er läuft mit einer älteren Fassung als dieses Gerät. Bis dahin bleibt die Anzeige stehen.',
   'geraete.sehen.hostNeuer': 'Der Bedienrechner läuft mit einer neueren Fassung – diese Seite wird aktualisiert. Geschieht nichts, bitte neu laden.',
+  'geraete.sehen.programmAnders': 'Bedienrechner ({host}) und dieses Gerät ({geraet}) laufen mit verschiedenen Programmfassungen – die Texte der Codes können vom Papier abweichen. Bitte beide auf denselben Stand bringen.',
   'geraete.sehen.neuLaden': 'Neu laden',
   'geraete.sehen.fingerabdruck': 'Fingerabdruck {f}',
   'geraete.sehen.vollbild': 'Vollbild',

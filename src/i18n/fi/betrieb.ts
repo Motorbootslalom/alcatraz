@@ -410,6 +410,7 @@ export default {
   'geraete.sehen.beendet': 'Ohjaustietokone on sulkenut huoneen. Tähän laitteeseen ei jäänyt siitä mitään.',
   'geraete.sehen.hostAelter': 'Päivitä ohjaustietokone: siinä on vanhempi versio kuin tässä laitteessa. Siihen asti näyttö pysyy ennallaan.',
   'geraete.sehen.hostNeuer': 'Ohjaustietokoneessa on uudempi versio – tätä sivua päivitetään. Jos mitään ei tapahdu, lataa sivu uudelleen.',
+  'geraete.sehen.programmAnders': 'Ohjaustietokoneessa ({host}) ja tässä laitteessa ({geraet}) on eri ohjelmaversiot – koodien tekstit voivat poiketa paperista. Päivitä molemmat samaan versioon.',
   'geraete.sehen.neuLaden': 'Lataa uudelleen',
   'geraete.sehen.fingerabdruck': 'Sormenjälki {f}',
   'geraete.sehen.vollbild': 'Koko näyttö',

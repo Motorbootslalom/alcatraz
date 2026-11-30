@@ -194,9 +194,9 @@ disqualifikationen:
   # Reglement 2027 C5, Liste nach g): „das Herauslehnen über den gesamten Bootskörper hinaus mit dem
   # Kopf, Oberkörper oder Armen (Ausnahme Absolvierung MüB), in der Kurvenfahrt kippt die Achse des
   # Bootes mit“. Kurzform mit den Wörtern des Reglements, ohne die Ausnahme „An/Ablegen“, die 2026
-  # nur hier stand (Entscheidung 29.11.2026): Der volle Wortlaut sprengte die Größe der Listen-Sicht
-  # auf den WKR-Geräten (alle Klassen auf einer Liste über INLINE_GRENZE 4096, wkr/sicht.test.ts
-  # „Größe“ – schon der Text von 2026 lag 3 Byte darunter). Wer H verlängert, misst dort nach.
+  # nur hier stand (Entscheidung 29.11.2026; Anlass war die Größe der Listen-Sicht auf den
+  # WKR-Geräten). Seit 30.11.2026 gehen die Texte der Codes nicht mehr über ntfy (WKR_ANNAHMEN TX1),
+  # die Länge spielt dafür keine Rolle mehr – die Kurzform bleibt (Entscheidung 30.11.2026).
   - { code: "H", text: "\"Bending\" Herauslehnen über den Bootskörper hinaus (außer bei MüB)", bereiche: [steg, parcours, mueb] }
   - { code: "I", text: "Anlegen mit der Backbordseite", bereiche: [steg] }
   - { code: "J", text: "Falscher Parcours entgegen der Parcourszeichnung", bereiche: [parcours, mueb] }

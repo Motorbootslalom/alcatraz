@@ -413,6 +413,7 @@ export default {
   'geraete.sehen.beendet': 'Riadiaci počítač ukončil miestnosť. Na tomto zariadení z nej nič nezostalo.',
   'geraete.sehen.hostAelter': 'Aktualizujte riadiaci počítač: beží so staršou verziou ako toto zariadenie. Dovtedy zobrazenie zostane, ako je.',
   'geraete.sehen.hostNeuer': 'Riadiaci počítač beží s novšou verziou – táto stránka sa aktualizuje. Ak sa nič nestane, načítajte ju, prosím, znova.',
+  'geraete.sehen.programmAnders': 'Riadiaci počítač ({host}) a toto zariadenie ({geraet}) bežia v rôznych verziách programu – texty kódov sa môžu líšiť od papiera. Aktualizujte prosím oboje na rovnakú verziu.',
   'geraete.sehen.neuLaden': 'Znova načítať',
   'geraete.sehen.fingerabdruck': 'Odtlačok {f}',
   'geraete.sehen.vollbild': 'Celá obrazovka',

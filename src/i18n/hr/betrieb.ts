@@ -417,6 +417,7 @@ export default {
   'geraete.sehen.beendet': 'Upravljačko računalo zatvorilo je kanal. Na ovom uređaju od njega ništa nije ostalo.',
   'geraete.sehen.hostAelter': 'Ažurirajte upravljačko računalo: radi sa starijom verzijom od ovog uređaja. Do tada prikaz ostaje kakav jest.',
   'geraete.sehen.hostNeuer': 'Upravljačko računalo radi s novijom verzijom – ova se stranica ažurira. Ako se ništa ne dogodi, ponovno učitajte stranicu.',
+  'geraete.sehen.programmAnders': 'Upravljačko računalo ({host}) i ovaj uređaj ({geraet}) rade s različitim verzijama programa – tekstovi kodova mogu se razlikovati od papira. Ažurirajte oboje na istu verziju.',
   'geraete.sehen.neuLaden': 'Ponovno učitaj',
   'geraete.sehen.fingerabdruck': 'Otisak ključa {f}',
   'geraete.sehen.vollbild': 'Cijeli zaslon',

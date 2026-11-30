@@ -5,6 +5,7 @@ import { WKR_ANNAHMEN } from '../wkr/annahmen'
 import { BEMERKUNG_TRENNER, zeilenPruefsumme } from '../wkr/uebernahme'
 import { disqCodes } from '../lib/scoring'
 import { LISTEN_SICHT_FASSUNG, type ListenBestand, type ListenSicht, type ListenStart, type WkrHinweis } from '../wkr/sicht'
+import { sichtMitTexten } from '../wkr/sichtTexte'
 import type { ListenTeil } from '../wkr/liste'
 import { geraetWkrAblage, liesKopplung, type Ablage, type RaumBezug } from './ablage'
 import { listenAufgaben, type ListenAufgabe } from './aufgaben'
@@ -735,7 +736,8 @@ export function oeffneErfassung(geraet: GekoppeltesGeraet, umgebung: ErfassenUmg
   function nimmSicht(gruppe: string, sicht: unknown): void {
     const a = listen.value.find((x) => gruppeDerListe(x.liste) === gruppe)
     if (!a || !istListenSicht(sicht, a.liste)) return
-    inhalt.sichten[a.liste] = sicht
+    // Die Texte der Codes kommen aus diesem Programm (TX1); abgelegt wird die Sicht mit ihnen.
+    inhalt.sichten[a.liste] = sichtMitTexten(sicht)
     vermerkeAusSicht(a.liste)
     // Hat der Bedienrechner den Namen des Geräts in die Veranstaltung übernommen (W3-13), ist die Änderung erledigt:
     // Spätere Änderungen der Einteilung kommen dann wieder auf dem Gerät an. Der Host erfährt es im Lebenszeichen.

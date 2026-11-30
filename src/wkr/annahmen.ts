@@ -2713,4 +2713,26 @@ export const WKR_ANNAHMEN = {
    * der Matrix von Lauf 2. Nicht im Parallelslalom. wkr/lage.ts erfassungsLage. 29.11.2026, noch zu bestätigen.
    */
   verspaetetInDerMatrix: true,
+  /**
+   * (TX1) Die Texte der Fehlercodes und Disq.-Buchstaben gehen nicht über ntfy: Der Host schickt die Sicht der Liste ohne
+   * `text` an Katalog-Einträgen und Buchstaben, das Gerät füllt ihn nach Code aus dem Regelwerk SEINES Programms (in der
+   * Sprache der Masken, mit der Beschriftung des Hosts) – wkr/sichtTexte.ts sichtOhneTexte/sichtMitTexten, beim Empfang
+   * in geraete/erfassen.ts; abgelegt wird die gefüllte Sicht. Struktur, Codes, Punkte, `max`, `danach`, `aus` und die
+   * Spalten- und Bojenköpfe (eigene Aufbauten kennt nur der Host) kommen weiter vom Host. Trägt, weil Codes und
+   * Buchstaben je Regelwerk über alle Kataloge eindeutig sind (config/regelwerke.test.ts). Kennt das Gerät Regelwerk
+   * oder Code nicht, bleibt der Text leer (Knopf mit Code allein). Gemessen 30.11.2026: DM gate135 mit allen Klassen
+   * 4071 → 2221 Byte versiegelt. Nutzer 30.11.2026: „Da die Regel bis jetzt nicht selbst geändert werden kann, sondern
+   * immer eingebaut ist, sollte der Ballast aus den ntfy Nachrichten rausgehalten werden.“ Listen-Sicht Fassung 16.
+   */
+  texteAusDemProgramm: true,
+  /**
+   * (TX2) Programmfassung abgleichen: Die Sicht der Liste trägt den Commit des Hosts (`pf`, lib/build.ts BUILD_COMMIT).
+   * Passt er nicht zum Commit des Geräts, zeigt das Gerät in seiner Leiste (GeraetFreigabe.vue `programmfassung`) beide
+   * Kennungen und dass die Texte der Codes vom Papier abweichen können – mit „Neu laden“ (holt dem Gerät die neueste
+   * Fassung; ist der Bedienrechner älter, muss er aktualisiert werden). Nur eine Warnung, nichts gesperrt; ohne Kennung
+   * auf einer Seite (Entwicklung ohne git, Übung) keine Warnung. Ein Commit mit „+“ (ungesicherte Änderungen) gilt nur
+   * gleich sich selbst. Nutzer 30.11.2026: „Gerät und Bedienrechner kann sich über die Commit ID oder hash abgleichen
+   * und eine Warnung ausgegeben, wenn beides nicht zusammen passt.“
+   */
+  programmAbgleich: true,
 } as const

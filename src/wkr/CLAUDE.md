@@ -330,6 +330,12 @@ Werte gehen nur über `eingaben` (wie Abtippen), nie über den Betrieb; belegte 
   erledigt = Haken}) und `offen` {n, m}, `punkt` {id: 'ohne', titel „Alle Starter“}, Bereich „Am Tisch“ (BogenTexte
   `tisch`/`alleStarter`), Schlange/danach leer, nie `ampel`/`laeuft`; einteilungsName am Tisch: `tisch`, sonst erster
   eingetragener Name der Liste.
+- `sichtTexte.ts` (Nutzer 30.11.2026, WKR_ANNAHMEN TX1/TX2) – sichtOhneTexte(sicht, programm) (Host, geraete/host.ts:
+  ohne `text` an Katalog-Einträgen und Disq.-Buchstaben, mit `pf` = Commit) und sichtMitTexten(roh) (Gerät,
+  geraete/erfassen.ts beim Empfang: Text nach Code aus dem Regelwerk `rw` in der Sprache der Masken mit `bs`; ein
+  mitgeschickter Text bleibt; unbekanntes Regelwerk → ''). LISTEN_SICHT_FASSUNG 16 (`sv` 13). Trägt, weil Codes und
+  Buchstaben je Regelwerk eindeutig sind (config/regelwerke.test.ts). Test sichtTexte.test.ts (Rundlauf über alle
+  Regelwerke, Beschriftungen, Sprachen, Listen, Klassen, eigener Aufbau), GeraetWkr.test.ts „Texte der Codes …“.
 - `sprache.ts` (Plan Sprachen 28.11.2026, Scheibe A7, „Weg B“, SG1–SG4, SG6) – die Maske in jeder Sprache des
   Regelwerks, übersetzt auf dem Gerät, rein: sichtInSprache(sicht, wahl) (Sprache der Maske bzw. vom Regelwerk nicht
   angeboten bzw. unbekanntes `rw` → dieselbe Referenz; sonst Kopie: Masken über maskenJeKlasse(configFor({rw, bs}),
@@ -571,7 +577,7 @@ Werte gehen nur über `eingaben` (wie Abtippen), nie über den Betrieb; belegte 
 
 Weg B (Sprachen, 28.11.2026): src/wkr/sprache.test.ts (übersetzte Sicht = Sicht des Hosts in der Sprache, UIM
 Manövrieren und Parallelslalom, „X+en“, Fremdes bleibt, „Versuche nacheinander“, eigener Aufbau, startsInSprache),
-sicht.test.ts „Weg B“, „Fassungen“ (lv 15 / sv 10) und Größe versiegelt (sealGruppe ≤ INLINE_GRENZE), uebung.test.ts
+sicht.test.ts „Weg B“, „Fassungen“ (lv 16 / sv 13) und Größe versiegelt (auf der Leitung, ohne Texte) (sealGruppe ≤ INLINE_GRENZE), uebung.test.ts
 „Gerätesprache“, GeraetWkr.test.ts „UIM: Vorgabe Englisch …“/„DM: English …“, components/wkr/WkrUebung.test.ts „Übung in
 der Gerätesprache“. W5.5: src/wkr/tabelle.test.ts, components/wkr/WkrTabelle.test.ts (Übung auf dem Pad: Enter, Abschicken, Fehler,
 Korrektur, Esc, Bojen, Handy ausgegraut). W5.3: src/wkr/ohneLauf.test.ts (Liste, Zeile, Sicht, Lage, Abschluss, normalisiereWkr, Prüfliste, restRichtig, Übung),

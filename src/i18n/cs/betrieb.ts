@@ -394,6 +394,7 @@ export default {
   'geraete.sehen.beendet': 'Řídicí počítač místnost ukončil. Na tomto zařízení z ní nic nezůstalo.',
   'geraete.sehen.hostAelter': 'Aktualizujte řídicí počítač: běží ve starší verzi než toto zařízení. Do té doby zůstává zobrazení beze změny.',
   'geraete.sehen.hostNeuer': 'Řídicí počítač běží v novější verzi – tato stránka se aktualizuje. Pokud se nic nestane, načtěte ji prosím znovu.',
+  'geraete.sehen.programmAnders': 'Řídicí počítač ({host}) a toto zařízení ({geraet}) běží v různých verzích programu – texty kódů se mohou lišit od papíru. Aktualizujte prosím obojí na stejnou verzi.',
   'geraete.sehen.neuLaden': 'Znovu načíst',
   'geraete.sehen.fingerabdruck': 'Otisk {f}',
   'geraete.sehen.vollbild': 'Celá obrazovka',

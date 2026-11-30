@@ -58,8 +58,10 @@ import { freieFolge, klasseNachStarter, klassenMessungen, messungenIn, startabst
  * bekommt die Kataloge. Die Listen-Sicht bleibt `lv` 15 (ihre Form ist gleich).
  * 12 seit dem 29.11.2026 (Plan Sprachen, Scheibe B4): aus demselben Grund – neun weitere Sprachen (et, ga, hr, lv, lt,
  * hu, pl, sk, fi) als Werte von `sicht.sprache` und der Maske; Form und `lv` 15 unverändert.
+ * 13 seit dem 30.11.2026 (Nutzer, WKR_ANNAHMEN TX1): wieder nur wegen der Listen-Sicht (`lv` 16 – die Texte der Codes
+ * und Disq.-Buchstaben kommen aus dem Programm des Geräts); ein altes Gerät zeigte sonst leere Knöpfe.
  */
-export const SICHT_FASSUNG: OeffentlicheSicht['sv'] = 12
+export const SICHT_FASSUNG: OeffentlicheSicht['sv'] = 13
 
 export interface SichtOptionen {
   /**

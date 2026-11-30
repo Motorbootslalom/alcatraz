@@ -380,6 +380,7 @@ export default {
   'geraete.sehen.beendet': 'The operating computer has ended the room. Nothing of it remains on this device.',
   'geraete.sehen.hostAelter': 'Update the operating computer: it runs an older version than this device. Until then the display stays as it is.',
   'geraete.sehen.hostNeuer': 'The operating computer runs a newer version – this page is being updated. If nothing happens, please reload.',
+  'geraete.sehen.programmAnders': 'The operating computer ({host}) and this device ({geraet}) run different program versions – the texts of the codes may differ from the paper. Please bring both up to date.',
   'geraete.sehen.neuLaden': 'Reload',
   'geraete.sehen.fingerabdruck': 'Fingerprint {f}',
   'geraete.sehen.vollbild': 'Full screen',

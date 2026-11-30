@@ -419,6 +419,7 @@ export default {
   'geraete.sehen.beendet': 'Komputer sterujący zamknął kanał. Na tym urządzeniu nic z niego nie pozostało.',
   'geraete.sehen.hostAelter': 'Należy zaktualizować komputer sterujący: działa w starszej wersji niż to urządzenie. Do tego czasu obraz pozostaje bez zmian.',
   'geraete.sehen.hostNeuer': 'Komputer sterujący działa w nowszej wersji – ta strona jest aktualizowana. Jeśli nic się nie dzieje, proszę ją odświeżyć.',
+  'geraete.sehen.programmAnders': 'Komputer sterujący ({host}) i to urządzenie ({geraet}) działają w różnych wersjach programu – teksty kodów mogą się różnić od papieru. Należy zaktualizować oba do tej samej wersji.',
   'geraete.sehen.neuLaden': 'Odśwież',
   'geraete.sehen.fingerabdruck': 'Odcisk klucza {f}',
   'geraete.sehen.vollbild': 'Pełny ekran',

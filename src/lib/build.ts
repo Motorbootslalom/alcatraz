@@ -7,6 +7,15 @@ export const BUILD_COMMIT = typeof __BUILD_COMMIT__ === 'string' ? __BUILD_COMMI
 export const BUILD_COMMIT_TIME = typeof __BUILD_COMMIT_TIME__ === 'string' ? __BUILD_COMMIT_TIME__ : ''
 
 /**
+ * Passt die Programmfassung eines anderen Teils (Commit des Bedienrechners in der Sicht der Liste, `pf`) zu dieser?
+ * Ohne Kennung auf einer der beiden Seiten (Entwicklung ohne git, Übung) gilt sie als passend – nur eine sichere
+ * Abweichung soll warnen (WKR_ANNAHMEN TX2, 30.11.2026).
+ */
+export function programmPasst(andere: string | undefined, eigene: string = BUILD_COMMIT): boolean {
+  return !andere || !eigene || andere === eigene
+}
+
+/**
  * Die Adresse der App auf GitHub Pages (README.md). Lese-Links für Anzeigetafel und Zuschauer (E6) zeigen auf sie,
  * wenn der Bedienrechner die Ein-Datei-Fassung von `file://` öffnet: Eine Datei auf dem Stick erreicht kein Handy.
  * Fest im Code statt als Build-Variable – die Adresse ist öffentlich und dieselbe für beide Builds (16.11.2026); seit

@@ -15,6 +15,7 @@ import { pruefeZeile, type GeraeteZeile } from './zeile'
 import { listenFelder } from '../lib/eingaben'
 import { ausgleichListen, coPilotZeilen } from '../lib/ausgleich'
 import { sichtInSprache } from './sprache'
+import { sichtOhneTexte } from './sichtTexte'
 import type { RawAufbau } from '../config/schema'
 import nacl from 'tweetnacl'
 import { sealGruppe } from '../geraete/transport/ntfy/wire'
@@ -225,7 +226,7 @@ describe('Sicht der Liste – Datenschutz', () => {
     expect(sicht.geraete.g1.rueckfragen).toEqual([{ z: '4', feld: 't1a|hin seiteA', lauf: 'manoevrieren/1', steht: '10' }])
     expect(sicht.geraete.g2.rueckfragen).toEqual([])
     expect(sicht.geraete.g2.bis).toBe(3)
-    // Der andere Wert desselben Starters steht nirgends (ohne die Fassung `lv` – die heißt seit dem 28.11.2026 selbst 15).
+    // Der andere Wert desselben Starters steht nirgends (ohne die Fassung `lv` – die hieß vom 28. bis 30.11.2026 selbst 15).
     const { lv: _lv, ...ohneFassung } = sicht
     expect(JSON.stringify(ohneFassung)).not.toContain('15')
     // Ein Gerät, das der Host nicht nennt, steht nicht in der Sicht – auch nicht mit seiner Rückfrage.
@@ -299,10 +300,10 @@ describe('Sicht der Liste – Sprache (F13)', () => {
 describe('Sicht der Liste – Bojen (W4.1, P7, P15)', () => {
   const bojeSchluessel = new Set(['halt', 'weg', 'folge', 'titel', 'unter', 'spalte', 'zaehler', 'durchfahrt'])
 
-  it('Positivliste `boje`: nur Fahrweg-Angaben und Bogentexte, nur an Fahrweg-Bojen; Fassung 15 (seit Weg B, SG1 28.11.2026)', () => {
+  it('Positivliste `boje`: nur Fahrweg-Angaben und Bogentexte, nur an Fahrweg-Bojen; Fassung 16 (seit den Texten aus dem Programm, TX1 30.11.2026)', () => {
     const { s } = bereit('gate135')
     const sicht = sichtListe(s, DM, L('gate135'), EXTRA)
-    expect(LISTEN_SICHT_FASSUNG).toBe(15)
+    expect(LISTEN_SICHT_FASSUNG).toBe(16)
     expect(LISTEN_SICHT_FASSUNG).toBeGreaterThanOrEqual(WKR_ANNAHMEN.spracheAmGeraetFassung)
     expect(LISTEN_SICHT_FASSUNG).toBeGreaterThanOrEqual(WKR_ANNAHMEN.coPilotFassung)
     expect(LISTEN_SICHT_FASSUNG).toBeGreaterThanOrEqual(WKR_ANNAHMEN.nichtGestartetFassung)
@@ -358,7 +359,7 @@ describe('Sicht der Liste – Bojen (W4.1, P7, P15)', () => {
     expect(en.find((f) => f.kennung === 'start|seiteB')!.boje).toMatchObject({ weg: 'hin', spalte: 0, unter: 'L' })
     const de = sichtInSprache(sicht, 'de').klassen['1']!.felder!
     expect(de.find((f) => f.kennung === 'b3a')!.boje).toEqual({ halt: 'b3a', weg: 'hin', folge: 3, titel: 'Boje 3', unter: '', spalte: null })
-    expect(await versiegelt(sicht)).toBeLessThanOrEqual(INLINE_GRENZE)
+    expect(await versiegelt(sichtOhneTexte(sicht, 'abc1234'))).toBeLessThanOrEqual(INLINE_GRENZE)
   })
 
   it('Größe: gate135, alle Klassen, 12 Starts bleibt versiegelt unter der Inline-Grenze (DM und UIM, Plan Sprachen §3.3)', async () => {
@@ -372,11 +373,15 @@ describe('Sicht der Liste – Bojen (W4.1, P7, P15)', () => {
     // Der Parcours fährt nur einen Teil der Klassen; schlimmster Fall: die Masken ALLER Klassen in einer Sicht.
     const sicht = { ...echt, klassen: maskenJeKlasse(DM, DM, 'gate135', klassen, false) }
     expect(Object.keys(sicht.klassen)).toHaveLength(8)
-    // Gemessen wird, was wirklich auf die Leitung geht: versiegelt (Kopf, Nonce, Signatur, Base64) – nicht nur deflate.
-    expect(await versiegelt(sicht)).toBeLessThanOrEqual(INLINE_GRENZE)
+    // Gemessen wird, was wirklich auf die Leitung geht: ohne die Texte der Codes (TX1, 30.11.2026), mit `pf`, versiegelt
+    // (Kopf, Nonce, Signatur, Base64) – nicht nur deflate. Vorher lag die DM hier 3 Byte unter der Grenze; die Texte der
+    // Disq.-Buchstaben machten fast die Hälfte aus – jetzt bleibt Platz.
+    const leitung = await versiegelt(sichtOhneTexte(sicht, 'abc1234'))
+    expect(leitung).toBeLessThanOrEqual(INLINE_GRENZE * 0.6)
+    expect(leitung).toBeLessThan((await versiegelt(sicht)) * 0.7)
     // UIM (englisch, längere Kataloge, „Class Dolphin“): ebenso – vor Weg B trug die Sicht dort zusätzlich `andere`.
     const uim = { ...sicht, sprache: 'en' as const, rw: 'uim-2026', klassen: maskenJeKlasse(UIM, UIM, 'gate135', klassen, false) }
-    expect(await versiegelt(uim)).toBeLessThanOrEqual(INLINE_GRENZE)
+    expect(await versiegelt(sichtOhneTexte(uim, 'abc1234'))).toBeLessThanOrEqual(INLINE_GRENZE * 0.6)
   })
 })
 
@@ -507,17 +512,18 @@ describe('Sicht der Liste – Ausgleichsgewicht am Steg (Nutzer 24.11.2026, WKR_
 })
 
 describe('Fassungen: `lv` zählt nie ohne `sv` (Prüfbefund 27.11.2026, WKR_ANNAHMEN CP9)', () => {
-  it('Listen-Sicht 15 gehört zu sv 12 – wer `lv` anhebt, hebt `sv` mit an (zuletzt Plan Sprachen, B4, 29.11.2026)', () => {
+  it('Listen-Sicht 16 gehört zu sv 13 – wer `lv` anhebt, hebt `sv` mit an (zuletzt Texte aus dem Programm, TX1, 30.11.2026)', () => {
     // `lv` steht nur innen: Ein Gerät mit altem Programm verwirft eine Sicht anderer `lv` still (geraete/erfassen.ts
     // istListenSicht) und bleibt bei seiner abgelegten stehen – ohne Meldung, ohne Neuladen. F7 („neu laden“ bzw.
     // „Bedienrechner aktualisieren“) löst nur `sv` aus, außen an jeder Nachricht (transport.ts, geraet.test.ts
     // „gekoppeltes Gerät …“). Deshalb stehen beide Zahlen HIER zusammen fest: Wer `lv` anhebt, muss diese Zeile ändern
     // und hebt dabei betrieb/sicht.ts SICHT_FASSUNG (samt types/betrieb.ts `sv`) mit an. `sv` darf auch allein steigen:
     // 11 seit Scheibe B1 (28.11.2026) – neue Werte von `sicht.sprache` (cs, ar), die Listen-Sicht blieb gleich; 12 seit
-    // Scheibe B4 (29.11.2026) ebenso mit neun weiteren Sprachen.
-    expect({ lv: LISTEN_SICHT_FASSUNG, sv: SICHT_FASSUNG }).toEqual({ lv: 15, sv: 12 })
+    // Scheibe B4 (29.11.2026) ebenso mit neun weiteren Sprachen; 16/13 seit dem 30.11.2026 (TX1: Texte der Codes nicht
+    // mehr auf der Leitung).
+    expect({ lv: LISTEN_SICHT_FASSUNG, sv: SICHT_FASSUNG }).toEqual({ lv: 16, sv: 13 })
     const { s } = bereit('steg')
-    expect([sichtListe(s, DM, L('steg'), EXTRA).lv, sichtOeffentlich(s).sv]).toEqual([15, 12])
+    expect([sichtListe(s, DM, L('steg'), EXTRA).lv, sichtOeffentlich(s).sv]).toEqual([16, 13])
   })
 })
 
@@ -530,7 +536,7 @@ describe('Sicht der Liste – Co-Piloten am Steg (Nutzer 27.11.2026, WKR_ANNAHME
     const { s } = bereit('steg', 'gate135')
     const mit = co(s, VOLL)
     const steg = sichtListe(mit, DM, L('steg'), EXTRA)
-    expect(steg.lv).toBe(15)
+    expect(steg.lv).toBe(16)
     // Je Klasse (CP2), nicht am Start: Die Starts tragen nichts davon.
     expect(steg.coPiloten).toEqual({
       E: [{ rolle: 'haupt', coPilot: 'Copi Muster' }, { rolle: 'ersatz', coPilot: 'Copa Beispiel', ausgleich: 4 }],
@@ -692,7 +698,7 @@ describe('Parcours-Ampel (P-03, AM8, AM9; 21.11.2026)', () => {
     const rot = reducer(s, { type: 'BETRIEB_DURCHFAHRT', bereich: P1, ref: key, an: true, zeit: 1200 })
     expect(rot).not.toBe(s)
     expect(sichtOeffentlich(rot)).toEqual(sichtOeffentlich(s))
-    expect(sichtOeffentlich(rot).sv).toBe(12)
+    expect(sichtOeffentlich(rot).sv).toBe(13)
     expect(sichtZuschauer(sichtOeffentlich(rot))).toEqual(sichtZuschauer(sichtOeffentlich(s)))
     const text = JSON.stringify(sichtOeffentlich(rot))
     for (const wort of ['durchfahrt', 'ampel', 'wkrAuto']) expect(text).not.toContain(wort)

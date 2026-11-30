@@ -413,6 +413,7 @@ export default {
   'geraete.sehen.beendet': 'Valdymo kompiuteris uždarė kambarį. Šiame įrenginyje iš jo nieko neliko.',
   'geraete.sehen.hostAelter': 'Atnaujinkite valdymo kompiuterį: jis veikia su senesne versija nei šis įrenginys. Iki tol vaizdas lieka nepakitęs.',
   'geraete.sehen.hostNeuer': 'Valdymo kompiuteris veikia su naujesne versija – šis puslapis atnaujinamas. Jei nieko nevyksta, perkraukite puslapį.',
+  'geraete.sehen.programmAnders': 'Valdymo kompiuteris ({host}) ir šis įrenginys ({geraet}) veikia su skirtingomis programos versijomis – kodų tekstai gali skirtis nuo popieriaus. Atnaujinkite abu iki tos pačios versijos.',
   'geraete.sehen.neuLaden': 'Perkrauti',
   'geraete.sehen.fingerabdruck': 'Atspaudas {f}',
   'geraete.sehen.vollbild': 'Visas ekranas',

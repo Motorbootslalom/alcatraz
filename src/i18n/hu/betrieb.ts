@@ -411,6 +411,7 @@ export default {
   'geraete.sehen.beendet': 'A központi számítógép bezárta a szobát. Ezen az eszközön semmi sem maradt belőle.',
   'geraete.sehen.hostAelter': 'Frissítse a központi számítógépet: régebbi verzióval fut, mint ez az eszköz. Addig a kijelzés változatlan marad.',
   'geraete.sehen.hostNeuer': 'A központi számítógép újabb verzióval fut – ez az oldal frissül. Ha semmi sem történik, kérjük, töltse újra.',
+  'geraete.sehen.programmAnders': 'A központi számítógép ({host}) és ez az eszköz ({geraet}) eltérő programverzióval fut – a kódok szövege eltérhet a papírtól. Kérjük, frissítse mindkettőt ugyanarra a verzióra.',
   'geraete.sehen.neuLaden': 'Újratöltés',
   'geraete.sehen.fingerabdruck': 'Ujjlenyomat: {f}',
   'geraete.sehen.vollbild': 'Teljes képernyő',

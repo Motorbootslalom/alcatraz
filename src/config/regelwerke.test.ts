@@ -38,6 +38,19 @@ afterEach(() => {
 const buchstaben = (position: string) => getSheetDef(position).disqTable?.map((d) => d.code) ?? []
 
 describe('Regelwerke', () => {
+  it('Fehlercodes über alle Kataloge und Disq.-Buchstaben je Regelwerk eindeutig (TX1: das Gerät füllt Texte nach Code)', () => {
+    // Die Sicht der WKR-Liste trägt keine Texte mehr (WKR_ANNAHMEN TX1, 30.11.2026); wkr/sichtTexte.ts sichtMitTexten
+    // sucht sie auf dem Gerät nach Code über ALLE Kataloge des Regelwerks. Derselbe Code in zwei Katalogen mit
+    // verschiedenem Text bekäme auf dem Gerät den falschen – ein neues Regelwerk muss das ebenso halten.
+    for (const r of configFor({}).getRegelwerke()) {
+      const k = configFor({ regelwerk: r.id })
+      const codes = k.getLegende().gruppen.flatMap((g) => g.rows.map((e) => e.code))
+      expect(new Set(codes).size, r.id).toBe(codes.length)
+      const buchstaben = k.getAllDisqs().map((d) => d.code)
+      expect(new Set(buchstaben).size, r.id).toBe(buchstaben.length)
+    }
+  })
+
   it('bietet DM 2027, DM 2026 und UIM 2026 an, die neueste DM ist der Standard', () => {
     expect(getRegelwerke().map((r) => r.label)).toEqual(['DM 2027', 'DM 2026', 'UIM 2026'])
     expect(defaultRegelwerkId()).toBe('dm-2027')

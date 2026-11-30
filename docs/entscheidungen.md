@@ -75,8 +75,8 @@ Belege zusätzlich als Kommentar an der Umsetzung.
 - 2026-11-29 · R · Regelwerk DM 2027 (`dm-2027`) nach dem Reglement 2027 (Datei vom 27.11.2026), Wort für Wort mit
   2026 verglichen: Für die Auswertung ändern sich nur zwei Texte – MüB-Code 18 („Rettungsring nicht sichtbar über den
   Kopf gehoben“, 2026 „über Mittelsäule“) und „Bending“ (H) als Kurzform mit den Wörtern des Reglements 2027
-  („Herauslehnen über den Bootskörper hinaus (außer bei MüB)“), ohne unsere frühere Ausnahme „An/Ablegen“ – der volle
-  Wortlaut sprengte die Größe der Listen-Sicht auf den WKR-Geräten. Vorgabe einer neuen Veranstaltung
+  („Herauslehnen über den Bootskörper hinaus (außer bei MüB)“), ohne unsere frühere Ausnahme „An/Ablegen“ – Anlass
+  war die Größe der Listen-Sicht auf den WKR-Geräten; seit 30.11.2026 ohne Texte auf der Leitung, die Kurzform bleibt. Vorgabe einer neuen Veranstaltung
   nach der Oberflächensprache: Deutsch → DM 2027, jede andere → UIM (A-25, `lib/listensprache.ts`
   regelwerkFuerSprache, `main.ts`); DM 2026 bleibt wählbar. →
   `config/regelwerke/dm-2027.yaml` (Kopf: alle Unterschiede), `config/regelwerke.yaml`
@@ -1946,6 +1946,18 @@ nach dem Abschluss seines Laufs wieder, seine Zeile wird Vorschlag (VS2–VS4). 
 
 Nicht gefragt und weiter offen: die neuen Auslegungen zu den verspäteten Startern (VS1–VS4) und zur Sprache der
 Laufzettel, einzelne technische Auslegungen der Sprachen und BL5 (unter „Offen“).
+
+### Texte der Codes aus dem Programm, Abgleich der Programmfassung (Entscheidung 30.11.2026)
+
+- 2026-11-30 · N · Die Texte der Fehlercodes und Disq.-Buchstaben gehen nicht mehr über ntfy: Die Regelwerke sind
+  eingebaut und lassen sich nicht selbst ändern, das Gerät nimmt die Texte nach Code aus seinem Programm. Struktur,
+  Codes, Punkte und Spaltenköpfe kommen weiter vom Bedienrechner. Die Sicht einer WKR-Liste wird damit bei der DM fast
+  halb so groß (gate135, alle Klassen: 4071 → 2221 Byte). → `wkr/sichtTexte.ts`, WKR_ANNAHMEN TX1, Listen-Sicht `lv` 16
+  (`sv` 13)
+- 2026-11-30 · N · Bedienrechner und Gerät gleichen ihre Programmfassung über den Commit ab (`pf` in der Sicht der
+  Liste); passt sie nicht, warnt das Gerät in seiner Leiste mit beiden Kennungen und „Neu laden“ – nichts gesperrt.
+  → `lib/build.ts` programmPasst, `components/betrieb/GeraetFreigabe.vue`, WKR_ANNAHMEN TX2
+- 2026-11-30 · N · Der Text von H bleibt in der Kurzform vom 29.11.2026.
 
 ## Sprachen (28./29.11.2026)
 

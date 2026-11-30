@@ -14,7 +14,8 @@ import { GERAET } from '../../geraete/paket'
 import { verbindungsLage, type Fehlercode } from '../../geraete/transport/typen'
 import { useUhr } from '../../lib/uhr'
 import { UEBUNG_ADRESSE } from '../../lib/adressen'
-import { t } from '../../i18n'
+import { BUILD_COMMIT, programmPasst } from '../../lib/build'
+import { locale, t, wertImText } from '../../i18n'
 import AppDialog from '../AppDialog.vue'
 import GeraeteLage from './GeraeteLage.vue'
 import StartFreigabe from './StartFreigabe.vue'
@@ -291,6 +292,15 @@ const fehler = computed<Fehlercode | null>(() => {
   return c === 'verbindung-gestoert' || c === 'zu-viele-anfragen' || c === 'fassung' ? null : c
 })
 const fassung = computed<FassungsLage | null>(() => (lage.value.art === 'fassung' ? lage.value.lage : (geraet.value?.fassung.value ?? null)))
+/**
+ * TX2 (Nutzer 30.11.2026): Programmfassung des Bedienrechners aus den Sichten der Listen (`pf`), wenn sie nicht zu
+ * diesem Programm passt – die Texte der Codes nimmt das Gerät aus seinem Programm (TX1), sie können dann vom Papier
+ * abweichen. Nur eine Warnung; die sv-Fassung oben geht vor (dort steht ohnehin alles still bzw. lädt neu).
+ */
+const programmAnders = computed<string | null>(() => {
+  const s = wkr.value?.sichten.value ?? {}
+  return Object.values(s).find((x) => x && !programmPasst(x.pf))?.pf ?? null
+})
 
 watchEffect(() => {
   const s = sicht.value
@@ -466,6 +476,10 @@ function entkopple(): void {
       <span v-if="fassung" class="geraet-hinweis" data-teil="fassung" :data-fassung="fassung">
         {{ t(fassung === 'host-neuer' ? 'geraete.sehen.hostNeuer' : 'geraete.sehen.hostAelter') }}
         <button v-if="fassung === 'host-neuer'" type="button" class="btn sm" data-action="neu-laden" @click="aktualisiere">{{ t('geraete.sehen.neuLaden') }}</button>
+      </span>
+      <span v-if="!fassung && programmAnders" class="geraet-hinweis" data-teil="programmfassung" :data-host="programmAnders" :data-geraet="BUILD_COMMIT">
+        {{ t('geraete.sehen.programmAnders', { host: wertImText(locale, programmAnders), geraet: wertImText(locale, BUILD_COMMIT) }) }}
+        <button type="button" class="btn sm" data-action="neu-laden" @click="aktualisiere">{{ t('geraete.sehen.neuLaden') }}</button>
       </span>
       <span v-if="bildschirmKannAus" class="note" data-teil="wach">{{ t('geraete.sehen.bildschirmKannAus') }}</span>
       <span class="geraet-fingerabdruck" data-teil="fingerabdruck">{{ t('geraete.sehen.fingerabdruck', { f: fingerabdruckText(geraet.fingerabdruck) }) }}</span>

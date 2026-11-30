@@ -384,10 +384,10 @@ export interface OeffentlicheSicht {
    * `lv` 14 mit, weil nur `sv` ein Gerät mit altem Programm neu laden lässt, betrieb/sicht.ts SICHT_FASSUNG, Prüfbefund
    * 27.11.2026; 10: Form unverändert – zählt mit `lv` 15 mit, die WKR-Maske in jeder Sprache, Plan Sprachen Scheibe A7,
    * 28.11.2026; 11: Form unverändert – `sprache` hat neue Werte (cs, ar), die ein Gerät mit älterem Programm nicht kennt,
-   * Plan Sprachen Scheibe B1, 28.11.2026; 12: ebenso neun weitere Sprachen, Scheibe B4, 29.11.2026). Gilt auch für die
-   * Zuschauersicht.
+   * Plan Sprachen Scheibe B1, 28.11.2026; 12: ebenso neun weitere Sprachen, Scheibe B4, 29.11.2026; 13: Form unverändert
+   * – zählt mit `lv` 16 mit, Texte der Codes aus dem Programm des Geräts, 30.11.2026). Gilt auch für die Zuschauersicht.
    */
-  sv: 12
+  sv: 13
   /** Kopfzeile; '' = keine. */
   kopf: string
   /** Name der Veranstaltung (ab sv 2) – für `{veranstaltung}` in den Meldungsvorlagen (betrieb/meldungen.ts). */

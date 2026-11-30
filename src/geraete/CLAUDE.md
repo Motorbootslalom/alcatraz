@@ -473,7 +473,7 @@ Der Host (Bedienrechner) ist die einzige Wahrheit: Geräte bekommen nie den AppS
 - W1: Die Gruppe einer Liste trägt dieselbe `sv` wie ko (SICHT_FASSUNG, der Transport kennt nur eine); die Form der
   Listen-Sicht steht innen als `lv` (wkr/sicht.ts LISTEN_SICHT_FASSUNG). F7 (neu laden, „Bedienrechner aktualisieren“)
   löst NUR `sv` aus – eine Sicht mit anderer `lv` verwirft erfassen.ts still (istListenSicht), die Liste stünde ohne
-  Meldung. Deshalb hebt jede neue `lv` auch `sv` an (Prüfbefund 27.11.2026, lv 14 → sv 9; lv 15 → sv 10 seit 28.11.2026; wkr/sicht.test.ts hält beide
+  Meldung. Deshalb hebt jede neue `lv` auch `sv` an (Prüfbefund 27.11.2026, lv 14 → sv 9; lv 15 → sv 10 seit 28.11.2026; lv 16 → sv 13 seit 30.11.2026, Texte der Codes aus dem Programm des Geräts, TX1; wkr/sicht.test.ts hält beide
   zusammen fest, geraet.test.ts „gekoppeltes Gerät … Host neuer“). Still quittiert wird nur, wer die Gruppe hat –
   sonst wartete das Gerät auf eine Sicht, die es nicht lesen kann. Akku/wartend liegen im Register (Raum), nicht in
   `alcatraz.geraete.wkr`.

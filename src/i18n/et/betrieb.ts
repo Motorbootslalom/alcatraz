@@ -416,6 +416,7 @@ export default {
   'geraete.sehen.beendet': 'Juhtarvuti on ruumi lõpetanud. Sellesse seadmesse ei jäänud sellest midagi.',
   'geraete.sehen.hostAelter': 'Uuendage juhtarvutit: see töötab vanema versiooniga kui see seade. Seni jääb kuva samaks.',
   'geraete.sehen.hostNeuer': 'Juhtarvuti töötab uuema versiooniga – seda lehekülge uuendatakse. Kui midagi ei juhtu, laadige palun uuesti.',
+  'geraete.sehen.programmAnders': 'Juhtarvuti ({host}) ja see seade ({geraet}) töötavad programmi eri versioonidega – koodide tekstid võivad paberist erineda. Viige mõlemad samale versioonile.',
   'geraete.sehen.neuLaden': 'Laadi uuesti',
   'geraete.sehen.fingerabdruck': 'Sõrmejälg {f}',
   'geraete.sehen.vollbild': 'Täisekraan',

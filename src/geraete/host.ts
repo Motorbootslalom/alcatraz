@@ -24,6 +24,7 @@ import { liesListe, teileVon } from '../wkr/liste'
 import { TEILE } from '../wkr/abschluss'
 import type { ListenTeil } from '../lib/eingaben'
 import { sichtListe } from '../wkr/sicht'
+import { sichtOhneTexte } from '../wkr/sichtTexte'
 import { erfassungsLage } from '../wkr/lage'
 import { sichtFreigabe } from '../wkr/freigabe'
 import { autoSchritt, parcoursAmpel, type AmpelLage } from '../wkr/ampel'
@@ -220,6 +221,8 @@ export interface HostUmgebung {
   endeWartenMs?: number
   /** E8: Fassung des Programms (Vorgabe Commit und Build-Zeit, lib/build.ts); '' = unbekannt, kein Hinweis. */
   fassung?: string
+  /** TX2 (30.11.2026): Programmfassung in der Sicht der Listen (`pf`, Vorgabe lib/build.ts BUILD_COMMIT; '' = ohne). */
+  programm?: string
 }
 
 /** Änderungen sammeln: Tippen in der Erfassung rechnet die Sicht nicht bei jedem Zeichen neu. */
@@ -369,6 +372,7 @@ export function starteGeraeteHost(store: HostStore, umgebung: HostUmgebung = {})
   }
   // E8: Fassung, mit der der Gerätebetrieb zuletzt lief (ABLAGE.fassung).
   const fassung = umgebung.fassung ?? [BUILD_COMMIT, BUILD_TIME].filter(Boolean).join(' ')
+  const programm = umgebung.programm ?? BUILD_COMMIT
   const neueFassung = ref(false)
   const merkeFassung = () => {
     neueFassung.value = false
@@ -783,7 +787,8 @@ export function starteGeraeteHost(store: HostStore, umgebung: HostUmgebung = {})
       if (!liste || !raum.gruppen[gruppe]) continue
       let text: string
       try {
-        text = JSON.stringify(sichtListe(state, konfig, liste, extraFuer(eingang, kennung, geraete)))
+        // Ohne die Texte der Codes, mit der Programmfassung – die Texte nimmt das Gerät aus seinem Programm (TX1/TX2).
+        text = JSON.stringify(sichtOhneTexte(sichtListe(state, konfig, liste, extraFuer(eingang, kennung, geraete)), programm))
       } catch {
         // Eine Liste, die es so nicht (mehr) gibt: nichts verteilen, das Gerät behält die letzte Sicht.
         continue
