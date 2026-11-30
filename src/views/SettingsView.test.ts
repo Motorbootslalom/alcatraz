@@ -495,11 +495,11 @@ describe('Einstellungen: WKR-Einteilung und Beispielansicht', () => {
       const listen = () => vorschau.findAll('.wkr-vorschau-tabs button').map((b) => b.text())
       // Die Knoten hat der Entwurf nicht selbst: Sie kommen als Vorgabe des Regelwerks dazu, und der Assistent sagt es.
       expect(listen()).toEqual(['Zeit', 'Vorsteg', 'Steg', 'Tor 1 / 3 / 5', 'Tor 2 / 4 / 5', 'Tor 5', 'Mann-über-Bord', 'Parcours', 'Knoten'])
-      expect(wrapper.find('[data-hinweis="knoten-vorgabe"]').text()).toContain('DM 2026')
+      expect(wrapper.find('[data-hinweis="knoten-vorgabe"]').text()).toContain('DM 2027')
       expect(vorschau.find('.bogen-kennzeichen').text()).toBe('Beispielansicht')
       expect(vorschau.find('input.bk-wkr-input').exists()).toBe(false)
       // Der QR-Code steht als Muster da, trifft aber keinen Bogen: An der Stelle der Veranstaltung steht „MUSTER“.
-      expect(vorschau.find('svg.qr-code').attributes('data-qr')).toMatch(/^ALC1\.MUSTER\.DM2026\.[A-Z0-9]+\.PAR2\.7\.1\.[A-Z0-9]+\.S1$/)
+      expect(vorschau.find('svg.qr-code').attributes('data-qr')).toMatch(/^ALC1\.MUSTER\.DM2027\.[A-Z0-9]+\.PAR2\.7\.1\.[A-Z0-9]+\.S1$/)
       expect(vorschau.find('svg.qr-code').attributes('data-qr')).not.toContain(store.state.value.kennung)
       // Eine Änderung am Entwurf erscheint in der Ansicht, ohne dass etwas gespeichert wäre.
       const titel = wrapper.findAll('.assistent input.spalte-titel')
@@ -715,7 +715,7 @@ describe('Einstellungen: Streichläufe „nach Regel“ je Regelwerk', () => {
     const wrapper = settings(store)
     await nextTick()
     expect(store.state.value.streichlaeufe).toBe('auto')
-    expect(wahl(wrapper).find('option[value="auto"]').text()).toBe('nach Regel (DM 2026: bei 2 Läufen 1; sonst ab 3 Läufen einer)')
+    expect(wahl(wrapper).find('option[value="auto"]').text()).toBe('nach Regel (DM 2027: bei 2 Läufen 1; sonst ab 3 Läufen einer)')
     expect(wrapper.find('[data-hinweis="streichlaeufe"]').text()).toBe('Es zählt 1 Lauf von 2.')
     expect(wrapper.find('[data-hinweis="regel-laeufe"]').exists()).toBe(false)
     // Von Hand abweichen bleibt möglich (Abbruch wegen Unwetter) – ebenfalls ohne Warnung.

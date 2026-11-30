@@ -95,7 +95,7 @@ describe('Veranstaltung', () => {
     const feld = (name: string) => wrapper.find(`[data-block="besetzung"] input[data-feld="${name}"]`)
     expect(wrapper.findAll('.besetzung-tabelle tbody tr').map((tr) => tr.attributes('data-klasse'))).toEqual(['E', '1', '2', '3', '4', '5', '6', '7'])
     // Reglement C3: Co-Pilot in den Klassen ME bis M3 – dort ein gewöhnliches Feld, sonst ein zurückgenommenes.
-    expect(wrapper.find('.besetzung-tabelle').element.closest('.besetzung-teil')!.textContent).toContain('Einen Co-Piloten sieht das Regelwerk DM 2026 vor in: Klasse E, Klasse 1, Klasse 2, Klasse 3.')
+    expect(wrapper.find('.besetzung-tabelle').element.closest('.besetzung-teil')!.textContent).toContain('Einen Co-Piloten sieht das Regelwerk DM 2027 vor in: Klasse E, Klasse 1, Klasse 2, Klasse 3.')
     expect(feld('coPilot|3').classes()).not.toContain('besetzung-ohne')
     expect(feld('coPilot|4').classes()).toContain('besetzung-ohne')
     expect(feld('coPilot|4').attributes('placeholder')).toBe('nicht vorgesehen')
@@ -311,10 +311,10 @@ describe('Veranstaltung', () => {
     expect(hinweis().text()).toContain('das Regelwerk lässt sich nicht mehr wechseln')
     expect(knopf('uim-2026').attributes('disabled')).toBeDefined()
     // Das gewählte Regelwerk bleibt bedienbar (ein Klick ändert nichts).
-    expect(knopf('dm-2026').attributes('disabled')).toBeUndefined()
+    expect(knopf('dm-2027').attributes('disabled')).toBeUndefined()
     // Auch am Knopf vorbei lehnt der Reducer ab.
     store.dispatch({ type: 'SET_REGELWERK', regelwerk: 'uim-2026' })
-    expect(store.state.value.regelwerk).toBe('dm-2026')
+    expect(store.state.value.regelwerk).toBe('dm-2027')
     store.dispatch({ type: 'CLEAR_EINGABEN' })
     await wrapper.vm.$nextTick()
     expect(hinweis().exists()).toBe(false)
@@ -550,7 +550,7 @@ describe('Veranstaltung', () => {
       store.dispatch({ type: 'SET_ORIGIN_MODE', originMode: 'land' })
       const wrapper = zeige()
       await block(wrapper).find('[data-action="beispielstarter"]').trigger('click')
-      expect(store.state.value.regelwerk).toBe('dm-2026')
+      expect(store.state.value.regelwerk).toBe('dm-2027')
       const starters = store.state.value.starters
       expect(starters.every((p) => p.verein === '' && p.bundesland === '' && LAENDER.includes(p.land ?? ''))).toBe(true)
       // Englische Namen, die als Staat erkannt sind; das Kürzel ist das des IOC (beide Regelwerke).

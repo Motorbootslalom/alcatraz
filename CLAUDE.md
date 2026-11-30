@@ -6,7 +6,7 @@ am Wettkampftag Start-Freigabe, Anzeigetafel im zweiten Fenster, Startliste mit 
 unter UIM auch für den Parallelslalom (Plan zur Übernahme der Tafel, 16.11.2026: E1–E4); E5–E7 = Gerätebetrieb:
 Anzeigetafel und Zuschauerliste über Lese-Links (QR) auf anderen Geräten, Start-Freigabe vom gekoppelten Handy (E7),
 verschlüsselt über einen fremden ntfy-Server.
-Regelwerke: DM-Reglement (`dm-2026`) und UIM Regel 960 „Formula Future“ (`uim-2026`, mit Parallelslalom).
+Regelwerke: DM-Reglement (`dm-2027` seit 29.11.2026, `dm-2026` wählbar; neue Veranstaltung: deutsche Oberfläche DM 2027, sonst UIM, A-25) und UIM Regel 960 „Formula Future“ (`uim-2026`, mit Parallelslalom).
 Sprachen: Oberfläche und Listen deutsch und englisch; elf weitere (Nationen der UIM-WM, dazu Irisch und Arabisch für
 die WM 2027 in Fujairah) nach docs/plan-sprachen.md – Phase A (gebaut 28.11.2026): alles für N Sprachen, SPRACHDATEN
 aller dreizehn, Kataloge erst in B; Scheibe A9: Schreibrichtung von rechts nach links vorbereitet (Feste Regeln).

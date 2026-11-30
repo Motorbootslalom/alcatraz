@@ -9,8 +9,8 @@ import { coPilotVorgesehen } from '../lib/besetzung'
 import { liesRef, refKey } from '../betrieb/folge'
 import { laufSchluessel } from '../lib/eingaben'
 import { hauptSprache, parcoursName } from '../config/sprache'
-import { bietetAn, regelwerkSprache } from '../lib/listensprache'
-import { SPRACH_ANNAHMEN, type SprachCode } from '../i18n/sprachen'
+import { bietetAn, regelwerkFuerSprache, regelwerkSprache } from '../lib/listensprache'
+import type { SprachCode } from '../i18n/sprachen'
 import { WKR_ANNAHMEN } from './annahmen'
 import { istOhneLauf, liesOhneLauf, listenKennung, ohneLaufKennung, teileVon, TISCH_BEREICH, type ListenTeil } from './liste'
 import { coPilotenJeKlasse, LISTEN_SICHT_FASSUNG, maskenJeKlasse, punktTitelAus, startTitelAus, type ListenBestand, type ListenSicht, type ListenStart } from './sicht'
@@ -76,17 +76,11 @@ export interface UebungsStand {
 }
 
 /**
- * Vorgabe-Regelwerk der Wahl in der Übung nach der Gerätesprache (A-21, SG5, 28.11.2026, bestätigt R15-14): das
- * erste, dessen Listen in ihr stehen (Deutsch → DM), sonst das erste, das sie anbietet, sonst dasselbe für die Sprachen
- * der Rückfall-Kette (SPRACH_ANNAHMEN.rueckfall: Englisch → UIM). Eine tschechische Oberfläche übt so die UIM – heute
- * englisch, mit Phase B tschechisch.
+ * Vorgabe-Regelwerk der Wahl in der Übung nach der Gerätesprache (A-21, SG5, 28.11.2026, bestätigt R15-14): dieselbe
+ * Wahl wie für eine neue Veranstaltung (lib/listensprache.ts regelwerkFuerSprache, A-25) – Deutsch → DM, sonst UIM.
  */
 export function uebungsRegelwerk(regelwerke: readonly string[], sprache: SprachCode): string {
-  for (const s of [sprache, ...SPRACH_ANNAHMEN.rueckfall]) {
-    const r = regelwerke.find((id) => regelwerkSprache(id) === s) ?? regelwerke.find((id) => bietetAn(id, s))
-    if (r !== undefined) return r
-  }
-  return regelwerke[0]
+  return regelwerkFuerSprache(sprache, regelwerke)
 }
 
 /**

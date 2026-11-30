@@ -9,6 +9,7 @@ import { WKR_LEERZEILEN_CLUB, WKR_LEERZEILEN_SEITE_VORGABE, WKR_LEERZEILEN_VORGA
 import { ERGEBNIS_LISTEN_VORGABE } from './wertung'
 import { LOGO_HOEHE_VORGABE_MM } from '../../lib/logo'
 import { anzeigeVorgabe, betriebLeer } from './betrieb'
+import { laeufeNachRegel } from './regelwerk'
 import { wkrLeer } from './wkr'
 import { istTag } from '../../lib/datum'
 import { AUSGLEICH_STUFE_VORGABE } from '../../domain/gewicht'
@@ -25,15 +26,20 @@ export type VeranstaltungAenderung =
   | { type: 'SET_ORIGIN_MODE'; originMode: OriginMode }
   | { type: 'LOAD_STATE'; state: AppState }
   /** `kennung`: die Kennung der neuen Veranstaltung (lib/qr.ts) – eine andere als bisher. */
-  | { type: 'RESET_ALL'; kennung?: string }
+  | { type: 'RESET_ALL'; kennung?: string; regelwerk?: string }
   /**
    * Der Veranstaltung ihre Kennung für die QR-Codes geben. Wirkt nur, solange sie keine hat:
    * Gedruckte Bögen tragen die Kennung, sie darf sich danach nicht mehr ändern.
    */
   | { type: 'SET_KENNUNG'; kennung: string }
 
-/** Zustand einer frisch angelegten Veranstaltung. */
-export function emptyState(): AppState {
+/**
+ * Zustand einer frisch angelegten Veranstaltung im Regelwerk `regelwerk` (unbekannt oder fehlend: die Vorgabe aus
+ * regelwerke.yaml). Welches eine neue Veranstaltung bekommt, folgt der Oberflächensprache (A-25, Nutzer 29.11.2026):
+ * Der Store fragt main.ts beim ersten Start und bei RESET_ALL – der Reducer kennt die Sprache nicht.
+ */
+export function emptyState(regelwerkWahl?: string): AppState {
+  const regelwerk = regelwerkOf(regelwerkWahl ?? DEFAULT_REGELWERK).id
   return {
     schemaVersion: SCHEMA_VERSION,
     eventName: '',
@@ -42,11 +48,11 @@ export function emptyState(): AppState {
     eventDatum: '',
     eventKind: 'meisterschaft',
     startNrMode: 'klasse',
-    regelwerk: DEFAULT_REGELWERK,
+    regelwerk,
     aufbau: DEFAULT_AUFBAU,
     eigeneAufbauten: [],
     laufCount: 3,
-    versucheNacheinander: regelwerkOf(DEFAULT_REGELWERK).versucheNacheinander === true,
+    versucheNacheinander: regelwerkOf(regelwerk).versucheNacheinander === true,
     einteilung: {},
     boote: {},
     coPiloten: {},
@@ -117,6 +123,8 @@ export function emptyState(): AppState {
     parallelPlaene: {},
     parallelGedruckt: {},
     runningNumbers: { enabled: false, source: 'manoever', start: 1, skipText: '' },
+    // Läufe und Streichläufe wie nach der Wahl des Regelwerks (UIM 2/1, Regel 960) – sonst die Werte oben.
+    ...laeufeNachRegel(regelwerk),
   }
 }
 
@@ -157,7 +165,7 @@ export function wendeVeranstaltungAn(state: AppState, action: VeranstaltungAende
       return action.state
 
     case 'RESET_ALL':
-      return { ...emptyState(), kennung: istKennung(action.kennung) ? action.kennung : '' }
+      return { ...emptyState(action.regelwerk), kennung: istKennung(action.kennung) ? action.kennung : '' }
 
     case 'SET_KENNUNG':
       return state.kennung || !istKennung(action.kennung) ? state : { ...state, kennung: action.kennung }

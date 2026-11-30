@@ -38,14 +38,14 @@ afterEach(() => {
 const buchstaben = (position: string) => getSheetDef(position).disqTable?.map((d) => d.code) ?? []
 
 describe('Regelwerke', () => {
-  it('bietet DM 2026 und UIM 2026 an, DM ist der Standard', () => {
-    expect(getRegelwerke().map((r) => r.label)).toEqual(['DM 2026', 'UIM 2026'])
-    expect(defaultRegelwerkId()).toBe('dm-2026')
+  it('bietet DM 2027, DM 2026 und UIM 2026 an, die neueste DM ist der Standard', () => {
+    expect(getRegelwerke().map((r) => r.label)).toEqual(['DM 2027', 'DM 2026', 'UIM 2026'])
+    expect(defaultRegelwerkId()).toBe('dm-2027')
   })
 
   it('fällt bei einem unbekannten Regelwerk auf den Standard zurück', () => {
     expect(resolveRegelwerkId('uim-2026')).toBe('uim-2026')
-    expect(resolveRegelwerkId('gibtsnicht')).toBe('dm-2026')
+    expect(resolveRegelwerkId('gibtsnicht')).toBe('dm-2027')
   })
 
   it('Länder überall mit dem Kürzel des IOC: UIM nach Regel 209, die DM ebenso (Entscheidung des Nutzers vom 15.11.2026)', () => {
@@ -223,7 +223,7 @@ describe('Sprachen', () => {
     // Plan Sprachen (28.11.2026): Die DM bleibt deutsch (Nutzer: „Bitte übersetze nur das UIM Regelwerk“); die UIM
     // bietet jede Sprache mit Katalog an – seit B1 auch cs und ar, B4 trägt die übrigen ein. Aus LOCALES gerechnet,
     // damit das Eintragen einer Sprache (kern.ts) ohne `sprachen` im Regelwerk hier auffällt.
-    expect(getRegelwerke().map((r) => r.sprachen)).toEqual([['de'], LOCALES.map((l) => l.id)])
+    expect(getRegelwerke().map((r) => r.sprachen)).toEqual([['de'], ['de'], LOCALES.map((l) => l.id)])
     for (const r of getRegelwerke()) expect(r.sprachen.every(istSprachCode), r.id).toBe(true)
     applySprache('en')
     expect(getSheetDef('mueb').title).toBe('Mann-über-Bord')

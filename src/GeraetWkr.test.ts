@@ -2420,7 +2420,7 @@ describe('Bojen (W4.2)', () => {
     expect(w.find('[data-action="uebung-liste"][data-liste="parallel"]').text()).toBe('Parallelslalom, Racecourse A')
     await klick(w, '[data-action="uebung-liste"][data-liste="parallel"]')
     // Zurück zu DM: Der Parallelslalom fällt weg, die Wahl springt auf Tor 5.
-    await klick(w, '[data-action="uebung-regelwerk"][data-regelwerk="dm-2026"]')
+    await klick(w, '[data-action="uebung-regelwerk"][data-regelwerk="dm-2027"]')
     expect(listen()).not.toContain('parallel')
     expect(w.find('[data-action="uebung-liste"][data-liste="tor5"]').attributes('aria-pressed')).toBe('true')
     await klick(w, '[data-action="uebung-liste"][data-liste="gate135"]')

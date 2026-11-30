@@ -28,6 +28,18 @@ export type RegelwerkAenderung =
   /** Eine zusätzliche Liste außerhalb des Aufbaus an- oder abwählen (lib/listen.ts). */
   | { type: 'SET_ZUSATZ_LISTE'; liste: string; an: boolean }
 
+/**
+ * Läufe und Streichläufe, wie das Regelwerk sie vorsieht (YAML `wertungslaeufe`), oder nichts, wenn es keine nennt –
+ * beim Wechsel des Regelwerks und für eine neue Veranstaltung in ihm (emptyState, A-25).
+ */
+export function laeufeNachRegel(regelwerk: string): Pick<AppState, 'laufCount' | 'streichlaeufe'> | undefined {
+  const soll = regelwerkOf(regelwerk).wertungslaeufe
+  if (!soll) return undefined
+  // „Nach Regel“ bleibt stehen, wenn es dasselbe ergibt – sonst die Zahl.
+  const auto = streichlaeufeVon(soll.laeufe, 'auto', soll.nachRegel) === soll.streichlaeufe
+  return { laufCount: soll.laeufe, streichlaeufe: auto ? 'auto' : streichlaeufeWert(soll.streichlaeufe) }
+}
+
 export function wendeRegelwerkAn(state: AppState, action: RegelwerkAenderung): AppState {
   switch (action.type) {
     case 'SET_REGELWERK': {
@@ -46,11 +58,9 @@ export function wendeRegelwerkAn(state: AppState, action: RegelwerkAenderung): A
       // auf das schon gewählte Regelwerk nichts verstellt, was der Rennleiter von Hand gesetzt
       // hat. Schon erfasste Werte eines Laufs, den es danach nicht mehr gibt, bleiben wie beim
       // Ändern der Laufzahl im Stand; „Einstellungen → Wertung“ weist auf sie hin.
-      const soll = regelwerkOf(regelwerk).wertungslaeufe
-      if (!soll || regelwerk === state.regelwerk) return next
-      // „Nach Regel“ bleibt stehen, wenn es dasselbe ergibt – sonst die Zahl.
-      const auto = streichlaeufeVon(soll.laeufe, 'auto', soll.nachRegel) === soll.streichlaeufe
-      return { ...next, laufCount: soll.laeufe, streichlaeufe: auto ? 'auto' : streichlaeufeWert(soll.streichlaeufe) }
+      const laeufe = laeufeNachRegel(regelwerk)
+      if (!laeufe || regelwerk === state.regelwerk) return next
+      return { ...next, ...laeufe }
     }
 
     // Was an der Liste für Tor 5 hängt, zieht in `reducer` mit (state/tor5.ts) – bei jedem

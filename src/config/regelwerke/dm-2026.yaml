@@ -262,6 +262,9 @@ disqualifikationen:
   # gilt die Liste nach g) (S. 14): „Alle Verstöße gegen diese Ausschreibung, die nicht durch
   # Strafpunkte belegt sind, führen zur Disqualifikation.“ Beobachtet wird es am Steg.
   - { code: "S", text: "Bremsen mit der Hand beim Anlegen", bereiche: [steg] }
+  # X gilt auch bei unsportlichem Verhalten – bewusst kein eigener Buchstabe (Entscheidung 29.11.2026):
+  # Die Auswertungen sind noch Jahre später abrufbar, ein eigener Buchstabe wirkte dort wie ein
+  # öffentlicher Pranger.
   - { code: "X", text: "Nicht gestartet" }
 
 # ---- Fehler ohne Code (Punkte werden direkt eingetragen) -----------

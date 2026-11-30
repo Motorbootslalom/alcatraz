@@ -6,7 +6,7 @@ vergleichen, es gilt die jüngere Entscheidung. Im Zweifel den Nutzer fragen und
 Was entschieden, aber noch nicht gebaut ist, steht unter „Entschieden, noch nicht umgesetzt“ – dort weicht der Code
 bewusst noch ab.
 
-Kennzeichen: **N** = Entscheidung des Nutzers, **R** = Festlegung nach Regelbuch (DM-Reglement 2026, UIM Rulebook Regel
+Kennzeichen: **N** = Entscheidung des Nutzers, **R** = Festlegung nach Regelbuch (DM-Reglement 2026 und 2027, UIM Rulebook Regel
 960 „Formula Future“), **R/N** = Regelbuch, vom Nutzer ausgelegt oder ergänzt. Spätere Einträge ersetzen frühere;
 Ersetztes steht hier nicht mehr. Pfade ab `src/`, wenn nicht anders angegeben. Neue Entscheidungen hier eintragen,
 Belege zusätzlich als Kommentar an der Umsetzung.
@@ -37,6 +37,9 @@ Belege zusätzlich als Kommentar an der Umsetzung.
   `lib/ergebnis.ts`
 - 2026-11-13 · N · Kann oder darf jemand nicht mehr starten: X „Nicht gestartet“ bei Steg oder Vorsteg =
   Disqualifikation. Unterschied zu „holt nach“ (leer, oben) ist entscheidend. Kein „k.W.“. → `lib/abmeldung.ts`
+- 2026-11-29 · N · X gilt auch bei unsportlichem Verhalten, bewusst ohne eigenen Buchstaben: Die Auswertungen sind noch
+  Jahre später abrufbar, ein eigener Buchstabe wirkte dort wie ein öffentlicher Pranger. → Kommentar am X in
+  `config/regelwerke/*.yaml`
 - 2026-11-12 · N · Nur ein Lauf disqualifiziert: Er wird gestrichen. Zu wenige gültige Läufe (z. B. zwei Disq.) → letzte
   Plätze.
 - 2026-11-14 · N · Zwischenstand der Gesamtliste: jede Disqualifikation (nicht nur X) steht hinten, bis der Streichlauf
@@ -69,6 +72,14 @@ Belege zusätzlich als Kommentar an der Umsetzung.
 - 2026-11-13 · N · Clubmeisterschaft „Papier sparen“ (`wkrClubGemeinsam`): Klassen teilen sich einen Bogen ohne
   Parcoursbild (sonst je Klasse mit Bild); fehlende Spalten einer Klasse sind in deren Zeilen schraffiert; Leerzeilen je
   Seite statt je Klasse (2026-11-14). → `lib/wkrListen.ts`
+- 2026-11-29 · R · Regelwerk DM 2027 (`dm-2027`) nach dem Reglement 2027 (Datei vom 27.11.2026), Wort für Wort mit
+  2026 verglichen: Für die Auswertung ändern sich nur zwei Texte – MüB-Code 18 („Rettungsring nicht sichtbar über den
+  Kopf gehoben“, 2026 „über Mittelsäule“) und „Bending“ (H) als Kurzform mit den Wörtern des Reglements 2027
+  („Herauslehnen über den Bootskörper hinaus (außer bei MüB)“), ohne unsere frühere Ausnahme „An/Ablegen“ – der volle
+  Wortlaut sprengte die Größe der Listen-Sicht auf den WKR-Geräten. Vorgabe einer neuen Veranstaltung
+  nach der Oberflächensprache: Deutsch → DM 2027, jede andere → UIM (A-25, `lib/listensprache.ts`
+  regelwerkFuerSprache, `main.ts`); DM 2026 bleibt wählbar. →
+  `config/regelwerke/dm-2027.yaml` (Kopf: alle Unterschiede), `config/regelwerke.yaml`
 
 ## Wertung UIM und Parallelslalom
 

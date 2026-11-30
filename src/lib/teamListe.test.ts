@@ -60,7 +60,7 @@ describe('Geschlecht: freiwilliges Starterfeld', () => {
     expect(['m', 'male', 'Männlich', 'maennlich'].map(parseGeschlecht)).toEqual(['M', 'M', 'M', 'M'])
     expect(['F', 'female', 'w', 'Weiblich'].map(parseGeschlecht)).toEqual(['F', 'F', 'F', 'F'])
     expect(['d', 'Diverse', 'divers'].map(parseGeschlecht)).toEqual(['D', 'D', 'D'])
-    expect(['na', 'nA', 'N/A', 'n/a', 'keine Angabe', 'Keine  Angabe'].map(parseGeschlecht)).toEqual(['nA', 'nA', 'nA', 'nA', 'nA', 'nA'])
+    expect(['na', 'nA', 'N/A', 'n/a', 'keine Angabe', 'Keine  Angabe', 'ohne Angabe'].map(parseGeschlecht)).toEqual(['nA', 'nA', 'nA', 'nA', 'nA', 'nA', 'nA'])
     expect(['', 'x', '?'].map(parseGeschlecht)).toEqual([undefined, undefined, undefined])
     const res = parseStartersTsv(['Klasse\tName\tVorname\tSex', '1\tMuster\tMia\tF', '1\tBeispiel\tBen\t', '1\tProbe\tPia\t?'].join('\n'))
     expect(res.starters.map((p) => p.geschlecht)).toEqual(['F', undefined, undefined])

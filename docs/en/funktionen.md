@@ -34,8 +34,14 @@ Why something is the way it is is recorded with a date in [entscheidungen.md](..
 
 ## Rulebooks and terms
 
-Alcatraz knows two rulebooks: the DM-Reglement 2026 (`dm-2026`, the rules of the German championship) and UIM rule 960
-“Formula Future” (`uim-2026`).
+Alcatraz knows the rulebooks DM-Reglement 2027 (`dm-2027`, the rules of the German championship), DM-Reglement 2026
+(`dm-2026`) and UIM rule 960 “Formula Future” (`uim-2026`). A new event (first start, “Reset everything”) begins in the
+rulebook of the interface language: German gives DM 2027, every other language UIM; after that the choice under
+“Event” applies. For the scoring, DM 2027 differs from 2026 only in two texts: man-overboard code 18 (lifebuoy raised
+“over the head” instead of “over the centre post”) and “bending” (H, a short form in the words of the rules: leaning
+out “beyond the hull”, without the former exception for mooring and casting off); everything else – classes,
+weights, attempts, penalty points, disqualifications, team competition – is unchanged (comparison at the top of
+`dm-2027.yaml`).
 Under the DM only manoeuvring is run, under UIM also the [parallel slalom](parallelslalom.md).
 Each rulebook is a YAML file under `src/config/regelwerke/`: classes, average weights, co-driver, penalty and
 disqualification codes, attempts and dropped attempts, dead-heat rule, team competition, checklists and the language
@@ -123,7 +129,7 @@ alt="Drivers tab: classes with race numbers, names and origin with flag"></a>
 `src/domain/startnrBereiche.ts`): Race numbers by class are printed on vests in clothing sizes.
 In each class a range of numbers belongs to one size group (S–M, L–XL, XXL; XS counts as S–M, XXXL as XXL).
 Under the DM the race number list of the DMYV (the German motor yacht association) is the default (`startNrBereiche`
-in `dm-2026.yaml`), under UIM there is none.
+in `dm-2027.yaml` and `dm-2026.yaml`), under UIM there is none.
 The event can set its own ranges per class and enter the numbers of missing vests (“512, 517, 623”);
 both travel with backup and template.
 
@@ -273,7 +279,7 @@ required, Class, in the classes Dolphin and 1–3 the co-driver
 - For this there is the optional driver field **Gender** with four values (15.11.2026, `src/domain/geschlecht.ts`):
   M, F, D, not specified; empty means “not recorded”. Under rule 960 the Drivers tab has a column for it.
   Import column “Sex”/“Gender”/“Geschlecht” (m, male, männlich; f, w, female, weiblich; d, divers; na, n/a,
-  keine Angabe). On the list it appears in English: M, F, D, n/a.
+  keine Angabe, ohne Angabe – the wording of the DMYV entry portal, DM rules 2027 C1). On the list it appears in English: M, F, D, n/a.
 - The gender is kept in backup and driver data, never in the template; scoring does not know it.
 
 ## Interleaving

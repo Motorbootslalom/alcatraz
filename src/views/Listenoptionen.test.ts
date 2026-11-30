@@ -86,10 +86,10 @@ describe('Listen: Aushang der Codes', () => {
     const wrapper = listen(store)
     await art(wrapper, 'codes')
     const blatt = wrapper.find('.lg-blatt')
-    expect(blatt.attributes('data-regelwerk')).toBe('dm-2026')
+    expect(blatt.attributes('data-regelwerk')).toBe('dm-2027')
     expect(blatt.find('.sheet-title-box .list').text()).toBe('Legende: Fehlerpunkte und Disqualifikationen')
     expect(blatt.find('.sheet-title-box .event').text()).toBe('Hafenpokal 2026')
-    expect(blatt.find('.lg-quelle').text()).toContain('Reglement zur Deutschen Jugendmeisterschaft 2026')
+    expect(blatt.find('.lg-quelle').text()).toContain('Reglement zur Deutschen Jugendmeisterschaft 2027')
     // Fehlercodes mit Punkten, je Katalog eine Tabelle; darunter alle Disqualifikationen.
     expect(blatt.findAll('.lg-raster .lg-tabelle').length).toBeGreaterThan(1)
     expect(blatt.findAll('.lg-raster .lg-punkte').every((p) => /^\d+$/.test(p.text()))).toBe(true)
@@ -474,7 +474,7 @@ describe('Einstellungen: Listenoptionen', () => {
     const hinweis = () => wrapper.find('[data-hinweis="listen-sprache"]')
     expect(feld(wrapper, 'listen-sprache').exists()).toBe(false)
     expect(hinweis().attributes('data-sprache')).toBe('de')
-    expect(hinweis().text()).toContain('DM 2026: Deutsch')
+    expect(hinweis().text()).toContain('DM 2027: Deutsch')
     // Ohne Aufzählung genau zweier Sprachen (Plan Sprachen §1.5, 28.11.2026).
     expect(hinweis().text()).toContain('Das Regelwerk hat seine Texte nur in ihr.')
     store.dispatch({ type: 'SET_REGELWERK', regelwerk: 'uim-2026' })
@@ -701,7 +701,7 @@ describe('Einstellungen: Listen der Veranstaltung und Form der Laufzettel', () =
     // Alcatraz hat den Vorsteg selbst; zur Wahl steht, was der Aufbau nicht nennt.
     expect(zusatz(wrapper).map((i) => i.attributes('data-liste')).sort()).toEqual(['gate135os', 'gate245os', 'knoten', 'parcoursms'])
     expect((haken(wrapper, 'knoten').element as HTMLInputElement).checked).toBe(true)
-    expect(haken(wrapper, 'knoten').element.parentElement!.textContent).toContain('(Vorgabe DM 2026)')
+    expect(haken(wrapper, 'knoten').element.parentElement!.textContent).toContain('(Vorgabe DM 2027)')
     expect((haken(wrapper, 'parcoursms').element as HTMLInputElement).checked).toBe(false)
     await haken(wrapper, 'knoten').setValue(false)
     await haken(wrapper, 'parcoursms').setValue(true)

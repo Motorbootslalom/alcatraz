@@ -5,8 +5,8 @@ Modulstart zusammengeführt und über die reine, memoisierte `configFor()` aufge
 
 ## Dateien
 
-- YAML: `regelwerke.yaml` (IDs, erste = Vorgabe), `regelwerke/dm-2026.yaml` (Kopf beschreibt alle Felder; Länder nach
-  IOC wie die UIM), `regelwerke/uim-2026.yaml` (en-Texte, IOC-Kürzel, wertungJeDisziplin.parallel, Aushang, Laufzettel,
+- YAML: `regelwerke.yaml` (IDs, erste = technische Vorgabe: dm-2027; neue Veranstaltung nach Oberflächensprache, lib/listensprache.ts regelwerkFuerSprache, A-25), `regelwerke/dm-2026.yaml` (Kopf beschreibt alle Felder; Länder nach
+  IOC wie die UIM), `regelwerke/dm-2027.yaml` (Kopie, Kopf nennt die Unterschiede zu 2026 – nur Texte von MüB-Code 18 und H), `regelwerke/uim-2026.yaml` (en-Texte, IOC-Kürzel, wertungJeDisziplin.parallel, Aushang, Laufzettel,
   UIM points), `aufbauten.yaml` (Reihenfolge `dateien`, Parameterbeschreibung), `aufbauten/gemeinsam.yaml` (Disziplin
   manoevrieren, Positionen zeit/steg/vorsteg/knoten/tor5/mueb/parcours), `aufbauten/parallel.yaml`,
   `aufbauten/{alcatraz,frontal,berlin,bawue,moewe}.yaml` (Tor-Positionen in Kurzform), `einstellungen.yaml`

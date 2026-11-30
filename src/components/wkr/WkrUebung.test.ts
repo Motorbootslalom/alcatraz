@@ -69,7 +69,7 @@ describe('Übung: Erklärung nach dem Abschicken aus dem Bild, der Kopf bleibt (
     const w = mount(WkrUebung, { attachTo: document.body, props: { ablage: ablage(), taktMs: 3_600_000 } })
     wrappers.push(w)
     // Ausdrücklich die DM: Vorgabe ist seit A-21 (28.11.2026) das Regelwerk der Gerätesprache, in happy-dom Englisch → UIM.
-    await w.find('[data-action="uebung-regelwerk"][data-regelwerk="dm-2026"]').trigger('click')
+    await w.find('[data-action="uebung-regelwerk"][data-regelwerk="dm-2027"]').trigger('click')
     await w.find('[data-action="uebung-start"]').trigger('click')
     await nextTick()
     await nextTick()
@@ -297,17 +297,17 @@ describe('Übung in der Gerätesprache (Plan Sprachen 28.11.2026, Scheibe A7, WK
     setLocale('de')
     const w = mount(WkrUebung, { attachTo: document.body, props: { ablage: ablage(), taktMs: 3_600_000 } })
     wrappers.push(w)
-    expect(gedrueckt(w)).toEqual(['dm-2026'])
+    expect(gedrueckt(w)).toEqual(['dm-2027'])
     setLocale('en')
     await nextTick()
     expect(gedrueckt(w)).toEqual(['uim-2026'])
     // Selbst gewählt: bleibt, auch wenn die Sprache wechselt.
-    await w.find('[data-action="uebung-regelwerk"][data-regelwerk="dm-2026"]').trigger('click')
+    await w.find('[data-action="uebung-regelwerk"][data-regelwerk="dm-2027"]').trigger('click')
     setLocale('de')
     await nextTick()
     setLocale('en')
     await nextTick()
-    expect(gedrueckt(w)).toEqual(['dm-2026'])
+    expect(gedrueckt(w)).toEqual(['dm-2027'])
   })
 
   it('Sprachwechsel nach der Listenwahl stellt das Regelwerk um: fehlt die Liste dort, ist „Tor 5“ gedrückt und wird geübt (Prüfbefund 28.11.2026)', async () => {
@@ -321,7 +321,7 @@ describe('Übung in der Gerätesprache (Plan Sprachen 28.11.2026, Scheibe A7, WK
     // Deutsch → DM (A-21): den Parallelslalom gibt es dort nicht – die Wahl springt sichtbar auf Tor 5.
     setLocale('de')
     await nextTick()
-    expect(gedrueckt(w)).toEqual(['dm-2026'])
+    expect(gedrueckt(w)).toEqual(['dm-2027'])
     expect(liste(w)).toEqual(['tor5'])
     // Zurück auf Englisch: Tor 5 bleibt gewählt (die frühere Wahl kommt nicht still zurück); eine Liste, die es in beiden
     // gibt, bleibt beim Wechsel stehen.

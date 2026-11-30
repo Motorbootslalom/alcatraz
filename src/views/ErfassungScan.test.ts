@@ -71,7 +71,7 @@ describe('Erfassung: Scannen', () => {
   it('der Code eines Bogens wählt Parcours, Klasse, Lauf und Liste und stellt den Cursor in die erste Zelle', async () => {
     const wrapper = ansicht(store)
     expect(titel(wrapper)).toBe('Zeit | Klasse 1 | 1. Lauf | Parcours 1')
-    await scanne(wrapper, 'ALC1.K7Q4.DM2026.ALCATRAZ.PAR2.7.2.MUEB.S1')
+    await scanne(wrapper, 'ALC1.K7Q4.DM2027.ALCATRAZ.PAR2.7.2.MUEB.S1')
     expect(titel(wrapper)).toBe('Mann-über-Bord | Klasse 7 | 2. Lauf | Parcours 2')
     expect(fokus()).toMatch(/^id-7-\d\|/)
     expect(document.activeElement?.closest('tr')).toBe(wrapper.find('.erf-tabelle tbody tr[data-zeile]').element)
@@ -84,17 +84,17 @@ describe('Erfassung: Scannen', () => {
 
   it('getippt in Kleinbuchstaben oder mit Leerraum eingefügt geht genauso; der Knopf auch', async () => {
     const wrapper = ansicht(store)
-    await wrapper.find('input[data-scan-feld]').setValue('  alc1.k7q4.dm2026.alcatraz.par2.4.3.steg.s2 ')
+    await wrapper.find('input[data-scan-feld]').setValue('  alc1.k7q4.dm2027.alcatraz.par2.4.3.steg.s2 ')
     await wrapper.find('button[data-action="scan"]').trigger('click')
     await warte()
     expect(titel(wrapper)).toBe('Steg | Klasse 4 | 3. Lauf | Parcours 2')
-    expect(hinweis(wrapper).find('.scan-code').text()).toBe('ALC1.K7Q4.DM2026.ALCATRAZ.PAR2.4.3.STEG.S2')
+    expect(hinweis(wrapper).find('.scan-code').text()).toBe('ALC1.K7Q4.DM2027.ALCATRAZ.PAR2.4.3.STEG.S2')
     wrapper.unmount()
   })
 
   it('der Code eines Laufzettels zeigt alle Listen seines Blattstapels untereinander, in der Reihenfolge des Zettels', async () => {
     const wrapper = ansicht(store)
-    await scanne(wrapper, 'ALC1.K7Q4.DM2026.ALCATRAZ.PAR2.4.2')
+    await scanne(wrapper, 'ALC1.K7Q4.DM2027.ALCATRAZ.PAR2.4.2')
     expect(listenTitel(wrapper)).toEqual(['Zeit', 'Vorsteg', 'Steg', 'Tor 1 / 3 / 5', 'Tor 2 / 4 / 5', 'Tor 5', 'Mann-über-Bord', 'Parcours'])
     // Jede mit ihrer Überschrift: Klasse, Lauf, Parcours.
     for (const kopf of wrapper.findAll('.erf-titel')) expect(kopf.text()).toContain('Klasse 42. LaufParcours 2')
@@ -110,18 +110,18 @@ describe('Erfassung: Scannen', () => {
 
   it('Laufzettel des letzten Laufs: auch die Knoten; in den Läufen davor nicht', async () => {
     const wrapper = ansicht(store)
-    await scanne(wrapper, 'ALC1.K7Q4.DM2026.ALCATRAZ.PAR2.4.3')
+    await scanne(wrapper, 'ALC1.K7Q4.DM2027.ALCATRAZ.PAR2.4.3')
     expect(listenTitel(wrapper).at(-1)).toBe('Knoten')
-    await scanne(wrapper, 'ALC1.K7Q4.DM2026.ALCATRAZ.PAR2.4.1')
+    await scanne(wrapper, 'ALC1.K7Q4.DM2027.ALCATRAZ.PAR2.4.1')
     expect(listenTitel(wrapper)).not.toContain('Knoten')
     wrapper.unmount()
   })
 
   it('nach einem Laufzettel der Code eines einzelnen Bogens: nur noch dieser Bogen', async () => {
     const wrapper = ansicht(store)
-    await scanne(wrapper, 'ALC1.K7Q4.DM2026.ALCATRAZ.PAR2.4.2')
+    await scanne(wrapper, 'ALC1.K7Q4.DM2027.ALCATRAZ.PAR2.4.2')
     expect(listenTitel(wrapper).length).toBeGreaterThan(1)
-    await scanne(wrapper, 'ALC1.K7Q4.DM2026.ALCATRAZ.PAR2.4.2.STEG.S1')
+    await scanne(wrapper, 'ALC1.K7Q4.DM2027.ALCATRAZ.PAR2.4.2.STEG.S1')
     expect(titel(wrapper)).toBe('Steg | Klasse 4 | 2. Lauf | Parcours 2')
     expect(wrapper.find('.eingabe-sprung').exists()).toBe(false)
     expect(fokus()).toMatch(/^id-4-\d\|fehlerAB$/)
@@ -131,7 +131,7 @@ describe('Erfassung: Scannen', () => {
   it('Clubmeisterschaft mit „Papier sparen“: Der Laufzettel gilt je Parcours und Lauf – alle Klassen auf gemeinsamen Bögen', async () => {
     store.dispatch({ type: 'SET_EVENT_KIND', eventKind: 'club' })
     const wrapper = ansicht(store)
-    await scanne(wrapper, 'ALC1.K7Q4.DM2026.ALCATRAZ.PAR2.47.1')
+    await scanne(wrapper, 'ALC1.K7Q4.DM2027.ALCATRAZ.PAR2.47.1')
     expect(listenTitel(wrapper)).toEqual(['Zeit', 'Vorsteg', 'Steg', 'Tor 1 / 3 / 5', 'Tor 2 / 4 / 5', 'Tor 5', 'Mann-über-Bord', 'Parcours'])
     for (const kopf of wrapper.findAll('.erf-titel')) expect(kopf.text()).toMatch(/Klassen [47], [47]/)
     // Ohne „Papier sparen“ hat jede Klasse eigene Tor-Listen: Sie liegen im selben Stapel und nennen ihre Klasse.
@@ -146,23 +146,23 @@ describe('Erfassung: Scannen', () => {
 
   it('ein Scanner mit vertauschtem Y/Z trifft trotzdem', async () => {
     const wrapper = ansicht(store)
-    await scanne(wrapper, 'ALC1.K7Q4.DM2026.ALCATRAY.PAR1.1.3.YEIT.S1')
+    await scanne(wrapper, 'ALC1.K7Q4.DM2027.ALCATRAY.PAR1.1.3.YEIT.S1')
     expect(titel(wrapper)).toBe('Zeit | Klasse 1 | 3. Lauf | Parcours 1')
     wrapper.unmount()
   })
 
   it.each([
-    ['ALC1.ABCD.DM2026.ALCATRAZ.PAR2.4.1.STEG.S1', 'Das Blatt gehört zu einer anderen Veranstaltung (Kennung ABCD, hier K7Q4).'],
-    ['ALC1.K7Q4.DM2026.BAWUE.PAR2.4.1.STEG.S1', 'Gedruckt mit Aufbau Baden-Württemberg, eingestellt ist Alcatraz.'],
-    ['ALC1.K7Q4.UIM2026.ALCATRAZ.PAR2.4.1', 'Gedruckt mit Regelwerk UIM 2026, eingestellt ist DM 2026.'],
-    ['ALC1.MUSTER.DM2026.ALCATRAZ.PAR2.4.1.STEG.S1', 'Das ist der Code einer Beispielansicht, kein gedruckter Bogen.'],
-    ['FP2.DM2026.ALCATRAZ.4.1.STEG.S1', 'Fehlerpunkte-Prototyp'],
+    ['ALC1.ABCD.DM2027.ALCATRAZ.PAR2.4.1.STEG.S1', 'Das Blatt gehört zu einer anderen Veranstaltung (Kennung ABCD, hier K7Q4).'],
+    ['ALC1.K7Q4.DM2027.BAWUE.PAR2.4.1.STEG.S1', 'Gedruckt mit Aufbau Baden-Württemberg, eingestellt ist Alcatraz.'],
+    ['ALC1.K7Q4.UIM2026.ALCATRAZ.PAR2.4.1', 'Gedruckt mit Regelwerk UIM 2026, eingestellt ist DM 2027.'],
+    ['ALC1.MUSTER.DM2027.ALCATRAZ.PAR2.4.1.STEG.S1', 'Das ist der Code einer Beispielansicht, kein gedruckter Bogen.'],
+    ['FP2.DM2027.ALCATRAZ.4.1.STEG.S1', 'Fehlerpunkte-Prototyp'],
     ['4006381333931', 'Kein Code dieser Anwendung'],
-    ['ALC1.K7Q4.DM2026.ALCATRAZ.PAR9.4.1', 'Den Parcours des Blatts (PAR9) gibt es in dieser Veranstaltung nicht (mehr).'],
-    ['ALC1.K7Q4.DM2026.ALCATRAZ.PAR2.4.5', 'Lauf 5 gibt es hier nicht (Zahl der Läufe: 3).'],
-    ['ALC1.K7Q4.DM2026.ALCATRAZ.PAR2.4.1.GATE135OS.S1', 'Die Liste „GATE135OS“ gibt es im eingestellten Aufbau nicht.'],
-    ['ALC1.K7Q4.DM2026.ALCATRAZ.PAR1.4.1.STEG.S1', 'Für Klasse 4 gibt es auf diesem Parcours keinen Bogen (mehr).'],
-    ['ALC1.K7Q4.DM2026.ALCATRAZ.PAR2.4.1.STEG', 'Code unvollständig oder beschädigt.'],
+    ['ALC1.K7Q4.DM2027.ALCATRAZ.PAR9.4.1', 'Den Parcours des Blatts (PAR9) gibt es in dieser Veranstaltung nicht (mehr).'],
+    ['ALC1.K7Q4.DM2027.ALCATRAZ.PAR2.4.5', 'Lauf 5 gibt es hier nicht (Zahl der Läufe: 3).'],
+    ['ALC1.K7Q4.DM2027.ALCATRAZ.PAR2.4.1.GATE135OS.S1', 'Die Liste „GATE135OS“ gibt es im eingestellten Aufbau nicht.'],
+    ['ALC1.K7Q4.DM2027.ALCATRAZ.PAR1.4.1.STEG.S1', 'Für Klasse 4 gibt es auf diesem Parcours keinen Bogen (mehr).'],
+    ['ALC1.K7Q4.DM2027.ALCATRAZ.PAR2.4.1.STEG', 'Code unvollständig oder beschädigt.'],
   ])('weist %s verständlich ab und bleibt beim gewählten Bogen', async (code, meldung) => {
     const wrapper = ansicht(store)
     await scanne(wrapper, code)
@@ -179,16 +179,16 @@ describe('Erfassung: Scannen', () => {
   it('die Meldungen gibt es auch englisch', async () => {
     setLocale('en')
     const wrapper = ansicht(store)
-    await scanne(wrapper, 'ALC1.ABCD.DM2026.ALCATRAZ.PAR2.4.1.STEG.S1')
+    await scanne(wrapper, 'ALC1.ABCD.DM2027.ALCATRAZ.PAR2.4.1.STEG.S1')
     expect(hinweis(wrapper).text()).toContain('Code not recognised: This sheet belongs to a different event (code ABCD, here K7Q4).')
-    await scanne(wrapper, 'ALC1.K7Q4.DM2026.ALCATRAZ.PAR2.4.1')
+    await scanne(wrapper, 'ALC1.K7Q4.DM2027.ALCATRAZ.PAR2.4.1')
     expect(hinweis(wrapper).text()).toContain('Checklist · Parcours 2 · Class 4 · Attempt 1')
     wrapper.unmount()
   })
 
   it('wer danach selbst wählt, bleibt bei seiner Wahl – auch nach einem Wechsel der Ansicht', async () => {
     const wrapper = ansicht(store)
-    await scanne(wrapper, 'ALC1.K7Q4.DM2026.ALCATRAZ.PAR2.7.2.MUEB.S1')
+    await scanne(wrapper, 'ALC1.K7Q4.DM2027.ALCATRAZ.PAR2.7.2.MUEB.S1')
     await wrapper.find('select[data-feld="erf-liste"]').setValue('steg')
     await warte()
     expect(titel(wrapper)).toBe('Steg | Klasse 7 | 2. Lauf | Parcours 2')
@@ -203,12 +203,12 @@ describe('Erfassung: Scannen', () => {
 
   it('derselbe Code noch einmal springt wieder zum Bogen; „Schließen“ nimmt nur den Hinweis weg', async () => {
     const wrapper = ansicht(store)
-    await scanne(wrapper, 'ALC1.K7Q4.DM2026.ALCATRAZ.PAR2.7.2.MUEB.S1')
+    await scanne(wrapper, 'ALC1.K7Q4.DM2027.ALCATRAZ.PAR2.7.2.MUEB.S1')
     await hinweis(wrapper).find('button[data-action="scan-schliessen"]').trigger('click')
     expect(hinweis(wrapper).exists()).toBe(false)
     expect(titel(wrapper)).toBe('Mann-über-Bord | Klasse 7 | 2. Lauf | Parcours 2')
     await wrapper.find('select[data-feld="erf-liste"]').setValue('zeit')
-    await scanne(wrapper, 'ALC1.K7Q4.DM2026.ALCATRAZ.PAR2.7.2.MUEB.S1')
+    await scanne(wrapper, 'ALC1.K7Q4.DM2027.ALCATRAZ.PAR2.7.2.MUEB.S1')
     expect(titel(wrapper)).toBe('Mann-über-Bord | Klasse 7 | 2. Lauf | Parcours 2')
     wrapper.unmount()
   })
@@ -216,12 +216,12 @@ describe('Erfassung: Scannen', () => {
   it('Clubmeisterschaft: Der Code eines gemeinsamen Bogens führt zu diesem Bogen', async () => {
     store.dispatch({ type: 'SET_EVENT_KIND', eventKind: 'club' })
     const wrapper = ansicht(store)
-    await scanne(wrapper, 'ALC1.K7Q4.DM2026.ALCATRAZ.PAR2.47.1.STEG.S1')
+    await scanne(wrapper, 'ALC1.K7Q4.DM2027.ALCATRAZ.PAR2.47.1.STEG.S1')
     expect(titel(wrapper)).toMatch(/^Steg \| Klassen [47], [47] \| 1\. Lauf \| Parcours 2$/)
     expect(hinweis(wrapper).classes()).toContain('scan-hinweis--ok')
     // Nach dem Druck auf Einzelbögen umgestellt: Die Zeit-Liste bleibt gemeinsam, die Tor-Liste nicht mehr.
     store.dispatch({ type: 'SET_WKR_CLUB_GEMEINSAM', gemeinsam: false })
-    await scanne(wrapper, 'ALC1.K7Q4.DM2026.ALCATRAZ.PAR2.47.1.GATE135.S1')
+    await scanne(wrapper, 'ALC1.K7Q4.DM2027.ALCATRAZ.PAR2.47.1.GATE135.S1')
     expect(titel(wrapper)).toMatch(/^Tor 1 \/ 3 \/ 5 \| Klasse [47] \| 1\. Lauf \| Parcours 2$/)
     expect(hinweis(wrapper).text()).toContain('seit dem Druck anders zusammengefasst')
     wrapper.unmount()
@@ -251,7 +251,7 @@ describe('App: Handscanner in jeder Ansicht', () => {
     await nextTick()
     expect(wrapper.find('.erf-tabelle').exists()).toBe(false)
     // Der Scanner tippt wie eine Tastatur: schnelle Tastendrücke am Fenster, ohne Fokus in einem Feld.
-    for (const key of [...'ALC1.K7Q4.DM2026.ALCATRAZ.PAR2.4.3.TOR5.S1', 'Enter']) {
+    for (const key of [...'ALC1.K7Q4.DM2027.ALCATRAZ.PAR2.4.3.TOR5.S1', 'Enter']) {
       window.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }))
     }
     window.dispatchEvent(new Event('hashchange'))
@@ -276,7 +276,7 @@ describe('App: Handscanner in jeder Ansicht', () => {
     window.dispatchEvent(new Event('hashchange'))
     const wrapper = mount(App, { global: { provide: { [storeKey as symbol]: store } }, attachTo: document.body })
     await warte()
-    await wrapper.find('input[data-scan-feld]').setValue('ALC1.K7Q4.DM2026.ALCATRAZ.PAR2.4.1.STEG.S1')
+    await wrapper.find('input[data-scan-feld]').setValue('ALC1.K7Q4.DM2027.ALCATRAZ.PAR2.4.1.STEG.S1')
     await wrapper.find('input[data-scan-feld]').trigger('keydown', { key: 'Enter' })
     await warte()
     // Eine Eingabe von Hand, mit bekanntem Zeitpunkt; der Cursor bleibt in der Zelle.
@@ -288,7 +288,7 @@ describe('App: Handscanner in jeder Ansicht', () => {
     expect(Object.values(vorher.listenStand).some((e) => e.zeit !== undefined)).toBe(true)
 
     // Der Scanner tippt: Die ersten Zeichen landen in der Zelle (und im Stand), bevor „ALC1.“ erkannt ist.
-    for (const key of [...'ALC1.K7Q4.DM2026.ALCATRAZ.PAR2.7.2.MUEB.S1', 'Enter']) {
+    for (const key of [...'ALC1.K7Q4.DM2027.ALCATRAZ.PAR2.7.2.MUEB.S1', 'Enter']) {
       const e = new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true })
       const ziel = document.activeElement as HTMLInputElement
       ziel.dispatchEvent(e)

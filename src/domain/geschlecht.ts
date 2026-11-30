@@ -22,7 +22,8 @@ const SCHREIBWEISEN: Readonly<Record<Geschlecht, readonly string[]>> = {
   M: ['M', 'MALE', 'MAN', 'MÄNNLICH', 'MAENNLICH', 'MÄNNL', 'MAENNL'],
   F: ['F', 'W', 'FEMALE', 'WOMAN', 'WEIBLICH', 'WEIBL'],
   D: ['D', 'DIVERSE', 'DIVERS', 'DIV'],
-  nA: ['NA', 'KA', 'KEINEANGABE', 'KEINEANGABEN', 'NOTSPECIFIED'],
+  // „ohne Angabe“: so heißt die Wahl im Nennportal (Reglement DM 2027, C1; ergänzt 29.11.2026).
+  nA: ['NA', 'KA', 'KEINEANGABE', 'KEINEANGABEN', 'OHNEANGABE', 'NOTSPECIFIED'],
 }
 
 /** Groß geschrieben, ohne Leerraum, Punkte und Schrägstriche: „k. A.“ → „KA“, „n/a“ → „NA“. */
@@ -30,7 +31,7 @@ const kompakt = (s: string) => s.toUpperCase().replace(/[\s./]+/g, '')
 
 /**
  * Ein Geschlecht aus einer Datei (Import): M, male, männlich; F, W, female, weiblich; D,
- * diverse, divers; nA, n/a, k. A., keine Angabe – Groß-/Kleinschreibung, Leerzeichen und
+ * diverse, divers; nA, n/a, k. A., keine Angabe, ohne Angabe – Groß-/Kleinschreibung, Leerzeichen und
  * Punkte egal. `undefined`: leer oder nicht erkannt (der Import meldet, was er nicht erkannt hat).
  */
 export function parseGeschlecht(raw: string): Geschlecht | undefined {

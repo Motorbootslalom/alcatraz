@@ -27,7 +27,7 @@ import { PROTOKOLL_FASSUNG } from '../geraete/transport/protokoll'
 // Nur erfundene Starter (Vor<id>/Nach<id>, Musterclub); Geburtsdatum, Gewicht und Geschlecht stehen nur hier, um zu
 // prüfen, dass sie draußen bleiben.
 
-const DM = configFor({ regelwerk: 'dm-2026' })
+const DM = configFor({ regelwerk: 'dm-2027' })
 const UIM = configFor({ regelwerk: 'uim-2026' })
 const P1 = 'par_1'
 const GEHEIM = '2014-02-03'
@@ -55,7 +55,7 @@ function zeile(s: AppState, typeId: string, starter: string, c: GeraeteZeile['c'
 
 /** Die Masken einer Liste für Klassen, die der Teststand nicht fährt (Bojen der Klasse 7), mit Beschriftung. */
 const masken = (typeId: string, klasse: '5' | '7', beschriftung?: string) =>
-  maskenJeKlasse(DM, configFor({ regelwerk: 'dm-2026', ...(beschriftung ? { beschriftung } : {}) }), typeId, [klasse], false)[klasse]!.felder!
+  maskenJeKlasse(DM, configFor({ regelwerk: 'dm-2027', ...(beschriftung ? { beschriftung } : {}) }), typeId, [klasse], false)[klasse]!.felder!
 
 const sende = (s: AppState, typeId: string, zeilen: WkrZeile[], geraet = 'g1') => reducer(s, { type: 'WKR_ZEILEN', liste: K(typeId), quelle: { geraet, name: 'Handy Tor 1' }, zeilen, zeit: 5000 })
 
@@ -274,7 +274,7 @@ describe('Sicht der Liste – Sprache (F13)', () => {
   it('Weg B (Plan Sprachen, A7, SG1–SG3): keine zweite Sprache mehr – `rw`/`bs` immer, Masken in EINER Sprache, `eigen` nur bei eigenem Aufbau', () => {
     const { s } = bereit('steg')
     const dm = sichtListe(s, DM, L('steg'), EXTRA)
-    expect([dm.rw, dm.bs, dm.eigen, 'andere' in dm]).toEqual(['dm-2026', s.beschriftung, undefined, false])
+    expect([dm.rw, dm.bs, dm.eigen, 'andere' in dm]).toEqual(['dm-2027', s.beschriftung, undefined, false])
     let u = uimParallelStand()
     u = reducer(u, { type: 'BETRIEB_BEGINNEN', bereich: 'parallel', punkt: 'runde:pre', zeit: 500 })
     const A: Liste = { bereich: 'parallel', typeId: 'steg', racecourse: 'A' }
@@ -290,7 +290,7 @@ describe('Sicht der Liste – Sprache (F13)', () => {
     // Eigener Aufbau (SG3): Die Liste kennt nur die Konfiguration MIT den eigenen Aufbauten – das Gerät kennt sie nicht.
     const eigen: RawAufbau = { id: 'eigenx7k2', name: 'Eigen', positionen: ['zeit', 'steg', { id: 'ei135', titel: 'Tor 1 / 3 / 5', blick: 'hinten', bojen: ['StartZiel_unten', 'Tor1', 'Tor3', 'Tor5_unten'] }] }
     const mitEigen = { ...s, eigeneAufbauten: [eigen], aufbau: eigen.id }
-    const k = configFor({ regelwerk: 'dm-2026', eigeneAufbauten: [eigen] })
+    const k = configFor({ regelwerk: 'dm-2027', eigeneAufbauten: [eigen] })
     expect(sichtListe(mitEigen, k, L('ei135'), EXTRA).eigen).toBe(true)
     expect(sichtListe(mitEigen, k, L('steg'), EXTRA).eigen).toBeUndefined()
   })

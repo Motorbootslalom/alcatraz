@@ -494,6 +494,15 @@ export const SPRACH_ANNAHMEN = {
    */
   uebungInGeraetesprache: true,
   /**
+   * (A-25) Regelwerk einer neuen Veranstaltung nach der Oberflächensprache – beim ersten Start ohne gespeicherten Stand
+   * und bei „Alles zurücksetzen“: Deutsch → DM 2027, jede andere Sprache → UIM. Dieselbe Ableitung wie A-21 (lib/
+   * listensprache.ts regelwerkFuerSprache, ohne Vergleich mit einer festen Sprache), gefragt über main.ts →
+   * state/store.ts `regelwerk` → emptyState; der Reducer kennt die Sprache nicht. Ein späterer Wechsel der Sprache
+   * ändert das Regelwerk nicht, ein gespeicherter Stand behält seines. Nutzer 29.11.2026: „DM 2027 ist die neue
+   * Vorgabe, wenn jemand mit Deutschen Spracheinstellungen die App öffnet und UIM bei den anderen Sprachen.“
+   */
+  regelwerkNachOberflaeche: true,
+  /**
    * (A-22) Stil der Übersetzungen: förmliche bzw. unpersönliche Anrede, Knöpfe nach der Gewohnheit der Plattform,
    * Anführungszeichen der Sprache; unübersetzt bleiben Codes und Disq.-Buchstaben (A, B, …, X), die Bojen-Kürzel,
    * „Dolphin“, „Start“ und „Dummy“ der Listen, „O.O.D.“, IOC-Kürzel, Eigennamen, Lizenznamen, URLs und Platzhalter.

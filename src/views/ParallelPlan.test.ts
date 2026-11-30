@@ -99,12 +99,12 @@ describe('Zustand: strenge Klassentrennung und festgeschriebener Plan', () => {
 
   it('nur unter einem Regelwerk mit Parallelslalom: Unter der DM entsteht kein Plan – erst mit dem Wechsel zu UIM', () => {
     const dm = sperren(reducer(emptyState(), { type: 'ADD_STARTERS', starters: FELD() }))
-    expect(dm.regelwerk).toBe('dm-2026')
+    expect(dm.regelwerk).toBe('dm-2027')
     expect(dm.parallelPlaene).toEqual({})
     const gewechselt = reducer(dm, { type: 'SET_REGELWERK', regelwerk: 'uim-2026' })
     expect(gewechselt.parallelPlaene.pre?.starts).toHaveLength(10)
     // Zurück zur DM bleibt er im Stand, ohne Wirkung – und unter UIM derselbe.
-    const zurueck = reducer(gewechselt, { type: 'SET_REGELWERK', regelwerk: 'dm-2026' })
+    const zurueck = reducer(gewechselt, { type: 'SET_REGELWERK', regelwerk: 'dm-2027' })
     expect(reducer(zurueck, { type: 'SET_REGELWERK', regelwerk: 'uim-2026' }).parallelPlaene).toEqual(gewechselt.parallelPlaene)
   })
 

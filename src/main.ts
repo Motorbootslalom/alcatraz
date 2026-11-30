@@ -23,6 +23,8 @@ import { vollbild } from './lib/router'
 import type { VollbildArt } from './lib/adressen'
 import { verbindeAnzeigen } from './lib/anzeigeFenster'
 import { geraeteHostKey, starteGeraeteHost } from './geraete/host'
+import { regelwerkFuerSprache } from './lib/listensprache'
+import { locale } from './i18n'
 
 // Die Wurzel folgt der Adresse – und zwar VOR jedem Store: Die Fenster der Anzeigetafel (`#/anzeige`) und der
 // Zuschauerliste (`#/zuschauer`) dürfen nie den vollen Store anlegen, der beim Start schreibt (Kennung, zweiter
@@ -63,7 +65,8 @@ function starteGeraet() {
 }
 
 function starteBedienung() {
-  const store = createStore()
+  // Eine neue Veranstaltung beginnt im Regelwerk der Oberflächensprache: Deutsch → DM, sonst UIM (A-25, Nutzer 29.11.2026).
+  const store = createStore({ regelwerk: () => regelwerkFuerSprache(locale.value) })
   // Gerätebetrieb (E6): verbindet sich erst, wenn unter Betrieb → Geräte ein Raum geöffnet ist (geraete/host.ts) –
   // bis dahin verlässt nichts den Browser.
   const geraete = starteGeraeteHost(store)

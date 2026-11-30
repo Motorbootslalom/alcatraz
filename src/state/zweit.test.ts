@@ -48,6 +48,24 @@ beforeEach(() => {
   idb = new IDBFactory()
 })
 
+describe('Regelwerk einer neuen Veranstaltung (A-25)', () => {
+  it('erster Start und „Alles zurücksetzen“ fragen das Regelwerk – jedes Mal neu, ein gespeicherter Stand behält seines', () => {
+    let regelwerk = 'uim-2026'
+    const store = neuerStore({ idb: null, regelwerk: () => regelwerk })
+    expect(store.state.value.regelwerk).toBe('uim-2026')
+    expect(store.state.value.laufCount).toBe(2)
+    regelwerk = 'dm-2027'
+    expect(neuerStore({ idb: null, regelwerk: () => 'uim-2026' }).state.value.regelwerk).toBe('uim-2026')
+    store.dispatch({ type: 'RESET_ALL' })
+    expect(store.state.value.regelwerk).toBe('dm-2027')
+    // Ein gespeicherter Stand bleibt, wie er ist.
+    expect(neuerStore({ idb: null, regelwerk: () => 'uim-2026' }).state.value.regelwerk).toBe('dm-2027')
+    // Ohne Frage: die Vorgabe aus regelwerke.yaml.
+    localStorage.clear()
+    expect(neuerStore({ idb: null }).state.value.regelwerk).toBe('dm-2027')
+  })
+})
+
 describe('zweiter Speicher', () => {
   it('jede Änderung liegt in beiden Speichern – derselbe Text, dieselbe Marke', async () => {
     const store = await mitStartern()

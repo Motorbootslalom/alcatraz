@@ -133,6 +133,20 @@ export function regelwerkSprache(regelwerk: string): Locale {
   return infoVon(regelwerk)?.listenSprache ?? 'de'
 }
 
+/**
+ * Das Regelwerk, das zu einer Sprache passt (A-21, A-25): das erste, dessen Listen in ihr stehen (Deutsch → DM 2027, das
+ * erste in regelwerke.yaml), sonst das erste, das sie anbietet, sonst dasselbe für die Sprachen der Rückfall-Kette
+ * (SPRACH_ANNAHMEN.rueckfall: Englisch → UIM). Ohne Vergleich mit einer festen Sprache – eine tschechische Oberfläche
+ * bekommt so die UIM. Nutzer: Vorgabe einer neuen Veranstaltung (main.ts) und der Übung (wkr/uebung.ts).
+ */
+export function regelwerkFuerSprache(sprache: SprachCode, regelwerke: readonly string[] = REGELWERK_INFOS.map((r) => r.id)): string {
+  for (const s of [sprache, ...SPRACH_ANNAHMEN.rueckfall]) {
+    const r = regelwerke.find((id) => regelwerkSprache(id) === s) ?? regelwerke.find((id) => bietetAn(id, s))
+    if (r !== undefined) return r
+  }
+  return regelwerke[0]
+}
+
 /** Die Kürzel der Länder auf den Listen des Regelwerks (domain/kuerzel.ts `KuerzelNorm`). */
 export function laenderKuerzelFuer(regelwerk: string): KuerzelNorm {
   return infoVon(regelwerk)?.laenderKuerzel ?? 'iso'

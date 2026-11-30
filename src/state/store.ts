@@ -34,6 +34,11 @@ export const storeKey: InjectionKey<Store> = Symbol('store')
 export interface StoreUmgebung {
   /** `indexedDB` für den zweiten Speicher; `null` schaltet ihn ab. Vorgabe: die des Browsers. */
   idb?: IDBFactory | null
+  /**
+   * Regelwerk einer neuen Veranstaltung – beim ersten Start ohne gespeicherten Stand und bei RESET_ALL gefragt, damit
+   * es der Oberflächensprache in diesem Augenblick folgt (A-25, main.ts). Vorgabe: das erste aus regelwerke.yaml.
+   */
+  regelwerk?: () => string
 }
 
 /**
@@ -57,7 +62,7 @@ export interface StoreUmgebung {
  */
 export function createStore(umgebung: StoreUmgebung = {}): Store {
   const geladen = liesGespeichert()
-  const state = ref<AppState>(geladen.state ?? emptyState())
+  const state = ref<AppState>(geladen.state ?? emptyState(umgebung.regelwerk?.()))
   const saved = ref(true)
   let marke: Speichermarke = geladen.marke ?? { folge: 0, zeit: 0 }
 
@@ -98,8 +103,9 @@ export function createStore(umgebung: StoreUmgebung = {}): Store {
 
   function dispatch(action: Action, was?: Beschreibung) {
     const zeit = action.zeit ?? Date.now()
-    // Eine neue Veranstaltung ist eine andere: Sie bekommt gleich ihre eigene Kennung.
-    const mitZeit: Action = action.type === 'RESET_ALL' ? { kennung: neueKennung(Math.random), ...action, zeit } : { ...action, zeit }
+    // Eine neue Veranstaltung ist eine andere: Sie bekommt gleich ihre eigene Kennung – und das Regelwerk zur Sprache.
+    const mitZeit: Action =
+      action.type === 'RESET_ALL' ? { kennung: neueKennung(Math.random), regelwerk: umgebung.regelwerk?.(), ...action, zeit } : { ...action, zeit }
     // Der Reducer rechnet auf dem Stand selbst, nicht auf Vues Hülle darum: Sonst trüge der neue
     // Stand deren Hüllen in sich weiter, und das Speichern (JSON) liefe bei jedem Tastendruck
     // durch sie hindurch – gemessen 15 ms statt 1 ms bei 300 Startern.

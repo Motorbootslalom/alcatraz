@@ -28,7 +28,7 @@ function starter(klassen: ClassId[], n = 3): Starter[] {
 
 const ALLE: ClassId[] = ['E', '1', '2', '3', '4', '5', '6', '7']
 const stand = (mehr: Partial<AppState> = {}): AppState => ({ ...emptyState(), eventName: 'Hafenpokal', starters: starter(ALLE), ...mehr })
-const dm = configFor({ regelwerk: 'dm-2026' })
+const dm = configFor({ regelwerk: 'dm-2027' })
 const sortiert = (k: readonly ClassId[]) => [...k].sort((a, b) => ALLE.indexOf(a) - ALLE.indexOf(b))
 const EIN_PARCOURS = [{ id: 'par_1', name: 'Parcours 1', classIds: ALLE, wechselFaktor: 2 as const }]
 
@@ -605,12 +605,12 @@ describe('Clubmeisterschaft: mehrere Klassen je Bogen', () => {
   it('jeder Bogen trägt seinen QR-Code: Veranstaltung, Regelwerk, Aufbau, Parcours, Klassen, Lauf und Liste', () => {
     const { boegen } = wkrBoegenZumStand(stand({ kennung: 'K7Q4' }), dm)
     const steg = boegen.find((b) => b.typeId === 'steg' && b.klassen[0] === '7' && b.lauf === 2)!
-    expect(steg.auftrag.qr).toBe('ALC1.K7Q4.DM2026.ALCATRAZ.PAR2.7.2.STEG')
+    expect(steg.auftrag.qr).toBe('ALC1.K7Q4.DM2027.ALCATRAZ.PAR2.7.2.STEG')
     expect(new Set(boegen.map((b) => b.auftrag.qr)).size).toBe(boegen.length)
     // Clubmeisterschaft: Der gemeinsame Bogen nennt alle seine Klassen.
     const club = wkrBoegenZumStand(stand({ kennung: 'K7Q4', eventKind: 'club', parcoursList: EIN_PARCOURS }), dm).boegen
-    expect(club.find((b) => b.typeId === 'steg' && b.lauf === 1)!.auftrag.qr).toBe('ALC1.K7Q4.DM2026.ALCATRAZ.PAR1.E1234567.1.STEG')
-    expect(club.find((b) => b.typeId === 'mueb' && b.lauf === 3)!.auftrag.qr).toBe('ALC1.K7Q4.DM2026.ALCATRAZ.PAR1.4567.3.MUEB')
+    expect(club.find((b) => b.typeId === 'steg' && b.lauf === 1)!.auftrag.qr).toBe('ALC1.K7Q4.DM2027.ALCATRAZ.PAR1.E1234567.1.STEG')
+    expect(club.find((b) => b.typeId === 'mueb' && b.lauf === 3)!.auftrag.qr).toBe('ALC1.K7Q4.DM2027.ALCATRAZ.PAR1.4567.3.MUEB')
     expect(new Set(club.map((b) => b.auftrag.qr)).size).toBe(club.length)
   })
 })
@@ -705,7 +705,7 @@ describe('Meisterschaft: gemeinsame Bögen mehrerer Klassen auf Wunsch (R11-03)'
     // Der gemeinsame Bogen: Blöcke je Klasse mit den Leerzeilen je Klasse, automatisch geteilt; der QR-Code nennt alle Klassen.
     const steg = boegen.find((b) => b.typeId === 'steg' && b.lauf === 1 && b.klassen.length === 3)!
     expect(steg.optionen).toEqual({ klassenBloecke: true, leerzeilen: 3, leerzeilenJeKlasse: {} })
-    expect(steg.auftrag.qr).toMatch(/^ALC1\.K7Q4\.DM2026\.ALCATRAZ\.PAR\d\.E13\.1\.STEG$/)
+    expect(steg.auftrag.qr).toMatch(/^ALC1\.K7Q4\.DM2027\.ALCATRAZ\.PAR\d\.E13\.1\.STEG$/)
     expect(new Set(boegen.map((b) => b.auftrag.qr)).size).toBe(boegen.length)
   })
 

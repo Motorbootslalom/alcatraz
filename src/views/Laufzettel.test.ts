@@ -221,7 +221,7 @@ describe('Listen: Laufzettel', () => {
     await laufzettel(wrapper)
     const codes = zettel(wrapper).map((z) => z.find('svg.qr-code').attributes('data-qr')!)
     expect(new Set(codes).size).toBe(12)
-    expect(codes.every((c) => /^ALC1\.K7Q4\.DM2026\.ALCATRAZ\.PAR[12]\.[1347]\.[123]$/.test(c))).toBe(true)
+    expect(codes.every((c) => /^ALC1\.K7Q4\.DM2027\.ALCATRAZ\.PAR[12]\.[1347]\.[123]$/.test(c))).toBe(true)
     const s = store.state.value
     const lesung = leseCode(codes.at(-1)!, { kennung: s.kennung, regelwerk: s.regelwerk, aufbau: s.aufbau, regelwerke: [], aufbauten: [], parcours: ['par_1', 'par_2'], listen: [], laufCount: 3 })
     expect(lesung).toMatchObject({ ok: true, ziel: { parcoursId: 'par_2', lauf: 3 } })
@@ -307,7 +307,7 @@ describe('Listen: Laufzettel', () => {
     // Zwei Parcours mit je zwei Klassen, drei Läufe.
     expect(zettel(wrapper)).toHaveLength(2 * 3)
     expect(ruecken(wrapper)[0]).toMatch(/^Klassen [13], [13] \| 1\. Lauf \| Parcours 1$/)
-    expect(zettel(wrapper)[0].find('svg.qr-code').attributes('data-qr')).toBe('ALC1.K7Q4.DM2026.ALCATRAZ.PAR1.13.1')
+    expect(zettel(wrapper)[0].find('svg.qr-code').attributes('data-qr')).toBe('ALC1.K7Q4.DM2027.ALCATRAZ.PAR1.13.1')
     // Mit der Auswahl einer Klasse erscheint der Zettel, auf dem sie steht.
     await waehle(wrapper, 'klasse', '7')
     expect(zettel(wrapper)).toHaveLength(3)
@@ -325,7 +325,7 @@ describe('Listen: Laufzettel', () => {
       await nextTick()
       expect(zettel(wrapper), art).toHaveLength(2 * 3)
       expect(ruecken(wrapper)[0], art).toMatch(/^Klassen [13], [13] \| 1\. Lauf \| Parcours 1$/)
-      expect(zettel(wrapper)[0].find('svg.qr-code').attributes('data-qr'), art).toBe('ALC1.K7Q4.DM2026.ALCATRAZ.PAR1.13.1')
+      expect(zettel(wrapper)[0].find('svg.qr-code').attributes('data-qr'), art).toBe('ALC1.K7Q4.DM2027.ALCATRAZ.PAR1.13.1')
     }
     wrapper.unmount()
   })
@@ -334,7 +334,7 @@ describe('Listen: Laufzettel', () => {
     klassenText: 'Klassen E, 1, 4',
     laufText: '1. Lauf',
     titel: 'Laufzettel',
-    qr: 'ALC1.K7Q4.DM2026.ALCATRAZ.PAR1.E14.1',
+    qr: 'ALC1.K7Q4.DM2027.ALCATRAZ.PAR1.E14.1',
     schritte: ['Kontrolliert'],
     zeilen: [
       { key: 'zeit', label: 'Zeit', gruppen: [{ key: 'a', seiten: 1 }] },

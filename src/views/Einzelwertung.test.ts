@@ -497,7 +497,7 @@ describe('Unter der DM bleibt alles, wie es war', () => {
   })
 
   it('keine Wahl der Disziplin, keine Einzelwertung, kein Teil in der Druckdatei; die Mannschaftswertung nach UIM-Punkten rechnet aus der Gesamtliste', async () => {
-    expect(store.state.value.regelwerk).toBe('dm-2026')
+    expect(store.state.value.regelwerk).toBe('dm-2027')
     const wrapper = mount(ListsView, mit(store))
     await wrapper.find('.list-kinds button[data-kind="ergebnis"]').trigger('click')
     await warte()

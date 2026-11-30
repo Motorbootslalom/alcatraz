@@ -242,6 +242,9 @@ disqualifikationen:
   - { code: "F", text: "Stehen beim Manövrieren oder Parallelslalom", en: "Standing during manoeuvring or parallel slalom", bereiche: [steg, parcours, mueb] }
   - { code: "J", text: "Fehler im Parcours (außer den oben genannten)", en: "Error doing the circuit (except above mentioned ones)", bereiche: [parcours, mueb] }
   - { code: "Q", text: "Rückwärtsfahren beim Mann-über-Bord", en: "Boat goes backwards during the man-over-board manoeuvre", bereiche: [mueb] }
+  # X gilt auch bei unsportlichem Verhalten – bewusst kein eigener Buchstabe (Entscheidung 29.11.2026):
+  # Die Auswertungen sind noch Jahre später abrufbar, ein eigener Buchstabe wirkte dort wie ein
+  # öffentlicher Pranger.
   - { code: "X", text: "Nicht gestartet", en: "Did not start" }
 
 direktpunkte:

@@ -33,7 +33,13 @@ Warum etwas so ist, steht mit Datum in [entscheidungen.md](entscheidungen.md);
 
 ## Regelwerke und Begriffe
 
-Alcatraz kennt zwei Regelwerke: das DM-Reglement 2026 (`dm-2026`) und UIM Regel 960 „Formula Future“ (`uim-2026`).
+Alcatraz kennt die Regelwerke DM-Reglement 2027 (`dm-2027`), DM-Reglement 2026 (`dm-2026`) und UIM
+Regel 960 „Formula Future“ (`uim-2026`). Eine neue Veranstaltung (erster Start, „Alles zurücksetzen“) beginnt im
+Regelwerk der Oberflächensprache: deutsch DM 2027, jede andere Sprache UIM; danach gilt die Wahl unter „Veranstaltung“.
+DM 2027 unterscheidet sich von 2026 für die Auswertung nur in zwei Texten: MüB-Code 18 (Rettungsring „über den Kopf“
+statt „über die Mittelsäule“) und „Bending“ (H, Kurzform mit den Wörtern des Reglements: „über den Bootskörper
+hinaus“, ohne die frühere Ausnahme „An/Ablegen“); alles Übrige – Klassen, Gewichte, Läufe, Strafpunkte, Disqualifikationen,
+Länderwertung – ist gleich (Vergleich im Kopf von `dm-2027.yaml`).
 Unter der DM wird nur das Manövrieren gefahren, unter UIM auch der [Parallelslalom](parallelslalom.md).
 Jedes Regelwerk ist eine YAML-Datei unter `src/config/regelwerke/`: Klassen, Durchschnittsgewichte, Co-Pilot,
 Fehler- und Disqualifikations-Codes, Läufe und Streichläufe, Stichentscheid, Mannschaftswertung, Laufzettel und
@@ -120,7 +126,7 @@ alt="Reiter Starter: Klassen mit Startnummern, Namen und Herkunft samt Flagge"><
 **Startnummern nach Westengröße** (19.11.2026; Einstellungen → „Startnummern nach Westengröße“,
 `src/domain/startnrBereiche.ts`): Klassenbasierte Nummern stehen auf Westen in Konfektionsgrößen.
 Je Klasse gehört ein Nummernbereich zu einer Größengruppe (S–M, L–XL, XXL; XS zählt zu S–M, XXXL zu XXL).
-Unter der DM ist die DMYV-Startnummernliste die Vorgabe (`startNrBereiche` in `dm-2026.yaml`), unter UIM gibt es keine.
+Unter der DM ist die DMYV-Startnummernliste die Vorgabe (`startNrBereiche` in `dm-2027.yaml` und `dm-2026.yaml`), unter UIM gibt es keine.
 Die Veranstaltung kann je Klasse eigene Bereiche setzen und Nummern fehlender Westen eintragen („512, 517, 623“);
 beides reist mit Sicherung und Vorlage.
 
@@ -267,7 +273,7 @@ required, Class, in den Klassen Dolphin und 1–3 der Co-driver
 - Dafür gibt es das freiwillige Starterfeld **Geschlecht** mit vier Werten (15.11.2026, `src/domain/geschlecht.ts`):
   M, F, D, keine Angabe; leer heißt „nicht erfasst“. Unter Regel 960 hat der Starter-Reiter eine Spalte dafür.
   Import-Spalte „Sex“/„Gender“/„Geschlecht“ (m, male, männlich; f, w, female, weiblich; d, divers; na, n/a,
-  keine Angabe). Auf der Liste steht es englisch: M, F, D, n/a.
+  keine Angabe, ohne Angabe – so heißt es im Nennportal, Reglement DM 2027 C1). Auf der Liste steht es englisch: M, F, D, n/a.
 - Das Geschlecht steht in Sicherung und Teilnehmerdaten, nie in der Vorlage; die Wertung kennt es nicht.
 
 ## Verzahnung

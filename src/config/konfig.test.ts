@@ -16,7 +16,7 @@ describe('configFor ist rein', () => {
     expect(configFor({ regelwerk: 'uim-2026' })).toBe(configFor({ regelwerk: 'uim-2026' }))
     const kopie = JSON.parse(JSON.stringify([eigener])) as RawAufbau[]
     expect(configFor({ eigeneAufbauten: [eigener] })).toBe(configFor({ eigeneAufbauten: kopie }))
-    expect(configFor()).toBe(configFor({ regelwerk: 'dm-2026', sprache: 'de', eigeneAufbauten: [] }))
+    expect(configFor()).toBe(configFor({ regelwerk: 'dm-2027', sprache: 'de', eigeneAufbauten: [] }))
   })
 
   it('zwei Regelwerke teilen keinen veränderlichen Zustand', () => {
@@ -48,7 +48,7 @@ describe('configFor ist rein', () => {
 
   it('unbekannte Kennungen gelten als Vorgabe', () => {
     expect(resolveRegelwerkId('uim-2026')).toBe('uim-2026')
-    expect(resolveRegelwerkId('gibtsnicht')).toBe('dm-2026')
+    expect(resolveRegelwerkId('gibtsnicht')).toBe('dm-2027')
     expect(configFor({ regelwerk: 'gibtsnicht', beschriftung: 'gibtsnicht' })).toBe(configFor())
   })
 })

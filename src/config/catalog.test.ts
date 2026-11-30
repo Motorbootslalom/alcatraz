@@ -3,9 +3,9 @@ import { AUFBAUTEN, DEFAULT_AUFBAU, DEFAULT_REGELWERK, MANOEVER_AUFBAUTEN, REGEL
 
 describe('Regelwerke und Aufbauten', () => {
   it('liest die Regelwerke in Menü-Reihenfolge', () => {
-    expect(REGELWERKE.map((r) => r.id)).toEqual(['dm-2026', 'uim-2026'])
-    expect(REGELWERKE.map((r) => r.label)).toEqual(['DM 2026', 'UIM 2026'])
-    expect(DEFAULT_REGELWERK).toBe('dm-2026')
+    expect(REGELWERKE.map((r) => r.id)).toEqual(['dm-2027', 'dm-2026', 'uim-2026'])
+    expect(REGELWERKE.map((r) => r.label)).toEqual(['DM 2027', 'DM 2026', 'UIM 2026'])
+    expect(DEFAULT_REGELWERK).toBe('dm-2027')
   })
 
   it('UIM fährt nur bis Klasse 5 und nennt E „Dolphin“', () => {
@@ -80,7 +80,7 @@ describe('Regelwerke und Aufbauten', () => {
   })
 
   it('unbekannte Kennungen fallen auf die Vorgabe zurück', () => {
-    expect(regelwerkOf('gibt-es-nicht').id).toBe('dm-2026')
+    expect(regelwerkOf('gibt-es-nicht').id).toBe('dm-2027')
   })
 
   it('Klassen je Fehler-Code (W3-07, 21.11.2026): DM aus „ab Klasse 3“/„erst ab Klasse 4“, UIM ohne', () => {

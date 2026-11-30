@@ -68,8 +68,9 @@ const LISTEN: { wahl: Wahl; typeId: string; teil?: ListenTeil; text: MessageKey;
   // W5.4 (22.11.2026, Plan docs/plan-wkr-w5.md §7.2): Zeitnahme – Ziffernblock je Zeitfeld, „Keine Zeit“ mit Grund.
   { wahl: 'zeit', typeId: 'zeit', text: 'wkr.geraet.uebung.liste.zeit' },
 ]
+// Je Regelwerk nur die geltende Fassung (seit 29.11.2026 DM 2027; für die Übung gleich bis auf den Text eines MüB-Codes).
 const REGELWERKE = [
-  { id: 'dm-2026', text: 'dm' },
+  { id: 'dm-2027', text: 'dm' },
   { id: 'uim-2026', text: 'uim' },
 ] as const
 

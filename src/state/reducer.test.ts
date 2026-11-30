@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { emptyState, reducer } from './reducer'
 import { normalisiereSprachen } from '../lib/einteilung'
-import { codesSpracheFuer, laufzettelSprachen, laufzettelSpracheFuer, wkrSpracheFuer } from '../lib/listensprache'
+import { codesSpracheFuer, laufzettelSprachen, laufzettelSpracheFuer, regelwerkFuerSprache, wkrSpracheFuer } from '../lib/listensprache'
 import type { ClassId, Starter } from '../types'
 import { testLogo, testSvgLogo } from '../testHilfen'
 
@@ -126,6 +126,19 @@ describe('reducer', () => {
     const filled = reducer(emptyState(), { type: 'ADD_STARTERS', starters: [starter('a', '1', '101', 'A')] })
     expect(reducer(filled, { type: 'RESET_ALL' })).toEqual(emptyState())
   })
+
+  it('neue Veranstaltung im Regelwerk der Sprache (A-25): Deutsch → DM 2027, jede andere → UIM, mit dessen Läufen', () => {
+    expect((['de', 'en', 'cs', 'ga', 'ar'] as const).map((s) => regelwerkFuerSprache(s))).toEqual(['dm-2027', 'uim-2026', 'uim-2026', 'uim-2026', 'uim-2026'])
+    // Ein frischer UIM-Stand ist derselbe wie ein frischer DM-Stand nach der Wahl der UIM (Läufe 2/1 nach Regel 960).
+    const uim = emptyState('uim-2026')
+    expect(uim).toEqual(reducer(emptyState(), { type: 'SET_REGELWERK', regelwerk: 'uim-2026' }))
+    expect([uim.regelwerk, uim.laufCount]).toEqual(['uim-2026', 2])
+    expect(emptyState('dm-2027')).toEqual(emptyState())
+    // Unbekanntes Regelwerk: die Vorgabe aus regelwerke.yaml.
+    expect(emptyState('xx-1999').regelwerk).toBe('dm-2027')
+    const filled = reducer(emptyState(), { type: 'ADD_STARTERS', starters: [starter('a', '1', '101', 'A')] })
+    expect(reducer(filled, { type: 'RESET_ALL', regelwerk: 'uim-2026' })).toEqual(uim)
+  })
 })
 
 describe('Startnummern vergeben', () => {
@@ -169,12 +182,12 @@ describe('Startnummern vergeben', () => {
 
 describe('Regelwerk und Aufbau', () => {
   it('beginnt mit den Vorgaben', () => {
-    expect(emptyState()).toMatchObject({ regelwerk: 'dm-2026', aufbau: 'alcatraz' })
+    expect(emptyState()).toMatchObject({ regelwerk: 'dm-2027', aufbau: 'alcatraz' })
   })
 
   it('übernimmt nur bekannte Kennungen', () => {
     expect(reducer(emptyState(), { type: 'SET_REGELWERK', regelwerk: 'uim-2026' }).regelwerk).toBe('uim-2026')
-    expect(reducer(emptyState(), { type: 'SET_REGELWERK', regelwerk: 'quatsch' }).regelwerk).toBe('dm-2026')
+    expect(reducer(emptyState(), { type: 'SET_REGELWERK', regelwerk: 'quatsch' }).regelwerk).toBe('dm-2027')
     expect(reducer(emptyState(), { type: 'SET_AUFBAU', aufbau: 'moewe' }).aufbau).toBe('moewe')
     // Der Parallelslalom hat einen festen Aufbau und steht nicht zur Wahl.
     expect(reducer(emptyState(), { type: 'SET_AUFBAU', aufbau: 'parallel' }).aufbau).toBe('alcatraz')

@@ -1,0 +1,289 @@
+# =====================================================================
+# Regelwerk DM 2027
+# =====================================================================
+# Quelle: Reglement zur Deutschen Jugendmeisterschaft 2027 im motorisierten Schlauchbootsport
+# (DMYV, Referat Jugend & Sport; Datei vom 27.11.2026, vom Nutzer übergeben am 29.11.2026),
+# Abschnitte A2, C1 bis C8. Seitenangaben in den Kommentaren beziehen sich auf dieses Reglement.
+# Felder: siehe dm-2026.yaml (dort beschreibt der Kopf jedes Feld).
+#
+# Angelegt als Kopie von dm-2026.yaml und am 29.11.2026 Wort für Wort mit beiden Reglements
+# verglichen. Was 2027 anders ist und die Auswertung betrifft:
+#   - C5 f) Mann-über-Bord: Der Rettungsring wird „mit beiden Händen über den Kopf“ gehoben
+#     (2026: „über die Mittelsäule“), die Strafpunkt-Zeile heißt „Rettungsring nicht sichtbar
+#     über den Kopf gehoben 05 Punkte“ → Text von Code 18 (Katalog `mueb`).
+#   - C5, Liste nach g): „Bending“ ist jetzt „das Herauslehnen über den gesamten Bootskörper
+#     hinaus mit dem Kopf, Oberkörper oder Armen (Ausnahme Absolvierung MüB), in der Kurvenfahrt
+#     kippt die Achse des Bootes mit“ (2026: „über den Sühlrand“) → Text von H als Kurzform mit
+#     diesen Wörtern, ohne die Ausnahme „An/Ablegen“ (Entscheidung 29.11.2026, s. dort).
+#   - C8: Nur die Jahrgänge in Klammern rücken um ein Jahr (ME 21-20 … Klasse 7 05-00). Alter je
+#     Klasse, die Rechnung „Veranstaltungsjahr – Geburtsjahr“ und die Geburtstags-Ausnahme bleiben.
+#   - C1: Im Nennportal gibt es neben „männlich“ und „weiblich“ auch „divers“ und „ohne Angabe“.
+#     Die Auswertung kennt diese vier Werte schon (domain/geschlecht.ts: M, F, D, nA); seit
+#     29.11.2026 liest der Import auch die Schreibweise „ohne Angabe“ als nA.
+# Ohne Folgen für die Auswertung: B2 Kosten (Abrechnung nach dem DMYV-Kaskadenmodell, auch für
+# Helfer und Co-Piloten), C2 Boote (Trimmposition 1, Tohatsu 15 PS mit 9-Zoll-Propeller, Lage des
+# Tanks, Hinweise zum Aufbau), Tippfehler. Klassen, Gewichte, Co-Pilot, Läufe, Stichentscheid,
+# Länderwertung, alle Strafpunkte und Disqualifikationen sind gleich geblieben.
+#
+# Das Reglement kennt weder Buchstaben noch Nummern für Fehler und Disqualifikationen: Die
+# Codes sind die der Auswertung (aus dem Fehlerpunkte-Prototyp) und dieselben wie 2026; die
+# Texte folgen C5.
+id: dm-2027
+name: DM
+version: 2027
+# Die DM schreibt deutsch aus; englische Texte hat dieses Regelwerk nicht (`sprachen` fehlt).
+listenSprache: de
+# Länder mit dem Kürzel des IOC (GER, SUI, NED) wie unter der UIM, nicht nach ISO (DEU, CHE …):
+# Der Verband gehört zum Olympischen Sportbund (Entscheidung des Nutzers vom 15.11.2026; vorher
+# ISO 3166-1, Festlegung vom 12.11.2026). Die Bundesländer behalten ihre Kürzel (BY, NW …).
+laenderKuerzel: ioc
+quelle: "Reglement zur Deutschen Jugendmeisterschaft 2027 im motorisierten Schlauchbootsport (DMYV), Abschnitt C5"
+einheit: Punkte
+# Reglement C8 „Klassen“: Klasse ME 6 und 7 Jahre, Klasse 1 8 und 9, Klasse 2 10 und 11,
+# Klasse 3 12 und 13, Klasse 4 14 bis 15, Klasse 5 16 bis 18, Klasse 6 19 bis 21, Klasse 7
+# 22 bis 27 Jahre. „Berechnung der Altersklasse = Veranstaltungsjahr – Geburtsjahr“ – so
+# rechnet domain/classes.ts. Die Ausnahme dort – „Klasse ME Starterlaubnis versicherungsbedingt
+# ab dem 6. Geburtstag und Klasse M7 Starterlaubnis bis zum 27. Geburtstag“ – steht unten in
+# `geburtstagsGrenzen`. Die jüngste Klasse heißt
+# im Reglement „ME“ (C8 „Klasse ME“, im Text „ME bis M3“); hier trägt sie die Kennung E, und
+# die Listen schreiben „Klasse E“ – Entscheidung des Veranstalters: „Das M bei der E ist ein
+# Überbleibsel“. Deshalb steht hier bewusst kein `klassenNamen` (unter UIM: { E: Dolphin }).
+klassen: [E, 1, 2, 3, 4, 5, 6, 7]
+# Reglement C8, Geburtstags-Ausnahme (s. o.): ME (hier E) ab dem 6., M7 bis zum 27. Geburtstag,
+# gemessen am Datum der Veranstaltung (AppState.eventDatum, erster Wettkampftag). Entscheidung des
+# Nutzers vom 24.11.2026: „Bei den Geburtstag-Ausnahmen reicht eine Warnung und kann dann einfach
+# übergangen werden“ – der Reiter „Starter“ nennt die Starter, nichts wird gesperrt oder verschoben.
+# „Bis zum 27. Geburtstag“ = am Geburtstag selbst nicht mehr (Auslegung vom 24.11.2026, vom Nutzer
+# bestätigt am 26.11.2026, R11-01). Auslegung (24.11.2026, bestätigt 27.11.2026, R13-14 (1)): am 29.02. Geborene
+# werden in Jahren ohne 29.02. am 01.03. ein Jahr älter (BGB § 188). Wie nah am ersten Wettkampftag
+# deutlich gewarnt (2 Tage) bzw. hingewiesen (14 Tage) wird, steht nicht hier, sondern für jedes
+# Regelwerk gleich in import/klassenPruefung.ts GEBURTSTAG_FENSTER (R11-02, 26.11.2026).
+geburtstagsGrenzen: { E: { ab: 6 }, 7: { bis: 27 } }
+# Was vor der laufenden Nummer einer klassenbezogenen Startnummer steht (E01, 101 …). Ohne
+# Angabe ist es die Kennung der Klasse; für die Klasse E steht der Buchstabe hier ausdrücklich.
+startNrPraefix: { E: E }
+# Startnummern nach Größe der Westen (nur bei klassenbasierten Nummern): Je Klasse gehört ein
+# Nummernbereich zu einer Größengruppe (S-M, L-XL, XXL; XS zählt zu S-M, XXXL zu XXL). Quelle:
+# DMYV-Startnummernliste, vom Nutzer als Foto übergeben am 19.11.2026 – Vorgabe, je Veranstaltung
+# änderbar (Einstellungen → Startnummern). Die Nummern sind so geschrieben, wie sie auf den Westen
+# stehen. Bestätigt vom Nutzer (20.11.2026): Klasse E ist E01–E30 (auf dem Zettel stand
+# versehentlich E101–E130); die Klassen E bis 3 haben nur S–M, erst ab Klasse 4 ist nach Größen
+# aufgeteilt; Klasse 7 wie gelesen. Hat eine Klasse nur eine Gruppe, gilt sie für alle Größen;
+# sonst kein Ausweichen, die Nummer vergibt man von Hand (domain/startnrBereiche.ts gruppeFuer).
+startNrBereiche:
+  E: [{ von: E01, bis: E30, gruppe: S-M }]
+  1: [{ von: 101, bis: 130, gruppe: S-M }]
+  2: [{ von: 201, bis: 230, gruppe: S-M }]
+  3: [{ von: 301, bis: 330, gruppe: S-M }]
+  4: [{ von: 401, bis: 420, gruppe: S-M }, { von: 421, bis: 430, gruppe: L-XL }]
+  5: [{ von: 501, bis: 510, gruppe: S-M }, { von: 511, bis: 528, gruppe: L-XL }, { von: 529, bis: 530, gruppe: XXL }]
+  6: [{ von: 601, bis: 610, gruppe: S-M }, { von: 611, bis: 625, gruppe: L-XL }, { von: 626, bis: 630, gruppe: XXL }]
+  7: [{ von: 701, bis: 710, gruppe: S-M }, { von: 711, bis: 725, gruppe: L-XL }, { von: 726, bis: 730, gruppe: XXL }]
+disziplinen: [manoevrieren]
+# Reglement C3 „Co-Pilot und Gewichte“, Tabelle „Stat. Durchschnittsgewicht“: „Jugendliche,
+# deren Körpergewicht geringer als das statistische Durchschnittsgewicht der folgenden Tabelle
+# ist, erhalten ein Ausgleichsgewicht ins Boot so, dass die Summe aus Körpergewicht und
+# Ausgleichsgewicht gleich dem statistischen Durchschnittsgewicht ist.“
+gewichte: { E: 26, 1: 33, 2: 42, 3: 52, 4: 65, 5: 72, 6: 75, 7: 78 }
+# Reglement C3: „In den Klassen ME bis M3 muss ein mindestens 16-jähriger Co-Pilot an Bord
+# sein“. Dazu: „Bei wechselnden Co-Piloten innerhalb einer Klasse ist durch Ausgleichsgewichte
+# sicherzustellen, dass das Gesamtgewicht in der jeweiligen Klasse und jedem Lauf gleich ist.“
+coPilot: [E, 1, 2, 3]
+# Reglement C5 „Wertung“: „Bei Punktgleichheit entscheidet der schnellste gewertete Lauf.“
+# „Schnellster“ ist als gefahrene Zeit gelesen (vom Veranstalter bestätigt) – soll das
+# Ergebnis des Laufs samt Strafpunkten gelten, steht hier `besterLauf`. Was gilt, wenn auch
+# das nicht trennt, sagt das Reglement nicht: Die Starter teilen sich den Platz.
+stichentscheid: [schnellsterLauf]
+# Reglement C5 e) „Fertigen der Knoten“: „Der Nachweis über die Fertigung der Knoten, gemäß
+# der Knotenbilder, muss innerhalb von 60 Sekunden je Knoten erbracht werden.“ Genannt sind
+# fünf – Kreuzknoten, Palstek, Schotstek, Webeleinstek, Belegen der Klampe –, ohne Abstufung
+# nach Klasse; „pro fehlerhafter Knoten 05 Punkte“. Das sind die fünf der Position `knoten`
+# (aufbauten/gemeinsam.yaml; dort „Webleinstek“ und „Klampe“ geschrieben – das Reglement
+# schreibt „Webeleinstek“, in der Anlage „Webeleinenstek“ und „Belegen einer Klampe“), für
+# jede Klasse dieselben (weder `ohneSpalten` noch `klassen` an den Knoten). Die Knoten-Liste
+# gehört deshalb zu jedem Aufbau, wird erfasst und steht in der Gesamtliste. Zu welchem Lauf
+# die Knotenpunkte zählen, sagt das Reglement nicht; sie zählen hier zum Gesamtergebnis.
+vorgabeListen: { manoevrieren: [knoten] }
+# Reglement C5: „Sieger ist der Starter mit der geringsten Punktzahl von 2 Läufen. […] Es
+# werden pro Klasse drei Läufe durchgeführt, wobei der schlechteste Lauf gestrichen wird.“
+# C6: „Es bleibt dem Regattaleiter und dem Schiedsgericht vorbehalten, nur zwei Läufe,
+# durchzuführen, von denen nur ein Lauf gewertet wird.“ Abschnitt C (Einleitung): Das
+# Reglement soll auch für Landes- und Clubmeisterschaften gelten, „in begründeten Fällen kann
+# davon abgewichen werden“. Die Wahl des Regelwerks stellt die Veranstaltung auf drei Läufe
+# und einen Streichlauf. `nurVorgabe`: Weil das Reglement selbst zwei Läufe und begründete
+# Abweichungen zulässt, meldet die Oberfläche eine andere Zahl nicht als Abweichung.
+# `nachRegel: { 2: 1 }` setzt C6 um: Werden nur zwei Läufe gefahren, streicht die Einstellung
+# „Streichläufe nach Regel“ einen („von denen nur ein Lauf gewertet wird“). Von Hand lässt sich
+# weiter jede Zahl einstellen (Abbruch wegen Unwetter: Läufe und Streichläufe frei wählbar) –
+# wegen `nurVorgabe` ohne Hinweis auf eine Abweichung.
+# Nicht abgebildet (Entscheidung der Regattaleitung, keine Rechenregel) – C5: Bei technischem
+# Defekt und Ersatzboot/-motor „ist der Lauf nur dann zu wiederholen, wenn weniger als 2/3 der
+# Teilnehmer in dieser Klasse gestartet sind. In allen anderen Fällen wird mit dem Ersatzboot
+# oder Ersatzmotor/Ersatzschaltung weitergefahren.“ Die Auswertung zählt die Gestarteten einer
+# Klasse nicht mit und warnt nicht.
+# C7: „Feststellungen von Ergebnisfehlern (Eingabefehler, Schreibfehler, Rechenfehler) nach
+# Beendigung der Deutschen Jugendmeisterschaft, sind innerhalb einer Frist von 7 Tagen nach
+# Veranstaltungsende an den Regattaleiter zu richten“. Das betrifft die Druckdatei, die nach
+# dem Wettkampf verschickt wird: Sie nennt die Frist nicht; den Versand selbst verlangt das
+# Reglement nicht.
+wertungslaeufe: { laeufe: 3, streichlaeufe: 1, nurVorgabe: true, nachRegel: { 2: 1 } }
+# Mannschaftswertung (je Verein oder Bundesland; im Code „pokal“). Reglement C6
+# „Länderwertung“: „Um an der Länderwertung teilzunehmen, muss ein Land mindestens fünf Fahrer
+# haben. Die UIM-Punkte, eingefahren von den besten fünf Piloten jedes Teams, werden für die
+# Mannschaftswertung addiert. Der Landesverband mit der höchsten Punktzahl gewinnt. Bei
+# Gleichstand zählt die Anzahl der 1. Plätze. Sollte weiterhin gleichstand bestehen, wird mit
+# den Plätzen 2 und 3 ebenso verfahren.“ Das ist die Variante `uim`; eine eigene Punktetabelle
+# nennt das Reglement nicht – es gilt die der UIM (uim-2026.yaml, `pokal.uim`: Regel 960,
+# Pkt. 5.1), mit denselben Zahlen (fünf Beste, mindestens fünf).
+# Die Wertung nach Plätzen (`plaetze6`: die ersten sechs je Klasse mit 6, 5, 4, 3, 2, 1
+# Punkten; einstellungen.yaml `pokalPunkte`) steht nicht im Reglement: Sie stammt aus der
+# Excel-Mappe der DM 2026, die beide Blätter druckt – deshalb sind beide die Vorgabe.
+# `stichentscheid`: C6 „Bei Gleichstand zählt die Anzahl der 1. Plätze. Sollte weiterhin
+# gleichstand bestehen, wird mit den Plätzen 2 und 3 ebenso verfahren.“ – also die Zahl der
+# Plätze (`zaehlt: anzahl`) bis Platz 3 (`plaetze: 3`). Gezählt werden die Plätze aller Starter
+# der Mannschaft, die für die Wertung zählen. Trennt auch das nichts, teilen sich die
+# Mannschaften den Platz. Die Regel gilt für jede eingeschaltete Variante, auch für die nach
+# Plätzen (für die das Reglement nichts sagt).
+pokal:
+  vorgabe: [plaetze6, uim]
+  stichentscheid: { zaehlt: anzahl, plaetze: 3 }
+
+fehlerHinweis: "Fehler sind kombinierbar: Jeder eingetragene Code zählt einzeln, die Punkte werden addiert (2. und 3. Versuch: Code ist zweimal eintragbar, z. B. 2x6)."
+
+# Reglement C5: „Die gefahrene Zeit wird innerhalb der Zeitmessung pro Sekunde mit einem Punkt
+# bewertet. Strafpunkte werden hinzugezählt.“ Eine Auflösung oder Rundung der Zeit nennt das
+# Reglement nicht (gerechnet wird in Hundertstel, lib/ergebnis.ts).
+legendeHinweise:
+  - "Die gefahrene Zeit zählt 1 Punkt pro Sekunde, Strafpunkte werden hinzugezählt."
+  - "E, F und H gelten ab der Frage „Bist Du startklar?“ bis zum beendeten Anlegemanöver."
+  - "M gilt von der Stegeinlass- bis zur Stegauslasskontrolle."
+
+# ---- Disqualifikationen (Buchstaben-Codes) -------------------------
+# Reglement C5, Liste nach g) (S. 14): „Alle Verstöße gegen diese Ausschreibung, die nicht
+# durch Strafpunkte belegt sind, führen zur Disqualifikation. Dazu zählen: …“, dazu die mit
+# „Disq.“ bezeichneten Zeilen in b), c), d) und f) und C4 (Sitzen auf dem Schlauch).
+# Abgeglichen: A, K (Quickstopp), M (Ausrüstung), G, N, P, J, C, D, F, H, E, B (Liste S. 14),
+# I (d: „Anlegen mit der Backboard-Seite Disq.“), Q (f: „Rückwärts gefahren Disq.“). Aus der
+# allgemeinen Regel abgeleitet, im Reglement ohne eigene Zeile: L (f: „Seitliches Anfahren der
+# Boje an der Backbordseite“), R (C3), S (d: „Ein Bremsen mit der Hand ist nicht zulässig.“ –
+# Entscheidung des Nutzers vom 15.11.2026: eigener Buchstabe, nur auf der Steg-Liste). X ist
+# kein Verstoß, sondern der Vermerk der Auswertung.
+# Ebenfalls ohne Buchstaben, weil es nicht den einzelnen Lauf betrifft – B7
+# „Verantwortlichkeit“: „Ein positives Alkohol-Ergebnis (> bei Alkohol 0,2 Promille) führt zur
+# Disqualifikation für den gesamten Wettkampftag. Ein positives Drogen-Ergebnis […] führt zur
+# Disqualifikation für den gesamten Wettkampf.“ Die Auswertung kennt dafür keinen Code (X heißt
+# nur „nicht gestartet“); einzutragen wäre heute je Lauf ein Disqualifikations-Buchstabe.
+# Je Punkt der Ausschreibung ein eigener Buchstabe. Das O ist bewusst nicht
+# vergeben: In Bojen-Zellen stehen auch Zahlen, dort wäre es mit der 0 zu
+# verwechseln.
+#
+# `bereiche` legt fest, auf welchen Listen der Buchstabe steht (Position →
+# `disq: <Bereich>`). Fehlt die Angabe, gilt er überall.
+#   vorsteg   Vorsteg (an Land, bevor die Starter den Steg betreten)
+#   steg      Steg (Ablegen / Anlegen)
+#   parcours  Tore, Tor 5 und Parcours
+#   mueb      Listen mit Mann-über-Bord
+disqualifikationen:
+  - { code: "A", text: "Fahren ohne Quickstopp", bereiche: [steg, parcours, mueb] }
+  - { code: "B", text: "Berührung Start-/Ziel-Tor bzw. Zeitmessanlage (nicht die Bojen)", bereiche: [parcours, mueb] }
+  - { code: "C", text: "Rückwärtsfahren ab/bis Start-/Ziel-Tor (außer ins Tor 5 bei Klasse 2 bis 7)", bereiche: [steg, parcours, mueb] }
+  - { code: "D", text: "4. Versuch eines Elementes", bereiche: [steg, parcours, mueb] }
+  - { code: "E", text: "Sitzen auf dem Schlauch (kein Knie auf dem Bootsboden, Gesäß auf dem Süllrand)", bereiche: [steg, parcours, mueb] }
+  - { code: "F", text: "Stehen im Boot, auch in gebückter Haltung (außer zum Anreißen des Motors)", bereiche: [steg, parcours, mueb] }
+  - { code: "G", text: "Überfahren einer Boje (unter die Wasseroberfläche gedrückt oder abgerissen; MüB: Stange vollständig auf dem Wasser)", bereiche: [parcours, mueb] }
+  # Reglement 2027 C5, Liste nach g): „das Herauslehnen über den gesamten Bootskörper hinaus mit dem
+  # Kopf, Oberkörper oder Armen (Ausnahme Absolvierung MüB), in der Kurvenfahrt kippt die Achse des
+  # Bootes mit“. Kurzform mit den Wörtern des Reglements, ohne die Ausnahme „An/Ablegen“, die 2026
+  # nur hier stand (Entscheidung 29.11.2026): Der volle Wortlaut sprengte die Größe der Listen-Sicht
+  # auf den WKR-Geräten (alle Klassen auf einer Liste über INLINE_GRENZE 4096, wkr/sicht.test.ts
+  # „Größe“ – schon der Text von 2026 lag 3 Byte darunter). Wer H verlängert, misst dort nach.
+  - { code: "H", text: "\"Bending\" Herauslehnen über den Bootskörper hinaus (außer bei MüB)", bereiche: [steg, parcours, mueb] }
+  - { code: "I", text: "Anlegen mit der Backbordseite", bereiche: [steg] }
+  - { code: "J", text: "Falscher Parcours entgegen der Parcourszeichnung", bereiche: [parcours, mueb] }
+  - { code: "K", text: "Abnehmen des Quickstopps während der Fahrt oder bei Manövern (außer Motorstart mit Schaltung im Leerlauf)", bereiche: [steg, parcours, mueb] }
+  - { code: "L", text: "Anfahren MüB oder Ablegen des Ringes an Steuerbord", bereiche: [mueb] }
+  - { code: "M", text: "Nicht funktionsgerechtes Tragen von Rettungsweste, Helm, Schuhwerk oder Startnummer" }
+  - { code: "N", text: "Auslassen eines Bojentores bzw. des Ziel-Tores", bereiche: [parcours, mueb] }
+  - { code: "P", text: "Wiederholtes Anfahren eines Tores (außer MüB und Tor 5) / Vollkreis vor Tor 5", bereiche: [parcours, mueb] }
+  - { code: "Q", text: "Rückwärtsfahren beim MüB", bereiche: [mueb] }
+  # Abschnitt C3 verbietet die Hilfe, S. 14 macht jeden Verstoß ohne Strafpunkte zur
+  # Disqualifikation. Ausnahmen laut C3: Motorstart und Abweichung vom Ablauf.
+  - { code: "R", text: "Hilfestellung des Co-Piloten beim Ab-/Anlegen oder bei Manövern (außer Motorstart und wenn der Ablauf gestört ist)", bereiche: [steg, parcours, mueb] }
+  # Reglement C5 d) Anlegen: „Das Boot muss im Anlegebereich komplett zum Stillstand gebracht
+  # werden. Ein Bremsen mit der Hand ist nicht zulässig.“ Dafür nennt d) keine Strafpunkte, also
+  # gilt die Liste nach g) (S. 14): „Alle Verstöße gegen diese Ausschreibung, die nicht durch
+  # Strafpunkte belegt sind, führen zur Disqualifikation.“ Beobachtet wird es am Steg.
+  - { code: "S", text: "Bremsen mit der Hand beim Anlegen", bereiche: [steg] }
+  # X gilt auch bei unsportlichem Verhalten – bewusst kein eigener Buchstabe (Entscheidung 29.11.2026):
+  # Die Auswertungen sind noch Jahre später abrufbar, ein eigener Buchstabe wirkte dort wie ein
+  # öffentlicher Pranger.
+  - { code: "X", text: "Nicht gestartet" }
+
+# ---- Fehler ohne Code (Punkte werden direkt eingetragen) -----------
+# Reglement C5 b): „Bojen Berührung mit dem Sportgerät je Boje und je Fahrtrichtung 5 Punkte“;
+# c): „Berühren der Torbojen mit dem Sportgerät bei An-, Ein- und Ausfahrt je Boje und
+# Berührung 05 Punkte“; e): „pro fehlerhafter Knoten 05 Punkte“.
+direktpunkte:
+  - { titel: "Bojen", text: "Bojenberührung je Boje und je Fahrtrichtung", punkte: 5 }
+  - { titel: "Tor 5", text: "Berühren der Torbojen bei An-, Ein- und Ausfahrt je Boje und Berührung", punkte: 5 }
+  - { titel: "Knoten", text: "Pro fehlerhaftem Knoten (max. 60 Sekunden je Knoten)", punkte: 5 }
+
+# ---- Fehler-Kataloge (Zahlen → Punkte), benannt & wiederverwendbar --
+# Reglement C5 a) Ablegen, c) Tor 5, d) Anlegen, f) Mann-über-Bord, g) Umgang mit dem
+# Sportgerät; alle Punktzahlen abgeglichen. Aus g) stammen in jedem Katalog „Durchreißen der
+# Schaltung“ (Reglement: „Schalten entgegen obiger Definition 05 Punkte“, „gewertet wird dies
+# ab der Klasse M4“) und „Treten auf den Schlauch (ab Klasse M3) 5 Punkte“.
+# `abKlasse` (21.11.2026, Nutzer W3-07): übernommen aus genau diesen Texten – „Treten auf den Schlauch (ab Klasse
+# M3)“ → 3, „Schalten … gewertet ab der Klasse M4“ → 4. Nur das WKR-Gerät graut die Codes in anderen Klassen aus,
+# drückbar bleiben sie (die Besprechung kann sie für weitere Klassen freigeben); Bogen und Legende unverändert.
+# `max` / `danach` (24.11.2026, Nutzer: „Wenn man bei den 2. und 3. Versuch drauf klickt, dann sollte der dritte Klick
+# der passende Disquali werden.“ und zu „nicht mit gesamter Länge eingefahren ×62“: „Das hier macht auch kein Sinn.“):
+# `max` = so oft höchstens in einem Lauf, `danach` = Disq.-Buchstabe für den Tipp danach. „2. und 3. Versuch des
+# Elementes“ höchstens 2×, der 4. Versuch ist Disq. D („4. Versuch eines Elementes“); Tor 5 „nicht mit gesamter Länge
+# eingefahren“ höchstens 1×. Codes ohne `max` haben die allgemeine Grenze WKR_ANNAHMEN.codeMaxAllgemein (CM2). Nur
+# WKR-Gerät (Knopf, Tabelle, Prüfung der Gerätezeile) und Hinweis beim Abtippen – Bogen und Legende unverändert.
+# Die Katalog-IDs (tor5, mueb, stegAblegen, stegAnlegen) verwenden die Positionen;
+# jedes Regelwerk muss sie anbieten. Die Codes sind über alle Kataloge eindeutig.
+kataloge:
+  # Steg getrennt nach Ablegen (AB) und Anlegen (AN) - jede Spalte lässt nur
+  # ihre eigenen Codes (und Disqualifikationen) zu.
+  stegAblegen:
+    titel: "Ablegen (AB)"
+    fehler:
+      - { code: 3, text: "erneute Stegberührung", punkte: 5 }
+      - { code: 4, text: "Treten auf den Schlauch / ab Klasse 3", punkte: 5, abKlasse: 3 }
+      - { code: 5, text: "Durchreißen der Schaltung / erst ab Klasse 4", punkte: 5, abKlasse: 4 }
+      - { code: 6, text: "2. und 3. Versuch des Elementes", punkte: 5, max: 2, danach: D }
+
+  stegAnlegen:
+    titel: "Anlegen (AN)"
+    fehler:
+      - { code: 7, text: "2. und 3. Versuch des Elementes", punkte: 5, max: 2, danach: D }
+      - { code: 8, text: "Festmacherleine nicht im Anlegebereich", punkte: 5 }
+      - { code: 9, text: "Massive Stegberührung", punkte: 10 }
+      - { code: 10, text: "Durchreißen der Schaltung / erst ab Klasse 4", punkte: 5, abKlasse: 4 }
+      - { code: 11, text: "Rückwärtsfahren auf dem Weg zum Steg", punkte: 5 }
+      - { code: 12, text: "Boot nicht im Stillstand/kein Leerlauf, obwohl Hand am Steg", punkte: 10 }
+      - { code: 23, text: "Treten auf den Schlauch / ab Klasse 3", punkte: 5, abKlasse: 3 }
+
+  tor5:
+    titel: "Einfahrt Tor 5:"
+    fehler:
+      - { code: 1, text: "nicht mit gesamter Länge eingefahren", punkte: 20, max: 1 }
+      - { code: 2, text: "Durchreißen der Schaltung / erst ab Klasse 4", punkte: 5, abKlasse: 4 }
+      - { code: 20, text: "2. und 3. Versuch des Elementes", punkte: 5, max: 2, danach: D }
+
+  # Je Zeile der Ausschreibung ein Code (S. 13): Getrennte Punkte lassen sich
+  # kombinieren (14 + 18 = 10), eine gemeinsame Zeile zählt einmal (15 = 5).
+  mueb:
+    titel: "Fehler (MüB):"
+    fehler:
+      - { code: 13, text: "kein Leerlauf", punkte: 5 }
+      - { code: 14, text: "Rettungsring nicht mit beiden Händen gehoben", punkte: 5 }
+      - { code: 15, text: "Rettungsring nicht mit beiden Händen aufgelegt, oder geworfen oder fallengelassen", punkte: 5 }
+      - { code: 16, text: "Durchreißen der Schaltung / erst ab Klasse 4", punkte: 5, abKlasse: 4 }
+      - { code: 17, text: "Nicht vollständig aufgestoppt", punkte: 5 }
+      # Reglement 2027 C5 f): „Rettungsring nicht sichtbar über den Kopf gehoben 05 Punkte“
+      # (2026: „über Mittelsäule“).
+      - { code: 18, text: "Rettungsring nicht sichtbar über den Kopf gehoben", punkte: 5 }
+      - { code: 19, text: "2. und 3. Versuch des Elementes", punkte: 5, max: 2, danach: D }
